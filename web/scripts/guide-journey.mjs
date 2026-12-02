@@ -32,7 +32,9 @@ try {
     await page.locator('.record[data-record="02-n002"]:visible').waitFor();
     await page.keyboard.press("1");
     const context = page.getByRole("tabpanel", {name:"context for the passage"});
-    await context.locator('[data-record="02-n002"] .primer-context-link[href*="analytic-landau"]').click();
+    const annotation = context.locator('[data-record="02-n002"]');
+    await annotation.getByText("Sources and comparisons", { exact: true }).click();
+    await annotation.locator('.primer-context-link[href*="analytic-landau"]').click();
     await page.locator(".reader-guide").getByRole("heading", {name:"How an upper bound removes zeros",exact:true}).waitFor();
     assert.match(new URL(page.url()).hash, /record=02-n002/);
     await open("#/read/sec-landau?panel=guide");

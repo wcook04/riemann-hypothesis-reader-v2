@@ -37,7 +37,8 @@ export function TopicsLegend({
   );
 }
 
-type Paint = { start: number; end: number; topic: Topic; key: string };
+type TopicAnchor = { topic: Topic; key: string };
+type Paint = TopicAnchor & { start: number; end: number };
 const textSelector = "button,a,math,annotation,script,style,pre,textarea";
 
 function textParts(root: Node): Text[] {
@@ -80,13 +81,25 @@ function label(element: Element, topic: Topic, key: string) {
   element.setAttribute("data-topic-anchor", key);
 }
 
+function labelledEquation(mark: HTMLButtonElement, quote: string) {
+  // A structural TeX quote has no printed text range. Verify the source label
+  // on the adjacent display before making the equation another way to open it.
+  const id = /^\\begin\{equation\}\s*\\label\{([^}]+)\}$/.exec(quote)?.[1];
+  if (!id) return;
+  const equation = mark.parentElement?.previousElementSibling;
+  if (!equation?.matches(".rh-equation")) return;
+  if (equation.querySelector("#" + CSS.escape("loc-" + id))) {
+    return equation.querySelector('math[display="block"]');
+  }
+}
+
 // Read the two positions produced during TeX conversion; no matching against
 // rendered equation typography is needed. Split ordinary text at the exact
 // range boundary, and keep indivisible mathematical expressions intact.
 export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
   if (!topics) return () => {};
   const pieces = new Map<Text, Paint[]>();
-  const math = new Map<Element, Paint>();
+  const math = new Map<Element, TopicAnchor>();
   const controls = new Map<string, HTMLButtonElement>();
   const paintedWords: HTMLSpanElement[] = [];
   const starts = new Map(
@@ -123,7 +136,11 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
     } else {
       range = literalRange(el, group.quote);
     }
-    if (!range || range.collapsed) continue;
+    if (!range || range.collapsed) {
+      const equation = labelledEquation(mark, group.quote);
+      if (equation) math.set(equation, { topic, key });
+      continue;
+    }
     for (const node of textParts(range.commonAncestorContainer)) {
       if (
         !range.intersectsNode(node) ||

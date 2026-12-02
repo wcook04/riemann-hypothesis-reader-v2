@@ -232,6 +232,33 @@
   color: var(--ink);
   font-weight: 600;
 }
+/* A preview overlays the space below the compact graph so it can neither
+   push the fitted graph away from the pointer nor leave an empty band. */
+.local-map--margin .local-map__note {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.local-map--margin .local-map__note > p:not([data-on]) {
+  display: none;
+}
+.local-map--margin .local-map__note > p[data-on] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  box-sizing: border-box;
+  max-height: 6rem;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+@media (pointer: coarse) {
+  .local-map--margin .lg:not([data-moved]) .lg__tools:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
 .local-map .lg__label {
   white-space: normal;
 }

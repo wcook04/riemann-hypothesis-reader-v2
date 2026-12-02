@@ -76,7 +76,7 @@
   padding-right: 0.5rem;
 }
 .q-index ul,
-.q-links ul {
+.q-links > ul {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -132,12 +132,20 @@
 .q-copy {
   font: 1.1rem/1.5 var(--serif);
   overflow-wrap: anywhere;
-  overflow-x: auto;
+}
+/* Use the same formula viewport as the paper and annotation. */
+.q-answer .rh-equation-body > math[display="block"] {
+  display: inline math;
+  width: max-content;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  math-style: normal;
 }
 .q-passage,
 .q-sources,
-.q-context,
-.q-links a {
+.q-context {
   color: var(--link);
 }
 .q-sources summary {
@@ -168,25 +176,84 @@
   text-transform: none;
   color: var(--ink);
 }
-.q-links li a {
-  color: var(--ink);
-}
-.q-links li {
+.q-links > ul > li {
   border-bottom: 1px solid var(--rule);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-.q-links li a {
-  display: block;
-  padding: 0.48rem 0;
-  text-decoration: none;
+.q-links .ask {
+  border: 0;
+  padding: 0;
 }
-.q-links li a:hover,
-.q-links li a:focus-visible {
+.q-links .ask__q {
+  display: grid;
+  grid-template-columns: 0.9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.55rem;
+  padding: 0.5rem 0.1rem;
+  list-style: none;
+  color: var(--ink);
+  font: 500 var(--fs-base) / 1.35 var(--sans);
+  cursor: pointer;
+}
+.q-links .ask__q::-webkit-details-marker {
+  display: none;
+}
+.q-links .ask__mark {
+  position: relative;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--ink-3);
+}
+.q-links .ask__mark::before,
+.q-links .ask__mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto;
+  height: 1.5px;
+  background: currentColor;
+}
+.q-links .ask__mark::after {
+  transform: rotate(90deg);
+}
+.q-links .ask[open] .ask__mark::after {
+  transform: rotate(0);
+}
+.q-links .ask[open] .ask__text {
+  font-weight: 600;
+}
+.q-links .ask__q:hover .ask__text {
   text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.q-links .ask__a {
+  padding: 0 0.1rem 0.75rem 1.45rem;
+  text-wrap: pretty;
+}
+.q-links .q-answer {
+  padding: 0;
+}
+.q-links .q-copy {
+  font-size: 1rem;
+}
+.q-links .q-copy p {
+  font: inherit;
+}
+.q-links .q-copy > :first-child {
+  margin-block-start: 0;
+}
+.q-links .q-copy > :last-child {
+  margin-block-end: 0;
+}
+.q-links .q-answer > p,
+.q-links .q-answer > .q-sources {
+  margin-block: 0.45rem 0;
+  font: 0.88rem/1.4 var(--sans);
 }
 .q-links__all {
   display: inline-block;
+  color: var(--link);
   font-size: 0.88rem;
   margin-top: 0.5rem;
 }

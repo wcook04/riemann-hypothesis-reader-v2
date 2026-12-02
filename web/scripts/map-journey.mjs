@@ -12,6 +12,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({
   viewport: { width: 1440, height: 960 },
   colorScheme: "light",
+  reducedMotion: "reduce",
 });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
@@ -26,6 +27,36 @@ async function getData(file) {
 async function capturedWorld(container) {
   return container.locator(".dm-world").evaluate((n) => n.style.transform);
 }
+async function alignedWires(canvas) {
+  // Verify the painted endpoints in screen coordinates, after the SVG and
+  // the HTML cards have each received their camera transform.
+  const offsets = await canvas.evaluate((graph) => {
+    const world = graph.querySelector(".lg__world");
+    const svg = world.querySelector(".lg__wires");
+    const subject = world.querySelector(".lg__subject").getBoundingClientRect();
+    const groups = [...world.querySelectorAll(".lg__group")].filter(
+      (group) => group.dataset.side !== "beside",
+    );
+    const point = (path) => path.getPointAtLength(0).matrixTransform(path.getScreenCTM());
+    return [...svg.querySelectorAll(".wire-head")].map((head, i) => {
+      const group = groups[i];
+      const bounds = group.getBoundingClientRect();
+      const before = group.dataset.side === "before";
+      const start = point(head.parentElement.querySelector(".wire"));
+      const tip = point(head);
+      const outer = before ? start : tip;
+      return [
+        Math.abs(start.x - (before ? bounds.right : subject.right)),
+        Math.abs(tip.x - (before ? subject.left : bounds.left)),
+        Math.abs(outer.y - (bounds.top + bounds.height / 2)),
+      ];
+    });
+  });
+  assert.ok(offsets.length > 0);
+  assert.ok(offsets.every((offset) => Math.max(...offset) < 1.7),
+    "Graph wires attach to their rendered cards: " + JSON.stringify(offsets));
+}
+
 try {
   let resumeTail, resumeFonts;
   const tail = new Promise((done) => {
@@ -393,6 +424,7 @@ try {
     );
     const sparseHeight = await measure(sparse);
     assert.equal(await sparse.locator(".lg__card").count(), 3);
+    await alignedWires(sparse);
     assert(
       sparseHeight >= 85 && sparseHeight <= 145,
       "Landau canvas " + sparseHeight + "px at " + width,
@@ -432,7 +464,7 @@ try {
     await shot("inline-" + width);
     const selectedPaper = page.url();
     await inline.locator(".lg__card:not(.lg__subject)").first().click();
-    await inline.getByRole("link", { name: "Explore this step" }).click();
+    await inline.getByRole("link", { name: "Open this step" }).click();
     await page.locator(".m-selected h2").waitFor();
     await page.getByRole("button", { name: "Back to paper" }).click();
     await page.waitForURL(selectedPaper);

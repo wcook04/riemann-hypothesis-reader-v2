@@ -34,7 +34,7 @@ async function stablePreview(page, dock, id) {
   assert.equal(idle.hit, id);
   await page.mouse.move(x, y);
   await lit.waitFor();
-  const caption = dock.locator(".local-map__note > p[data-on]:not(.local-map__rest)");
+  const caption = dock.locator(".local-map__note > p[data-on]");
   await caption.waitFor();
   assert.ok((await caption.innerText()).length > (await card.innerText()).length + 4);
   const samples = await card.evaluate(async (node, { x, y }) => {
@@ -240,7 +240,7 @@ try {
       await selected.locator(".lg__subject").innerText(),
       new RegExp(previous.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
-    await selected.getByRole("link", { name: "Read annotated Lean" }).click();
+    await selected.getByRole("link", { name: "Open Lean source" }).click();
     await page.locator("dialog.lean-view[open]").waitFor();
     await page.keyboard.press("Escape");
     await selected.locator('[data-inline-line="160"]').waitFor();

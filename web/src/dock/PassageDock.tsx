@@ -32,8 +32,8 @@ import {
   DockSection,
   LiteratureSource,
   PassageAnnotation,
-  QuestionRows,
   human,
+  relationPhrase,
 } from "./Passage";
 import "./dock.css";
 const InlineLean = lazy(() => import("../lean/InlineLean"));
@@ -49,9 +49,8 @@ function Formal({ matches }: { matches: LeanMatch[] }) {
       className="dock-lean"
       aria-label="Formal source"
     >
-      <div className="dock-heading">
-        <h3>Lean source</h3>
-        <span
+      {(item.source === "outline" || item.basis !== "exact") && (
+        <p
           className="dock-scope"
           data-scope={item.source === "outline" ? "outline" : item.basis}
           title={item.via}
@@ -61,8 +60,8 @@ function Formal({ matches }: { matches: LeanMatch[] }) {
               ? "In the linked original passage"
               : "Nearby in the original outline"
             : basisLabel[item.basis]}
-        </span>
-      </div>
+        </p>
+      )}
       {matches.length > 1 && (
         <label className="dock-pick">
           Declaration{" "}
@@ -105,6 +104,7 @@ function PaperPlaces({
 }) {
   const exp = index.expansions.find((e) => e.id === page.id);
   const sec = index.sections.find((s) => s.id === route.section);
+  const outlinePages = Array.from(new Map(original.map((item) => [item.page, item])).values());
   return (
     <DockSection title="Paper sources">
       <nav className="lean-crumbs" aria-label="Where the papers state this">
@@ -128,12 +128,12 @@ function PaperPlaces({
             Full edition · p. {exp.fullEditionPage} <OutGlyph />
           </a>
         )}
-        {original.map((item, i) => (
+        {outlinePages.map((item) => (
           <a
             href={pdfPage(index.documents.outline, item.page)}
             target="_blank"
             rel="noopener"
-            key={item.id + i}
+            key={item.id}
             title={sourceBasis(item)}
           >
             Author’s outline{item.page ? " · p. " + item.page : ""} <OutGlyph />
@@ -174,15 +174,24 @@ export function PassageDock({
   )?.value?.anchors[route.anchor ?? ""];
   const scope = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    if (!scope.current) return;
-    resolveLinks(scope.current, index);
-    return fitWideMath(scope.current);
+    const root = scope.current;
+    if (!root) return;
+    resolveLinks(root, index);
+    const cleanup = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        ":scope > :is(.dock-reading, .dock-graph, .dock-secondary, .dock-tab-content)",
+      ),
+      fitWideMath,
+    );
+    return () => cleanup.forEach((dispose) => dispose());
   }, [index, page, current, context, tab]);
   useLayoutEffect(() => {
     if (!preview && route.anchor && tab === "context")
       return landSelection(
         route.anchor,
-        scope.current?.querySelector(".record-line strong") ?? null,
+        scope.current?.querySelector(".record-line strong") ??
+          scope.current?.querySelector(".dock-subject") ??
+          null,
       );
   }, [preview, route.anchor, route.record, tab]);
   // Keep the written annotation, then the Lean source, then the graph in
@@ -207,7 +216,8 @@ export function PassageDock({
       const sourceHeight = source?.getBoundingClientRect().height ?? 0;
       const written = readBounds.height - sourceHeight;
       const gap = Math.max(0, mapBounds.top - readBounds.bottom);
-      const sourceFloor = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const sourceFloor =
+        2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const sourceNeed = source
         ? Math.max(sourceFloor, source.scrollHeight + source.offsetHeight - source.clientHeight)
         : 0;
@@ -248,6 +258,10 @@ export function PassageDock({
     };
   }, [tab]);
   const id = current?.id;
+  const questionRecord =
+    current?.kind === "notes"
+      ? current.id
+      : rows.find((row) => row.kind === "notes")?.id;
   const selected =
     id ??
     (group.expansions.length === 1
@@ -422,8 +436,8 @@ export function PassageDock({
       <div className="dock-heading">
         <strong>Lean comparison</strong>
         {row.verdict && (
-          <span className="relation" data-verdict={row.verdict}>
-            {human(row.verdict)}
+          <span className="dock-relation" data-verdict={row.verdict}>
+            {relationPhrase(row.verdict)}
           </span>
         )}
       </div>
@@ -475,35 +489,42 @@ export function PassageDock({
             {lean}
           </div>
           {map}
-          <div className="dock-secondary" data-dock-layer="details">
-            <AlsoHere
-              rows={rows}
-              active={id}
-              onPick={(other) => onRecord(other, route.anchor ?? "")}
+          {current && (
+            <QuestionLinks
+              record={questionRecord}
+              expansion={route.expansion}
+              section={route.section}
             />
-            {companionNotes.map((item) => (
-              <details className="source-quote" key={item.id}>
-                <summary>
-                  Related margin note · {basisLabel[item.basis]}
-                </summary>
-                <PassageAnnotation row={page.records[item.id]} />
-              </details>
-            ))}
-            {citations}
-            <QuestionRows rows={current ? [current] : rows} />
+          )}
+          <div className="dock-secondary" data-dock-layer="details">
             <CertificateLinks record={id} anchor={route.anchor} />
-            {comparison}
-            <PrimerLink index={index} route={route} label={label} />
             {expansionLinks}
-            {current && (
-              <QuestionLinks
-                record={id}
-                expansion={route.expansion}
-                section={route.section}
-              />
-            )}
+            {/* RecordDock's provenance fold: every technical route for these
+                words sits behind one disclosure, not stacked under the graph. */}
             <details className="dock-provenance">
-              <summary>Paper sources and exact passage</summary>
+              <summary>Sources and comparisons</summary>
+              <AlsoHere
+                rows={rows}
+                active={id}
+                onPick={(other) => onRecord(other, route.anchor ?? "")}
+              />
+              {companionNotes.map((item) => (
+                <details className="source-quote" key={item.id}>
+                  <summary>Related annotation · {basisLabel[item.basis]}</summary>
+                  <PassageAnnotation row={page.records[item.id]} />
+                </details>
+              ))}
+              {(current?.verdict || current?.relation) && (
+                <p className="dock-relation">
+                  {current.kind === "ties"
+                    ? relationPhrase(current.verdict)
+                    : "Relation to the cited work: " +
+                      human(current.verdict || current.relation)}
+                </p>
+              )}
+              {citations}
+              {comparison}
+              <PrimerLink index={index} route={route} label={label} />
               {originalLinks}
               {places}
               {tex}

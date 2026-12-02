@@ -100,11 +100,10 @@ try {
     const dock = page.locator(".inline-lean").filter({ visible: true }).first();
     await dock.locator('[data-lean-note="note:rh-wrapper"]').waitFor();
     const inlineLine = dock.locator('[data-inline-line="5"]');
-    const about = dock.locator("details.inline-lean__about");
-    assert.equal(await about.getAttribute("open"), null);
-    await about.locator("summary").click();
-    assert.match(await about.locator("p").innerText(), /Every zero/);
-    await about.locator("summary").click();
+    const explanation = dock.locator(".inline-lean__summary");
+    await explanation.waitFor();
+    assert.match(await explanation.innerText(), /Every zero/);
+    assert.equal(await dock.getByText("About this declaration").count(), 0);
     assert.equal(
       await inlineLine.locator("code").textContent(),
       "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh",
@@ -170,7 +169,7 @@ try {
       await dock.screenshot({
         path: path.join(screenshots, `inline-lean-${size}.png`),
       });
-    await dock.getByRole("link", { name: "Read annotated Lean" }).click();
+    await dock.getByRole("link", { name: "Open Lean source" }).click();
     await dialog.locator('[data-lean-note="note:rh-wrapper"]').waitFor();
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
@@ -183,7 +182,9 @@ try {
         lines.map((line) => Number(line.dataset.inlineLine)),
       );
     assert.deepEqual(cited, [317, 318, 319, 320]);
-    const pinned = dock.getByRole("link", { name: /Lean source ·/ });
+    const pinned = dock.locator(".inline-lean__pin a");
+    await dock.getByText("Pinned file", { exact: true }).click();
+    await pinned.waitFor();
     assert.match(
       await pinned.getAttribute("href"),
       /TwistedLattice\.lean#L317-L320$/,

@@ -1,52 +1,83 @@
-/* The earlier paper reader's .tie[data-tone] underline and tint, over the
-   exact spans in this edition. Keep neighbouring ties visibly separate. */
-.prose .topic-phrase {
-  --tie-color: var(--tone);
-  --tie-line: color-mix(
-    in oklab,
-    var(--tie-color) var(--phrase-line),
-    transparent
-  );
+/* Frontier's sentence rule and the Library's display treatment, applied to
+   the exact printed source. Only the held passage gets the amber rule. */
+.prose :is(.topic-phrase, .topic-formula) {
+  --anchor-tone: var(--tone, var(--ink-3));
+  --anchor-line: color-mix(in oklab, var(--anchor-tone) 17%, transparent);
+  --anchor-fill: 0%;
+  --anchor-rule: 1px;
   background-color: color-mix(
     in oklab,
-    var(--tie-color) var(--phrase-wash),
+    var(--anchor-tone) var(--anchor-fill),
     transparent
   );
-  background-image: linear-gradient(var(--tie-line), var(--tie-line));
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+.prose .topic-phrase {
+  background-image: linear-gradient(var(--anchor-line), var(--anchor-line));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: calc(100% - 2px) 1.5px;
+  background-size: calc(100% - 3px) var(--anchor-rule);
   padding-bottom: 2px;
-  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 .prose .topic-formula {
-  background-color: color-mix(
-    in oklab,
-    var(--tone) var(--phrase-formula-wash),
-    transparent
-  );
-  cursor: pointer;
+  --anchor-fill: 2%;
 }
-.prose .reader-anchor[data-tone] {
-  border-color: color-mix(in oklab, var(--tone) 65%, var(--rule));
+.prose .reader-anchor[data-tone]:where(:not([aria-pressed="true"], :hover, :focus-visible)) {
+  border-color: color-mix(in oklab, var(--tone) 25%, var(--rule));
 }
-.prose .topic-phrase:hover,
-.prose .topic-formula:hover {
-  --tie-line: color-mix(
-    in oklab,
-    var(--tone) var(--phrase-hover-line),
-    transparent
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--tone) var(--phrase-hover-wash),
-    transparent
-  );
+@media (hover: hover) {
+  .prose :is(.topic-phrase, .topic-formula):not([data-reading]):hover {
+    --anchor-line: color-mix(in oklab, var(--anchor-tone) 55%, transparent);
+    --anchor-fill: 8%;
+  }
 }
-[data-quiet] .prose .topic-phrase,
-[data-quiet] .prose .topic-formula {
+.prose :is(.topic-phrase, .topic-formula)[data-reading="following"] {
+  --anchor-line: color-mix(in oklab, var(--anchor-tone) 50%, transparent);
+  --anchor-fill: 10%;
+}
+.prose :is(.topic-phrase, .topic-formula)[data-reading="pinned"] {
+  --anchor-line: var(--lit-line);
+  --anchor-fill: 15%;
+  --anchor-rule: 2px;
+}
+.prose .topic-formula[data-reading="pinned"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lit-line) 55%, transparent);
+}
+[data-quiet] .prose :is(.topic-phrase, .topic-formula):not([data-reading="pinned"]) {
   background: none;
   cursor: text;
+}
+[data-quiet] .prose :is(.topic-phrase, .topic-formula)[data-reading="pinned"] {
+  --anchor-fill: 8%;
+  cursor: text;
+}
+@media (forced-colors: active) {
+  .prose .topic-phrase {
+    text-decoration: underline 1px LinkText;
+    text-underline-offset: 0.15em;
+  }
+  .prose .topic-formula {
+    outline: 1px dotted LinkText;
+  }
+  .prose :is(.topic-phrase, .topic-formula)[data-reading] {
+    outline: 1px dashed Highlight;
+  }
+  .prose :is(.topic-phrase, .topic-formula)[data-reading="pinned"] {
+    outline: 2px solid Highlight;
+  }
+  [data-quiet] .prose :is(.topic-phrase, .topic-formula):not([data-reading="pinned"]) {
+    text-decoration: none;
+    outline: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose :is(.topic-phrase, .topic-formula) {
+    transition: none;
+  }
 }
 .topics-key .topics__row {
   display: flex;
@@ -112,7 +143,7 @@
   inset: 0 auto 0 3px;
   width: 2px;
   border-radius: 1px;
-  background: var(--tone);
+  background: color-mix(in oklab, var(--tone) 60%, transparent);
 }
 .part__ticks .tick[data-joins-above] > :first-child::before {
   border-start-start-radius: 0;
@@ -122,14 +153,23 @@
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
-.prose .part__ticks [data-topic-anchor][data-reading] {
-  background: none;
-  box-shadow: none;
-}
-.part__ticks .tick > span[data-reading]::before,
+.part__ticks .tick > span[data-reading="following"]::before,
 .part__ticks .tick > span:hover::before {
   width: 3px;
+  background: var(--tone);
+}
+.part__ticks .tick > span[data-reading="pinned"]::before {
+  width: 3px;
   background: var(--lit-line);
+}
+@media (forced-colors: active) {
+  .part__ticks .tick > span::before {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
+  .part__ticks .tick > span[data-reading]::before {
+    background: Highlight;
+  }
 }
 .prose .reader-anchor[data-phrase-mark]:not(.has-expansion) {
   position: relative;
@@ -165,15 +205,6 @@
   border-radius: 3px;
   background: var(--paper);
 }
-.prose math.topic-formula[display="block"]:not([data-reading]) {
-  background: color-mix(in oklab, var(--tone) var(--phrase-wash), transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 14%, transparent);
-  border-radius: 6px;
-}
 [data-quiet] .prose > .part__ticks {
   display: none;
-}
-[data-quiet] .prose math.topic-formula[display="block"]:not([data-reading]) {
-  background: none;
-  box-shadow: none;
 }

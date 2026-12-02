@@ -154,10 +154,6 @@ export function Neighborhood({
             say(null);
           }}
         >
-          <p className="local-map__rest" data-on={caption ? undefined : ""}>
-            Point at or focus a card to read how it connects to{" "}
-            <strong>{model.center?.title ?? "this step"}</strong>.
-          </p>
           {lines.map((row) => (
             <p
               key={row.node.id + "\u0000" + row.why}
@@ -174,18 +170,19 @@ export function Neighborhood({
           ))}
         </div>
       )}
-      {compact && (
+      {/* The centre card already opens its step, so the idle dock shows no
+          extra link; once the reader has walked to a neighbour, offer the way
+          back and the step it now centres on. */}
+      {compact && picked !== id && (
         <div className="local-map__links">
-          {picked !== id && (
-            <button
-              onClick={() => {
-                setPicked(id);
-                hush();
-              }}
-            >
-              ← Back to passage
-            </button>
-          )}
+          <button
+            onClick={() => {
+              setPicked(id);
+              hush();
+            }}
+          >
+            ← Back to passage
+          </button>
           <a
             href={address(map.kind, active)}
             onClick={(event) => {
@@ -201,7 +198,7 @@ export function Neighborhood({
               openStep(active);
             }}
           >
-            Explore this step →
+            Open this step →
           </a>
         </div>
       )}

@@ -70,13 +70,61 @@ try {
     await page.getByRole("tab", { name: "Context", exact: true }).click();
     const context = page.getByRole("tabpanel", { name: "context for the passage" });
     const mark = context.locator('[data-record="01-n002"]');
-    const question = mark.getByRole("region", {name: "Questions on this annotation"}).locator("details").first();
-    await question.locator("summary").click();
-    assert.equal(await question.locator(".ask__a").innerText(), shortAnswer);
-    await mark.locator('.q-links a[href*="01-n002"]').first().click();
-    await page.waitForURL((u) => u.hash.startsWith(short));
-    await page.locator(".q-answer").waitFor();
+    const related = mark.getByRole("region", { name: "Questions about this passage" });
+    const question = related.locator("details").first();
+    const passageUrl = page.url();
+    const paperTop = await page.locator("#paper").evaluate((paper) => paper.scrollTop);
+    const summary = question.locator("summary");
+    await summary.focus();
+    await summary.press("Enter");
+    const inlineAnswer = question.locator(".q-copy");
+    await inlineAnswer.locator("math").first().waitFor();
+    assert.equal(await inlineAnswer.innerText(), shortAnswer);
+    assert.equal(page.url(), passageUrl, "Opening an answer keeps the same passage URL");
+    if (width > 500)
+      assert.equal(await page.locator("#paper").evaluate((paper) => paper.scrollTop), paperTop);
+    await summary.press("Enter");
+    await inlineAnswer.waitFor({ state: "hidden" });
+    await related.getByRole("link", { name: /Browse/ }).click();
+    await page.waitForURL((u) => u.hash === "#questions?record=01-n002");
+    await page.locator(".q-index a").first().waitFor();
     assert.equal(await page.locator("dialog.dock-sheet[open]").count(), 0, "leaving the companion releases the phone's modal focus");
+
+    const centring = "#/read/sec-sum?anchor=at-02-n013&record=02-n013";
+    await page.goto(new URL(centring, base).href);
+    const companion = page.locator('.passage-dock[data-record="02-n013"]:visible').first();
+    const questions = companion.getByRole("region", { name: "Questions about this passage" });
+    const code = companion.locator(".inline-lean__source");
+    const graph = companion.locator(".dock-graph .lg");
+    await code.getByText("re_logDerivMean_one_eq_add_re_logDeriv", { exact: true }).waitFor();
+    await companion.locator(".inline-lean__summary").getByText(/For a prime/).waitFor();
+    await graph.waitFor();
+    const questionPrompt = questions.locator("summary", { hasText: /Why must the centring constant/ });
+    await questionPrompt.waitFor();
+    assert.equal(await questions.locator("summary").count(), 5);
+    assert.equal(
+      await companion.getByText(/Point at or focus a card|About this declaration|At these words|Full-edition TeX/).filter({ visible: true }).count(),
+      0,
+    );
+    assert.ok(
+      await questions.evaluate(region => region.previousElementSibling?.matches(".dock-graph")),
+      "Questions directly follow the graph"
+    );
+    await questionPrompt.click();
+    await questions.locator("details[open] .q-copy").getByText(/constant/i).first().waitFor();
+    assert.equal(new URL(page.url()).hash, centring);
+    await questionPrompt.click();
+    await companion.getByText("Sources and comparisons", { exact: true }).click();
+    await companion.getByRole("link", { name: /Full-edition TeX/ }).waitFor();
+    await companion.getByRole("link", { name: "Open Lean source" }).click();
+    const inspector = page.getByRole("dialog", { name: "Annotated Lean" });
+    await inspector.locator('[data-lean-line="151"]').waitFor();
+    await inspector.locator(".lean-view__line-ties summary").first().click();
+    const tie = inspector.getByRole("link", { name: "In the paper", exact: true });
+    await tie.first().waitFor();
+    assert.equal(await inspector.getByText(/\\begin\{equation\}/).filter({visible: true}).count(), 0);
+    await page.keyboard.press("Escape");
+    await page.waitForURL((u) => u.hash === centring);
 
     await page.goto(new URL("#questions", base).href);
     const [answerIndex] = await Promise.all([

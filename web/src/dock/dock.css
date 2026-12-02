@@ -22,7 +22,7 @@
 }
 .passage-dock .passage-annotation__text {
   color: var(--ink);
-  font: 400 var(--fs-read) / var(--lh-read) var(--font-serif);
+  font: 400 clamp(16px, 1.16vw, 18px) / 1.5 var(--font-serif);
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
@@ -140,64 +140,6 @@
 .lean-page__also button:hover {
   color: var(--ink);
 }
-.passage-dock .asks {
-  margin: 1rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.passage-dock .ask {
-  padding: 0;
-  border-top: 1px solid var(--rule);
-}
-.passage-dock .ask__q {
-  display: grid;
-  grid-template-columns: 0.9rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0 0.55rem;
-  width: 100%;
-  padding: 0.5rem 0.1rem;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: 500 var(--fs-base) / 1.35 var(--font-sans);
-  text-align: left;
-  cursor: pointer;
-}
-.ask__q::-webkit-details-marker {
-  display: none;
-}
-.ask__mark {
-  position: relative;
-  align-self: center;
-  width: 0.7rem;
-  height: 0.7rem;
-  color: var(--ink-3);
-}
-.ask__mark::before,
-.ask__mark::after {
-  content: "";
-  position: absolute;
-  inset: calc(50% - 0.75px) 0 auto;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform 140ms ease-out;
-}
-.ask__mark::after {
-  transform: rotate(90deg);
-}
-.ask[open] .ask__mark::after {
-  transform: rotate(0);
-}
-.ask[open] .ask__text {
-  font-weight: 600;
-}
-.ask__q:hover .ask__text {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-.ask__a {
-  padding: 0 0.1rem 0.75rem 1.45rem;
-  text-wrap: pretty;
-}
 .snote__head {
   color: inherit;
   font: inherit;
@@ -214,13 +156,17 @@
 .dock-copy {
   display: flow-root;
 }
+.passage-dock {
+  --dock-source-floor: 8.25rem;
+}
 .passage-dock[data-fitted-source] .dock-lean {
   margin-bottom: 5px;
 }
-/* The source itself takes the remaining room. Its title and expandable footer
-   stay in normal flow, including when the panel is too short for all three layers. */
+/* The source itself takes the remaining room, but never fewer than about six
+   lines, so its explanation underneath reads against real code. The summary and
+   footer stay in normal flow; a short panel scrolls instead of hiding code. */
 .passage-dock[data-fitted-source] .inline-lean__source {
-  max-block-size: max(2.5rem, var(--dock-source-height));
+  max-block-size: max(var(--dock-source-floor), var(--dock-source-height));
 }
 .passage-dock[data-fitted-source] .inline-lean__source[data-single-line] {
   max-block-size: none;
@@ -234,14 +180,6 @@
   }
   .passage-dock .dock-graph {
     margin-top: 0.8rem;
-  }
-  .passage-dock .ask__q {
-    min-height: 40px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ask__mark::after {
-    transition: none;
   }
 }
 .passage-dock .dock-subject {
@@ -269,15 +207,6 @@
 }
 .passage-dock .inline-lean .lean-view__line.is-active {
   box-shadow: inset 3px 0 var(--ink);
-}
-.passage-dock .inline-lean__heading span {
-  display: none;
-}
-.passage-dock .inline-lean__heading {
-  margin: 0 0 0.35rem;
-}
-.passage-dock .inline-lean__heading code {
-  color: var(--ink-2);
 }
 .passage-dock .inline-lean__source .lean-view__note {
   background: var(--surface);
@@ -315,6 +244,19 @@
   font: 500 var(--fs-ui) / 1.4 var(--font-sans);
   color: var(--ink-2);
   cursor: pointer;
+}
+.dock-provenance[open] > summary {
+  margin-bottom: 0.5rem;
+}
+.dock-provenance > * + * {
+  margin-top: 0.6rem;
+}
+.dock-relation {
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+  color: var(--ink-2);
+}
+.passage-dock > .dock-graph + * {
+  padding-inline: var(--dock-gutter);
 }
 
 /* The selected words already establish an exact attachment. Reserve a visible label for wider scopes. */
@@ -358,18 +300,12 @@
 .passage-dock .record-kind {
   font: 400 var(--fs-sm) / 1.35 var(--font-sans);
 }
-/* The declaration name already heads the source; the heading stays for
-   assistive technology and the wider-scope label stays visible. */
 .passage-dock .dock-lean {
   border-top: 0;
   padding-top: 4px;
 }
-.passage-dock .dock-lean .dock-heading h3 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
+.passage-dock p.inline-lean__summary {
+  font-size: var(--fs-ui);
 }
 .passage-dock .inline-lean__foot {
   color: var(--ink-2);
@@ -380,7 +316,8 @@
   text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   text-underline-offset: 0.2em;
 }
-.passage-dock .inline-lean__foot a:hover {
+.passage-dock .inline-lean__foot a:hover,
+.passage-dock .inline-lean__foot .inline-lean__open {
   color: var(--ink);
 }
 /* Frontier's pane headings (`.dock__name`): sentence case in the interface
@@ -397,6 +334,11 @@
     max-block-size: min(46dvh, 26rem);
   }
   .passage-dock[data-fitted-source] .inline-lean__source:not([data-single-line]) {
-    max-block-size: min(46dvh, max(2.5rem, var(--dock-source-height)));
+    max-block-size: min(46dvh, max(var(--dock-source-floor), var(--dock-source-height)));
   }
+}
+
+.dock-list:has(> li > .exp-link) {
+  list-style: none;
+  padding-left: 0;
 }

@@ -204,31 +204,39 @@ dialog.lean-view {
   font: 400 0.9rem/1.45 var(--sans, sans-serif);
   overflow-wrap: anywhere;
 }
-.inline-lean__heading {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0.55rem 0 0.4rem;
-}
-.inline-lean__heading span {
-  font-weight: 650;
-}
-.inline-lean__heading code {
-  font: 500 0.78rem/1.38 var(--mono, monospace);
-  color: var(--muted);
-}
 .inline-lean__summary {
-  margin: 0.35rem 0;
-  font: 400 1rem/1.45 var(--serif, serif);
+  margin: 0.5rem 0 0;
+  color: var(--ink-2, inherit);
+  font: 400 0.95rem/1.45 var(--font-sans);
+  text-wrap: pretty;
 }
-.inline-lean__about {
+.inline-lean__open {
+  font-weight: 600;
+}
+.inline-lean__pin {
   margin: 0;
-  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 0;
 }
-.inline-lean__about[open] {
+.inline-lean__pin[open] {
   flex-basis: 100%;
 }
-.inline-lean__about summary {
+.inline-lean__pin summary {
   cursor: pointer;
+  width: max-content;
+  margin-inline-start: auto;
+}
+.inline-lean__pin a {
+  display: block;
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+.inline-lean__pin code {
+  font: 500 0.76rem/1.38 var(--mono, monospace);
+}
+.lean-view__tie-link {
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 .inline-lean__source {
   border-block: 1px solid var(--rule);

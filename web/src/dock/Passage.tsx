@@ -9,6 +9,19 @@ export const kindName = {
   literature_ties: "Literature comparison",
 };
 export const human = (word?: string) => word?.replaceAll("_", " ");
+/** The reviewed comparison verdicts, said as a sentence so a reader never has to decode a bare tag. */
+const relationWords: Record<string, string> = {
+  same: "Lean states the same claim.",
+  part: "Lean proves part of this step.",
+  input: "Lean supplies an input used here.",
+  stronger: "Lean proves a stronger statement.",
+  weaker: "Lean proves a weaker statement.",
+  different: "Lean states a different claim.",
+  background: "Background for this passage.",
+};
+export const relationPhrase = (verdict?: string) =>
+  verdict ? (relationWords[verdict] ?? verdict.replaceAll("_", " ")) : "";
+
 export function Html({ html }: { html?: string }) {
   return html ? (
     <div className="evidence-copy" dangerouslySetInnerHTML={{ __html: html }} />
@@ -32,20 +45,12 @@ export function PassageAnnotation({
       aria-label="Passage annotation"
       data-dock-layer="annotation"
     >
-      {/* The Navier–Stokes and Euler readers' held bar: a topic swatch and its
-          name. A margin note needs no kind label; comparisons keep theirs. */}
-      <div className="record-line">
-        {topic && <span className="record-swatch" aria-hidden="true" />}
-        <strong>{topic ?? kindName[row.kind]}</strong>
-        {topic && row.kind !== "notes" && (
-          <span className="record-kind">{kindName[row.kind]}</span>
-        )}
-        {(row.verdict || row.relation) && (
-          <span className="relation" data-verdict={row.verdict}>
-            {human(row.verdict || row.relation)}
-          </span>
-        )}
-      </div>
+      {topic && (
+        <div className="record-line">
+          <span className="record-swatch" aria-hidden="true" />
+          <strong>{topic}</strong>
+        </div>
+      )}
       {basis && basis !== "exact" && (
         <small className="dock-scope">{basisLabel[basis]}</small>
       )}
@@ -70,7 +75,7 @@ export function AlsoHere({
       className="lean-page__also record-choices"
       aria-label="Records at this anchor"
     >
-      <span>At these words</span>
+      <span>Linked records</span>
       {rows.map((row, i) => (
         <button
           key={row.id}
@@ -87,30 +92,6 @@ export function AlsoHere({
         </button>
       ))}
     </div>
-  );
-}
-
-/** Frontier Pane.Fold's marker and question/answer layout, using native disclosures so individual questions remain addressable. */
-export function QuestionRows({ rows }: { rows: Evidence[] }) {
-  const pairs = rows.flatMap((row) => row.questionsHtml ?? []);
-  if (!pairs.length) return null;
-  return (
-    <section className="asks" aria-label="Questions on this annotation">
-      {pairs.map((item, i) => (
-        <details key={i} className="ask question">
-          <summary className="ask__q">
-            <span className="ask__mark" aria-hidden="true" />
-            <span
-              className="ask__text"
-              dangerouslySetInnerHTML={{ __html: item.question }}
-            />
-          </summary>
-          <div className="ask__a">
-            <Html html={item.answer} />
-          </div>
-        </details>
-      ))}
-    </section>
   );
 }
 

@@ -1,111 +1,17 @@
 // Adapted from Frontier Essay Reader's QuestionsPage and its source-linked answer pane.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Index, useFile } from "../api";
-import { Rich, type Calculations } from "../archive/Rich";
-import type { Catalog as Lean, Outline } from "../archive/model";
-import { resolveLinks } from "../navigation";
 import { fold } from "../search/rank";
-import { topicProps, useTopics } from "../topics/useTopics";
+import QuestionAnswer from "./QuestionAnswer";
 import { Wording } from "./QuestionLinks";
 import {
   address,
   contextIds,
   kinds,
   parse,
-  topic,
-  type Answer,
   type Catalog,
-  type Question,
 } from "./model";
 
-function AnswerView({ item, index }: { item: Question; index: Index }) {
-  const payload = useFile<Answer>("./data/" + item.file);
-  const original = item.edition === "outline";
-  const outline = useFile<Outline>(
-    original ? "./data/record/outline.json" : undefined,
-  );
-  const declarations = useFile<Lean>(
-    original ? "./data/declarations.json" : undefined,
-  );
-  const calculations = useFile<Calculations>(
-    original ? "./data/record/calculation-index.json" : undefined,
-  );
-  const answer = payload?.value;
-  const ref = useRef<HTMLElement>(null);
-  const topics = useTopics();
-  const subject = topic(topics, item);
-  useEffect(() => {
-    if (ref.current && answer) resolveLinks(ref.current, index);
-  }, [answer, index]);
-  const links =
-    outline?.value && declarations?.value
-      ? {
-          outline: outline.value,
-          declarations: declarations.value,
-          calculations: calculations?.value,
-        }
-      : undefined;
-  if (!answer || (original && !links))
-    return (
-      <p role="status">
-        {payload?.error ||
-          outline?.error ||
-          declarations?.error ||
-          "Opening the answer…"}
-      </p>
-    );
-  return (
-    <article ref={ref} className="q-answer" aria-label="Selected answer">
-      <div className="q-eyebrow">
-        {original ? "Author’s outline" : "Short edition"} · {item.place}
-        {answer.page ? " · p. " + answer.page : ""}
-      </div>
-      <h2>
-        <Wording text={item.question} />
-      </h2>
-      {subject && (
-        <p
-          className="q-topic"
-          {...topicProps(topics, original ? "anchor" : "record", item.owner)}
-        >
-          {subject.name}
-        </p>
-      )}
-      {answer.answerHtml ? (
-        <div
-          className="q-copy"
-          dangerouslySetInnerHTML={{ __html: answer.answerHtml }}
-        />
-      ) : (
-        links && (
-          <div className="q-copy">
-            <Rich text={answer.answer ?? ""} links={links} />
-          </div>
-        )
-      )}
-      <p>
-        <a className="q-passage" href={answer.source}>
-          Read at the passage →
-        </a>
-      </p>
-      {answer.evidence?.length && links ? (
-        <details className="q-sources">
-          <summary>Sources for this answer ({answer.evidence.length})</summary>
-          <ul>
-            {answer.evidence.map((e, i) => (
-              <li key={i}>
-                <strong>{e.kind}</strong>
-                <div>
-                  <Rich text={e.locator} links={links} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
-    </article>
-  );
-}
 export default function Questions({
   index,
   onClose,
@@ -264,7 +170,13 @@ export default function Questions({
               )}
             </section>
             <div ref={answerRef} className="q-detail" tabIndex={-1}>
-              {current && <AnswerView item={current} index={index} />}
+              {current && (
+                <QuestionAnswer
+                  item={current}
+                  index={index}
+                  heading={<Wording text={current.question} />}
+                />
+              )}
               {route.key && !selected && (
                 <p role="status">
                   Question not found.{" "}

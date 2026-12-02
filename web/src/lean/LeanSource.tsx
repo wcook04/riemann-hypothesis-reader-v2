@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Modal } from "../Modal";
-import MathSnippet from "../search/MathSnippet";
 import { href } from "../navigation";
+import { relationPhrase } from "../dock/Passage";
 import { address } from "../archive/model";
 import { closeLeanHref, leanHref, leanLocation, trailHref } from "./route";
 import {
@@ -31,7 +31,7 @@ function ShortLink({ row }: { row: Tie }) {
         record: row.id,
       })}
     >
-      <MathSnippet value={row.quote} />
+      In the paper
     </a>
   );
 }
@@ -185,9 +185,11 @@ function SourceBody({
                   </summary>
                   {ties.map((t) => (
                     <div key={t.id}>
-                      <strong>{t.verdict}</strong> · <ShortLink row={t} />
                       <p>
                         <Prose value={t.note} />
+                      </p>
+                      <p className="lean-view__tie-link">
+                        <ShortLink row={t} /> · {relationPhrase(t.verdict)}
                       </p>
                     </div>
                   ))}
@@ -313,7 +315,10 @@ function SourceBody({
               <ul>
                 {decl.short.map((t) => (
                   <li key={t.id}>
-                    <ShortLink row={t} /> · {t.verdict}
+                    <Prose value={t.note} />{" "}
+                    <span className="lean-view__tie-link">
+                      <ShortLink row={t} /> · {relationPhrase(t.verdict)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -325,15 +330,13 @@ function SourceBody({
               <ul>
                 {decl.original.map((t) => (
                   <li key={t.id}>
-                    <a href={address("notes", t.anchor_id)}>
-                      <MathSnippet
-                        value={t.phrase ?? "Open original passage"}
-                      />
-                    </a>{" "}
-                    · {t.fidelity}
-                    <p>
-                      <Prose value={t.explanation} />
-                    </p>
+                    <Prose value={t.explanation} />{" "}
+                    <span className="lean-view__tie-link">
+                      <a href={address("notes", t.anchor_id)}>
+                        In the outline
+                      </a>{" "}
+                      · {relationPhrase(t.fidelity)}
+                    </span>
                   </li>
                 ))}
               </ul>

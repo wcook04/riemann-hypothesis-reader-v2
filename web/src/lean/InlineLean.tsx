@@ -80,10 +80,6 @@ function SourceExcerpt({
     (selected === citedStart && citedEnd > citedStart ? "-L" + citedEnd : "");
   return (
     <>
-      <header className="inline-lean__heading">
-        <span>{decl.title || "Lean declaration"}</span>
-        <code>{name}</code>
-      </header>
       <div
         className="inline-lean__source"
         data-single-line={first === last ? "" : undefined}
@@ -130,27 +126,36 @@ function SourceExcerpt({
           );
         })}
       </div>
+      {/* The declaration's name is already in the code above; its summary is
+          the plain explanation, so it reads directly under the lines. */}
+      {decl.summary && (
+        <p className="inline-lean__summary">
+          <Prose value={decl.summary} />
+        </p>
+      )}
       <footer className="inline-lean__foot">
-        {decl.summary && (
-          <details className="inline-lean__about">
-            <summary>About this declaration</summary>
-            <p className="inline-lean__summary">
-              <Prose value={decl.summary} />
-            </p>
-          </details>
-        )}
-        <a data-open-lean href={leanHref(name, selected)}>
-          Read annotated Lean
-        </a>
         <a
-          href={sourceURL}
-          aria-label={`Lean source · ${mod.path.split("/").at(-1)}:${selected}`}
-          target="_blank"
-          rel="noreferrer"
-          title={mod.path + " at " + revision}
+          data-open-lean
+          className="inline-lean__open"
+          href={leanHref(name, selected)}
+          aria-label="Open Lean source"
         >
-          {mod.path.split("/").at(-1)}:{selected} ↗
+          Open Lean source →
         </a>
+        <details className="inline-lean__pin">
+          <summary>Pinned file</summary>
+          <a
+            href={sourceURL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${mod.path} line ${selected} at revision ${revision.slice(0, 8)} on GitHub`}
+          >
+            <code>
+              {mod.path}:{selected}
+            </code>{" "}
+            · {revision.slice(0, 8)} ↗
+          </a>
+        </details>
       </footer>
     </>
   );

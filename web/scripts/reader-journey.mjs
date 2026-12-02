@@ -313,11 +313,11 @@ try {
   assert.ok(
     (
       await evidence
-        .getByRole("link", { name: /Lean source/ })
+        .locator(".inline-lean__pin a")
         .getAttribute("href")
     ).includes("#L"),
   );
-  await evidence.getByRole("link", { name: "Read annotated Lean" }).click();
+  await evidence.getByRole("link", { name: "Open Lean source" }).click();
   await page
     .getByRole("dialog", { name: "Annotated Lean" })
     .locator("[data-lean-line]")
@@ -560,8 +560,8 @@ try {
   const markedFocus = intro.locator('[data-topic-anchor="at-intro-gram"][data-reading="pinned"]').first();
   await markedFocus.waitFor({ state: "attached" });
   assert.equal(
-    await markedFocus.evaluate((el) => getComputedStyle(el).getPropertyValue("--reading-wash").trim()),
-    "40%",
+    await markedFocus.evaluate((el) => getComputedStyle(el).getPropertyValue("--anchor-fill").trim()),
+    "15%",
   );
   await widePage.setViewportSize({ width: 1440, height: 790 });
   await threeColumns.waitFor({ state: "detached" });

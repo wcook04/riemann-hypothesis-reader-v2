@@ -210,7 +210,7 @@ body {
 .prose .expansion-source {
   position: relative;
 }
-.prose .reading-subject:before,
+.prose .reading-subject:not(:has([data-reading])):before,
 .prose .expansion-source:before {
   content: "";
   position: absolute;
@@ -442,9 +442,6 @@ body {
 }
 .how-touch {
   display: none;
-}
-[data-topic-anchor][data-reading="pinned"] {
-  box-shadow: inset 0 -2px var(--lit-line);
 }
 @media (hover: none), (max-width: 839px) {
   .how-pointer {
@@ -1191,16 +1188,11 @@ body:has(.paper-workspace:not([hidden])) {
 /* The essay reader's independent outline rail, open when both reading panes fit. */
 .read.reader[data-contents] {
   --reader-contents-width: clamp(174px, 14vw, 218px);
-  --reader-paper-default: min(54%, calc(100% - var(--reader-contents-width) - 405px));
+  --reader-paper-default: calc((100% - var(--reader-contents-width)) * 0.52);
   grid-template-columns: var(--reader-contents-width) minmax(
       0,
       var(--reader-split-width, var(--reader-paper-default))
     ) minmax(0, 1fr);
-}
-@media (max-width: 1399px) {
-  .read.reader[data-contents] {
-    --reader-paper-default: calc((100% - var(--reader-contents-width)) * 0.52);
-  }
 }
 .reader-contents-rail {
   height: 100%;
@@ -1358,51 +1350,13 @@ body:has(.paper-workspace:not([hidden])) {
   }
 }
 
-/* The active source: the narrow rule at the block's edge, plus a light tint
-   in the topic's own tone across the exact anchored words. It outranks the
-   resting .topic-phrase wash, which otherwise hides it, and clones across line
-   breaks so a wrapped phrase is tinted on each line rather than as one box. */
-.prose [data-topic-anchor][data-reading] {
-  --reading-wash: 26%;
-  background-color: color-mix(
-    in oklab,
-    var(--tone, var(--lit-line)) var(--reading-wash),
-    transparent
-  );
-  border-radius: 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-.prose [data-topic-anchor][data-reading="pinned"] {
-  --reading-wash: 32%;
-}
-:root[data-theme="dark"] .prose [data-topic-anchor][data-reading] {
-  --reading-wash: 34%;
-}
-:root[data-theme="dark"] .prose [data-topic-anchor][data-reading="pinned"] {
-  --reading-wash: 40%;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .prose [data-topic-anchor][data-reading] {
-    --reading-wash: 34%;
-  }
-  :root:not([data-theme="light"]) .prose [data-topic-anchor][data-reading="pinned"] {
-    --reading-wash: 40%;
-  }
-}
-[data-quiet] .prose [data-topic-anchor][data-reading="following"] {
-  background: none;
-}
-/* A short passage whose mark has no paintable words (a formula, a list item)
-   is tinted as a block; a long paragraph keeps only its rule. */
+/* Give a short source without a painted phrase a small block cue. */
 .prose .reading-subject.reading-block-wash {
-  background: color-mix(in oklab, var(--lit-line) 12%, transparent);
+  background: color-mix(in oklab, var(--lit-line) 8%, transparent);
   border-radius: 3px;
-  box-shadow: -0.33em 0 0 color-mix(in oklab, var(--lit-line) 12%, transparent);
 }
 [data-quiet] .prose .reading-subject.reading-block-wash {
   background: none;
-  box-shadow: none;
 }
 
 /* One quiet expansion card in the paper's spare right margin, level with
@@ -1505,8 +1459,4 @@ body:has(.paper-workspace:not([hidden])) {
   .margin-detail {
     display: none;
   }
-}
-/* Quiet reading keeps the active words findable but no louder than before. */
-:root [data-quiet] .prose [data-topic-anchor][data-reading] {
-  --reading-wash: 18%;
 }
