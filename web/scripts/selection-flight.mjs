@@ -177,7 +177,7 @@ try {
     if (mode === "clipped")
       await quiet.addStyleTag({
         content:
-          ".dock-reading .record-line strong { transform: translateY(-200vh); }",
+          ".dock-reading :is(.record-line strong, .dock-subject) { transform: translateY(-200vh); }",
       });
     await quiet.locator(first).click();
     await quiet.locator('[data-record="01-t001"]').waitFor();
