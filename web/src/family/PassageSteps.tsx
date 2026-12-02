@@ -2,6 +2,7 @@
 // visible marks take part; opening a proof inserts its own links in place.
 import { useEffect } from "react";
 import { marker } from "../Paper";
+import { readRoute } from "../navigation";
 import type { PassagePick } from "./useFollow";
 type Props = {
   current?: PassagePick | null;
@@ -17,7 +18,12 @@ export function PassageSteps({ current, count, onPick, disabled }: Props) {
       paper.querySelectorAll<HTMLElement>("button.reader-anchor"),
     ).filter((el) => el.getClientRects().length);
     if (!marks.length) return;
-    const selected = current ? marker(current.owner, current.anchor) : null;
+    // A second keypress can arrive before React has rendered the previous hash.
+    const route = readRoute(window.location.hash);
+    const selection = route.anchor
+      ? { owner: route.owner ?? route.section, anchor: route.anchor }
+      : current;
+    const selected = selection ? marker(selection.owner, selection.anchor) : null;
     const index = selected ? marks.indexOf(selected) : -1;
     const rank =
       index < 0
@@ -45,6 +51,7 @@ export function PassageSteps({ current, count, onPick, disabled }: Props) {
         return;
       if (
         e.target instanceof Element &&
+        !e.target.closest(".passage-steps,button.reader-anchor") &&
         e.target.closest(
           "input,textarea,select,button,a,summary,[contenteditable],[role=separator],[role=slider],.wide-formula,.m-diagram",
         )

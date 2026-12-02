@@ -1,8 +1,6 @@
 import { useFile, type Index } from "../api";
-import type { Outline } from "../archive/model";
 import type { Route } from "../navigation";
 import {
-  contextualPrimers,
   guideHref,
   guidesFile,
   type GuideData,
@@ -18,11 +16,17 @@ export default function PrimerLink({
   label?: string;
 }) {
   const guides = useFile<GuideData>(guidesFile)?.value;
-  const outline = useFile<Outline>("./data/record/outline.json")?.value;
-  if (!guides || !outline) return null;
-  const primer = label
-    ? guides.primer.find((p) => p.needed_at.includes(label))
-    : contextualPrimers(guides.primer, index, outline, route.section)[0];
+  if (!guides) return null;
+  const owner = route.expansion ?? route.section;
+  const candidates = guides.primer.filter((primer) =>
+    primer.needed_at.some((anchor) => {
+      if (label) return anchor === label;
+      return index.labels[anchor]?.id === owner;
+    }),
+  );
+  // The guide lists every relevant primer. The margin singles one out only
+  // when the selected label or document identifies a unique match.
+  const primer = candidates.length === 1 ? candidates[0] : undefined;
   if (!primer) return null;
   return (
     <a

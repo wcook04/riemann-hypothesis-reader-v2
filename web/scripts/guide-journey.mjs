@@ -25,6 +25,11 @@ try {
           path: path.join(out, "guide-" + size + "-" + name + ".png"),
         });
     };
+    await open("#/read/sec-list?anchor=at-01-t001&record=01-t001");
+    await page.locator('.record[data-record="01-t001"]:visible').waitFor();
+    assert.equal(await page.locator(".evidence-panel:visible .primer-context-link").count(), 0);
+    await open("#/read/sec-landau?anchor=at-02-n002&record=02-n002");
+    await page.locator('.evidence-panel:visible .primer-context-link[href*="analytic-landau"]').waitFor();
     await open("#/read/sec-landau?panel=guide");
     const guide = page.locator(".reader-guide");
     await guide

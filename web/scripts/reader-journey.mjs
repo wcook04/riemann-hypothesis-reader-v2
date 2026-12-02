@@ -181,7 +181,7 @@ try {
   await page.getByRole("button", { name: "Next marked passage" }).click();
   await page.waitForURL(/anchor=/);
   const marked = page.url();
-  await page.locator("#paper").focus();
+  await page.getByRole("button", { name: "Next marked passage" }).focus();
   await page.keyboard.press("ArrowRight");
   await page.waitForURL(
     (url) => url.href !== marked && url.hash.includes("anchor="),

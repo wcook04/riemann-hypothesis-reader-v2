@@ -895,7 +895,7 @@ export function App() {
   const [view, setView] = useState(() => currentView(location.hash));
   const last = useRef({ route: readRoute(location.hash), offset: 0 });
   const [route, setRoute] = useState(last.current.route);
-  const [search, setSearch] = useState(false);
+  const [searchAt, setSearchAt] = useState<string | null>(null);
   const tourState = useTour();
   useEffect(() => {
     if (view !== "paper")
@@ -918,7 +918,7 @@ export function App() {
         window.scrollTo(0, 0);
       }
       setView(nextView);
-      setSearch(false);
+      setSearchAt((openedAt) => openedAt === location.hash ? openedAt : null);
       if (nextView === "paper") {
         const next = readRoute(location.hash);
         setRoute(next);
@@ -955,7 +955,7 @@ export function App() {
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setSearch(true);
+        setSearchAt(location.hash);
       }
     }
     window.addEventListener("hashchange", sync);
@@ -972,7 +972,7 @@ export function App() {
       <Header
         route={paper ? route : last.current.route}
         view={view}
-        onSearch={() => setSearch(true)}
+        onSearch={() => setSearchAt(location.hash)}
       />
       {state?.value ? (
         <div hidden={!paper}>
@@ -1019,9 +1019,9 @@ export function App() {
       <Suspense fallback={null}>
         <LeanSourceLayer />
       </Suspense>
-      {search && state?.value && (
+      {searchAt !== null && state?.value && (
         <Suspense fallback={null}>
-          <Search index={state.value} onClose={() => setSearch(false)} />
+          <Search index={state.value} onClose={() => setSearchAt(null)} />
         </Suspense>
       )}
       <div
