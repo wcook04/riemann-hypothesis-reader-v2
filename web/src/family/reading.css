@@ -1323,32 +1323,6 @@ body:has(.paper-workspace:not([hidden])) {
 .prose .expansion-source:before {
   background: var(--link);
 }
-/* The line from the + Detail to the expansion beside the paper. It is drawn
-   over the page but never receives a pointer, so paper controls stay live. */
-.expansion-tether {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 4;
-  pointer-events: none;
-  overflow: visible;
-}
-.expansion-tether__wire {
-  fill: none;
-  stroke: var(--link);
-  stroke-width: 1.25;
-  opacity: 0.55;
-}
-.expansion-tether__head {
-  fill: var(--link);
-  opacity: 0.7;
-}
-@media print {
-  .expansion-tether {
-    display: none;
-  }
-}
 
 /* Give a short source without a painted phrase a small block cue. */
 .prose .reading-subject.reading-block-wash {

@@ -202,26 +202,30 @@ try {
   await page.mouse.move(5, 10);
   const marginExpansion = page.locator(".rail-expansion");
   await marginExpansion.locator('[data-document="intro-gram"]').waitFor();
-  const connector = page.locator(".expansion-tether");
-  await connector.waitFor();
+  assert.equal(await page.locator(".expansion-tether").count(), 0);
   assert.equal(await detail.getAttribute("aria-expanded"), "true");
+  await paper
+    .locator(".expansion-source")
+    .filter({ has: page.locator('button[data-anchor="at-intro-gram"]') })
+    .waitFor();
   assert.equal(await paper.locator("[data-expansion]").count(), 0);
   await page.waitForFunction(() => {
     const pane = document.getElementById("desktop-companion");
     const map = pane?.querySelector(".summary .m-proof-overview .map-canvas");
     return map && map.getBoundingClientRect().bottom <= pane.getBoundingClientRect().bottom;
   });
-  const sourceLine = await connector.locator("path").first().evaluate((line) => {
-    const point = line.getPointAtLength(0);
-    const mark = document.querySelector('button[data-anchor="at-intro-gram"]')
-      .getBoundingClientRect();
-    return Math.hypot(point.x - mark.right, point.y - mark.bottom);
-  });
-  assert.ok(sourceLine < 2, "The connector starts at the source marker");
   await paper.evaluate((el) => (el.scrollTop = 0));
-  await connector.waitFor({ state: "hidden" });
   await marginExpansion.getByRole("button", { name: "Source in paper" }).click();
-  await connector.waitFor();
+  await page.waitForFunction(() => {
+    const mark = document.querySelector('button[data-anchor="at-intro-gram"]');
+    const controls = document.querySelector("#paper .paper-tools");
+    if (!mark || !controls) return false;
+    const bounds = mark.getBoundingClientRect();
+    return (
+      bounds.top >= controls.getBoundingClientRect().bottom &&
+      bounds.bottom <= document.getElementById("paper").getBoundingClientRect().bottom
+    );
+  });
   assert.ok(await detail.evaluate((el) => el === document.activeElement));
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   await snapshot("expansion-beside-paper");

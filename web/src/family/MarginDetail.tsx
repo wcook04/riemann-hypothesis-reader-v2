@@ -1,8 +1,7 @@
 // One quiet card in the paper's spare right margin: the expansion behind the
 // nearest + Detail to the reading line, with its authored title and opening
-// sentence, and a path to the full expansion beside the paper. Placement reuses
-// ExpansionTether's measured viewport geometry (Paper.tsx): it is fixed over
-// the margin, never in the manuscript's flow, so it cannot reflow the text.
+// sentence, and a path to the full expansion beside the paper. The preview is
+// positioned over the margin and leaves the manuscript's line breaks intact.
 import {
   useEffect,
   useLayoutEffect,

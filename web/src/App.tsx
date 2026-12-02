@@ -31,7 +31,6 @@ import { EvidencePane, Editions, SourceLinks, kindName } from "./Evidence";
 import {
   Paper,
   Insertion,
-  ExpansionTether,
   marker,
   markerInView,
   revealMarker,
@@ -1461,27 +1460,20 @@ function Reader({
               <PaperSplit key="pair" />
             )}
             {side && exp && srcPage && expAnchor && (
-              <>
-                <div
-                  ref={sidePanel}
-                  className="rail-expansion"
-                  data-reader-scroll="expansion"
-                >
-                  <ExpansionBody
-                    exp={exp}
-                    page={expPage}
-                    error={expFile?.error}
-                    index={index}
-                    onClose={closeExpansion}
-                    onSource={showSource}
-                  />
-                </div>
-                <ExpansionTether
-                  owner={srcPage.id}
-                  anchor={expAnchor}
-                  panel={sidePanel}
+              <div
+                ref={sidePanel}
+                className="rail-expansion"
+                data-reader-scroll="expansion"
+              >
+                <ExpansionBody
+                  exp={exp}
+                  page={expPage}
+                  error={expFile?.error}
+                  index={index}
+                  onClose={closeExpansion}
+                  onSource={showSource}
                 />
-              </>
+              </div>
             )}
             <div
               className="pane-scroll"
