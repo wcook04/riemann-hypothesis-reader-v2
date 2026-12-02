@@ -1,0 +1,1376 @@
+{
+  "scope": {
+    "n": "n=1 mod 4, 1 <= n <= limit",
+    "limit": 6001,
+    "p": "prime p=3 mod 4, p <= n"
+  },
+  "pairs": 321157,
+  "equal": 320030,
+  "excess_cases": 1127,
+  "attainment_percent": 99.64908129045918,
+  "violations": [],
+  "excess_by_prime": {
+    "11": {
+      "cases": 109,
+      "max_excess": 4
+    },
+    "3": {
+      "cases": 250,
+      "max_excess": 6
+    },
+    "23": {
+      "cases": 95,
+      "max_excess": 2
+    },
+    "59": {
+      "cases": 30,
+      "max_excess": 1
+    },
+    "7": {
+      "cases": 35,
+      "max_excess": 3
+    },
+    "19": {
+      "cases": 67,
+      "max_excess": 2
+    },
+    "31": {
+      "cases": 51,
+      "max_excess": 2
+    },
+    "103": {
+      "cases": 15,
+      "max_excess": 1
+    },
+    "71": {
+      "cases": 24,
+      "max_excess": 1
+    },
+    "43": {
+      "cases": 19,
+      "max_excess": 1
+    },
+    "151": {
+      "cases": 12,
+      "max_excess": 1
+    },
+    "251": {
+      "cases": 5,
+      "max_excess": 1
+    },
+    "47": {
+      "cases": 16,
+      "max_excess": 1
+    },
+    "107": {
+      "cases": 10,
+      "max_excess": 1
+    },
+    "223": {
+      "cases": 5,
+      "max_excess": 1
+    },
+    "83": {
+      "cases": 19,
+      "max_excess": 2
+    },
+    "431": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "443": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "191": {
+      "cases": 5,
+      "max_excess": 1
+    },
+    "467": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "131": {
+      "cases": 10,
+      "max_excess": 1
+    },
+    "331": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "79": {
+      "cases": 15,
+      "max_excess": 1
+    },
+    "307": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "643": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "379": {
+      "cases": 8,
+      "max_excess": 1
+    },
+    "167": {
+      "cases": 7,
+      "max_excess": 1
+    },
+    "683": {
+      "cases": 6,
+      "max_excess": 1
+    },
+    "139": {
+      "cases": 11,
+      "max_excess": 1
+    },
+    "599": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "263": {
+      "cases": 6,
+      "max_excess": 1
+    },
+    "127": {
+      "cases": 10,
+      "max_excess": 1
+    },
+    "283": {
+      "cases": 5,
+      "max_excess": 1
+    },
+    "419": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "439": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "199": {
+      "cases": 10,
+      "max_excess": 1
+    },
+    "311": {
+      "cases": 7,
+      "max_excess": 1
+    },
+    "739": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "227": {
+      "cases": 8,
+      "max_excess": 1
+    },
+    "179": {
+      "cases": 8,
+      "max_excess": 1
+    },
+    "631": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "523": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "487": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "367": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "67": {
+      "cases": 8,
+      "max_excess": 2
+    },
+    "619": {
+      "cases": 5,
+      "max_excess": 1
+    },
+    "863": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "491": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "359": {
+      "cases": 7,
+      "max_excess": 1
+    },
+    "659": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "239": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "1327": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1303": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1487": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "647": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1163": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "1483": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "211": {
+      "cases": 8,
+      "max_excess": 1
+    },
+    "163": {
+      "cases": 7,
+      "max_excess": 1
+    },
+    "887": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "271": {
+      "cases": 8,
+      "max_excess": 1
+    },
+    "751": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1567": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "907": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "1063": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1427": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1543": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1511": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "547": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1259": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1999": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "727": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1759": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "383": {
+      "cases": 6,
+      "max_excess": 1
+    },
+    "2087": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "839": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1103": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1787": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "571": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "2239": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "691": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2111": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2699": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1091": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "2503": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1399": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1087": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2411": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1151": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "2843": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "823": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "2803": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1499": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2711": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "947": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2243": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "811": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1031": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1831": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "347": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "911": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2339": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1447": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1699": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "2579": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2063": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "479": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "859": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "2659": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1847": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1019": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3299": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1979": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "3319": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3083": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1747": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1579": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "4027": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3923": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1039": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1367": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "743": {
+      "cases": 4,
+      "max_excess": 1
+    },
+    "1607": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2399": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1223": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2351": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2143": {
+      "cases": 3,
+      "max_excess": 1
+    },
+    "2543": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "971": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "3491": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2663": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "499": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4211": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "919": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1283": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "3023": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2011": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4219": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "787": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1307": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "983": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4243": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2383": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2647": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1663": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "503": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3119": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1879": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "607": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2179": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4603": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4259": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2851": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3823": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "2083": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3671": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "3511": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4127": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "4919": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1987": {
+      "cases": 2,
+      "max_excess": 1
+    },
+    "1279": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "1811": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "827": {
+      "cases": 1,
+      "max_excess": 1
+    },
+    "5351": {
+      "cases": 1,
+      "max_excess": 1
+    }
+  },
+  "examples": {
+    "1": {
+      "digits": 1,
+      "sha256_decimal": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    "5": {
+      "digits": 2,
+      "sha256_decimal": "7ed00270e394c3e190d18a977f5d0e1ed889bdc03a637e8fe35f00946841b0bf"
+    },
+    "9": {
+      "digits": 4,
+      "sha256_decimal": "0258177156a9969969739bb1fd01f8fa55490e292db9888db4517cc9ea742f7e"
+    },
+    "13": {
+      "digits": 7,
+      "sha256_decimal": "2998996908007beeca471d86ca876df9b2a268b2b43b90cb922d80e91aef699d"
+    },
+    "17": {
+      "digits": 11,
+      "sha256_decimal": "108e3d4c1dbab51903dfb6920444c77224b69caf84e459fccd980707dd46a499"
+    },
+    "101": {
+      "digits": 134,
+      "sha256_decimal": "15ea13a606097438d67308a4eb79d671368baf01a7596df1f39b394c0141662c"
+    },
+    "201": {
+      "digits": 324,
+      "sha256_decimal": "93d3c61961ae799ed9dba465569bea70f534c39ca695a6bdd2fc19131f88be88"
+    },
+    "501": {
+      "digits": 1003,
+      "sha256_decimal": "f6ef2911ba4100bbcbe11143adba097eeab05c6305ae09fde10ba872d9b05bef"
+    },
+    "1001": {
+      "digits": 2303,
+      "sha256_decimal": "c1ea122bf430d3de8022c4cb2c09b9e9f6aed34fa384b1b0188563059fd9097c"
+    },
+    "2001": {
+      "digits": 5203,
+      "sha256_decimal": "359d0b2aaf65d3d27c6e7114f0100fe7e442de382d6cacf11eca8d8ad30972a8"
+    },
+    "6001": {
+      "digits": 18461,
+      "sha256_decimal": "25c2989fd0a9275687f5a9166b22350f58ad2adbbd8144610906d6d09025b5b2"
+    }
+  },
+  "A17_factorization": [
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      211,
+      1
+    ]
+  ],
+  "A2001": {
+    "digits": 5203,
+    "forced_inert_primes": 155,
+    "forced_factorization": [
+      [
+        2,
+        1000
+      ],
+      [
+        3,
+        750
+      ],
+      [
+        7,
+        291
+      ],
+      [
+        11,
+        183
+      ],
+      [
+        19,
+        105
+      ],
+      [
+        23,
+        87
+      ],
+      [
+        31,
+        64
+      ],
+      [
+        43,
+        46
+      ],
+      [
+        47,
+        42
+      ],
+      [
+        59,
+        33
+      ],
+      [
+        67,
+        29
+      ],
+      [
+        71,
+        28
+      ],
+      [
+        79,
+        25
+      ],
+      [
+        83,
+        24
+      ],
+      [
+        103,
+        19
+      ],
+      [
+        107,
+        18
+      ],
+      [
+        127,
+        15
+      ],
+      [
+        131,
+        15
+      ],
+      [
+        139,
+        14
+      ],
+      [
+        151,
+        13
+      ],
+      [
+        163,
+        12
+      ],
+      [
+        167,
+        11
+      ],
+      [
+        179,
+        11
+      ],
+      [
+        191,
+        10
+      ],
+      [
+        199,
+        10
+      ],
+      [
+        211,
+        9
+      ],
+      [
+        223,
+        8
+      ],
+      [
+        227,
+        8
+      ],
+      [
+        239,
+        8
+      ],
+      [
+        251,
+        7
+      ],
+      [
+        263,
+        7
+      ],
+      [
+        271,
+        7
+      ],
+      [
+        283,
+        7
+      ],
+      [
+        307,
+        6
+      ],
+      [
+        311,
+        6
+      ],
+      [
+        331,
+        6
+      ],
+      [
+        347,
+        5
+      ],
+      [
+        359,
+        5
+      ],
+      [
+        367,
+        5
+      ],
+      [
+        379,
+        5
+      ],
+      [
+        383,
+        5
+      ],
+      [
+        419,
+        4
+      ],
+      [
+        431,
+        4
+      ],
+      [
+        439,
+        4
+      ],
+      [
+        443,
+        4
+      ],
+      [
+        463,
+        4
+      ],
+      [
+        467,
+        4
+      ],
+      [
+        479,
+        4
+      ],
+      [
+        487,
+        4
+      ],
+      [
+        491,
+        4
+      ],
+      [
+        499,
+        4
+      ],
+      [
+        503,
+        3
+      ],
+      [
+        523,
+        3
+      ],
+      [
+        547,
+        3
+      ],
+      [
+        563,
+        3
+      ],
+      [
+        571,
+        3
+      ],
+      [
+        587,
+        3
+      ],
+      [
+        599,
+        3
+      ],
+      [
+        607,
+        3
+      ],
+      [
+        619,
+        3
+      ],
+      [
+        631,
+        3
+      ],
+      [
+        643,
+        3
+      ],
+      [
+        647,
+        3
+      ],
+      [
+        659,
+        3
+      ],
+      [
+        683,
+        2
+      ],
+      [
+        691,
+        2
+      ],
+      [
+        719,
+        2
+      ],
+      [
+        727,
+        2
+      ],
+      [
+        739,
+        2
+      ],
+      [
+        743,
+        2
+      ],
+      [
+        751,
+        2
+      ],
+      [
+        787,
+        2
+      ],
+      [
+        811,
+        2
+      ],
+      [
+        823,
+        2
+      ],
+      [
+        827,
+        2
+      ],
+      [
+        839,
+        2
+      ],
+      [
+        859,
+        2
+      ],
+      [
+        863,
+        2
+      ],
+      [
+        883,
+        2
+      ],
+      [
+        887,
+        2
+      ],
+      [
+        907,
+        2
+      ],
+      [
+        911,
+        2
+      ],
+      [
+        919,
+        2
+      ],
+      [
+        947,
+        2
+      ],
+      [
+        967,
+        2
+      ],
+      [
+        971,
+        2
+      ],
+      [
+        983,
+        2
+      ],
+      [
+        991,
+        2
+      ],
+      [
+        1019,
+        1
+      ],
+      [
+        1031,
+        1
+      ],
+      [
+        1039,
+        1
+      ],
+      [
+        1051,
+        1
+      ],
+      [
+        1063,
+        1
+      ],
+      [
+        1087,
+        1
+      ],
+      [
+        1091,
+        1
+      ],
+      [
+        1103,
+        1
+      ],
+      [
+        1123,
+        1
+      ],
+      [
+        1151,
+        1
+      ],
+      [
+        1163,
+        1
+      ],
+      [
+        1171,
+        1
+      ],
+      [
+        1187,
+        1
+      ],
+      [
+        1223,
+        1
+      ],
+      [
+        1231,
+        1
+      ],
+      [
+        1259,
+        1
+      ],
+      [
+        1279,
+        1
+      ],
+      [
+        1283,
+        1
+      ],
+      [
+        1291,
+        1
+      ],
+      [
+        1303,
+        1
+      ],
+      [
+        1307,
+        1
+      ],
+      [
+        1319,
+        1
+      ],
+      [
+        1327,
+        1
+      ],
+      [
+        1367,
+        1
+      ],
+      [
+        1399,
+        1
+      ],
+      [
+        1423,
+        1
+      ],
+      [
+        1427,
+        1
+      ],
+      [
+        1439,
+        1
+      ],
+      [
+        1447,
+        1
+      ],
+      [
+        1451,
+        1
+      ],
+      [
+        1459,
+        1
+      ],
+      [
+        1471,
+        1
+      ],
+      [
+        1483,
+        1
+      ],
+      [
+        1487,
+        1
+      ],
+      [
+        1499,
+        1
+      ],
+      [
+        1511,
+        1
+      ],
+      [
+        1523,
+        1
+      ],
+      [
+        1531,
+        1
+      ],
+      [
+        1543,
+        1
+      ],
+      [
+        1559,
+        1
+      ],
+      [
+        1567,
+        1
+      ],
+      [
+        1571,
+        1
+      ],
+      [
+        1579,
+        1
+      ],
+      [
+        1583,
+        1
+      ],
+      [
+        1607,
+        1
+      ],
+      [
+        1619,
+        1
+      ],
+      [
+        1627,
+        1
+      ],
+      [
+        1663,
+        1
+      ],
+      [
+        1667,
+        1
+      ],
+      [
+        1699,
+        1
+      ],
+      [
+        1723,
+        1
+      ],
+      [
+        1747,
+        1
+      ],
+      [
+        1759,
+        1
+      ],
+      [
+        1783,
+        1
+      ],
+      [
+        1787,
+        1
+      ],
+      [
+        1811,
+        1
+      ],
+      [
+        1823,
+        1
+      ],
+      [
+        1831,
+        1
+      ],
+      [
+        1847,
+        1
+      ],
+      [
+        1867,
+        1
+      ],
+      [
+        1871,
+        1
+      ],
+      [
+        1879,
+        1
+      ],
+      [
+        1907,
+        1
+      ],
+      [
+        1931,
+        1
+      ],
+      [
+        1951,
+        1
+      ],
+      [
+        1979,
+        1
+      ],
+      [
+        1987,
+        1
+      ],
+      [
+        1999,
+        1
+      ]
+    ],
+    "cofactor_digits": 2215,
+    "cofactor_mod4": 1,
+    "v8101": 1,
+    "after_8101_digits": 2211,
+    "after_8101_mod4": 1,
+    "after_8101_sha256": "3c131fececb0803f759aa94aeebaad0c58792522832210e6049bd12b3f03cedb"
+  },
+  "elapsed_seconds": 7.506411332000425,
+  "exact_arithmetic": "FLINT fmpz integers; every forced factor checked by exact division"
+}

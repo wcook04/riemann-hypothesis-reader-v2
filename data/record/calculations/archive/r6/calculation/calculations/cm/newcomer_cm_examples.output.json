@@ -1,0 +1,97 @@
+{
+  "scope": "Exact finite teaching calculations; theta rows evaluate a formula from the supplied edition; cancellation data model only the inequalities.",
+  "independent_recurrences_agree": true,
+  "lemniscate_derivatives": {
+    "1": 1,
+    "5": -12,
+    "9": 3024,
+    "13": -4390848,
+    "17": 21224560896
+  },
+  "gram": {
+    "X": [
+      [
+        1,
+        -12
+      ],
+      [
+        -12,
+        3024
+      ]
+    ],
+    "weights": [
+      "1",
+      "1/120"
+    ],
+    "G": [
+      [
+        "11/5",
+        "-1572/5"
+      ],
+      [
+        "-1572/5",
+        "381744/5"
+      ]
+    ],
+    "det_X": 2880,
+    "det_gram": "69120",
+    "hadamard_bound": "4199184/25",
+    "p3": {
+      "minimum_entrywise_sum": 2,
+      "det_X_valuation": 2,
+      "factorial_denominator_valuation": 1,
+      "gram_valuation": 3
+    }
+  },
+  "theta_valuation_formula": [
+    {
+      "p": 19,
+      "m": 0,
+      "n": 0,
+      "theta_valuation_formula": 0,
+      "elliptic_floor": 0
+    },
+    {
+      "p": 19,
+      "m": 1,
+      "n": 20,
+      "theta_valuation_formula": 0,
+      "elliptic_floor": 1
+    },
+    {
+      "p": 19,
+      "m": 18,
+      "n": 360,
+      "theta_valuation_formula": 0,
+      "elliptic_floor": 19
+    },
+    {
+      "p": 19,
+      "m": 19,
+      "n": 380,
+      "theta_valuation_formula": 1,
+      "elliptic_floor": 20
+    },
+    {
+      "p": 19,
+      "m": 361,
+      "n": 7220,
+      "theta_valuation_formula": 20,
+      "elliptic_floor": 381
+    }
+  ],
+  "normalised_cancellation": {
+    "D": 100,
+    "n": 96,
+    "h_over_error": 10,
+    "index_over_error": 100,
+    "signed_term_after_division": "-5/12",
+    "exact_bound_on_m_rem_over_error": "139/24",
+    "bound_after_dropping_signed_term": "149/24",
+    "half_rank_bound": "11",
+    "feasible_trial_t": "5",
+    "lower_c_over_error": "500",
+    "upper_c_over_error": "576"
+  },
+  "result": "PASS"
+}

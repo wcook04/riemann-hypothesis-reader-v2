@@ -1,0 +1,93 @@
+{
+  "weighted_sphere": {
+    "n": 3,
+    "H": 3,
+    "L": 6,
+    "base": 18,
+    "modulus": 5832,
+    "squared_norm": 5,
+    "vectors": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "encoded_set": [
+      20,
+      37,
+      326,
+      360,
+      649,
+      666
+    ],
+    "weight_pairs": 15,
+    "triples_per_weight": 216,
+    "congruences_checked": 3240,
+    "solutions": 90,
+    "nonconstant_solutions": [],
+    "checks_passed": true
+  },
+  "ordinary_AP_avoidance_is_insufficient": {
+    "set": [
+      0,
+      1,
+      3
+    ],
+    "nonconstant_APs": [],
+    "weighted_relation": "3*1 = 2*0 + 1*3"
+  },
+  "GL2_F2": {
+    "group_order": 6,
+    "conjugacy_class_sizes": [
+      1,
+      2,
+      3
+    ],
+    "irreducible_character_count_by_conjugacy_classes": 3,
+    "monic_degree2_nonzero_constant_polynomials": [
+      {
+        "coefficients_constant_first": [
+          1,
+          0,
+          1
+        ],
+        "squarefree": false
+      },
+      {
+        "coefficients_constant_first": [
+          1,
+          1,
+          1
+        ],
+        "squarefree": true
+      }
+    ],
+    "squarefree_label_count": 1
+  }
+}

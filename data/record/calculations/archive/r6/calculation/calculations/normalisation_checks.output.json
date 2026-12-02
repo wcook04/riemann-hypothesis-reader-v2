@@ -1,0 +1,105 @@
+{
+  "status": "all_exact_checks_passed",
+  "scope": "Finite diagnostics; the accompanying note contains the general arguments.",
+  "factorial_exception": [
+    {
+      "p": 2,
+      "n": 3,
+      "factorial_valuation": 1,
+      "trace_condition_floor": 2,
+      "deficit": 1
+    },
+    {
+      "p": 3,
+      "n": 8,
+      "factorial_valuation": 2,
+      "trace_condition_floor": 3,
+      "deficit": 1
+    },
+    {
+      "p": 5,
+      "n": 24,
+      "factorial_valuation": 4,
+      "trace_condition_floor": 5,
+      "deficit": 1
+    },
+    {
+      "p": 7,
+      "n": 48,
+      "factorial_valuation": 6,
+      "trace_condition_floor": 7,
+      "deficit": 1
+    },
+    {
+      "p": 11,
+      "n": 120,
+      "factorial_valuation": 10,
+      "trace_condition_floor": 11,
+      "deficit": 1
+    },
+    {
+      "p": 19,
+      "n": 360,
+      "factorial_valuation": 18,
+      "trace_condition_floor": 19,
+      "deficit": 1
+    }
+  ],
+  "discriminants": [
+    {
+      "q": 120,
+      "d": 23,
+      "degree": 64,
+      "cyclotomic_discriminant_prime_exponents": {
+        "2": 64,
+        "3": 16,
+        "5": 24
+      },
+      "root_discriminant_prime_exponents": {
+        "2": "2",
+        "3": "1/2",
+        "5": "3/4",
+        "23": "1/2"
+      },
+      "displayed_formula_matches": true
+    },
+    {
+      "q": 18480,
+      "d": 9239,
+      "degree": 7680,
+      "cyclotomic_discriminant_prime_exponents": {
+        "2": 11520,
+        "3": 1920,
+        "5": 2880,
+        "7": 3200,
+        "11": 3456
+      },
+      "root_discriminant_prime_exponents": {
+        "2": "3",
+        "3": "1/2",
+        "5": "3/4",
+        "7": "5/6",
+        "11": "9/10",
+        "9239": "1/2"
+      },
+      "displayed_formula_matches": true
+    }
+  ],
+  "product_formula": {
+    "field": "Q(i)",
+    "split_example": {
+      "a": "3+4i",
+      "norm": 25,
+      "log5_coefficient": 2,
+      "embedding_coefficient": "2"
+    },
+    "ramified_example": {
+      "a": "2",
+      "norm": 4,
+      "log2_coefficient": 2,
+      "embedding_coefficient": "2"
+    }
+  },
+  "lemniscate_period_ratio_omega_CS_over_varpi": "2",
+  "finite_factorial_inequality": "Proved by concavity in notes/NORMALISATIONS.md; no floating-point test is substituted for the proof."
+}

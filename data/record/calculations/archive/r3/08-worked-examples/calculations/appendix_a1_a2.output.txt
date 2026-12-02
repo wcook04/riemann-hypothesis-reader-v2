@@ -1,0 +1,63 @@
+ARITHMETIC: exact integer derivatives through n=6001; nonzero indices n=1 mod 4.
+Initial A_n: 1, -12, 3024, -4390848
+varpi= 2.62205755429211981046483958989 R= 1.8540746773013719184338503472
+Lprime/L(1,chi4)= 0.245609584777314172388816626179 period identity checked to 80 decimal places.
+
+APPENDIX A.1: five printed rows
+n size ramp geometric residual residual/sqrt(n)
+101 245.180392742925 333.262209889640 -91.219706468470 3.137889321755 0.312231657391
+201 621.884039700672 798.845879727185 -181.536247526361 4.574407499848 0.322653827517
+501 2000.464364950510 2446.688434124369 -452.485870700034 6.261801526175 0.279756660561
+1001 4684.568488305184 5584.780637548607 -904.068575989489 3.856426746065 0.121889991704
+2001 10744.885817182967 12547.714464578994 -1807.233986568398 4.405339172372 0.098481761170
+All 20 displayed entries round as printed.
+
+A_2001 digits: 5203
+All 155 inert primes below 2001 attain the bound; v_2=1000.
+log(A^2), log(forced^2), log(C^2), log(2001!): 23959.011570031358 13762.881561837945 10196.130008193413 13214.125752848391
+Twice inert contribution: 12376.587200718055 twice 2 contribution: 1386.294361119891
+Inert-prime share of log|A_2001|: 51.657336%
+C_2001 digits: 2215 C_2001 mod 4: 1
+No split prime <6000 divides A_2001; 8101 divides it.
+C_2001 SHA256(decimal): 0600a71900cd8bbe3a8668a06656d4725a8751d360198f2296e99568111bff8a
+A_17 = 2^8 * 3^6 * 7^2 * 11 * 211; 211>17 and 211 mod 4=3.
+
+SECTION 6: all pairs inert p <= a <= 6001, a=1 mod 4
+Pairs: 321157 bound attained: 320030 strict cases: 1127
+Attainment percentage: 99.649081290
+First 20 strict cases (a,p,forced,actual,excess): [(13, 11, 1, 2, 1), (25, 3, 9, 10, 1), (49, 3, 18, 19, 1), (73, 3, 27, 29, 2), (77, 23, 3, 5, 2), (97, 3, 36, 37, 1), (97, 11, 8, 9, 1), (101, 59, 1, 2, 1), (117, 7, 17, 18, 1), (117, 19, 6, 7, 1), (121, 3, 45, 46, 1), (125, 23, 5, 6, 1), (133, 11, 12, 13, 1), (145, 3, 54, 56, 2), (157, 31, 5, 6, 1), (169, 3, 63, 64, 1), (173, 31, 5, 6, 1), (173, 103, 1, 2, 1), (177, 71, 2, 3, 1), (189, 23, 8, 9, 1)]
+Maximum valuation excess: 6
+
+SECTION 6: split-prime congruence statistics, p<2000
+Split primes: 147 exceptional pairs: 35 1/p heuristic: 35.837881
+All exceptional (p,r) pairs: [(157, 101), (181, 105), (181, 165), (233, 229), (337, 193), (353, 245), (409, 361), (449, 109), (601, 573), (673, 441), (709, 69), (821, 133), (853, 497), (853, 781), (877, 633), (881, 829), (953, 617), (977, 953), (997, 581), (997, 913), (1093, 977), (1181, 757), (1193, 281), (1229, 253), (1429, 833), (1429, 1309), (1433, 505), (1489, 1013), (1601, 1041), (1657, 641), (1669, 973), (1669, 1529), (1709, 709), (1873, 281), (1993, 1529)]
+For p=157 all nonzero indices through 6001 agree with a=101 mod 156.
+
+APPENDIX A.1: literal 0.17 sqrt(n) claim
+Exact-derivative check n<=6001: violations: 254
+Last violation in this range: 1645 6.926269432621 0.170771907909
+Largest normalised residual: (0.903516654747128, 5)
+This rejects the unqualified printed range; no asymptotic inference is used.
+
+APPENDIX A.2: exact determinants and full budget
+a= 5 logH/Hadamard/logdet2/guaranteed/inert_actual/2/split/rest/factorials:
+781.997030994 1070.742947933 1115.338837627 483.764591908 521.117409723 299.439582002 294.781845902 0.000000000 333.341806632
+inert share of logdet2 (%): 46.722789
+Remaining cofactor after primes<3000: digits= 1
+detX factorisation: {2: 216, 3: 109, 5: 51, 7: 31, 11: 17, 13: 14, 17: 8, 19: 7, 23: 5, 29: 2, 31: 1}
+H factorisation: {2: 301, 3: 155, 5: 72, 7: 44, 11: 24, 13: 20, 17: 11, 19: 10, 23: 7, 29: 2, 31: 1}
+guaranteed g_p: {3: 92, 7: 31, 11: 17, 19: 7, 23: 5, 31: 1}
+3-adic diagonal entry valuations: [1, 4, 7, 10, 13, 16, 19, 22] minimum actual term: 92
+3-adic cancellation gain in detX: 17
+Independent rational Gram determinant agrees exactly.
+a= 101 logH/Hadamard/logdet2/guaranteed/inert_actual/2/split/rest/factorials:
+3229.209495336 3715.693775214 6703.798566880 3255.770908811 3304.666608872 831.776616672 330.189479976 2237.165861360 3474.589071544
+inert share of logdet2 (%): 49.295434
+Remaining cofactor after primes<3000: digits= 486
+a= 501 logH/Hadamard/logdet2/guaranteed/inert_actual/2/split/rest/factorials:
+17684.150550566 18396.800068029 39323.099506354 20223.133817891 20266.575680581 3049.847594464 330.189479976 15676.486751333 21638.948955788
+inert share of logdet2 (%): 51.538602
+Remaining cofactor after primes<3000: digits= 3405
+All 27 A.2 budget entries and both a=5 printed factorizations verified.
+
+CHECKS PASSED

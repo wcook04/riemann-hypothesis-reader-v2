@@ -1,0 +1,7 @@
+Working directory: /workspace/scratch/20a70b303c1e
+python work/appendix-calculations/class_polynomial_certificate.py > work/appendix-calculations/class_polynomial_certificate.output.txt
+
+Repeated successfully from the extracted return directory:
+Working directory: /workspace/scratch/20a70b303c1e/rubinstein-r6-12-original-notes-return
+python3 calculations/appendix/class_polynomial_certificate.py
+Exit code: 0

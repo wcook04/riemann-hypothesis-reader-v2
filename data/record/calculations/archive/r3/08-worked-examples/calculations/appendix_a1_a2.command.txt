@@ -1,0 +1,4 @@
+Working directory: unpacked return root
+Command: python3 calculations/appendix_a1_a2.py
+Exit code: 0
+Actual stdout: calculations/appendix_a1_a2.output.txt

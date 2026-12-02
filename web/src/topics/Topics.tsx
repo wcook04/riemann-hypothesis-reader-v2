@@ -1,0 +1,206 @@
+import type { Page } from "../api";
+import { topicFor, type Topic, type TopicData } from "./useTopics";
+import "./topics.css";
+
+// The labelled swatch row comes from Frontier Essay Reader's Contents & topics.
+export function TopicsLegend({
+  topics,
+  active,
+  onTopic,
+}: {
+  topics?: TopicData;
+  active?: string | null;
+  onTopic: (id: string) => void;
+}) {
+  if (!topics) return null;
+  return (
+    <div
+      className="topics-key"
+      role="group"
+      aria-label="Filter by mathematical topic"
+    >
+      {topics.topics.map((topic) => (
+        <button
+          key={topic.id}
+          type="button"
+          className="topics__row"
+          data-tone={topic.tone}
+          aria-pressed={active === topic.id}
+          onClick={() => onTopic(topic.id)}
+        >
+          <span className="topic__dot" aria-hidden="true" />
+          <span className="topics__label">{topic.name}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+type Paint = { start: number; end: number; topic: Topic; key: string };
+const textSelector = "button,a,math,annotation,script,style,pre,textarea";
+
+function textParts(root: Node): Text[] {
+  if (root.nodeType === Node.TEXT_NODE) return [root as Text];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const found: Text[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode())
+    found.push(node as Text);
+  return found;
+}
+
+// Older documents have only the end button. Paint a word span in that case
+// only when its exact prose occurs once, allowing typographic apostrophes and
+// line wrapping. Formula fragments keep the evidence control when ambiguous.
+function literalRange(el: Element, quote: string): Range | undefined {
+  if (!quote || /[\\${}]/.test(quote)) return;
+  const parts = quote
+    .trim()
+    .split(/\s+/)
+    .map((word) =>
+      word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]"),
+    );
+  const regex = new RegExp(parts.join("\\s+"), "gi");
+  let result: Range | undefined;
+  for (const node of textParts(el)) {
+    if (node.parentElement?.closest(textSelector)) continue;
+    for (const match of node.data.matchAll(regex)) {
+      if (result) return;
+      result = document.createRange();
+      result.setStart(node, match.index);
+      result.setEnd(node, match.index + match[0].length);
+    }
+  }
+  return result;
+}
+
+function label(element: Element, topic: Topic, key: string) {
+  element.setAttribute("data-tone", String(topic.tone));
+  element.setAttribute("data-topic", topic.id);
+  element.setAttribute("data-topic-anchor", key);
+}
+
+// Read the two positions produced during TeX conversion; no matching against
+// rendered equation typography is needed. Split ordinary text at the exact
+// range boundary, and keep indivisible mathematical expressions intact.
+export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
+  if (!topics) return () => {};
+  const pieces = new Map<Text, Paint[]>();
+  const math = new Map<Element, Paint>();
+  const controls = new Map<string, HTMLButtonElement>();
+  const paintedWords: HTMLSpanElement[] = [];
+  for (const mark of el.querySelectorAll<HTMLButtonElement>(
+    "button[data-anchor]",
+  )) {
+    const key = mark.dataset.anchor!;
+    const group = page.anchors[key];
+    if (!group) continue;
+    const topic =
+      group.records.map((id) => topicFor(topics, "record", id)).find(Boolean) ??
+      group.expansions
+        .map((id) => topicFor(topics, "expansion", id))
+        .find(Boolean);
+    if (!topic) continue;
+    controls.set(key, mark);
+    mark.dataset.tone = String(topic.tone);
+    mark.dataset.topic = topic.id;
+    let range: Range | undefined;
+    const start = el.querySelector(`[data-topic-start="${CSS.escape(key)}"]`);
+    if (
+      start &&
+      start.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING
+    ) {
+      range = document.createRange();
+      range.setStartAfter(start);
+      range.setEndBefore(mark);
+    } else {
+      range = literalRange(el, group.quote);
+    }
+    if (!range || range.collapsed) continue;
+    for (const node of textParts(range.commonAncestorContainer)) {
+      if (
+        !range.intersectsNode(node) ||
+        !node.data.trim() ||
+        node.parentElement?.closest("button,a,script,style,pre")
+      )
+        continue;
+      const from = range.startContainer === node ? range.startOffset : 0;
+      const to = range.endContainer === node ? range.endOffset : node.length;
+      if (to <= from) continue;
+      const part = { start: from, end: to, topic, key };
+      const formula = node.parentElement?.closest("math");
+      if (formula) {
+        if (!math.has(formula)) math.set(formula, part);
+        continue;
+      }
+      const spans = pieces.get(node) || [];
+      spans.push(part);
+      pieces.set(node, spans);
+    }
+  }
+  for (const [node, spans] of pieces) {
+    const points = [
+      ...new Set([0, node.length, ...spans.flatMap((s) => [s.start, s.end])]),
+    ].sort((a, b) => a - b);
+    const frag = document.createDocumentFragment();
+    for (let i = 1; i < points.length; i++) {
+      const start = points[i - 1],
+        end = points[i],
+        text = node.data.slice(start, end);
+      const span = spans
+        .filter((s) => s.start <= start && s.end >= end)
+        .sort((a, b) => a.end - a.start - (b.end - b.start))[0];
+      if (!span || !text.trim()) {
+        frag.append(text);
+        continue;
+      }
+      const words = document.createElement("span");
+      words.className = "topic-phrase";
+      label(words, span.topic, span.key);
+      paintedWords.push(words);
+      words.textContent = text;
+      frag.append(words);
+    }
+    node.replaceWith(frag);
+  }
+  for (const [formula, span] of math) {
+    formula.classList.add("topic-formula");
+    label(formula, span.topic, span.key);
+  }
+  const pick = (event: MouseEvent) => {
+    if (
+      event.defaultPrevented ||
+      window.getSelection()?.toString() ||
+      el.closest("[data-quiet]")
+    )
+      return;
+    const target =
+      event.target instanceof Element &&
+      event.target.closest("[data-topic-anchor]");
+    if (target && !target.closest("a,button")) {
+      const mark = controls.get(target.getAttribute("data-topic-anchor")!);
+      if (mark) {
+        event.stopPropagation();
+        mark.click();
+      }
+    }
+  };
+  el.addEventListener("click", pick);
+  return () => {
+    el.removeEventListener("click", pick);
+    const parents = new Set<ParentNode>();
+    for (const words of paintedWords) {
+      if (words.parentNode) parents.add(words.parentNode);
+      words.replaceWith(...words.childNodes);
+    }
+    for (const parent of parents) parent.normalize();
+    for (const formula of math.keys()) {
+      formula.classList.remove("topic-formula");
+      for (const attr of ["data-tone", "data-topic", "data-topic-anchor"])
+        formula.removeAttribute(attr);
+    }
+    for (const mark of controls.values()) {
+      delete mark.dataset.topic;
+      delete mark.dataset.tone;
+    }
+  };
+}

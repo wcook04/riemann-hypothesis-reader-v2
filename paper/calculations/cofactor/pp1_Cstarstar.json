@@ -1,0 +1,53 @@
+{
+  "schema": "native-flint-pp1/1",
+  "input": "Cstarstar.txt",
+  "input_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+  "input_digits": 2196,
+  "positive_control": {
+    "return_code": 1,
+    "factor": "1000000007",
+    "proper_factor": true,
+    "native_seconds": 0.0007493129996873904
+  },
+  "B1": 50000,
+  "B2_sqrt": 2236,
+  "trials": [
+    {
+      "c": 3,
+      "status": "completed",
+      "seconds": 4.843970207999519,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 4.023984034996829
+    },
+    {
+      "c": 4,
+      "status": "completed",
+      "seconds": 3.669209219999175,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 3.5775750360007805
+    },
+    {
+      "c": 5,
+      "status": "completed",
+      "seconds": 3.795479381002224,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 3.6908078960004786
+    },
+    {
+      "c": 6,
+      "status": "completed",
+      "seconds": 4.325299283998902,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 4.241060647000268
+    }
+  ],
+  "scope": "An unsuccessful p+1 search gives no factor-size exclusion."
+}

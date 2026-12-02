@@ -1,0 +1,314 @@
+{
+  "precision_bits": 192,
+  "all_assertions_passed": true,
+  "progression_first_fourteen": [
+    {
+      "k": 1,
+      "n": 18481,
+      "factorisation": {
+        "18481": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": true
+    },
+    {
+      "k": 2,
+      "n": 36961,
+      "factorisation": {
+        "23": 1,
+        "1607": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 3,
+      "n": 55441,
+      "factorisation": {
+        "55441": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": true
+    },
+    {
+      "k": 4,
+      "n": 73921,
+      "factorisation": {
+        "29": 1,
+        "2549": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 5,
+      "n": 92401,
+      "factorisation": {
+        "92401": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": true
+    },
+    {
+      "k": 6,
+      "n": 110881,
+      "factorisation": {
+        "110881": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": true
+    },
+    {
+      "k": 7,
+      "n": 129361,
+      "factorisation": {
+        "129361": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": true
+    },
+    {
+      "k": 8,
+      "n": 147841,
+      "factorisation": {
+        "163": 1,
+        "907": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 9,
+      "n": 166321,
+      "factorisation": {
+        "59": 1,
+        "2819": 1
+      },
+      "chi_d": -1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 10,
+      "n": 184801,
+      "factorisation": {
+        "181": 1,
+        "1021": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 11,
+      "n": 203281,
+      "factorisation": {
+        "13": 1,
+        "19": 1,
+        "823": 1
+      },
+      "chi_d": -1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 12,
+      "n": 221761,
+      "factorisation": {
+        "211": 1,
+        "1051": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 13,
+      "n": 240241,
+      "factorisation": {
+        "37": 1,
+        "43": 1,
+        "151": 1
+      },
+      "chi_d": 1,
+      "von_Mangoldt_nonzero": false
+    },
+    {
+      "k": 14,
+      "n": 258721,
+      "factorisation": {
+        "258721": 1
+      },
+      "chi_d": -1,
+      "von_Mangoldt_nonzero": true
+    }
+  ],
+  "prime_cube": {
+    "p": 21121,
+    "p_cubed": 9422007154561
+  },
+  "first_nonzero_term": 258721,
+  "all_twists_witness": 166321,
+  "ramified_checks": [
+    {
+      "y": 1,
+      "J": 0,
+      "coefficient_of_log_d": "0",
+      "tail_coefficient": "1/85359120"
+    },
+    {
+      "y": 2,
+      "J": 0,
+      "coefficient_of_log_d": "0",
+      "tail_coefficient": "1/85359120"
+    },
+    {
+      "y": 85359120,
+      "J": 0,
+      "coefficient_of_log_d": "0",
+      "tail_coefficient": "1/85359120"
+    },
+    {
+      "y": 85359121,
+      "J": 1,
+      "coefficient_of_log_d": "0",
+      "tail_coefficient": "1/85359120"
+    },
+    {
+      "y": 170718242,
+      "J": 1,
+      "coefficient_of_log_d": "1/170718242",
+      "tail_coefficient": "42679561/7286179452533520"
+    },
+    {
+      "y": 7286179537892640,
+      "J": 1,
+      "coefficient_of_log_d": "7286179452533519/621941880802701942769440",
+      "tail_coefficient": "56906081/207313960267567314256480"
+    },
+    {
+      "y": 7286179537892641,
+      "J": 2,
+      "coefficient_of_log_d": "85359120/7286179537892641",
+      "tail_coefficient": "170718241/621941873516522490235920"
+    },
+    {
+      "y": 14572359075785282,
+      "J": 2,
+      "coefficient_of_log_d": "1/85359121",
+      "tail_coefficient": "1/7286179452533520"
+    },
+    {
+      "y": 621941880802702028128560,
+      "J": 2,
+      "coefficient_of_log_d": "26544206440173642888157054469519/2265790102831555737040158509183712963480",
+      "tail_coefficient": "4371707739807409/906316041132622294816063403673485185392"
+    },
+    {
+      "y": 621941880802702028128561,
+      "J": 3,
+      "coefficient_of_log_d": "7286179623251760/621941880802702028128561",
+      "tail_coefficient": "256077361/53088411636463538743269213826320"
+    },
+    {
+      "y": 1243883761605404056257122,
+      "J": 3,
+      "coefficient_of_log_d": "14572359246503523/1243883761605404056257122",
+      "tail_coefficient": "128038681/53088411636463538743269213826320"
+    },
+    {
+      "y": 53088412258405419545971241954880,
+      "J": 3,
+      "coefficient_of_log_d": "128937235875994225434677544230386430364147355919/11005968989607296208185763443815918887836823111200442560",
+      "tail_coefficient": "355395361499569676538001/4716843852688841232079612904492536666215781333371618240"
+    }
+  ],
+  "finite_prime_sums": [
+    {
+      "y": 1000000,
+      "nonzero_prime_power_terms": 4,
+      "S_d": "[8.7396353572465042777999124885285946152264177083194633610e-5 +/- 2.28e-61]",
+      "S_d_minus_log_y_over_phi": "[-0.00351039285423073133850011252305903312822445689889926314144 +/- 3.04e-60]"
+    },
+    {
+      "y": 10000000,
+      "nonzero_prime_power_terms": 77,
+      "S_d": "[0.0005372426198527113629044499339277502817792985413849690692 +/- 5.42e-59]",
+      "S_d_minus_log_y_over_phi": "[-0.0036601781225843510819200136553406219716602093805945650017 +/- 4.96e-59]"
+    },
+    {
+      "y": 100000000,
+      "nonzero_prime_power_terms": 715,
+      "S_d": "[0.001083387621665372799960176961752215323438291100771822405 +/- 4.14e-58]",
+      "S_d_minus_log_y_over_phi": "[-0.003713664655405555708410638568840210109064003667204787962 +/- 2.20e-58]"
+    }
+  ],
+  "landau_finite_boundary": [
+    {
+      "k": 8,
+      "mass": "255/256",
+      "negative_first_moment": "[-4.54908369447956247533785697166541254460400107488204203296 +/- 6.19e-57]"
+    },
+    {
+      "k": 16,
+      "mass": "65535/65536",
+      "negative_first_moment": "[-10.0903701477481874506757139433308250892080021497640840659 +/- 3.24e-56]"
+    }
+  ],
+  "real_obstruction": {
+    "F_at_1": "940/51",
+    "scaled_at_7_8_plus_1_512": "68981186/34361601",
+    "scaled_decimal": "[2.00750791559450329453508292585086474870597560340683776638 +/- 3.47e-57]"
+  },
+  "square_odd_part_pairs": [
+    {
+      "n": 1,
+      "m": 2,
+      "odd_part": 1,
+      "square_odd_part": true,
+      "jacobi_sums_at_4_12": [
+        4,
+        12
+      ]
+    },
+    {
+      "n": 1,
+      "m": 9,
+      "odd_part": 9,
+      "square_odd_part": true,
+      "jacobi_sums_at_4_12": [
+        3,
+        8
+      ]
+    },
+    {
+      "n": 2,
+      "m": 8,
+      "odd_part": 1,
+      "square_odd_part": true,
+      "jacobi_sums_at_4_12": [
+        4,
+        12
+      ]
+    },
+    {
+      "n": 1,
+      "m": 3,
+      "odd_part": 3,
+      "square_odd_part": false,
+      "jacobi_sums_at_4_12": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "ramp": {
+    "v3_A101": 37,
+    "A101": "-16881395076267300214914984939559032110578255489561271201946873647430845378419859176567040180949161866552822541305808215187607930273792",
+    "coefficient_of_log3_in_squared_ramp": "1912/27",
+    "squared_ramp_value": "[77.798025775312064072137366407254412862444516539151738952 +/- 5.30e-55]"
+  },
+  "binomial_logs": {
+    "46189": "[10.7404969534825638203739930692914279774525570725824978975 +/- 3.05e-56]",
+    "184756": "[12.1267913146024544392084573122077811136035573413030084057 +/- 1.43e-56]",
+    "1048576": "[13.8629436111989061883446424291635313615100026872051050824 +/- 1.42e-56]"
+  },
+  "mangoldt_over_n_through_10": "[1.69465065792446890486681793045795690269917492310581157975 +/- 3.39e-57]",
+  "scope": "Exact finite arithmetic and Arb-enclosed finite sums. No certified bound on c_9239, no L-function zero search, and no Lean compilation."
+}

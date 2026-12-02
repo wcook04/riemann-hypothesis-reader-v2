@@ -1,0 +1,12 @@
+Exact integer recurrence: all nonzero A_a through a=6001 computed.
+Independent cubic recurrence: agreement through a=65.
+Sharp bound: 321157 pairs, 320030 equalities, 1127 excesses, no violations; 99.649081290% equality.
+Prime congruence: 265865 pairs checked; no violations.
+A_2001: 5203 digits; all 155 inert primes below 2001 attain the bound.
+No split prime below 6000 divides A_2001; v_8101(A_2001)=1.
+Split-prime table: 147 primes below 2000; 35 zero pairs; heuristic 35.837880536.
+Triplication numerator and denominator: exact symbolic identities pass.
+Lemniscatic sigma (g2=4,g3=0): v_3(sigma^(401)(0))=48; model floor=150.
+Theta derivative: T_20 + U_18 = 0 modulo 19 as a polynomial in A and b.
+Partner and ramp examples: exact integer checks pass.
+Outputs: cm_results.json, cm_excess_valuations.csv.

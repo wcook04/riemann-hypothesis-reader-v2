@@ -1,0 +1,433 @@
+{
+  "model": "CM discriminant -7; normalized theta after the p-unit argument scale 7^(1/4)",
+  "model_equations": {
+    "V": "V''=6V^2+21V+14, V(0)=V'(0)=0",
+    "Theta": "(log Theta)''=-2-V, Theta(0)=1, Theta'(0)=0"
+  },
+  "max_derivative_order": 600,
+  "inert_primes": [
+    3,
+    5,
+    13,
+    17,
+    19,
+    31,
+    41,
+    47,
+    59,
+    61
+  ],
+  "nontrivial_progression_checks": 2857,
+  "checks_beyond_multiples_of_p_plus_one": 2439,
+  "failed_checks": 0,
+  "summaries": [
+    {
+      "p": 3,
+      "base_unit_residues": [
+        0,
+        2
+      ],
+      "checks": 299,
+      "checks_beyond_multiples_of_p_plus_one": 149
+    },
+    {
+      "p": 5,
+      "base_unit_residues": [
+        0,
+        2,
+        4
+      ],
+      "checks": 298,
+      "checks_beyond_multiples_of_p_plus_one": 198
+    },
+    {
+      "p": 13,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "checks": 294,
+      "checks_beyond_multiples_of_p_plus_one": 252
+    },
+    {
+      "p": 17,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "checks": 292,
+      "checks_beyond_multiples_of_p_plus_one": 259
+    },
+    {
+      "p": 19,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "checks": 291,
+      "checks_beyond_multiples_of_p_plus_one": 261
+    },
+    {
+      "p": 31,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "checks": 285,
+      "checks_beyond_multiples_of_p_plus_one": 267
+    },
+    {
+      "p": 41,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "checks": 280,
+      "checks_beyond_multiples_of_p_plus_one": 266
+    },
+    {
+      "p": 47,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46
+      ],
+      "checks": 277,
+      "checks_beyond_multiples_of_p_plus_one": 265
+    },
+    {
+      "p": 59,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58
+      ],
+      "checks": 271,
+      "checks_beyond_multiples_of_p_plus_one": 261
+    },
+    {
+      "p": 61,
+      "base_unit_residues": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60
+      ],
+      "checks": 270,
+      "checks_beyond_multiples_of_p_plus_one": 261
+    }
+  ],
+  "binomial_identity_checks": [
+    {
+      "p": 3,
+      "m": 0,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 3,
+      "m": 1,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 3,
+      "m": 2,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 3,
+      "m": 3,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 3,
+      "m": 4,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 3,
+      "m": 9,
+      "valuation": 4,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 0,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 1,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 4,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 5,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 6,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 5,
+      "m": 25,
+      "valuation": 6,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 0,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 1,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 12,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 13,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 14,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 13,
+      "m": 169,
+      "valuation": 14,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 0,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 1,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 18,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 19,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 20,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 19,
+      "m": 361,
+      "valuation": 20,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 0,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 1,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 70,
+      "valuation": 0,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 71,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 72,
+      "valuation": 1,
+      "binomial_valuation": 0
+    },
+    {
+      "p": 71,
+      "m": 5041,
+      "valuation": 72,
+      "binomial_valuation": 0
+    }
+  ],
+  "rows_file": "theta_unit_residue_check.rows.csv",
+  "rows_sha256": "e3df801b550ba2566a0799c98e9b8d804a0cc45f9931c51dd9547ec8474f9e9d",
+  "scope": "Finite exact recurrence checks; the general corollary is proved separately from the canonical normal form. No new Lean compilation is claimed."
+}

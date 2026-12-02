@@ -1,0 +1,5565 @@
+{
+  "paper": {
+    "title": "An Outline of the Shortened Proof of the Riemann Hypothesis",
+    "author": "Michael O. Rubinstein",
+    "version": "1.5.7",
+    "publication_date": "2026-11-29",
+    "pages": 49,
+    "redistribution": "reference_only",
+    "pdf": {
+      "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+      "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14"
+    },
+    "tex": {
+      "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex",
+      "sha256": "6579266bc0626e2f9335274e5ca7630673100618ac49e16e1936f16025ecdb18"
+    }
+  },
+  "read_order": [
+    "step:1",
+    "eq:onesided",
+    "passage:one-sided",
+    "lem:landau",
+    "step:2",
+    "sec:sum:definition:1",
+    "eq:Sdef",
+    "eq:cd",
+    "passage:prime-powers",
+    "prop:expected",
+    "eq:Rtail",
+    "eq:goal",
+    "step:3",
+    "prop:res",
+    "eq:Ad",
+    "eq:PhiA",
+    "eq:explicitR",
+    "passage:opposite-residues",
+    "passage:fixed-position-zeros",
+    "thm:criterion",
+    "passage:box-two-jobs",
+    "sec:box:corollary:1",
+    "passage:zeta-right-half",
+    "passage:analytic-order-of-choices",
+    "step:4",
+    "thm:choice",
+    "passage:choose-twist",
+    "passage:density-detection",
+    "passage:density-mean",
+    "passage:density-counting",
+    "step:5",
+    "passage:size-divisibility",
+    "eq:ramp",
+    "step:6",
+    "eq:alpha",
+    "lem:partner",
+    "passage:frobenius-partner",
+    "eq:Rp",
+    "eq:Fp",
+    "eq:partnerE",
+    "passage:modulus-splits",
+    "eq:qsplit",
+    "passage:lemniscate-triplication",
+    "sec:cm:theorem:1",
+    "prop:lemncong",
+    "eq:lemncong",
+    "passage:normalized-theta",
+    "eq:thetadef",
+    "passage:theta-normal-form",
+    "passage:local-derivatives",
+    "step:7",
+    "eq:normpreview",
+    "passage:period-scale",
+    "eq:CS",
+    "eq:lerch",
+    "passage:gamma-to-period",
+    "eq:period",
+    "eq:LeanOmega",
+    "step:8",
+    "eq:Hn",
+    "eq:Hsmall",
+    "passage:lower-family-bound",
+    "eq:Hlarge",
+    "passage:gram-volume",
+    "eq:normHtilde",
+    "eq:pipeline",
+    "eq:blocklift",
+    "eq:Ggroup",
+    "eq:Ychain",
+    "eq:square",
+    "eq:classicalseesaw",
+    "eq:vcomposite",
+    "eq:Rrank",
+    "passage:weighted-class-pairing",
+    "passage:dimension-orientation",
+    "eq:paramsizes",
+    "eq:Dbounds",
+    "eq:nsize",
+    "eq:fischer",
+    "eq:Hsigma",
+    "eq:mixed",
+    "eq:CSdet",
+    "passage:complete-to-a-basis",
+    "eq:Zxi",
+    "eq:onelift",
+    "step:9",
+    "eq:sfin",
+    "eq:c1",
+    "eq:rem",
+    "lem:posPart",
+    "prop:twoscale",
+    "eq:twoscale",
+    "passage:cutoffs",
+    "passage:covolume",
+    "passage:family-index",
+    "passage:integral-forms-long",
+    "passage:cancel-main-term",
+    "eq:M",
+    "step:10",
+    "passage:divide-by-chain",
+    "lem:pnt",
+    "thm:onesided",
+    "passage:real-cutoff",
+    "step:11",
+    "passage:seesaw-comparison",
+    "eq:normalizedP",
+    "eq:seesaw",
+    "passage:seesaw-definite-endpoint",
+    "step:12",
+    "passage:short-forms",
+    "eq:sinfty",
+    "eq:hmain",
+    "thm:A",
+    "eq:Abudget",
+    "eq:logN",
+    "eq:thetaprod",
+    "eq:coupling",
+    "eq:rampmin",
+    "passage:ramified-prime-d",
+    "passage:prime-N-colength",
+    "step:13",
+    "passage:enough-translates",
+    "passage:second-moment",
+    "eq:secondmoment",
+    "step:14",
+    "passage:lower-bound",
+    "passage:exchange-scalar",
+    "passage:projection-denominators",
+    "passage:local-twists",
+    "passage:quadratic-chain-cost",
+    "passage:galois-attachment",
+    "step:15",
+    "sec:dirichlet:theorem:1",
+    "passage:induced-character",
+    "appendix",
+    "appendix:A.1",
+    "passage:one-vector",
+    "eq:exsize",
+    "eq:exramp",
+    "eq:exsizeasym",
+    "eq:exL4",
+    "eq:exmatch",
+    "passage:cofactor-at-2001",
+    "appendix:A.2",
+    "eq:exvec",
+    "passage:worked-gram",
+    "eq:exguar",
+    "appendix:A.3",
+    "eq:exH23",
+    "eq:excurve",
+    "eq:extau",
+    "passage:tau-five",
+    "eq:exS23",
+    "passage:average-cm-periods",
+    "eq:exmatch23",
+    "eq:exE",
+    "appendix:A.4",
+    "eq:exM",
+    "eq:exlift1",
+    "eq:exliftm",
+    "passage:worked-lifts",
+    "eq:exQ",
+    "eq:exHm",
+    "appendix:A.5",
+    "passage:example-cofactor"
+  ],
+  "pdf_marks": {
+    "schema": "pdf-marks/1",
+    "pages": [
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ],
+      [
+        612.0,
+        792.0
+      ]
+    ],
+    "marks": {
+      "eq:onesided": {
+        "record": "eq:onesided",
+        "placement": "equation_number",
+        "at": "b19888-19893",
+        "boxes": [
+          [
+            6,
+            81.5,
+            472.7,
+            103.9,
+            482.4
+          ]
+        ]
+      },
+      "eq:Sdef": {
+        "record": "eq:Sdef",
+        "placement": "equation_number",
+        "at": "b22800-22805",
+        "boxes": [
+          [
+            7,
+            81.5,
+            547.5,
+            103.9,
+            557.1
+          ]
+        ]
+      },
+      "eq:cd": {
+        "record": "eq:cd",
+        "placement": "equation_number",
+        "at": "b22994-22999",
+        "boxes": [
+          [
+            7,
+            81.5,
+            611.4,
+            103.9,
+            621.0
+          ]
+        ]
+      },
+      "eq:Rtail": {
+        "record": "eq:Rtail",
+        "placement": "equation_number",
+        "at": "b24952-24957",
+        "boxes": [
+          [
+            8,
+            81.5,
+            510.7,
+            103.9,
+            520.3
+          ]
+        ]
+      },
+      "eq:goal": {
+        "record": "eq:goal",
+        "placement": "equation_number",
+        "at": "b25813-25818",
+        "boxes": [
+          [
+            8,
+            81.5,
+            669.2,
+            103.9,
+            678.8
+          ]
+        ]
+      },
+      "eq:Ad": {
+        "record": "eq:Ad",
+        "placement": "equation_number",
+        "at": "b27575-27580",
+        "boxes": [
+          [
+            9,
+            81.5,
+            455.6,
+            103.9,
+            465.2
+          ]
+        ]
+      },
+      "eq:PhiA": {
+        "record": "eq:PhiA",
+        "placement": "equation_number",
+        "at": "b27712-27717",
+        "boxes": [
+          [
+            9,
+            81.5,
+            525.8,
+            103.9,
+            535.4
+          ]
+        ]
+      },
+      "eq:explicitR": {
+        "record": "eq:explicitR",
+        "placement": "equation_number",
+        "at": "b28432-28437",
+        "boxes": [
+          [
+            9,
+            81.5,
+            661.6,
+            103.9,
+            671.3
+          ]
+        ]
+      },
+      "eq:ramp": {
+        "record": "eq:ramp",
+        "placement": "equation_number",
+        "at": "b38950-38955",
+        "boxes": [
+          [
+            13,
+            81.5,
+            266.1,
+            103.9,
+            275.8
+          ]
+        ]
+      },
+      "eq:alpha": {
+        "record": "eq:alpha",
+        "placement": "equation_number",
+        "at": "b41610-41615",
+        "boxes": [
+          [
+            14,
+            81.5,
+            171.0,
+            103.9,
+            180.6
+          ]
+        ]
+      },
+      "eq:Rp": {
+        "record": "eq:Rp",
+        "placement": "equation_number",
+        "at": "b42471-42476",
+        "boxes": [
+          [
+            14,
+            81.5,
+            370.3,
+            103.9,
+            380.0
+          ]
+        ]
+      },
+      "eq:Fp": {
+        "record": "eq:Fp",
+        "placement": "equation_number",
+        "at": "b42636-42641",
+        "boxes": [
+          [
+            14,
+            81.5,
+            422.4,
+            103.9,
+            432.0
+          ]
+        ]
+      },
+      "eq:partnerE": {
+        "record": "eq:partnerE",
+        "placement": "equation_number",
+        "at": "b42762-42767",
+        "boxes": [
+          [
+            14,
+            81.5,
+            463.3,
+            103.9,
+            473.0
+          ]
+        ]
+      },
+      "eq:qsplit": {
+        "record": "eq:qsplit",
+        "placement": "equation_number",
+        "at": "b45027-45032",
+        "boxes": [
+          [
+            15,
+            81.5,
+            273.9,
+            103.9,
+            283.6
+          ]
+        ]
+      },
+      "eq:sl3": {
+        "record": "eq:sl3",
+        "placement": "equation_number",
+        "at": "b48012-48018",
+        "boxes": [
+          [
+            16,
+            81.5,
+            139.4,
+            109.4,
+            149.0
+          ]
+        ]
+      },
+      "eq:lemncong": {
+        "record": "eq:lemncong",
+        "placement": "equation_number",
+        "at": "b49321-49327",
+        "boxes": [
+          [
+            16,
+            81.5,
+            477.6,
+            109.4,
+            487.3
+          ]
+        ]
+      },
+      "eq:thetadef": {
+        "record": "eq:thetadef",
+        "placement": "equation_number",
+        "at": "b54663-54669",
+        "boxes": [
+          [
+            18,
+            81.5,
+            136.5,
+            109.4,
+            146.1
+          ]
+        ]
+      },
+      "eq:normalform": {
+        "record": "eq:normalform",
+        "placement": "equation_number",
+        "at": "b56881-56887",
+        "boxes": [
+          [
+            18,
+            81.5,
+            514.6,
+            109.4,
+            524.3
+          ]
+        ]
+      },
+      "eq:normpreview": {
+        "record": "eq:normpreview",
+        "placement": "equation_number",
+        "at": "b60729-60734",
+        "boxes": [
+          [
+            19,
+            81.5,
+            626.6,
+            103.9,
+            636.2
+          ]
+        ]
+      },
+      "eq:CS": {
+        "record": "eq:CS",
+        "placement": "equation_number",
+        "at": "b63306-63311",
+        "boxes": [
+          [
+            20,
+            81.5,
+            466.5,
+            103.9,
+            476.1
+          ]
+        ]
+      },
+      "eq:lerch": {
+        "record": "eq:lerch",
+        "placement": "equation_number",
+        "at": "b64475-64480",
+        "boxes": [
+          [
+            21,
+            81.5,
+            113.9,
+            103.9,
+            123.6
+          ]
+        ]
+      },
+      "eq:period": {
+        "record": "eq:period",
+        "placement": "equation_number",
+        "at": "b65121-65127",
+        "boxes": [
+          [
+            21,
+            81.5,
+            237.0,
+            109.4,
+            246.6
+          ]
+        ]
+      },
+      "eq:LeanOmega": {
+        "record": "eq:LeanOmega",
+        "placement": "equation_number",
+        "at": "b65672-65678",
+        "boxes": [
+          [
+            21,
+            81.5,
+            353.0,
+            109.4,
+            362.7
+          ]
+        ]
+      },
+      "eq:Hn": {
+        "record": "eq:Hn",
+        "placement": "equation_number",
+        "at": "b67253-67258",
+        "boxes": [
+          [
+            21,
+            81.5,
+            648.4,
+            103.9,
+            658.1
+          ]
+        ]
+      },
+      "eq:Hsmall": {
+        "record": "eq:Hsmall",
+        "placement": "equation_number",
+        "at": "b67448-67453",
+        "boxes": [
+          [
+            21,
+            81.5,
+            701.7,
+            103.9,
+            711.3
+          ]
+        ]
+      },
+      "eq:Hlarge": {
+        "record": "eq:Hlarge",
+        "placement": "equation_number",
+        "at": "b68085-68090",
+        "boxes": [
+          [
+            22,
+            81.5,
+            181.2,
+            103.9,
+            190.8
+          ]
+        ]
+      },
+      "eq:normHtilde": {
+        "record": "eq:normHtilde",
+        "placement": "equation_number",
+        "at": "b71121-71126",
+        "boxes": [
+          [
+            23,
+            81.5,
+            130.6,
+            103.9,
+            140.3
+          ]
+        ]
+      },
+      "eq:pipeline": {
+        "record": "eq:pipeline",
+        "placement": "equation_number",
+        "at": "b73007-73012",
+        "boxes": [
+          [
+            23,
+            81.5,
+            471.2,
+            103.9,
+            480.9
+          ]
+        ]
+      },
+      "eq:blocklift": {
+        "record": "eq:blocklift",
+        "placement": "equation_number",
+        "at": "b77724-77730",
+        "boxes": [
+          [
+            24,
+            81.5,
+            604.8,
+            109.4,
+            614.4
+          ]
+        ]
+      },
+      "eq:Ggroup": {
+        "record": "eq:Ggroup",
+        "placement": "equation_number",
+        "at": "b81476-81482",
+        "boxes": [
+          [
+            25,
+            81.5,
+            518.8,
+            109.4,
+            528.5
+          ]
+        ]
+      },
+      "eq:Ychain": {
+        "record": "eq:Ychain",
+        "placement": "equation_number",
+        "at": "b82373-82379",
+        "boxes": [
+          [
+            25,
+            81.5,
+            670.5,
+            109.4,
+            680.1
+          ]
+        ]
+      },
+      "eq:square": {
+        "record": "eq:square",
+        "placement": "equation_number",
+        "at": "b84408-84414",
+        "boxes": [
+          [
+            26,
+            81.5,
+            340.0,
+            109.4,
+            349.7
+          ]
+        ]
+      },
+      "eq:classicalseesaw": {
+        "record": "eq:classicalseesaw",
+        "placement": "equation_number",
+        "at": "b85085-85091",
+        "boxes": [
+          [
+            26,
+            81.5,
+            457.2,
+            109.4,
+            466.8
+          ]
+        ]
+      },
+      "eq:vcomposite": {
+        "record": "eq:vcomposite",
+        "placement": "equation_number",
+        "at": "b85679-85685",
+        "boxes": [
+          [
+            26,
+            81.5,
+            575.5,
+            109.4,
+            585.1
+          ]
+        ]
+      },
+      "eq:Rrank": {
+        "record": "eq:Rrank",
+        "placement": "equation_number",
+        "at": "b86000-86006",
+        "boxes": [
+          [
+            26,
+            81.5,
+            657.9,
+            109.4,
+            667.6
+          ]
+        ]
+      },
+      "eq:formip": {
+        "record": "eq:formip",
+        "placement": "equation_number",
+        "at": "b86851-86857",
+        "boxes": [
+          [
+            27,
+            81.5,
+            162.5,
+            109.4,
+            172.1
+          ]
+        ]
+      },
+      "eq:vdim": {
+        "record": "eq:vdim",
+        "placement": "equation_number",
+        "at": "b88154-88160",
+        "boxes": [
+          [
+            27,
+            81.5,
+            383.3,
+            109.4,
+            392.9
+          ]
+        ]
+      },
+      "eq:paramsizes": {
+        "record": "eq:paramsizes",
+        "placement": "equation_number",
+        "at": "b88399-88405",
+        "boxes": [
+          [
+            27,
+            81.5,
+            477.8,
+            109.4,
+            487.4
+          ]
+        ]
+      },
+      "eq:Dbounds": {
+        "record": "eq:Dbounds",
+        "placement": "equation_number",
+        "at": "b88539-88545",
+        "boxes": [
+          [
+            27,
+            81.5,
+            521.2,
+            109.4,
+            530.8
+          ]
+        ]
+      },
+      "eq:nsize": {
+        "record": "eq:nsize",
+        "placement": "equation_number",
+        "at": "b89217-89223",
+        "boxes": [
+          [
+            27,
+            81.5,
+            641.8,
+            109.4,
+            651.4
+          ]
+        ]
+      },
+      "eq:fischer": {
+        "record": "eq:fischer",
+        "placement": "equation_number",
+        "at": "b90306-90312",
+        "boxes": [
+          [
+            28,
+            81.5,
+            197.6,
+            109.4,
+            207.2
+          ]
+        ]
+      },
+      "eq:Hsigma": {
+        "record": "eq:Hsigma",
+        "placement": "equation_number",
+        "at": "b91917-91923",
+        "boxes": [
+          [
+            28,
+            81.5,
+            472.0,
+            109.4,
+            481.6
+          ]
+        ]
+      },
+      "eq:mixed": {
+        "record": "eq:mixed",
+        "placement": "equation_number",
+        "at": "b93087-93093",
+        "boxes": [
+          [
+            28,
+            81.5,
+            668.5,
+            109.4,
+            678.2
+          ]
+        ]
+      },
+      "eq:CSdet": {
+        "record": "eq:CSdet",
+        "placement": "equation_number",
+        "at": "b93477-93483",
+        "boxes": [
+          [
+            29,
+            81.5,
+            106.0,
+            109.4,
+            115.6
+          ]
+        ]
+      },
+      "eq:Zxi": {
+        "record": "eq:Zxi",
+        "placement": "equation_number",
+        "at": "b94714-94720",
+        "boxes": [
+          [
+            29,
+            81.5,
+            318.7,
+            109.4,
+            328.3
+          ]
+        ]
+      },
+      "eq:onelift": {
+        "record": "eq:onelift",
+        "placement": "equation_number",
+        "at": "b98891-98897",
+        "boxes": [
+          [
+            30,
+            81.5,
+            336.8,
+            109.4,
+            346.4
+          ]
+        ]
+      },
+      "eq:sfin": {
+        "record": "eq:sfin",
+        "placement": "equation_number",
+        "at": "b101090-101095",
+        "boxes": [
+          [
+            31,
+            81.5,
+            120.1,
+            103.9,
+            129.7
+          ]
+        ]
+      },
+      "eq:c1": {
+        "record": "eq:c1",
+        "placement": "equation_number",
+        "at": "b101775-101780",
+        "boxes": [
+          [
+            31,
+            81.5,
+            181.6,
+            103.9,
+            191.2
+          ]
+        ]
+      },
+      "eq:rem": {
+        "record": "eq:rem",
+        "placement": "equation_number",
+        "at": "b101781-101786",
+        "boxes": [
+          [
+            31,
+            81.5,
+            273.5,
+            103.9,
+            283.2
+          ]
+        ]
+      },
+      "eq:twoscale": {
+        "record": "eq:twoscale",
+        "placement": "equation_number",
+        "at": "b102559-102564",
+        "boxes": [
+          [
+            31,
+            81.5,
+            493.9,
+            103.9,
+            503.6
+          ]
+        ]
+      },
+      "eq:M": {
+        "record": "eq:M",
+        "placement": "equation_number",
+        "at": "b108671-108674",
+        "boxes": [
+          [
+            33,
+            81.5,
+            421.1,
+            100.0,
+            430.7
+          ]
+        ]
+      },
+      "eq:normalizedP": {
+        "record": "eq:normalizedP",
+        "placement": "equation_number",
+        "at": "b116984-116990",
+        "boxes": [
+          [
+            36,
+            81.5,
+            143.9,
+            109.4,
+            153.6
+          ]
+        ]
+      },
+      "eq:seesaw": {
+        "record": "eq:seesaw",
+        "placement": "equation_number",
+        "at": "b118252-118258",
+        "boxes": [
+          [
+            36,
+            81.5,
+            350.3,
+            109.4,
+            359.9
+          ]
+        ]
+      },
+      "eq:sinfty": {
+        "record": "eq:sinfty",
+        "placement": "equation_number",
+        "at": "b119118-119124",
+        "boxes": [
+          [
+            36,
+            81.5,
+            507.9,
+            109.4,
+            517.5
+          ]
+        ]
+      },
+      "eq:hmain": {
+        "record": "eq:hmain",
+        "placement": "equation_number",
+        "at": "b119125-119131",
+        "boxes": [
+          [
+            36,
+            81.5,
+            579.9,
+            109.4,
+            589.5
+          ]
+        ]
+      },
+      "eq:Abudget": {
+        "record": "eq:Abudget",
+        "placement": "equation_number",
+        "at": "b122344-122350",
+        "boxes": [
+          [
+            37,
+            81.5,
+            701.4,
+            109.4,
+            711.0
+          ]
+        ]
+      },
+      "eq:logN": {
+        "record": "eq:logN",
+        "placement": "equation_number",
+        "at": "b123041-123048",
+        "boxes": [
+          [
+            38,
+            81.5,
+            212.1,
+            114.9,
+            221.8
+          ]
+        ]
+      },
+      "eq:thetaprod": {
+        "record": "eq:thetaprod",
+        "placement": "equation_number",
+        "at": "b124066-124073",
+        "boxes": [
+          [
+            38,
+            81.5,
+            409.7,
+            114.9,
+            419.4
+          ]
+        ]
+      },
+      "eq:coupling": {
+        "record": "eq:coupling",
+        "placement": "equation_number",
+        "at": "b124549-124556",
+        "boxes": [
+          [
+            38,
+            81.5,
+            512.2,
+            114.9,
+            521.8
+          ]
+        ]
+      },
+      "eq:rampmin": {
+        "record": "eq:rampmin",
+        "placement": "equation_number",
+        "at": "b125985-125992",
+        "boxes": [
+          [
+            39,
+            81.5,
+            118.7,
+            114.9,
+            128.3
+          ]
+        ]
+      },
+      "eq:secondmoment": {
+        "record": "eq:secondmoment",
+        "placement": "equation_number",
+        "at": "b128128-128134",
+        "boxes": [
+          [
+            39,
+            81.5,
+            567.7,
+            109.4,
+            577.4
+          ]
+        ]
+      },
+      "eq:exsize": {
+        "record": "eq:exsize",
+        "placement": "equation_number",
+        "at": "b138643-138648",
+        "boxes": [
+          [
+            42,
+            81.5,
+            517.8,
+            106.7,
+            527.5
+          ]
+        ]
+      },
+      "eq:exramp": {
+        "record": "eq:exramp",
+        "placement": "equation_number",
+        "at": "b139289-139294",
+        "boxes": [
+          [
+            42,
+            81.5,
+            636.1,
+            106.7,
+            645.8
+          ]
+        ]
+      },
+      "eq:exsizeasym": {
+        "record": "eq:exsizeasym",
+        "placement": "equation_number",
+        "at": "b139295-139300",
+        "boxes": [
+          [
+            42,
+            81.5,
+            663.6,
+            106.7,
+            673.3
+          ]
+        ]
+      },
+      "eq:exL4": {
+        "record": "eq:exL4",
+        "placement": "equation_number",
+        "at": "b139968-139973",
+        "boxes": [
+          [
+            43,
+            81.5,
+            136.3,
+            106.7,
+            145.9
+          ]
+        ]
+      },
+      "eq:exmatch": {
+        "record": "eq:exmatch",
+        "placement": "equation_number",
+        "at": "b140224-140229",
+        "boxes": [
+          [
+            43,
+            81.5,
+            196.8,
+            106.7,
+            206.5
+          ]
+        ]
+      },
+      "eq:excof": {
+        "record": "eq:excof",
+        "placement": "equation_number",
+        "at": "b141988-141993",
+        "boxes": [
+          [
+            43,
+            81.5,
+            531.5,
+            106.7,
+            541.2
+          ]
+        ]
+      },
+      "eq:exvec": {
+        "record": "eq:exvec",
+        "placement": "equation_number",
+        "at": "b142746-142751",
+        "boxes": [
+          [
+            43,
+            81.5,
+            691.0,
+            106.7,
+            700.6
+          ]
+        ]
+      },
+      "eq:exH": {
+        "record": "eq:exH",
+        "placement": "equation_number",
+        "at": "b142974-142979",
+        "boxes": [
+          [
+            44,
+            81.5,
+            112.5,
+            106.7,
+            122.1
+          ]
+        ]
+      },
+      "eq:exguar": {
+        "record": "eq:exguar",
+        "placement": "equation_number",
+        "at": "b143229-143234",
+        "boxes": [
+          [
+            44,
+            81.5,
+            182.1,
+            106.7,
+            191.7
+          ]
+        ]
+      },
+      "eq:exH23": {
+        "record": "eq:exH23",
+        "placement": "equation_number",
+        "at": "b145519-145525",
+        "boxes": [
+          [
+            44,
+            81.5,
+            669.2,
+            112.1,
+            678.8
+          ]
+        ]
+      },
+      "eq:excurve": {
+        "record": "eq:excurve",
+        "placement": "equation_number",
+        "at": "b145889-145895",
+        "boxes": [
+          [
+            45,
+            81.5,
+            113.7,
+            112.1,
+            123.3
+          ]
+        ]
+      },
+      "eq:extau": {
+        "record": "eq:extau",
+        "placement": "equation_number",
+        "at": "b146368-146374",
+        "boxes": [
+          [
+            45,
+            81.5,
+            203.2,
+            112.1,
+            212.8
+          ]
+        ]
+      },
+      "eq:exS23": {
+        "record": "eq:exS23",
+        "placement": "equation_number",
+        "at": "b147245-147251",
+        "boxes": [
+          [
+            45,
+            81.5,
+            352.3,
+            112.1,
+            361.9
+          ]
+        ]
+      },
+      "eq:exKron": {
+        "record": "eq:exKron",
+        "placement": "equation_number",
+        "at": "b147821-147827",
+        "boxes": [
+          [
+            45,
+            81.5,
+            459.4,
+            112.1,
+            469.0
+          ]
+        ]
+      },
+      "eq:exmatch23": {
+        "record": "eq:exmatch23",
+        "placement": "equation_number",
+        "at": "b148101-148107",
+        "boxes": [
+          [
+            45,
+            81.5,
+            520.8,
+            112.1,
+            530.5
+          ]
+        ]
+      },
+      "eq:exE": {
+        "record": "eq:exE",
+        "placement": "equation_number",
+        "at": "b148108-148114",
+        "boxes": [
+          [
+            45,
+            81.5,
+            543.7,
+            112.1,
+            553.3
+          ]
+        ]
+      },
+      "eq:exM": {
+        "record": "eq:exM",
+        "placement": "equation_number",
+        "at": "b149001-149007",
+        "boxes": [
+          [
+            46,
+            81.5,
+            119.8,
+            112.1,
+            129.4
+          ]
+        ]
+      },
+      "eq:exlift1": {
+        "record": "eq:exlift1",
+        "placement": "equation_number",
+        "at": "b149381-149387",
+        "boxes": [
+          [
+            46,
+            81.5,
+            210.6,
+            112.1,
+            220.2
+          ]
+        ]
+      },
+      "eq:exliftm": {
+        "record": "eq:exliftm",
+        "placement": "equation_number",
+        "at": "b149541-149547",
+        "boxes": [
+          [
+            46,
+            81.5,
+            252.0,
+            112.1,
+            261.6
+          ]
+        ]
+      },
+      "eq:exQ": {
+        "record": "eq:exQ",
+        "placement": "equation_number",
+        "at": "b150329-150335",
+        "boxes": [
+          [
+            46,
+            81.5,
+            370.8,
+            112.1,
+            380.5
+          ]
+        ]
+      },
+      "eq:exHm": {
+        "record": "eq:exHm",
+        "placement": "equation_number",
+        "at": "b150340-150346",
+        "boxes": [
+          [
+            46,
+            81.5,
+            425.3,
+            112.1,
+            434.9
+          ]
+        ]
+      },
+      "step:1": {
+        "record": "step:1",
+        "at": "b19779-19809",
+        "boxes": [
+          [
+            6,
+            219.5,
+            431.0,
+            392.5,
+            442.4
+          ]
+        ]
+      },
+      "step:2": {
+        "record": "step:2",
+        "at": "b21786-21812",
+        "boxes": [
+          [
+            7,
+            231.6,
+            289.5,
+            380.4,
+            300.8
+          ]
+        ]
+      },
+      "step:3": {
+        "record": "step:3",
+        "at": "b26051-26076",
+        "boxes": [
+          [
+            9,
+            235.0,
+            85.2,
+            377.0,
+            96.6
+          ]
+        ]
+      },
+      "step:4": {
+        "record": "step:4",
+        "at": "b31994-32034",
+        "boxes": [
+          [
+            11,
+            191.8,
+            85.2,
+            420.2,
+            96.6
+          ]
+        ]
+      },
+      "step:5": {
+        "record": "step:5",
+        "at": "b37135-37161",
+        "boxes": [
+          [
+            12,
+            238.2,
+            484.0,
+            373.8,
+            495.3
+          ]
+        ]
+      },
+      "step:6": {
+        "record": "step:6",
+        "at": "b40320-40385",
+        "boxes": [
+          [
+            13,
+            124.3,
+            565.7,
+            487.7,
+            577.0
+          ]
+        ]
+      },
+      "step:7": {
+        "record": "step:7",
+        "at": "b58833-58866",
+        "boxes": [
+          [
+            19,
+            208.0,
+            182.6,
+            404.0,
+            194.0
+          ]
+        ]
+      },
+      "step:8": {
+        "record": "step:8",
+        "at": "b66702-66723",
+        "boxes": [
+          [
+            21,
+            240.3,
+            526.6,
+            372.0,
+            537.9
+          ]
+        ]
+      },
+      "step:9": {
+        "record": "step:9",
+        "at": "b100283-100324",
+        "boxes": [
+          [
+            30,
+            184.8,
+            597.0,
+            427.2,
+            608.3
+          ]
+        ]
+      },
+      "step:10": {
+        "record": "step:10",
+        "at": "b109317-109350",
+        "boxes": [
+          [
+            33,
+            209.8,
+            540.0,
+            402.5,
+            551.3
+          ]
+        ]
+      },
+      "step:11": {
+        "record": "step:11",
+        "at": "b112678-112701",
+        "boxes": [
+          [
+            34,
+            240.3,
+            643.4,
+            372.0,
+            654.7
+          ]
+        ]
+      },
+      "step:12": {
+        "record": "step:12",
+        "at": "b118742-118768",
+        "boxes": [
+          [
+            36,
+            226.6,
+            463.6,
+            385.9,
+            475.0
+          ]
+        ]
+      },
+      "step:13": {
+        "record": "step:13",
+        "at": "b127569-127596",
+        "boxes": [
+          [
+            39,
+            221.8,
+            418.4,
+            390.2,
+            429.8
+          ]
+        ]
+      },
+      "step:14": {
+        "record": "step:14",
+        "at": "b129991-130029",
+        "boxes": [
+          [
+            40,
+            191.1,
+            298.1,
+            420.9,
+            309.4
+          ]
+        ]
+      },
+      "step:15": {
+        "record": "step:15",
+        "at": "b135287-135312",
+        "boxes": [
+          [
+            41,
+            234.7,
+            554.9,
+            377.3,
+            566.2
+          ]
+        ]
+      },
+      "lem:landau": {
+        "record": "lem:landau",
+        "placement": "reviewed_heading",
+        "at": "b20038-20055",
+        "boxes": [
+          [
+            6,
+            82.8,
+            513.1,
+            192.4,
+            522.7
+          ]
+        ]
+      },
+      "sec:sum:definition:1": {
+        "record": "sec:sum:definition:1",
+        "placement": "reviewed_heading",
+        "at": "b22770-22789",
+        "boxes": [
+          [
+            7,
+            82.8,
+            523.2,
+            181.9,
+            532.8
+          ]
+        ]
+      },
+      "prop:expected": {
+        "record": "prop:expected",
+        "placement": "reviewed_heading",
+        "at": "b23715-23747",
+        "boxes": [
+          [
+            8,
+            82.8,
+            165.7,
+            254.0,
+            175.3
+          ]
+        ]
+      },
+      "prop:res": {
+        "record": "prop:res",
+        "placement": "reviewed_heading",
+        "at": "b27084-27111",
+        "boxes": [
+          [
+            9,
+            82.8,
+            323.2,
+            217.2,
+            332.8
+          ]
+        ]
+      },
+      "thm:criterion": {
+        "record": "thm:criterion",
+        "placement": "reviewed_heading",
+        "at": "b29592-29625",
+        "boxes": [
+          [
+            10,
+            82.4,
+            270.1,
+            254.2,
+            279.7
+          ]
+        ]
+      },
+      "sec:box:corollary:1": {
+        "record": "sec:box:corollary:1",
+        "placement": "reviewed_heading",
+        "at": "b31170-31193",
+        "boxes": [
+          [
+            10,
+            82.8,
+            565.6,
+            199.7,
+            575.2
+          ]
+        ]
+      },
+      "thm:choice": {
+        "record": "thm:choice",
+        "placement": "reviewed_heading",
+        "at": "b32035-32068",
+        "boxes": [
+          [
+            11,
+            82.4,
+            104.7,
+            253.7,
+            114.3
+          ]
+        ]
+      },
+      "lem:partner": {
+        "record": "lem:partner",
+        "placement": "reviewed_heading",
+        "at": "b42331-42362",
+        "boxes": [
+          [
+            14,
+            82.8,
+            337.3,
+            253.4,
+            346.9
+          ]
+        ]
+      },
+      "sec:cm:theorem:1": {
+        "record": "sec:cm:theorem:1",
+        "placement": "reviewed_heading",
+        "at": "b48335-48353",
+        "boxes": [
+          [
+            16,
+            82.4,
+            212.1,
+            179.4,
+            221.7
+          ]
+        ]
+      },
+      "prop:lemncong": {
+        "record": "prop:lemncong",
+        "placement": "reviewed_heading",
+        "at": "b49219-49248",
+        "boxes": [
+          [
+            16,
+            82.8,
+            430.4,
+            243.4,
+            440.0
+          ]
+        ]
+      },
+      "lem:posPart": {
+        "record": "lem:posPart",
+        "placement": "reviewed_heading",
+        "at": "b102156-102177",
+        "boxes": [
+          [
+            31,
+            82.8,
+            366.4,
+            196.9,
+            376.0
+          ]
+        ]
+      },
+      "prop:twoscale": {
+        "record": "prop:twoscale",
+        "placement": "reviewed_heading",
+        "at": "b102457-102493",
+        "boxes": [
+          [
+            31,
+            82.8,
+            473.2,
+            264.6,
+            482.8
+          ]
+        ]
+      },
+      "lem:divide": {
+        "record": "lem:divide",
+        "placement": "reviewed_heading",
+        "at": "b110410-110430",
+        "boxes": [
+          [
+            34,
+            82.8,
+            107.1,
+            194.3,
+            116.7
+          ]
+        ]
+      },
+      "lem:pnt": {
+        "record": "lem:pnt",
+        "placement": "reviewed_heading",
+        "at": "b110752-110784",
+        "boxes": [
+          [
+            34,
+            82.8,
+            250.0,
+            273.3,
+            259.6
+          ]
+        ]
+      },
+      "thm:onesided": {
+        "record": "thm:onesided",
+        "placement": "reviewed_heading",
+        "at": "b111501-111531",
+        "boxes": [
+          [
+            34,
+            82.4,
+            375.0,
+            245.8,
+            384.6
+          ]
+        ]
+      },
+      "thm:A": {
+        "record": "thm:A",
+        "placement": "reviewed_heading",
+        "at": "b119355-119384",
+        "boxes": [
+          [
+            36,
+            82.4,
+            645.1,
+            238.7,
+            654.7
+          ]
+        ]
+      },
+      "thm:B": {
+        "record": "thm:B",
+        "placement": "reviewed_heading",
+        "at": "b127597-127627",
+        "boxes": [
+          [
+            39,
+            82.4,
+            437.9,
+            247.9,
+            447.5
+          ]
+        ]
+      },
+      "sec:dirichlet:theorem:1": {
+        "record": "sec:dirichlet:theorem:1",
+        "placement": "reviewed_heading",
+        "at": "b135313-135342",
+        "boxes": [
+          [
+            41,
+            82.4,
+            574.3,
+            239.1,
+            583.9
+          ]
+        ]
+      },
+      "appendix": {
+        "record": "appendix",
+        "placement": "reviewed_heading",
+        "at": "b137631-137658",
+        "boxes": [
+          [
+            42,
+            220.5,
+            323.5,
+            391.5,
+            333.1
+          ]
+        ]
+      },
+      "appendix:A.1": {
+        "record": "appendix:A.1",
+        "placement": "reviewed_heading",
+        "at": "b138429-138473",
+        "boxes": [
+          [
+            42,
+            82.8,
+            465.9,
+            324.8,
+            475.5
+          ]
+        ]
+      },
+      "appendix:A.2": {
+        "record": "appendix:A.2",
+        "placement": "reviewed_heading",
+        "at": "b142538-142570",
+        "boxes": [
+          [
+            43,
+            82.8,
+            637.0,
+            271.7,
+            646.6
+          ]
+        ]
+      },
+      "appendix:A.3": {
+        "record": "appendix:A.3",
+        "placement": "reviewed_heading",
+        "at": "b145228-145247",
+        "boxes": [
+          [
+            44,
+            82.8,
+            623.2,
+            186.6,
+            632.8
+          ]
+        ]
+      },
+      "appendix:A.4": {
+        "record": "appendix:A.4",
+        "placement": "reviewed_heading",
+        "at": "b148824-148861",
+        "boxes": [
+          [
+            46,
+            82.8,
+            85.3,
+            274.9,
+            94.9
+          ]
+        ]
+      },
+      "appendix:A.5": {
+        "record": "appendix:A.5",
+        "placement": "reviewed_heading",
+        "at": "b152324-152367",
+        "boxes": [
+          [
+            47,
+            82.8,
+            208.8,
+            318.9,
+            218.4
+          ]
+        ]
+      },
+      "passage:lemniscate-triplication": {
+        "record": "passage:lemniscate-triplication",
+        "placement": "reviewed_span",
+        "at": "b47814-48069",
+        "boxes": [
+          [
+            16,
+            82.8,
+            100.1,
+            528.7,
+            109.7
+          ],
+          [
+            16,
+            82.8,
+            113.0,
+            473.4,
+            122.7
+          ],
+          [
+            16,
+            233.0,
+            139.4,
+            292.8,
+            149.0
+          ],
+          [
+            16,
+            81.5,
+            139.4,
+            109.4,
+            149.0
+          ],
+          [
+            16,
+            299.1,
+            132.0,
+            371.6,
+            141.6
+          ],
+          [
+            16,
+            376.0,
+            139.3,
+            379.0,
+            149.0
+          ],
+          [
+            16,
+            296.4,
+            147.5,
+            374.3,
+            157.2
+          ]
+        ]
+      },
+      "passage:fixed-position-zeros": {
+        "record": "passage:fixed-position-zeros",
+        "placement": "reviewed_span",
+        "at": "b29068-29383",
+        "boxes": [
+          [
+            10,
+            94.8,
+            137.2,
+            277.5,
+            146.8
+          ],
+          [
+            10,
+            81.5,
+            162.6,
+            230.7,
+            172.2
+          ],
+          [
+            10,
+            230.7,
+            166.8,
+            261.6,
+            173.8
+          ],
+          [
+            10,
+            265.1,
+            162.6,
+            329.0,
+            172.2
+          ],
+          [
+            10,
+            287.2,
+            155.2,
+            292.6,
+            164.8
+          ],
+          [
+            10,
+            340.3,
+            162.5,
+            387.6,
+            172.2
+          ],
+          [
+            10,
+            277.8,
+            170.0,
+            302.0,
+            179.7
+          ],
+          [
+            10,
+            305.1,
+            177.0,
+            338.5,
+            184.1
+          ],
+          [
+            10,
+            82.8,
+            196.3,
+            529.2,
+            205.9
+          ],
+          [
+            10,
+            82.8,
+            209.2,
+            529.2,
+            218.9
+          ],
+          [
+            10,
+            82.8,
+            222.7,
+            224.4,
+            232.3
+          ]
+        ]
+      },
+      "passage:zeta-right-half": {
+        "record": "passage:zeta-right-half",
+        "placement": "reviewed_span",
+        "at": "b31427-31559",
+        "boxes": [
+          [
+            10,
+            435.0,
+            600.2,
+            529.2,
+            609.8
+          ],
+          [
+            10,
+            82.8,
+            613.1,
+            127.1,
+            622.7
+          ],
+          [
+            10,
+            138.3,
+            617.8,
+            151.6,
+            624.9
+          ],
+          [
+            10,
+            152.1,
+            613.1,
+            529.2,
+            622.7
+          ],
+          [
+            10,
+            82.8,
+            626.4,
+            148.6,
+            636.0
+          ]
+        ]
+      },
+      "passage:normalized-theta": {
+        "record": "passage:normalized-theta",
+        "placement": "reviewed_span",
+        "at": "b54443-54593",
+        "boxes": [
+          [
+            18,
+            103.8,
+            85.2,
+            529.2,
+            94.9
+          ],
+          [
+            18,
+            104.6,
+            98.2,
+            195.3,
+            107.8
+          ],
+          [
+            18,
+            195.3,
+            102.2,
+            201.1,
+            109.2
+          ],
+          [
+            18,
+            205.3,
+            98.2,
+            348.7,
+            107.8
+          ]
+        ]
+      },
+      "passage:theta-normal-form": {
+        "record": "passage:theta-normal-form",
+        "placement": "reviewed_span",
+        "at": "b56816-56984",
+        "boxes": [
+          [
+            18,
+            82.4,
+            489.7,
+            394.1,
+            499.3
+          ],
+          [
+            18,
+            81.5,
+            514.6,
+            317.2,
+            524.3
+          ],
+          [
+            18,
+            317.2,
+            510.4,
+            323.1,
+            516.8
+          ],
+          [
+            18,
+            324.3,
+            507.2,
+            348.7,
+            516.9
+          ],
+          [
+            18,
+            373.5,
+            510.4,
+            379.5,
+            516.8
+          ],
+          [
+            18,
+            352.2,
+            514.6,
+            382.5,
+            524.3
+          ],
+          [
+            18,
+            334.0,
+            522.1,
+            339.5,
+            531.7
+          ],
+          [
+            18,
+            82.4,
+            538.1,
+            349.6,
+            547.7
+          ]
+        ]
+      },
+      "passage:gamma-to-period": {
+        "record": "passage:gamma-to-period",
+        "placement": "reviewed_span",
+        "at": "b64585-64678",
+        "boxes": [
+          [
+            21,
+            116.6,
+            143.7,
+            201.8,
+            153.4
+          ],
+          [
+            21,
+            197.4,
+            149.5,
+            203.1,
+            156.6
+          ],
+          [
+            21,
+            205.7,
+            143.7,
+            227.2,
+            153.4
+          ],
+          [
+            21,
+            227.2,
+            147.5,
+            231.6,
+            154.6
+          ],
+          [
+            21,
+            232.1,
+            143.7,
+            531.0,
+            153.4
+          ]
+        ]
+      },
+      "passage:lower-family-bound": {
+        "record": "passage:lower-family-bound",
+        "placement": "reviewed_span",
+        "at": "b67832-68028",
+        "boxes": [
+          [
+            22,
+            117.1,
+            137.1,
+            529.2,
+            146.7
+          ],
+          [
+            22,
+            117.7,
+            150.0,
+            529.2,
+            159.6
+          ],
+          [
+            22,
+            117.7,
+            163.0,
+            210.1,
+            172.6
+          ]
+        ]
+      },
+      "passage:weighted-class-pairing": {
+        "record": "passage:weighted-class-pairing",
+        "placement": "reviewed_span",
+        "at": "b86761-86913",
+        "boxes": [
+          [
+            27,
+            104.0,
+            137.1,
+            481.2,
+            146.7
+          ],
+          [
+            27,
+            226.8,
+            161.8,
+            265.4,
+            172.1
+          ],
+          [
+            27,
+            81.5,
+            162.5,
+            109.4,
+            172.1
+          ],
+          [
+            27,
+            299.9,
+            155.1,
+            305.3,
+            164.8
+          ],
+          [
+            27,
+            327.0,
+            162.5,
+            385.2,
+            172.1
+          ],
+          [
+            27,
+            285.8,
+            169.3,
+            319.3,
+            179.6
+          ],
+          [
+            27,
+            272.8,
+            176.8,
+            278.5,
+            183.9
+          ],
+          [
+            27,
+            268.4,
+            159.9,
+            282.8,
+            166.3
+          ],
+          [
+            27,
+            104.6,
+            192.4,
+            235.2,
+            202.1
+          ]
+        ]
+      },
+      "passage:dimension-orientation": {
+        "record": "passage:dimension-orientation",
+        "placement": "reviewed_span",
+        "at": "b88066-88190",
+        "boxes": [
+          [
+            27,
+            506.9,
+            349.3,
+            529.2,
+            358.9
+          ],
+          [
+            27,
+            104.6,
+            362.2,
+            324.2,
+            371.8
+          ],
+          [
+            27,
+            228.8,
+            383.3,
+            382.7,
+            392.9
+          ],
+          [
+            27,
+            81.5,
+            383.3,
+            109.4,
+            392.9
+          ],
+          [
+            27,
+            104.6,
+            404.3,
+            234.7,
+            413.9
+          ]
+        ]
+      },
+      "passage:complete-to-a-basis": {
+        "record": "passage:complete-to-a-basis",
+        "placement": "reviewed_span",
+        "at": "b93828-94006",
+        "boxes": [
+          [
+            29,
+            472.7,
+            165.1,
+            529.5,
+            174.8
+          ],
+          [
+            29,
+            82.8,
+            178.1,
+            529.2,
+            187.7
+          ],
+          [
+            29,
+            82.8,
+            191.0,
+            254.5,
+            200.7
+          ],
+          [
+            29,
+            254.5,
+            194.7,
+            259.3,
+            201.7
+          ],
+          [
+            29,
+            263.6,
+            191.0,
+            432.2,
+            200.7
+          ]
+        ]
+      },
+      "passage:real-cutoff": {
+        "record": "passage:real-cutoff",
+        "placement": "reviewed_span",
+        "at": "b112029-112086",
+        "boxes": [
+          [
+            34,
+            82.8,
+            482.0,
+            180.8,
+            491.6
+          ],
+          [
+            34,
+            180.8,
+            485.7,
+            185.0,
+            492.7
+          ],
+          [
+            34,
+            188.5,
+            482.0,
+            270.7,
+            491.6
+          ],
+          [
+            34,
+            270.7,
+            485.8,
+            275.1,
+            492.8
+          ],
+          [
+            34,
+            279.2,
+            482.0,
+            321.2,
+            491.6
+          ]
+        ]
+      },
+      "passage:second-moment": {
+        "record": "passage:second-moment",
+        "placement": "reviewed_span",
+        "at": "b127882-128051",
+        "boxes": [
+          [
+            39,
+            102.9,
+            515.3,
+            529.2,
+            524.9
+          ],
+          [
+            39,
+            104.6,
+            528.2,
+            141.3,
+            537.9
+          ],
+          [
+            39,
+            141.3,
+            532.0,
+            153.3,
+            539.0
+          ],
+          [
+            39,
+            157.8,
+            528.2,
+            363.7,
+            537.9
+          ],
+          [
+            39,
+            363.7,
+            531.9,
+            367.9,
+            538.9
+          ],
+          [
+            39,
+            372.4,
+            528.2,
+            486.9,
+            537.9
+          ]
+        ]
+      },
+      "passage:local-twists": {
+        "record": "passage:local-twists",
+        "placement": "reviewed_span",
+        "at": "b133974-134154",
+        "boxes": [
+          [
+            41,
+            102.9,
+            344.3,
+            529.2,
+            353.9
+          ],
+          [
+            41,
+            104.6,
+            357.2,
+            125.6,
+            368.6
+          ],
+          [
+            41,
+            125.6,
+            361.0,
+            129.1,
+            368.1
+          ],
+          [
+            41,
+            129.6,
+            357.2,
+            510.9,
+            366.9
+          ]
+        ]
+      },
+      "passage:one-vector": {
+        "record": "passage:one-vector",
+        "placement": "reviewed_span",
+        "at": "b138434-138559",
+        "boxes": [
+          [
+            42,
+            110.5,
+            465.9,
+            529.2,
+            475.5
+          ],
+          [
+            42,
+            82.8,
+            479.3,
+            91.0,
+            489.0
+          ],
+          [
+            42,
+            91.0,
+            483.0,
+            96.1,
+            490.0
+          ],
+          [
+            42,
+            99.9,
+            479.3,
+            270.5,
+            489.0
+          ]
+        ]
+      },
+      "passage:one-sided": {
+        "record": "passage:one-sided",
+        "placement": "reviewed_span",
+        "at": "b19909-20011",
+        "boxes": [
+          [
+            6,
+            389.7,
+            450.4,
+            504.2,
+            460.1
+          ],
+          [
+            6,
+            333.9,
+            472.7,
+            407.5,
+            482.4
+          ],
+          [
+            6,
+            82.8,
+            492.4,
+            382.0,
+            502.0
+          ]
+        ]
+      },
+      "passage:prime-powers": {
+        "record": "passage:prime-powers",
+        "placement": "reviewed_span",
+        "at": "b23275-23407",
+        "boxes": [
+          [
+            8,
+            82.8,
+            85.2,
+            103.9,
+            94.9
+          ],
+          [
+            8,
+            103.9,
+            89.0,
+            108.2,
+            96.1
+          ],
+          [
+            8,
+            111.8,
+            85.2,
+            529.5,
+            94.9
+          ],
+          [
+            8,
+            84.4,
+            96.1,
+            109.6,
+            103.2
+          ],
+          [
+            8,
+            84.0,
+            104.1,
+            89.1,
+            111.2
+          ],
+          [
+            8,
+            92.9,
+            97.7,
+            101.4,
+            108.0
+          ],
+          [
+            8,
+            105.2,
+            104.1,
+            109.4,
+            111.2
+          ],
+          [
+            8,
+            110.9,
+            98.4,
+            219.4,
+            108.0
+          ]
+        ]
+      },
+      "passage:opposite-residues": {
+        "record": "passage:opposite-residues",
+        "placement": "reviewed_span",
+        "at": "b28924-29067",
+        "boxes": [
+          [
+            10,
+            94.8,
+            111.3,
+            530.7,
+            120.9
+          ],
+          [
+            10,
+            82.8,
+            124.2,
+            298.1,
+            133.9
+          ]
+        ]
+      },
+      "passage:choose-twist": {
+        "record": "passage:choose-twist",
+        "placement": "reviewed_span",
+        "at": "b32047-32196",
+        "boxes": [
+          [
+            11,
+            154.3,
+            104.7,
+            450.1,
+            114.3
+          ],
+          [
+            11,
+            454.3,
+            110.5,
+            458.5,
+            117.5
+          ],
+          [
+            11,
+            454.3,
+            102.4,
+            530.9,
+            114.3
+          ],
+          [
+            11,
+            81.1,
+            117.6,
+            394.9,
+            127.3
+          ]
+        ]
+      },
+      "passage:size-divisibility": {
+        "record": "passage:size-divisibility",
+        "placement": "reviewed_span",
+        "at": "b38212-38427",
+        "boxes": [
+          [
+            13,
+            172.8,
+            98.2,
+            531.3,
+            107.8
+          ],
+          [
+            13,
+            82.8,
+            111.1,
+            529.2,
+            120.8
+          ],
+          [
+            13,
+            82.8,
+            124.1,
+            304.4,
+            133.7
+          ]
+        ]
+      },
+      "passage:frobenius-partner": {
+        "record": "passage:frobenius-partner",
+        "placement": "reviewed_span",
+        "at": "b42341-42462",
+        "boxes": [
+          [
+            14,
+            149.2,
+            337.3,
+            529.2,
+            348.6
+          ],
+          [
+            14,
+            82.5,
+            350.2,
+            261.5,
+            359.9
+          ]
+        ]
+      },
+      "passage:modulus-splits": {
+        "record": "passage:modulus-splits",
+        "placement": "reviewed_span",
+        "at": "b44698-44883",
+        "boxes": [
+          [
+            15,
+            94.8,
+            216.2,
+            529.2,
+            227.6
+          ],
+          [
+            15,
+            81.5,
+            229.2,
+            487.9,
+            238.8
+          ]
+        ]
+      },
+      "passage:local-derivatives": {
+        "record": "passage:local-derivatives",
+        "placement": "reviewed_span",
+        "at": "b58369-58508",
+        "boxes": [
+          [
+            19,
+            295.3,
+            99.9,
+            480.6,
+            109.5
+          ],
+          [
+            19,
+            480.6,
+            103.5,
+            484.3,
+            110.6
+          ],
+          [
+            19,
+            489.2,
+            99.9,
+            530.7,
+            109.5
+          ],
+          [
+            19,
+            82.8,
+            112.8,
+            323.1,
+            122.5
+          ],
+          [
+            19,
+            323.1,
+            117.0,
+            342.5,
+            124.6
+          ],
+          [
+            19,
+            347.6,
+            112.8,
+            454.0,
+            122.5
+          ]
+        ]
+      },
+      "passage:period-scale": {
+        "record": "passage:period-scale",
+        "placement": "reviewed_span",
+        "at": "b61477-61576",
+        "boxes": [
+          [
+            20,
+            102.9,
+            124.1,
+            529.2,
+            133.7
+          ],
+          [
+            20,
+            104.6,
+            137.1,
+            137.3,
+            146.7
+          ]
+        ]
+      },
+      "passage:gram-volume": {
+        "record": "passage:gram-volume",
+        "placement": "reviewed_span",
+        "at": "b69012-69179",
+        "boxes": [
+          [
+            22,
+            82.8,
+            338.5,
+            297.1,
+            348.1
+          ],
+          [
+            22,
+            297.1,
+            342.1,
+            301.4,
+            349.2
+          ],
+          [
+            22,
+            301.9,
+            338.4,
+            331.4,
+            348.1
+          ],
+          [
+            22,
+            331.4,
+            342.1,
+            336.5,
+            349.2
+          ],
+          [
+            22,
+            340.7,
+            338.5,
+            448.4,
+            348.1
+          ],
+          [
+            22,
+            81.5,
+            356.6,
+            320.1,
+            366.3
+          ],
+          [
+            22,
+            293.4,
+            360.3,
+            296.3,
+            367.3
+          ],
+          [
+            22,
+            296.8,
+            356.6,
+            307.0,
+            366.3
+          ],
+          [
+            22,
+            307.0,
+            360.3,
+            310.4,
+            367.3
+          ],
+          [
+            22,
+            311.3,
+            356.0,
+            315.6,
+            366.3
+          ],
+          [
+            22,
+            320.1,
+            363.0,
+            351.8,
+            370.0
+          ],
+          [
+            22,
+            355.3,
+            356.6,
+            372.3,
+            366.3
+          ],
+          [
+            22,
+            82.8,
+            376.2,
+            302.0,
+            385.9
+          ]
+        ]
+      },
+      "passage:cutoffs": {
+        "record": "passage:cutoffs",
+        "placement": "reviewed_span",
+        "at": "b103439-103625",
+        "boxes": [
+          [
+            32,
+            94.8,
+            85.2,
+            342.4,
+            94.9
+          ],
+          [
+            32,
+            342.4,
+            88.9,
+            346.9,
+            95.9
+          ],
+          [
+            32,
+            351.3,
+            85.2,
+            529.2,
+            94.9
+          ],
+          [
+            32,
+            82.8,
+            98.1,
+            89.0,
+            107.8
+          ],
+          [
+            32,
+            89.0,
+            101.9,
+            93.3,
+            108.9
+          ],
+          [
+            32,
+            93.8,
+            98.2,
+            246.2,
+            107.8
+          ],
+          [
+            32,
+            246.2,
+            101.9,
+            250.4,
+            108.9
+          ],
+          [
+            32,
+            254.7,
+            98.2,
+            509.7,
+            107.8
+          ]
+        ]
+      },
+      "passage:cancel-main-term": {
+        "record": "passage:cancel-main-term",
+        "placement": "reviewed_span",
+        "at": "b107547-107656",
+        "boxes": [
+          [
+            33,
+            82.8,
+            163.3,
+            529.2,
+            172.9
+          ],
+          [
+            33,
+            82.8,
+            176.2,
+            144.0,
+            185.9
+          ]
+        ]
+      },
+      "passage:divide-by-chain": {
+        "record": "passage:divide-by-chain",
+        "placement": "reviewed_span",
+        "at": "b110381-110521",
+        "boxes": [
+          [
+            34,
+            82.8,
+            85.3,
+            248.7,
+            94.9
+          ],
+          [
+            34,
+            82.8,
+            107.1,
+            530.7,
+            116.7
+          ],
+          [
+            34,
+            82.8,
+            120.0,
+            89.0,
+            129.6
+          ],
+          [
+            34,
+            89.0,
+            123.7,
+            93.3,
+            130.7
+          ],
+          [
+            34,
+            97.7,
+            120.0,
+            157.6,
+            129.6
+          ]
+        ]
+      },
+      "passage:seesaw-comparison": {
+        "record": "passage:seesaw-comparison",
+        "placement": "reviewed_span",
+        "at": "b112682-112844",
+        "boxes": [
+          [
+            34,
+            259.7,
+            645.2,
+            372.0,
+            654.7
+          ],
+          [
+            34,
+            94.8,
+            662.8,
+            530.9,
+            672.5
+          ],
+          [
+            34,
+            82.3,
+            675.8,
+            300.2,
+            685.4
+          ]
+        ]
+      },
+      "passage:short-forms": {
+        "record": "passage:short-forms",
+        "placement": "reviewed_span",
+        "at": "b118746-118851",
+        "boxes": [
+          [
+            36,
+            246.0,
+            465.4,
+            385.9,
+            475.0
+          ],
+          [
+            36,
+            82.8,
+            483.1,
+            353.9,
+            492.7
+          ],
+          [
+            36,
+            349.8,
+            500.5,
+            360.4,
+            510.1
+          ],
+          [
+            36,
+            362.8,
+            507.8,
+            365.8,
+            517.5
+          ],
+          [
+            36,
+            351.8,
+            515.4,
+            359.6,
+            525.0
+          ],
+          [
+            36,
+            82.4,
+            531.4,
+            171.9,
+            541.1
+          ]
+        ]
+      },
+      "passage:enough-translates": {
+        "record": "passage:enough-translates",
+        "placement": "reviewed_span",
+        "at": "b127573-127742",
+        "boxes": [
+          [
+            39,
+            241.2,
+            420.2,
+            390.2,
+            429.8
+          ],
+          [
+            39,
+            82.4,
+            437.9,
+            488.6,
+            447.5
+          ],
+          [
+            39,
+            237.7,
+            457.5,
+            374.3,
+            467.8
+          ],
+          [
+            39,
+            81.5,
+            458.2,
+            109.4,
+            467.8
+          ],
+          [
+            39,
+            82.2,
+            478.1,
+            178.7,
+            487.7
+          ]
+        ]
+      },
+      "passage:lower-bound": {
+        "record": "passage:lower-bound",
+        "placement": "reviewed_span",
+        "at": "b129995-130196",
+        "boxes": [
+          [
+            40,
+            210.5,
+            299.9,
+            420.9,
+            309.4
+          ],
+          [
+            40,
+            94.8,
+            317.5,
+            529.5,
+            327.1
+          ],
+          [
+            40,
+            82.3,
+            330.5,
+            425.4,
+            340.1
+          ]
+        ]
+      },
+      "passage:induced-character": {
+        "record": "passage:induced-character",
+        "placement": "reviewed_span",
+        "at": "b135502-135796",
+        "boxes": [
+          [
+            41,
+            94.8,
+            607.7,
+            340.3,
+            617.3
+          ],
+          [
+            41,
+            85.7,
+            623.7,
+            217.9,
+            633.3
+          ],
+          [
+            41,
+            217.9,
+            627.3,
+            223.2,
+            634.4
+          ],
+          [
+            41,
+            227.7,
+            623.7,
+            529.2,
+            633.3
+          ],
+          [
+            41,
+            104.6,
+            636.6,
+            529.2,
+            646.3
+          ],
+          [
+            41,
+            104.6,
+            649.6,
+            289.4,
+            659.2
+          ]
+        ]
+      },
+      "passage:cofactor-at-2001": {
+        "record": "passage:cofactor-at-2001",
+        "placement": "reviewed_span",
+        "at": "b141856-142076",
+        "boxes": [
+          [
+            43,
+            94.8,
+            505.6,
+            203.8,
+            515.3
+          ],
+          [
+            43,
+            199.6,
+            510.3,
+            204.7,
+            517.4
+          ],
+          [
+            43,
+            208.2,
+            505.6,
+            226.6,
+            515.3
+          ],
+          [
+            43,
+            226.6,
+            509.3,
+            231.7,
+            516.3
+          ],
+          [
+            43,
+            234.1,
+            505.6,
+            241.8,
+            515.3
+          ],
+          [
+            43,
+            241.8,
+            510.3,
+            247.0,
+            517.4
+          ],
+          [
+            43,
+            242.6,
+            503.7,
+            285.4,
+            515.3
+          ],
+          [
+            43,
+            285.4,
+            509.3,
+            290.5,
+            516.3
+          ],
+          [
+            43,
+            294.5,
+            505.6,
+            530.7,
+            515.3
+          ],
+          [
+            43,
+            82.8,
+            518.6,
+            111.8,
+            528.2
+          ],
+          [
+            43,
+            111.8,
+            522.2,
+            116.9,
+            529.3
+          ],
+          [
+            43,
+            121.1,
+            518.6,
+            230.9,
+            528.2
+          ],
+          [
+            43,
+            81.5,
+            531.5,
+            106.7,
+            541.2
+          ],
+          [
+            43,
+            96.4,
+            544.9,
+            124.8,
+            554.5
+          ],
+          [
+            43,
+            120.5,
+            549.6,
+            125.7,
+            556.7
+          ],
+          [
+            43,
+            129.2,
+            544.9,
+            231.5,
+            554.5
+          ],
+          [
+            43,
+            231.5,
+            548.5,
+            236.6,
+            555.6
+          ],
+          [
+            43,
+            240.1,
+            544.9,
+            343.2,
+            554.5
+          ],
+          [
+            43,
+            343.2,
+            549.6,
+            348.4,
+            556.7
+          ],
+          [
+            43,
+            344.0,
+            542.4,
+            515.6,
+            554.5
+          ]
+        ]
+      },
+      "passage:average-cm-periods": {
+        "record": "passage:average-cm-periods",
+        "placement": "reviewed_span",
+        "at": "b147601-147934",
+        "boxes": [
+          [
+            45,
+            300.2,
+            407.6,
+            487.7,
+            417.2
+          ],
+          [
+            45,
+            487.7,
+            411.2,
+            491.4,
+            418.3
+          ],
+          [
+            45,
+            491.9,
+            407.6,
+            511.8,
+            417.2
+          ],
+          [
+            45,
+            511.8,
+            412.2,
+            515.5,
+            419.3
+          ],
+          [
+            45,
+            512.2,
+            405.1,
+            530.7,
+            417.2
+          ],
+          [
+            45,
+            82.4,
+            420.5,
+            529.2,
+            430.1
+          ],
+          [
+            45,
+            82.8,
+            433.5,
+            182.4,
+            443.1
+          ],
+          [
+            45,
+            182.4,
+            437.1,
+            189.6,
+            444.2
+          ],
+          [
+            45,
+            193.7,
+            433.5,
+            245.0,
+            443.1
+          ],
+          [
+            45,
+            245.0,
+            437.2,
+            249.4,
+            444.3
+          ],
+          [
+            45,
+            249.9,
+            433.5,
+            314.4,
+            443.1
+          ],
+          [
+            45,
+            81.5,
+            459.4,
+            112.1,
+            469.0
+          ],
+          [
+            45,
+            406.5,
+            455.2,
+            412.4,
+            461.6
+          ],
+          [
+            45,
+            306.9,
+            452.0,
+            312.3,
+            461.7
+          ],
+          [
+            45,
+            315.8,
+            456.8,
+            352.0,
+            463.2
+          ],
+          [
+            45,
+            352.0,
+            451.4,
+            361.1,
+            461.7
+          ],
+          [
+            45,
+            151.2,
+            452.0,
+            160.9,
+            461.7
+          ],
+          [
+            45,
+            332.0,
+            459.4,
+            366.4,
+            469.0
+          ],
+          [
+            45,
+            366.4,
+            463.0,
+            370.1,
+            470.1
+          ],
+          [
+            45,
+            372.4,
+            458.7,
+            390.3,
+            469.0
+          ],
+          [
+            45,
+            390.3,
+            463.0,
+            394.0,
+            470.1
+          ],
+          [
+            45,
+            394.4,
+            459.4,
+            415.4,
+            469.0
+          ],
+          [
+            45,
+            162.6,
+            459.4,
+            184.0,
+            469.0
+          ],
+          [
+            45,
+            184.0,
+            463.2,
+            188.4,
+            470.3
+          ],
+          [
+            45,
+            188.9,
+            459.4,
+            302.9,
+            472.2
+          ],
+          [
+            45,
+            152.6,
+            466.8,
+            312.8,
+            476.5
+          ],
+          [
+            45,
+            321.1,
+            472.6,
+            324.8,
+            479.7
+          ],
+          [
+            45,
+            439.1,
+            459.4,
+            444.4,
+            469.0
+          ],
+          [
+            45,
+            444.4,
+            463.0,
+            448.1,
+            470.1
+          ],
+          [
+            45,
+            451.6,
+            459.4,
+            482.8,
+            469.0
+          ],
+          [
+            45,
+            482.8,
+            463.0,
+            486.5,
+            470.1
+          ],
+          [
+            45,
+            487.0,
+            459.4,
+            490.0,
+            469.0
+          ]
+        ]
+      },
+      "passage:worked-gram": {
+        "record": "passage:worked-gram",
+        "placement": "reviewed_span",
+        "at": "b142914-143062",
+        "boxes": [
+          [
+            44,
+            194.3,
+            85.2,
+            259.4,
+            94.9
+          ],
+          [
+            44,
+            259.3,
+            88.9,
+            291.8,
+            95.9
+          ],
+          [
+            44,
+            292.8,
+            85.2,
+            297.0,
+            94.9
+          ],
+          [
+            44,
+            297.0,
+            88.9,
+            327.8,
+            95.9
+          ],
+          [
+            44,
+            328.3,
+            85.2,
+            453.6,
+            94.9
+          ],
+          [
+            44,
+            81.5,
+            112.5,
+            317.0,
+            122.1
+          ],
+          [
+            44,
+            332.8,
+            105.1,
+            372.4,
+            114.8
+          ],
+          [
+            44,
+            234.9,
+            112.5,
+            288.7,
+            122.1
+          ],
+          [
+            44,
+            288.7,
+            116.1,
+            291.5,
+            123.2
+          ],
+          [
+            44,
+            292.0,
+            112.5,
+            302.2,
+            122.1
+          ],
+          [
+            44,
+            302.2,
+            116.3,
+            307.2,
+            123.4
+          ],
+          [
+            44,
+            308.2,
+            111.8,
+            328.6,
+            122.1
+          ],
+          [
+            44,
+            338.0,
+            119.4,
+            347.5,
+            125.8
+          ],
+          [
+            44,
+            374.1,
+            112.5,
+            377.1,
+            122.1
+          ],
+          [
+            44,
+            347.5,
+            124.7,
+            350.9,
+            131.8
+          ],
+          [
+            44,
+            353.7,
+            119.9,
+            360.2,
+            129.6
+          ],
+          [
+            44,
+            360.2,
+            123.6,
+            363.6,
+            130.7
+          ],
+          [
+            44,
+            364.6,
+            120.0,
+            367.6,
+            129.6
+          ],
+          [
+            44,
+            82.8,
+            139.4,
+            211.7,
+            149.0
+          ]
+        ]
+      },
+      "passage:worked-lifts": {
+        "record": "passage:worked-lifts",
+        "placement": "reviewed_span",
+        "at": "b150136-150322",
+        "boxes": [
+          [
+            46,
+            82.8,
+            392.8,
+            529.2,
+            402.4
+          ],
+          [
+            46,
+            82.8,
+            405.7,
+            487.2,
+            415.4
+          ]
+        ]
+      },
+      "passage:tau-five": {
+        "record": "passage:tau-five",
+        "placement": "reviewed_span",
+        "at": "b146448-146643",
+        "boxes": [
+          [
+            45,
+            82.8,
+            222.6,
+            149.8,
+            232.2
+          ],
+          [
+            45,
+            149.8,
+            226.3,
+            154.0,
+            233.3
+          ],
+          [
+            45,
+            157.6,
+            222.6,
+            529.2,
+            232.2
+          ],
+          [
+            45,
+            82.5,
+            235.6,
+            458.1,
+            245.2
+          ]
+        ]
+      },
+      "passage:example-cofactor": {
+        "record": "passage:example-cofactor",
+        "placement": "reviewed_span",
+        "at": "b153642-153781",
+        "boxes": [
+          [
+            47,
+            104.2,
+            418.4,
+            529.2,
+            428.1
+          ],
+          [
+            47,
+            104.6,
+            431.4,
+            300.6,
+            441.0
+          ]
+        ]
+      },
+      "passage:box-two-jobs": {
+        "record": "passage:box-two-jobs",
+        "placement": "reviewed_span",
+        "at": "b30729-31169",
+        "boxes": [
+          [
+            10,
+            107.6,
+            492.4,
+            529.2,
+            502.0
+          ],
+          [
+            10,
+            82.8,
+            505.3,
+            530.7,
+            515.0
+          ],
+          [
+            10,
+            82.8,
+            518.3,
+            529.2,
+            527.9
+          ],
+          [
+            10,
+            82.8,
+            531.2,
+            529.2,
+            540.9
+          ],
+          [
+            10,
+            82.8,
+            544.2,
+            388.5,
+            553.8
+          ]
+        ]
+      },
+      "passage:analytic-order-of-choices": {
+        "record": "passage:analytic-order-of-choices",
+        "placement": "reviewed_span",
+        "at": "b31564-31944",
+        "boxes": [
+          [
+            10,
+            94.8,
+            649.9,
+            529.6,
+            659.5
+          ],
+          [
+            10,
+            82.8,
+            662.8,
+            529.2,
+            672.5
+          ],
+          [
+            10,
+            82.8,
+            675.8,
+            529.2,
+            685.4
+          ],
+          [
+            10,
+            82.8,
+            688.7,
+            529.2,
+            698.4
+          ],
+          [
+            10,
+            82.8,
+            701.7,
+            165.3,
+            711.3
+          ]
+        ]
+      },
+      "passage:density-detection": {
+        "record": "passage:density-detection",
+        "placement": "reviewed_span",
+        "at": "b34790-35046",
+        "boxes": [
+          [
+            11,
+            115.7,
+            655.8,
+            529.2,
+            665.5
+          ],
+          [
+            11,
+            104.6,
+            668.8,
+            529.2,
+            678.4
+          ],
+          [
+            11,
+            104.6,
+            681.9,
+            256.6,
+            694.7
+          ],
+          [
+            11,
+            81.5,
+            701.7,
+            338.4,
+            711.3
+          ]
+        ]
+      },
+      "passage:density-mean": {
+        "record": "passage:density-mean",
+        "placement": "reviewed_span",
+        "at": "b35811-36580",
+        "boxes": [
+          [
+            12,
+            115.6,
+            251.7,
+            529.2,
+            261.4
+          ],
+          [
+            12,
+            104.6,
+            264.7,
+            390.5,
+            274.3
+          ],
+          [
+            12,
+            390.5,
+            268.4,
+            394.2,
+            275.5
+          ],
+          [
+            12,
+            398.1,
+            264.0,
+            466.2,
+            274.3
+          ],
+          [
+            12,
+            466.2,
+            268.4,
+            470.6,
+            275.5
+          ],
+          [
+            12,
+            474.7,
+            264.7,
+            529.2,
+            274.3
+          ],
+          [
+            12,
+            104.6,
+            277.6,
+            171.8,
+            287.3
+          ],
+          [
+            12,
+            171.8,
+            281.4,
+            175.5,
+            288.5
+          ],
+          [
+            12,
+            176.4,
+            277.6,
+            243.2,
+            287.3
+          ],
+          [
+            12,
+            243.2,
+            281.4,
+            247.5,
+            288.5
+          ],
+          [
+            12,
+            248.0,
+            277.6,
+            351.6,
+            287.3
+          ],
+          [
+            12,
+            351.6,
+            281.4,
+            355.9,
+            288.5
+          ],
+          [
+            12,
+            356.4,
+            277.6,
+            529.2,
+            287.3
+          ],
+          [
+            12,
+            511.9,
+            290.0,
+            516.5,
+            296.4
+          ],
+          [
+            12,
+            104.6,
+            291.2,
+            432.9,
+            300.9
+          ],
+          [
+            12,
+            432.9,
+            294.9,
+            437.0,
+            301.9
+          ],
+          [
+            12,
+            437.8,
+            291.2,
+            510.5,
+            300.9
+          ],
+          [
+            12,
+            500.5,
+            297.0,
+            509.5,
+            304.1
+          ],
+          [
+            12,
+            516.5,
+            291.2,
+            529.2,
+            300.9
+          ],
+          [
+            12,
+            104.3,
+            304.2,
+            529.6,
+            313.9
+          ],
+          [
+            12,
+            142.1,
+            316.6,
+            237.4,
+            323.0
+          ],
+          [
+            12,
+            104.6,
+            317.8,
+            177.7,
+            330.6
+          ],
+          [
+            12,
+            167.5,
+            323.5,
+            176.5,
+            330.6
+          ],
+          [
+            12,
+            183.5,
+            317.8,
+            208.7,
+            327.4
+          ],
+          [
+            12,
+            208.7,
+            321.5,
+            213.0,
+            328.6
+          ],
+          [
+            12,
+            216.6,
+            317.8,
+            244.7,
+            327.4
+          ],
+          [
+            12,
+            244.7,
+            321.5,
+            249.1,
+            328.6
+          ],
+          [
+            12,
+            249.6,
+            317.8,
+            379.7,
+            327.4
+          ],
+          [
+            12,
+            379.7,
+            321.4,
+            383.8,
+            328.5
+          ],
+          [
+            12,
+            384.6,
+            317.8,
+            529.2,
+            327.4
+          ],
+          [
+            12,
+            104.6,
+            330.7,
+            529.2,
+            340.4
+          ],
+          [
+            12,
+            104.6,
+            343.7,
+            111.6,
+            353.4
+          ],
+          [
+            12,
+            111.6,
+            347.4,
+            115.7,
+            354.4
+          ],
+          [
+            12,
+            116.5,
+            343.7,
+            410.9,
+            353.4
+          ]
+        ]
+      },
+      "passage:density-counting": {
+        "record": "passage:density-counting",
+        "placement": "reviewed_span",
+        "at": "b36745-37134",
+        "boxes": [
+          [
+            12,
+            235.5,
+            406.9,
+            373.5,
+            416.5
+          ],
+          [
+            12,
+            373.5,
+            410.6,
+            377.9,
+            417.7
+          ],
+          [
+            12,
+            382.0,
+            406.9,
+            529.2,
+            416.5
+          ],
+          [
+            12,
+            104.6,
+            420.5,
+            422.1,
+            430.1
+          ],
+          [
+            12,
+            419.9,
+            432.9,
+            430.4,
+            439.2
+          ],
+          [
+            12,
+            425.7,
+            420.5,
+            528.9,
+            430.1
+          ],
+          [
+            12,
+            104.6,
+            433.5,
+            529.2,
+            443.1
+          ],
+          [
+            12,
+            104.6,
+            446.4,
+            529.2,
+            456.0
+          ],
+          [
+            12,
+            104.6,
+            459.4,
+            318.5,
+            469.0
+          ]
+        ]
+      },
+      "passage:covolume": {
+        "record": "passage:covolume",
+        "placement": "reviewed_span",
+        "at": "b105790-105951",
+        "boxes": [
+          [
+            32,
+            103.3,
+            464.7,
+            319.0,
+            474.4
+          ],
+          [
+            32,
+            319.0,
+            468.4,
+            323.9,
+            475.4
+          ],
+          [
+            32,
+            327.7,
+            464.1,
+            483.4,
+            474.4
+          ],
+          [
+            32,
+            487.0,
+            467.2,
+            529.2,
+            476.1
+          ],
+          [
+            32,
+            104.6,
+            477.6,
+            113.7,
+            487.3
+          ],
+          [
+            32,
+            113.7,
+            481.3,
+            118.5,
+            488.4
+          ],
+          [
+            32,
+            122.9,
+            477.7,
+            426.6,
+            487.3
+          ]
+        ]
+      },
+      "passage:family-index": {
+        "record": "passage:family-index",
+        "placement": "reviewed_span",
+        "at": "b106042-106731",
+        "boxes": [
+          [
+            32,
+            104.0,
+            503.6,
+            262.2,
+            513.2
+          ],
+          [
+            32,
+            276.4,
+            508.3,
+            279.9,
+            515.4
+          ],
+          [
+            32,
+            282.2,
+            503.5,
+            287.0,
+            513.2
+          ],
+          [
+            32,
+            287.0,
+            507.3,
+            290.5,
+            514.4
+          ],
+          [
+            32,
+            292.8,
+            503.6,
+            351.0,
+            513.2
+          ],
+          [
+            32,
+            351.0,
+            507.3,
+            354.5,
+            514.4
+          ],
+          [
+            32,
+            358.7,
+            502.9,
+            529.6,
+            513.2
+          ],
+          [
+            32,
+            104.6,
+            516.5,
+            429.7,
+            527.9
+          ],
+          [
+            32,
+            429.7,
+            520.3,
+            433.1,
+            527.4
+          ],
+          [
+            32,
+            437.3,
+            516.5,
+            529.6,
+            526.2
+          ],
+          [
+            32,
+            104.6,
+            529.5,
+            306.9,
+            539.1
+          ],
+          [
+            32,
+            306.9,
+            533.1,
+            309.9,
+            540.2
+          ],
+          [
+            32,
+            315.0,
+            529.5,
+            529.2,
+            539.1
+          ],
+          [
+            32,
+            104.3,
+            542.4,
+            198.4,
+            552.1
+          ],
+          [
+            32,
+            198.4,
+            546.2,
+            201.9,
+            553.3
+          ],
+          [
+            32,
+            202.3,
+            542.4,
+            307.9,
+            552.1
+          ],
+          [
+            32,
+            307.9,
+            546.2,
+            311.6,
+            553.3
+          ],
+          [
+            32,
+            316.1,
+            542.4,
+            466.7,
+            552.1
+          ],
+          [
+            32,
+            466.7,
+            546.1,
+            469.7,
+            553.1
+          ],
+          [
+            32,
+            473.9,
+            542.4,
+            529.2,
+            552.1
+          ],
+          [
+            32,
+            104.6,
+            555.4,
+            529.2,
+            565.0
+          ],
+          [
+            32,
+            104.6,
+            568.3,
+            282.0,
+            578.0
+          ],
+          [
+            32,
+            282.0,
+            572.1,
+            285.5,
+            579.2
+          ],
+          [
+            32,
+            289.6,
+            568.3,
+            529.2,
+            578.0
+          ],
+          [
+            32,
+            104.6,
+            581.3,
+            529.2,
+            590.9
+          ],
+          [
+            32,
+            104.6,
+            594.2,
+            221.7,
+            603.9
+          ]
+        ]
+      },
+      "passage:integral-forms-long": {
+        "record": "passage:integral-forms-long",
+        "placement": "reviewed_span",
+        "at": "b107377-107494",
+        "boxes": [
+          [
+            33,
+            109.5,
+            111.1,
+            529.5,
+            120.8
+          ],
+          [
+            33,
+            110.1,
+            124.0,
+            224.2,
+            133.7
+          ]
+        ]
+      },
+      "passage:seesaw-definite-endpoint": {
+        "record": "passage:seesaw-definite-endpoint",
+        "placement": "reviewed_span",
+        "at": "b118378-118741",
+        "boxes": [
+          [
+            36,
+            94.8,
+            396.0,
+            529.6,
+            405.7
+          ],
+          [
+            36,
+            82.8,
+            409.0,
+            529.2,
+            418.6
+          ],
+          [
+            36,
+            82.8,
+            421.9,
+            529.2,
+            431.6
+          ],
+          [
+            36,
+            82.8,
+            434.9,
+            423.3,
+            444.5
+          ]
+        ]
+      },
+      "passage:ramified-prime-d": {
+        "record": "passage:ramified-prime-d",
+        "placement": "reviewed_span",
+        "at": "b126751-126901",
+        "boxes": [
+          [
+            39,
+            362.1,
+            256.5,
+            529.4,
+            266.2
+          ],
+          [
+            39,
+            104.6,
+            269.5,
+            393.0,
+            279.1
+          ],
+          [
+            39,
+            393.0,
+            273.1,
+            397.5,
+            280.2
+          ],
+          [
+            39,
+            401.6,
+            269.5,
+            462.0,
+            279.1
+          ],
+          [
+            39,
+            462.0,
+            273.3,
+            465.6,
+            280.3
+          ],
+          [
+            39,
+            466.1,
+            269.5,
+            529.2,
+            279.1
+          ],
+          [
+            39,
+            104.6,
+            282.4,
+            184.1,
+            292.1
+          ]
+        ]
+      },
+      "passage:prime-N-colength": {
+        "record": "passage:prime-N-colength",
+        "placement": "reviewed_span",
+        "at": "b126921-127255",
+        "boxes": [
+          [
+            39,
+            171.0,
+            295.4,
+            529.2,
+            305.0
+          ],
+          [
+            39,
+            104.6,
+            308.3,
+            529.2,
+            318.0
+          ],
+          [
+            39,
+            104.3,
+            321.3,
+            529.2,
+            330.9
+          ],
+          [
+            39,
+            104.6,
+            334.2,
+            529.2,
+            343.9
+          ]
+        ]
+      },
+      "passage:exchange-scalar": {
+        "record": "passage:exchange-scalar",
+        "placement": "reviewed_span",
+        "at": "b131557-132219",
+        "boxes": [
+          [
+            40,
+            104.0,
+            580.4,
+            529.5,
+            590.0
+          ],
+          [
+            40,
+            103.7,
+            593.3,
+            399.8,
+            603.0
+          ],
+          [
+            40,
+            81.5,
+            620.1,
+            109.4,
+            629.7
+          ],
+          [
+            40,
+            312.6,
+            609.4,
+            320.1,
+            616.5
+          ],
+          [
+            40,
+            310.0,
+            617.5,
+            322.7,
+            623.9
+          ],
+          [
+            40,
+            328.8,
+            612.7,
+            336.3,
+            622.4
+          ],
+          [
+            40,
+            336.3,
+            616.4,
+            339.7,
+            623.4
+          ],
+          [
+            40,
+            340.6,
+            612.7,
+            354.6,
+            622.4
+          ],
+          [
+            40,
+            252.3,
+            612.7,
+            274.5,
+            622.4
+          ],
+          [
+            40,
+            282.3,
+            619.5,
+            360.9,
+            629.7
+          ],
+          [
+            40,
+            252.4,
+            627.5,
+            356.7,
+            637.2
+          ],
+          [
+            40,
+            309.0,
+            634.3,
+            323.7,
+            641.4
+          ],
+          [
+            40,
+            334.2,
+            631.2,
+            337.6,
+            638.3
+          ],
+          [
+            40,
+            104.2,
+            649.9,
+            142.7,
+            659.5
+          ],
+          [
+            40,
+            142.7,
+            653.5,
+            146.1,
+            660.6
+          ],
+          [
+            40,
+            150.7,
+            649.9,
+            289.2,
+            659.5
+          ],
+          [
+            40,
+            289.2,
+            653.5,
+            292.6,
+            660.6
+          ],
+          [
+            40,
+            296.6,
+            649.2,
+            317.0,
+            659.5
+          ],
+          [
+            40,
+            317.0,
+            653.5,
+            320.4,
+            660.6
+          ],
+          [
+            40,
+            325.0,
+            649.9,
+            529.2,
+            659.5
+          ],
+          [
+            40,
+            104.6,
+            662.8,
+            531.3,
+            672.5
+          ],
+          [
+            40,
+            104.2,
+            675.8,
+            529.6,
+            685.4
+          ],
+          [
+            40,
+            104.6,
+            688.7,
+            529.5,
+            698.4
+          ],
+          [
+            40,
+            104.6,
+            701.7,
+            484.4,
+            711.3
+          ]
+        ]
+      },
+      "passage:projection-denominators": {
+        "record": "passage:projection-denominators",
+        "placement": "reviewed_span",
+        "at": "b133117-133942",
+        "boxes": [
+          [
+            41,
+            104.0,
+            214.8,
+            529.6,
+            224.4
+          ],
+          [
+            41,
+            104.6,
+            227.7,
+            529.2,
+            237.3
+          ],
+          [
+            41,
+            104.6,
+            240.7,
+            529.2,
+            250.3
+          ],
+          [
+            41,
+            104.6,
+            253.6,
+            529.6,
+            263.2
+          ],
+          [
+            41,
+            104.6,
+            266.6,
+            529.2,
+            276.2
+          ],
+          [
+            41,
+            104.6,
+            279.5,
+            530.7,
+            289.2
+          ],
+          [
+            41,
+            104.6,
+            292.5,
+            529.2,
+            302.1
+          ],
+          [
+            41,
+            104.6,
+            305.4,
+            529.2,
+            315.1
+          ],
+          [
+            41,
+            104.6,
+            318.4,
+            529.2,
+            328.0
+          ],
+          [
+            41,
+            104.6,
+            331.3,
+            243.8,
+            341.0
+          ]
+        ]
+      },
+      "passage:galois-attachment": {
+        "record": "passage:galois-attachment",
+        "placement": "reviewed_span",
+        "at": "b134872-135286",
+        "boxes": [
+          [
+            41,
+            94.8,
+            476.8,
+            529.2,
+            486.4
+          ],
+          [
+            41,
+            82.8,
+            489.7,
+            529.2,
+            499.4
+          ],
+          [
+            41,
+            82.5,
+            502.7,
+            529.2,
+            512.3
+          ],
+          [
+            41,
+            82.4,
+            515.7,
+            529.2,
+            525.3
+          ],
+          [
+            41,
+            82.8,
+            528.6,
+            315.1,
+            538.2
+          ]
+        ]
+      },
+      "passage:quadratic-chain-cost": {
+        "record": "passage:quadratic-chain-cost",
+        "placement": "reviewed_span",
+        "at": "b134417-134867",
+        "boxes": [
+          [
+            41,
+            82.4,
+            412.0,
+            529.2,
+            421.7
+          ],
+          [
+            41,
+            82.8,
+            425.0,
+            529.5,
+            434.6
+          ],
+          [
+            41,
+            491.8,
+            436.0,
+            496.0,
+            443.0
+          ],
+          [
+            41,
+            82.8,
+            437.9,
+            491.8,
+            447.6
+          ],
+          [
+            41,
+            485.7,
+            442.4,
+            494.8,
+            452.7
+          ],
+          [
+            41,
+            496.5,
+            437.9,
+            530.7,
+            447.6
+          ],
+          [
+            41,
+            257.5,
+            449.0,
+            332.9,
+            456.0
+          ],
+          [
+            41,
+            82.8,
+            450.9,
+            529.2,
+            460.5
+          ],
+          [
+            41,
+            82.8,
+            463.8,
+            367.1,
+            473.5
+          ]
+        ]
+      }
+    },
+    "text_sha256": "c55f36008305a9a6c589a1246184f78fb672ee7e635a6d18f5d11f60a048c4ee",
+    "text_bytes": 158913
+  },
+  "bibliography": {
+    "alpoge": {
+      "page": 47,
+      "destination": "cite.alpoge",
+      "tex_line": 1481,
+      "cited_at": [
+        169
+      ]
+    },
+    "behrend": {
+      "page": 47,
+      "destination": "cite.behrend",
+      "tex_line": 1482,
+      "cited_at": [
+        1090
+      ]
+    },
+    "borel": {
+      "page": 47,
+      "destination": "cite.borel",
+      "tex_line": 1483,
+      "cited_at": [
+        764
+      ]
+    },
+    "CS": {
+      "page": 47,
+      "destination": "cite.CS",
+      "tex_line": 1484,
+      "cited_at": [
+        659
+      ]
+    },
+    "Lerch": {
+      "page": 47,
+      "destination": "cite.Lerch",
+      "tex_line": 1485,
+      "cited_at": [
+        671
+      ]
+    },
+    "Davenport": {
+      "page": 47,
+      "destination": "cite.Davenport",
+      "tex_line": 1486,
+      "cited_at": [
+        378,
+        419,
+        680,
+        1038,
+        1302
+      ]
+    },
+    "earlier": {
+      "page": 47,
+      "destination": "cite.earlier",
+      "tex_line": 1487,
+      "cited_at": [
+        540,
+        595
+      ]
+    },
+    "GHY": {
+      "page": 47,
+      "destination": "cite.GHY",
+      "tex_line": 1488,
+      "cited_at": [
+        764
+      ]
+    },
+    "jacobowitz": {
+      "page": 47,
+      "destination": "cite.jacobowitz",
+      "tex_line": 1489,
+      "cited_at": [
+        764
+      ]
+    },
+    "shimura": {
+      "page": 47,
+      "destination": "cite.shimura",
+      "tex_line": 1490,
+      "cited_at": [
+        764
+      ]
+    },
+    "HB": {
+      "page": 47,
+      "destination": "cite.HB",
+      "tex_line": 1491,
+      "cited_at": [
+        384
+      ]
+    },
+    "jutila": {
+      "page": 48,
+      "destination": "cite.jutila",
+      "tex_line": 1492,
+      "cited_at": [
+        388
+      ]
+    },
+    "hurwitz": {
+      "page": 48,
+      "destination": "cite.hurwitz",
+      "tex_line": 1493,
+      "cited_at": [
+        538
+      ]
+    },
+    "green": {
+      "page": 48,
+      "destination": "cite.green",
+      "tex_line": 1494,
+      "cited_at": [
+        1102
+      ]
+    },
+    "gross": {
+      "page": 48,
+      "destination": "cite.gross",
+      "tex_line": 1495,
+      "cited_at": [
+        766,
+        826
+      ]
+    },
+    "GQT": {
+      "page": 48,
+      "destination": "cite.GQT",
+      "tex_line": 1496,
+      "cited_at": [
+        885
+      ]
+    },
+    "kudla": {
+      "page": 48,
+      "destination": "cite.kudla",
+      "tex_line": 1497,
+      "cited_at": [
+        802
+      ]
+    },
+    "rallis": {
+      "page": 48,
+      "destination": "cite.rallis",
+      "tex_line": 1498,
+      "cited_at": [
+        885
+      ]
+    },
+    "siegelTata": {
+      "page": 48,
+      "destination": "cite.siegelTata",
+      "tex_line": 1499,
+      "cited_at": [
+        1400
+      ]
+    },
+    "siegel": {
+      "page": 48,
+      "destination": "cite.siegel",
+      "tex_line": 1500,
+      "cited_at": [
+        884
+      ]
+    },
+    "weil": {
+      "page": 48,
+      "destination": "cite.weil",
+      "tex_line": 1501,
+      "cited_at": [
+        884
+      ]
+    },
+    "landau": {
+      "page": 48,
+      "destination": "cite.landau",
+      "tex_line": 1502,
+      "cited_at": [
+        187
+      ]
+    },
+    "erdos": {
+      "page": 48,
+      "destination": "cite.erdos",
+      "tex_line": 1503,
+      "cited_at": [
+        425
+      ]
+    },
+    "bargmann": {
+      "page": 48,
+      "destination": "cite.bargmann",
+      "tex_line": 1504,
+      "cited_at": [
+        639
+      ]
+    },
+    "FS": {
+      "page": 48,
+      "destination": "cite.FS",
+      "tex_line": 1505,
+      "cited_at": [
+        1352
+      ]
+    },
+    "milne": {
+      "page": 48,
+      "destination": "cite.milne",
+      "tex_line": 1506,
+      "cited_at": [
+        1352
+      ]
+    },
+    "shapira": {
+      "page": 48,
+      "destination": "cite.shapira",
+      "tex_line": 1507,
+      "cited_at": [
+        1090
+      ]
+    },
+    "rallisLNM": {
+      "page": 48,
+      "destination": "cite.rallisLNM",
+      "tex_line": 1508,
+      "cited_at": [
+        885
+      ]
+    },
+    "KR": {
+      "page": 48,
+      "destination": "cite.KR",
+      "tex_line": 1509,
+      "cited_at": [
+        885
+      ]
+    },
+    "weil64": {
+      "page": 48,
+      "destination": "cite.weil64",
+      "tex_line": 1510,
+      "cited_at": [
+        802
+      ]
+    },
+    "shimuraCM": {
+      "page": 48,
+      "destination": "cite.shimuraCM",
+      "tex_line": 1511,
+      "cited_at": [
+        865
+      ]
+    },
+    "shin": {
+      "page": 48,
+      "destination": "cite.shin",
+      "tex_line": 1512,
+      "cited_at": [
+        1261
+      ]
+    },
+    "CH": {
+      "page": 48,
+      "destination": "cite.CH",
+      "tex_line": 1513,
+      "cited_at": [
+        1261
+      ]
+    },
+    "TW": {
+      "page": 48,
+      "destination": "cite.TW",
+      "tex_line": 1514,
+      "cited_at": [
+        1256
+      ]
+    },
+    "hida": {
+      "page": 48,
+      "destination": "cite.hida",
+      "tex_line": 1515,
+      "cited_at": [
+        1256
+      ]
+    },
+    "rubin": {
+      "page": 48,
+      "destination": "cite.rubin",
+      "tex_line": 1516,
+      "cited_at": [
+        1256
+      ]
+    },
+    "CoatesSinnott": {
+      "page": 48,
+      "destination": "cite.CoatesSinnott",
+      "tex_line": 1517,
+      "cited_at": [
+        1256
+      ]
+    },
+    "MV": {
+      "page": 48,
+      "destination": "cite.MV",
+      "tex_line": 1518,
+      "cited_at": [
+        187,
+        1055
+      ]
+    },
+    "short": {
+      "page": 48,
+      "destination": "cite.short",
+      "tex_line": 1519,
+      "cited_at": [
+        169,
+        395
+      ]
+    },
+    "silverman": {
+      "page": 48,
+      "destination": "cite.silverman",
+      "tex_line": 1520,
+      "cited_at": [
+        589,
+        595
+      ]
+    },
+    "sutherland": {
+      "page": 48,
+      "destination": "cite.sutherland",
+      "tex_line": 1521,
+      "cited_at": [
+        169
+      ]
+    }
+  }
+}

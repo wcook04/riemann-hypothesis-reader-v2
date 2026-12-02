@@ -1,0 +1,82 @@
+/* The earlier paper reader's .tie[data-tone] underline and tint, over the
+   exact spans in this edition. Keep neighbouring ties visibly separate. */
+.prose .topic-phrase {
+  --tie-color: var(--tone);
+  --tie-line: color-mix(
+    in oklab,
+    var(--tie-color) var(--phrase-line),
+    transparent
+  );
+  background-color: color-mix(
+    in oklab,
+    var(--tie-color) var(--phrase-wash),
+    transparent
+  );
+  background-image: linear-gradient(var(--tie-line), var(--tie-line));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: calc(100% - 2px) 1.5px;
+  padding-bottom: 2px;
+  cursor: pointer;
+}
+.prose .topic-formula {
+  background-color: color-mix(
+    in oklab,
+    var(--tone) var(--phrase-formula-wash),
+    transparent
+  );
+  cursor: pointer;
+}
+.prose .reader-anchor[data-tone] {
+  border-color: color-mix(in oklab, var(--tone) 65%, var(--rule));
+}
+.prose .topic-phrase:hover,
+.prose .topic-formula:hover {
+  --tie-line: color-mix(
+    in oklab,
+    var(--tone) var(--phrase-hover-line),
+    transparent
+  );
+  background-color: color-mix(
+    in oklab,
+    var(--tone) var(--phrase-hover-wash),
+    transparent
+  );
+}
+[data-quiet] .prose .topic-phrase,
+[data-quiet] .prose .topic-formula {
+  background: none;
+  cursor: text;
+}
+.topics-key .topics__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.28rem 0.4rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.topics-key .topic__dot {
+  flex: none;
+  align-self: center;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.topics-key .topics__row:hover {
+  background: color-mix(in oklab, var(--tone) 10%, transparent);
+}
+.topics-key .topics__row[aria-pressed="true"] {
+  font-weight: 600;
+  background: color-mix(in oklab, var(--tone) 16%, transparent);
+}
+.topics-key .topics__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}

@@ -1,0 +1,182 @@
+{
+  "field_checks": {
+    "Q": 18480,
+    "q": 4490640,
+    "inert_primes_through_71": [
+      19,
+      23,
+      29,
+      31,
+      41,
+      47,
+      59,
+      61,
+      67,
+      71
+    ],
+    "class_number_9239": 139,
+    "partner_19_mod_q": 4490621,
+    "partner_19_mod_Q": 18461,
+    "even_partner_19_squared": 361,
+    "restricted_prime": 258721,
+    "restricted_partner_mod_q": 4231919
+  },
+  "lemniscate": {
+    "derivatives": {
+      "1": 1,
+      "5": -12,
+      "9": 3024,
+      "13": -4390848,
+      "17": 21224560896
+    },
+    "prime_factors": {
+      "1": {},
+      "5": {
+        "2": 2,
+        "3": 1
+      },
+      "9": {
+        "2": 4,
+        "3": 3,
+        "7": 1
+      },
+      "13": {
+        "2": 6,
+        "3": 4,
+        "7": 1,
+        "11": 2
+      },
+      "17": {
+        "2": 8,
+        "3": 6,
+        "7": 2,
+        "11": 1,
+        "211": 1
+      }
+    },
+    "fifth_squared_norm": "6/5",
+    "v3": 1,
+    "v5": -1,
+    "oddness_counterexample": {
+      "derivative_8_of_sl_power_8": 40320,
+      "v3": 2,
+      "claimed_floor_without_oddness": 3
+    }
+  },
+  "lemniscate_census": {
+    "nonzero_derivative_indices": 1501,
+    "eligible_inert_primes": 399,
+    "positive_bound_pairs_recomputed": 321157,
+    "attainment_count_from_supplied_round4_output_not_rerun": 320030,
+    "percentage_computed_from_supplied_counts": 99.64908129045918
+  },
+  "lemniscate_weierstrass_parameter": {
+    "curve": "v^2=u^3+4u",
+    "parameter": "-u/v=-x/2",
+    "invertible_integral_change_at_odd_primes": true
+  },
+  "exponential_degree_counterexample": {
+    "p": 3,
+    "extension": "pi^8=3",
+    "R": "z^2",
+    "a": "pi^4",
+    "coefficient_z_squared": "pi^4",
+    "actual_valuation": "1/2",
+    "incorrect_degree_two_bound": "1",
+    "correct_power_index": 1,
+    "correct_scalar_valuation": "1/2"
+  },
+  "theta_factorial_identities": {
+    "checks": 5000,
+    "p19_orders": [
+      20,
+      360,
+      380,
+      7220
+    ],
+    "valuations": [
+      0,
+      0,
+      1,
+      20
+    ],
+    "elliptic_floor_at_7220": 381
+  },
+  "theta_twentieth_derivative": {
+    "u18": "2*A**8 + 1048176*A**6 + 2156779008*A**4 + 279192489984*A**2 + 2111592333312",
+    "theta20_mod19": "-2*A**8 - 3*A**6 + 7*A**4 - 2*A**2 - 7",
+    "eta_independent_mod19": true,
+    "theta20_equals_minus_u18_mod19": true
+  },
+  "gaussian_and_ramified_ramp": {
+    "row_factor": 104976,
+    "row_loss": "7/10",
+    "norm_exponent_float_illustration": 6.130743515792329,
+    "ramp_at_2001_divided_by_log2": "2036783/1024"
+  },
+  "periods": {
+    "flint_version": "0.9.0",
+    "precision_bits": 256,
+    "sum_chi23": 0,
+    "sum_a_chi23": -69,
+    "L0_exact": 3,
+    "Lprime_over_L_at_one": "[-0.4221209480384473255117133931920873910396540266408899174216678821879600725934 +/- 7.59e-77]",
+    "omega_CS_squared_gamma": "[53.6211492171159252508751616859719171865885475965277843488202288467269860002 +/- 8.48e-74]",
+    "omega_CS_squared_L": "[53.6211492171159252508751616859719171865885475965277843488202288467269860002 +/- 5.32e-74]",
+    "difference": "[+/- 9.79e-74]",
+    "formal_area_constant": "[11.18078251007390028985056960113054898927118578935284029968144962870108245425 +/- 1.90e-75]",
+    "principal_normalised_period_squared": "[4.662708627575297847902187972693210190138134573611111682506106856237129217413 +/- 9.36e-76]",
+    "lemniscate_period": "[2.622057554292119810464839589891119413682754951431623162816821703800790587070 +/- 5.44e-76]",
+    "omega_CS_for_chi4": "[5.244115108584239620929679179782238827365509902863246325633643407601581174141 +/- 5.53e-76]",
+    "omega_CS_equals_twice_lemniscate_period": true
+  },
+  "fixed_rational_determinant": {
+    "grams": [
+      "36/1225",
+      "9/1225",
+      "4/1225"
+    ],
+    "operator_determinants": [
+      "1",
+      "1/4",
+      "1/9"
+    ],
+    "fixed_untwisted_determinant": "36/1225",
+    "valuations": {
+      "2": 2,
+      "3": 2,
+      "5": -2,
+      "7": -2
+    },
+    "five_logarithmic_cost_factors": [
+      "9/25",
+      "25",
+      "4/49",
+      "49",
+      "1/36"
+    ],
+    "cost_product": "1",
+    "product_formula": "1",
+    "common_combined_multiplier": "1225/36"
+  },
+  "quartic_determinant": {
+    "fixed": "36*sqrt(2)",
+    "ratio_at_two": 144,
+    "ratio_at_three": 324,
+    "gram_multiplier": "18*sqrt(2)",
+    "comparison_multiplier": "1/1296",
+    "combined_product": 1
+  },
+  "constant_ledger": {
+    "coarse_paper": 127,
+    "formal_coarsening": 128,
+    "near_full_rho_at_least_63_over_64": 65,
+    "intermediate_for_log_b_at_least_45_and_h_at_least_3E_plus_2I": "44+20/45<45",
+    "rho_for_log_b_at_least_40": "999/1000",
+    "refined_coefficient": "42500/999",
+    "gap_below_43": "457/999",
+    "limit": 42,
+    "hypotheses": "Each refinement also retains all preceding parameter, positivity, index and completion hypotheses."
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,50 @@
+{
+  "all_checks_passed": true,
+  "inert_euler_corrections": [
+    {
+      "prime": 2,
+      "inert_log_prime_coefficient": "-4/3"
+    },
+    {
+      "prime": 3,
+      "inert_log_prime_coefficient": "-3/4"
+    },
+    {
+      "prime": 5,
+      "inert_log_prime_coefficient": "-5/12"
+    },
+    {
+      "prime": 7,
+      "inert_log_prime_coefficient": "-7/24"
+    },
+    {
+      "prime": 11,
+      "inert_log_prime_coefficient": "-11/60"
+    },
+    {
+      "prime": 13,
+      "inert_log_prime_coefficient": "-13/84"
+    },
+    {
+      "prime": 17,
+      "inert_log_prime_coefficient": "-17/144"
+    },
+    {
+      "prime": 19,
+      "inert_log_prime_coefficient": "-19/180"
+    },
+    {
+      "prime": 23,
+      "inert_log_prime_coefficient": "-23/264"
+    }
+  ],
+  "identities_checked": [
+    "split Euler cancellation",
+    "inert Euler correction",
+    "odd-prime and 2-adic diagonal factors",
+    "conductor deletion factors",
+    "M\u00f6bius diagonal factors",
+    "exact logarithmic-tail integral polynomial",
+    "two-tail detector factor four improvement"
+  ]
+}

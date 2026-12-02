@@ -1,0 +1,7 @@
+PASS: 501 exact nonzero lemniscatic derivatives through 2001 and exact two-adic valuations
+PASS: A2001 quotient, known divisibilities, residual compositeness
+PASS: three 8x8 determinants, first-shift product, all three two-adic exponents
+PASS: g3=92, 576 minimising permutations; 30 first-shift denominator identities
+PASS: cubic j substitution, discriminant norm, integral model at 3, tau5 norm
+PASS: same-family algebraic toy with strictly negative baseline term
+Decimal displays and exact hashes: appendix_exact_checks.json

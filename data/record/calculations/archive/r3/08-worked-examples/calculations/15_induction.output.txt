@@ -1,0 +1,16 @@
+chi_4 induced to 73920=2^6*3*5*7*11; the new primes are 3,5,7,11.
+s=1: factors=['4/3', '4/5', '8/7', '12/11']; product=512/385.
+s=2: factors=['10/9', '24/25', '50/49', '122/121']; product=19520/17787.
+Principal character: phi(73920)=15360; residue at s=1 is 16/77.
+Nonprincipal value at 1: L(1,chi_4 induced)=(512/385)*(pi/4)=128*pi/385.
+A Machin-series interval for this exact value:
+[ 1.04447755755712606369667104690851004981100696914289232489556 , 1.04447755755712606369667104690851004981100696914289232489557 ]
+A rational Euler-transform interval for (19520/17787)*L(2,chi_4):
+[ 1.00520877035696380355685953851015537360210468076381641403442 , 1.00520877035696380355685953851015621903196951325594778307225 ]
+Direct independent character sums use N=739200 and partial-sum bound B=4.
+s=1: direct interval=[1.04447214629990254905021574463070947783604880083776902638086, 1.04448296881072505987272656714153198865855962334859153873937]
+s=1: predicted exact-product interval lies inside: True; tail <= 1/184800.
+s=2: direct interval=[1.00520877034964337492050625107534085223728755660135106724319, 1.00520877036428421748342673607374792856644180783352437887458]
+s=2: predicted exact-product interval lies inside: True; tail <= 1/136604160000.
+Checked conclusion: the nonprincipal value at 1 is positive and finite; the principal value has residue 16/77.
+The general induction identity is the analytic input; these computations check its stated small-character instance.

@@ -1,0 +1,53 @@
+{
+  "schema": "exact-prime-trial-division/1",
+  "python": "3.12.14",
+  "bound_inclusive": 100000000,
+  "prime_count": 5761455,
+  "inert_prime_count": 2880950,
+  "elapsed_seconds": 60.81210089999877,
+  "cases": [
+    {
+      "file": "calculations/C2001_residual_after_split15.txt",
+      "input_sha256_decimal": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+      "input_digits": 2196,
+      "factors": [],
+      "remaining_digits": 2196,
+      "remaining_mod4": 1,
+      "remaining_sha256_decimal": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+      "remaining_file": "calculations/C2001_residual_after_split15_after_trial.txt"
+    },
+    {
+      "file": "calculations/A2_Q101.txt",
+      "input_sha256_decimal": "5c9ac0f8868be95632803df077bac0bc5d964ae4f840186ca70bc16bde1ee540",
+      "input_digits": 486,
+      "factors": [
+        {
+          "p": 12253,
+          "exponent": 1,
+          "mod4": 1
+        }
+      ],
+      "remaining_digits": 482,
+      "remaining_mod4": 3,
+      "remaining_sha256_decimal": "15029dac67d751c2eec1fb8fb995d2795e002c2cb08e80049907090b3ad501ba",
+      "remaining_file": "calculations/A2_Q101_after_trial.txt"
+    },
+    {
+      "file": "calculations/A2_Q501.txt",
+      "input_sha256_decimal": "529a252b884f69ada0e1a49d66994d5dd6c74795a8ebb3ed1291b2d15c823dfe",
+      "input_digits": 3405,
+      "factors": [
+        {
+          "p": 4091,
+          "exponent": 1,
+          "mod4": 3
+        }
+      ],
+      "remaining_digits": 3401,
+      "remaining_mod4": 1,
+      "remaining_sha256_decimal": "7d820fd4768595f7c7de12e294e790a5099952a870586aae218789c60fe8d92d",
+      "remaining_file": "calculations/A2_Q501_after_trial.txt"
+    }
+  ],
+  "scope": "Every prime at most the bound was enumerated by Eratosthenes and divided out exactly. This makes no claim about prime factors above the bound."
+}

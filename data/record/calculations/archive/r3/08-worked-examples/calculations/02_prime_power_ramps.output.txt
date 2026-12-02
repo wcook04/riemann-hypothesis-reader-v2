@@ -1,0 +1,24 @@
+Q=18480, d=9239, p=21121; both d and p are prime.
+p mod d=2643, Euler residue=9238, nonresidue=True.
+h | p^h mod Q | chi_d(p^h) | coefficient of log(p) admitted to the sum
+1 | 2641 | -1 | 0
+2 | 7921 | 1 | 0
+3 | 1 | -1 | 2
+4 | 2641 | 1 | 0
+5 | 7921 | -1 | 0
+6 | 1 | 1 | 0
+7 | 2641 | -1 | 0
+8 | 7921 | 1 | 0
+9 | 1 | -1 | 2
+10 | 2641 | 1 | 0
+11 | 7921 | -1 | 0
+12 | 1 | 1 | 0
+At n=p^3=9422007154561, y=2n=18844014309122, ramp=1/18844014309122.
+This prime power contributes (1/9422007154561)*log(21121) to S_d(y).
+At y=n its contribution is 0 exactly.
+At y=2*d^2=170718242, the ramified square contributes (1/170718242)*log(9239).
+Smoothing-transform check for an arbitrary single n=13:
+s=2: integral_13^infinity (1/13-1/y)*y^(-s)dy = 1/169 - 1/338 = 1/338.
+s=3: integral_13^infinity (1/13-1/y)*y^(-s)dy = 1/4394 - 1/6591 = 1/13182.
+s=4: integral_13^infinity (1/13-1/y)*y^(-s)dy = 1/85683 - 1/114244 = 1/342732.
+Checked conclusion: impose the progression on the entire prime power, then apply its character weight and ramp.

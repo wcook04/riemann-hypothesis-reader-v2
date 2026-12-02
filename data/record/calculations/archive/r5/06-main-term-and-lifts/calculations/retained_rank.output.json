@@ -1,0 +1,47 @@
+{
+  "status": "exact_fraction_checks_passed",
+  "theta_lower_at_b_46": "528/529",
+  "theta_used": "99/100",
+  "coefficient_45_proof": "39991/891",
+  "margin_below_45": "104/891",
+  "assumptions": "L>=45; b=exp(L); theta>=1-4/b^2; h>=0; delta<=D I; I=10 log(1+2b^2) fa L^3",
+  "stronger_h_lower_bound_used": false,
+  "illustrative_inequality_ledgers": [
+    {
+      "D": 100,
+      "n": 99,
+      "E": 1,
+      "I": 20,
+      "h": 0,
+      "delta": 2000,
+      "max_t_from_comparison": "4399/99",
+      "sign_only_bound": "4399/99"
+    },
+    {
+      "D": 100,
+      "n": 99,
+      "E": 1,
+      "I": 20,
+      "h": 1000000,
+      "delta": 2000,
+      "max_t_from_comparison": "-331867/33",
+      "sign_only_bound": "4399/99"
+    },
+    {
+      "D": 100,
+      "n": 100,
+      "E": 1,
+      "I": 20,
+      "h": 1000000,
+      "delta": 2000,
+      "max_t_from_comparison": "44",
+      "sign_only_bound": "44"
+    }
+  ],
+  "constants": {
+    "retained_n_half": 127,
+    "formal_n_half": 128,
+    "refined_integer_cutoff_coefficient": 1440
+  },
+  "scope": "Exact checks of finite rational inequalities. The universal algebraic derivation and logarithm bounds are supplied in the accompanying proof. This is not a Lean compilation or automorphic example."
+}

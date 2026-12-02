@@ -1,0 +1,167 @@
+{
+  "conclusion": "The denominator ideal is the annihilator of the congruence quotient. Over a DVR the largest invariant-factor exponent controls scalar denominators; their sum is the module length and is an upper bound.",
+  "conjugate_place_example": {
+    "conjugate_place_carrying_scalar": 1,
+    "field": "Q(i)",
+    "interpretation": "The two slots require carrying scalars at the two conjugate places. Integrality at one place alone does not make a self-Gram integral.",
+    "mixed_gram": "-7/625 + 24*I/625",
+    "mixed_gram_factorisation": "pi_bar^(-4)",
+    "pi": "2+i",
+    "pi_bar": "2-i",
+    "self_gram": "1/125",
+    "u": "pi / pi_bar^3",
+    "v_pi_carried_y": 0,
+    "v_pi_mixed_gram": 0,
+    "v_pi_self_gram": -3,
+    "v_pi_u": 1,
+    "v_pi_y": -1
+  },
+  "examples": [
+    {
+      "lattice_index": 2,
+      "least_scalar_denominator": 2,
+      "prime_factors": {
+        "2": 1
+      },
+      "r": 1,
+      "s": 2,
+      "smith_invariants": [
+        1,
+        2
+      ]
+    },
+    {
+      "lattice_index": 5,
+      "least_scalar_denominator": 5,
+      "prime_factors": {
+        "5": 1
+      },
+      "r": 2,
+      "s": 5,
+      "smith_invariants": [
+        1,
+        5
+      ]
+    },
+    {
+      "lattice_index": 10,
+      "least_scalar_denominator": 10,
+      "prime_factors": {
+        "2": 1,
+        "5": 1
+      },
+      "r": 3,
+      "s": 10,
+      "smith_invariants": [
+        1,
+        10
+      ]
+    },
+    {
+      "lattice_index": 17,
+      "least_scalar_denominator": 17,
+      "prime_factors": {
+        "17": 1
+      },
+      "r": 4,
+      "s": 17,
+      "smith_invariants": [
+        1,
+        17
+      ]
+    },
+    {
+      "lattice_index": 26,
+      "least_scalar_denominator": 26,
+      "prime_factors": {
+        "13": 1,
+        "2": 1
+      },
+      "r": 5,
+      "s": 26,
+      "smith_invariants": [
+        1,
+        26
+      ]
+    },
+    {
+      "lattice_index": 50,
+      "least_scalar_denominator": 50,
+      "prime_factors": {
+        "2": 1,
+        "5": 2
+      },
+      "r": 7,
+      "s": 50,
+      "smith_invariants": [
+        1,
+        50
+      ]
+    },
+    {
+      "lattice_index": 101,
+      "least_scalar_denominator": 101,
+      "prime_factors": {
+        "101": 1
+      },
+      "r": 10,
+      "s": 101,
+      "smith_invariants": [
+        1,
+        101
+      ]
+    },
+    {
+      "lattice_index": 145,
+      "least_scalar_denominator": 145,
+      "prime_factors": {
+        "29": 1,
+        "5": 1
+      },
+      "r": 12,
+      "s": 145,
+      "smith_invariants": [
+        1,
+        145
+      ]
+    },
+    {
+      "lattice_index": 401,
+      "least_scalar_denominator": 401,
+      "prime_factors": {
+        "401": 1
+      },
+      "r": 20,
+      "s": 401,
+      "smith_invariants": [
+        1,
+        401
+      ]
+    }
+  ],
+  "noncyclic_example": {
+    "denominator_valuation_at_5": 1,
+    "dimension": 4,
+    "lattice_index": 25,
+    "least_scalar_denominator": 5,
+    "local_length_at_5": 2,
+    "quotient": "(Z/5Z)^2",
+    "smith_invariants": [
+      1,
+      1,
+      5,
+      5
+    ]
+  },
+  "quotient_map": "(x,y) -> y-r*x modulo 1+r^2",
+  "scope": "Exact symbolic identities and explicit lattice models; no automorphic or Lean computation.",
+  "symbolic_identities": {
+    "basis_determinant": true,
+    "basis_inverse": true,
+    "first_eigenvalue": true,
+    "orthogonality": true,
+    "projection_idempotent": true,
+    "projection_symmetric": true,
+    "second_eigenvalue": true
+  }
+}

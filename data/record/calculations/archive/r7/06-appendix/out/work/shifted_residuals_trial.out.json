@@ -1,0 +1,505 @@
+{
+ "A_check": "path recurrence = cubic recurrence through n=121; A_5=-12",
+ "structure": {
+  "Q101_digits": 486,
+  "Q501_digits": 3405,
+  "Q_mod4": [
+   3,
+   3
+  ],
+  "R101_digits": 450,
+  "R501_digits": 3401,
+  "R_mod4": [
+   1,
+   1
+  ],
+  "S101_digits": 429,
+  "S501_digits": 3392,
+  "S_mod4": [
+   3,
+   3
+  ],
+  "S501_over_2075572333_digits": 3383,
+  "T501_digits": 3365,
+  "T501_mod4": 3,
+  "new_mod4": [
+   3,
+   3,
+   1,
+   1
+  ],
+  "S101_is_prime_sympy": false,
+  "S501_is_prime_sympy": false
+ },
+ "certificates": {
+  "15503691064220753": {
+   "n": 15503691064220753,
+   "method": "lucas",
+   "base": 3,
+   "n_minus_1": {
+    "2": 4,
+    "133499": 1,
+    "7258336703": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 133499,
+     "method": "trial"
+    },
+    {
+     "n": 7258336703,
+     "method": "lucas",
+     "base": 5,
+     "n_minus_1": {
+      "2": 1,
+      "3629168351": 1
+     },
+     "children": [
+      {
+       "n": 2,
+       "method": "trial"
+      },
+      {
+       "n": 3629168351,
+       "method": "lucas",
+       "base": 14,
+       "n_minus_1": {
+        "2": 1,
+        "5": 2,
+        "211": 1,
+        "343997": 1
+       },
+       "children": [
+        {
+         "n": 2,
+         "method": "trial"
+        },
+        {
+         "n": 5,
+         "method": "trial"
+        },
+        {
+         "n": 211,
+         "method": "trial"
+        },
+        {
+         "n": 343997,
+         "method": "trial"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "12554781093092723": {
+   "n": 12554781093092723,
+   "method": "lucas",
+   "base": 2,
+   "n_minus_1": {
+    "2": 1,
+    "11": 1,
+    "19": 1,
+    "31": 1,
+    "968882627959": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 11,
+     "method": "trial"
+    },
+    {
+     "n": 19,
+     "method": "trial"
+    },
+    {
+     "n": 31,
+     "method": "trial"
+    },
+    {
+     "n": 968882627959,
+     "method": "lucas",
+     "base": 11,
+     "n_minus_1": {
+      "2": 1,
+      "3": 1,
+      "7": 1,
+      "23068633999": 1
+     },
+     "children": [
+      {
+       "n": 2,
+       "method": "trial"
+      },
+      {
+       "n": 3,
+       "method": "trial"
+      },
+      {
+       "n": 7,
+       "method": "trial"
+      },
+      {
+       "n": 23068633999,
+       "method": "lucas",
+       "base": 11,
+       "n_minus_1": {
+        "2": 1,
+        "3": 1,
+        "71": 1,
+        "54151723": 1
+       },
+       "children": [
+        {
+         "n": 2,
+         "method": "trial"
+        },
+        {
+         "n": 3,
+         "method": "trial"
+        },
+        {
+         "n": 71,
+         "method": "trial"
+        },
+        {
+         "n": 54151723,
+         "method": "lucas",
+         "base": 2,
+         "n_minus_1": {
+          "2": 1,
+          "3": 2,
+          "3008429": 1
+         },
+         "children": [
+          {
+           "n": 2,
+           "method": "trial"
+          },
+          {
+           "n": 3,
+           "method": "trial"
+          },
+          {
+           "n": 3008429,
+           "method": "lucas",
+           "base": 2,
+           "n_minus_1": {
+            "2": 2,
+            "752107": 1
+           },
+           "children": [
+            {
+             "n": 2,
+             "method": "trial"
+            },
+            {
+             "n": 752107,
+             "method": "trial"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "786277963901964499363": {
+   "n": 786277963901964499363,
+   "method": "lucas",
+   "base": 2,
+   "n_minus_1": {
+    "2": 1,
+    "3": 3,
+    "13249": 1,
+    "10739": 1,
+    "102337641073": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 3,
+     "method": "trial"
+    },
+    {
+     "n": 13249,
+     "method": "trial"
+    },
+    {
+     "n": 10739,
+     "method": "trial"
+    },
+    {
+     "n": 102337641073,
+     "method": "lucas",
+     "base": 5,
+     "n_minus_1": {
+      "2": 4,
+      "3": 2,
+      "710678063": 1
+     },
+     "children": [
+      {
+       "n": 2,
+       "method": "trial"
+      },
+      {
+       "n": 3,
+       "method": "trial"
+      },
+      {
+       "n": 710678063,
+       "method": "lucas",
+       "base": 5,
+       "n_minus_1": {
+        "2": 1,
+        "355339031": 1
+       },
+       "children": [
+        {
+         "n": 2,
+         "method": "trial"
+        },
+        {
+         "n": 355339031,
+         "method": "lucas",
+         "base": 11,
+         "n_minus_1": {
+          "2": 1,
+          "5": 1,
+          "29": 1,
+          "53": 1,
+          "61": 1,
+          "379": 1
+         },
+         "children": [
+          {
+           "n": 2,
+           "method": "trial"
+          },
+          {
+           "n": 5,
+           "method": "trial"
+          },
+          {
+           "n": 29,
+           "method": "trial"
+          },
+          {
+           "n": 53,
+           "method": "trial"
+          },
+          {
+           "n": 61,
+           "method": "trial"
+          },
+          {
+           "n": 379,
+           "method": "trial"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "362018359": {
+   "n": 362018359,
+   "method": "lucas",
+   "base": 6,
+   "n_minus_1": {
+    "2": 1,
+    "3": 2,
+    "13": 1,
+    "89": 1,
+    "17383": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 3,
+     "method": "trial"
+    },
+    {
+     "n": 13,
+     "method": "trial"
+    },
+    {
+     "n": 89,
+     "method": "trial"
+    },
+    {
+     "n": 17383,
+     "method": "trial"
+    }
+   ]
+  },
+  "2075572333": {
+   "n": 2075572333,
+   "method": "lucas",
+   "base": 2,
+   "n_minus_1": {
+    "2": 2,
+    "3": 2,
+    "43": 1,
+    "109": 1,
+    "12301": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 3,
+     "method": "trial"
+    },
+    {
+     "n": 43,
+     "method": "trial"
+    },
+    {
+     "n": 109,
+     "method": "trial"
+    },
+    {
+     "n": 12301,
+     "method": "trial"
+    }
+   ]
+  },
+  "759486826966031641": {
+   "n": 759486826966031641,
+   "method": "lucas",
+   "base": 17,
+   "n_minus_1": {
+    "2": 3,
+    "3": 2,
+    "5": 1,
+    "7": 1,
+    "29": 1,
+    "10392540051533": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 3,
+     "method": "trial"
+    },
+    {
+     "n": 5,
+     "method": "trial"
+    },
+    {
+     "n": 7,
+     "method": "trial"
+    },
+    {
+     "n": 29,
+     "method": "trial"
+    },
+    {
+     "n": 10392540051533,
+     "method": "lucas",
+     "base": 2,
+     "n_minus_1": {
+      "2": 2,
+      "401": 1,
+      "563": 1,
+      "2447": 1,
+      "4703": 1
+     },
+     "children": [
+      {
+       "n": 2,
+       "method": "trial"
+      },
+      {
+       "n": 401,
+       "method": "trial"
+      },
+      {
+       "n": 563,
+       "method": "trial"
+      },
+      {
+       "n": 2447,
+       "method": "trial"
+      },
+      {
+       "n": 4703,
+       "method": "trial"
+      }
+     ]
+    }
+   ]
+  },
+  "100000007": {
+   "n": 100000007,
+   "method": "lucas",
+   "base": 5,
+   "n_minus_1": {
+    "2": 1,
+    "491": 1,
+    "101833": 1
+   },
+   "children": [
+    {
+     "n": 2,
+     "method": "trial"
+    },
+    {
+     "n": 491,
+     "method": "trial"
+    },
+    {
+     "n": 101833,
+     "method": "trial"
+    }
+   ]
+  }
+ },
+ "shares": {
+  "logdetX2_101": "6703.79856688",
+  "logdetX2_501": "39323.0995064",
+  "explicit_101": "51.83676111687931031235578",
+  "explicit_501": "51.68113255594519606403164",
+  "lower_101": "52.38632061304197222485012",
+  "lower_501": "51.7748214108177669217576",
+  "previous_explicit_101": "50.4013408378407",
+  "previous_explicit_501": "51.5809003477451",
+  "two_log_new101": "96.227684094892062719",
+  "two_log_new501": "39.414410967947344941"
+ },
+ "trial_division": {
+  "primes_tested": 5761455,
+  "limit": 100000000,
+  "hits": {
+   "S101": [],
+   "S501": [],
+   "T501": []
+  }
+ }
+}

@@ -1,0 +1,2 @@
+Working directory in return ZIP: calculations/a1
+python arithmetic_ramp_certificate.py > arithmetic_ramp_certificate.log

@@ -1,0 +1,32 @@
+{
+  "FamilyComparison": {
+    "source": "FamilyComparison.lean",
+    "source_sha256": "f4519386fac9431490da7fd87431a95c591168e697c0343c62d3490d6cf66fc0",
+    "axioms": {
+      "New.RoundSix.family_comparison_rearrangement": [
+        "propext",
+        "Quot.sound"
+      ],
+      "New.RoundSix.family_comparison_baseline_removed": [
+        "propext",
+        "Quot.sound"
+      ],
+      "New.RoundSix.toy_rearrangement": [
+        "propext",
+        "Quot.sound"
+      ],
+      "New.RoundSix.toy_baseline_removed": [
+        "propext",
+        "Quot.sound"
+      ],
+      "New.RoundSix.toy_equality": [],
+      "New.RoundSix.toy_gap": []
+    },
+    "scope": "Integer coefficients of a common positive real logarithmic unit; imports Lean core only. This does not formalise arbitrary real parameter data or construct the target family.",
+    "accepted_without_sorryAx": true
+  },
+  "SquareBlockPublic": {
+    "source": "SquareBlockPublic.lean",
+    "source_sha256": "0073a9b481cfd7ea803abd1d784147618d0b926698857783d8f56dd2471ed112"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "greedy": {
+    "scope": "Upper envelopes for the abstract greedy contraction, not actual ranks of constructed automorphic forms.",
+    "D": 10000,
+    "d_X": 100,
+    "b": 10,
+    "eta": "1/800",
+    "rate": "1/250",
+    "stopping_share": "1/50",
+    "geometric_steps": 977,
+    "exponential_steps": 979,
+    "geometric_missing_dimension_at_stop": 199.23867274239026,
+    "exponential_missing_dimension_at_stop": 199.20618063955877,
+    "samples": [
+      {
+        "step": 0,
+        "geometric_missing_upper_bound": 10000.0
+      },
+      {
+        "step": 100,
+        "geometric_missing_upper_bound": 6697.8257127264615
+      },
+      {
+        "step": 250,
+        "geometric_missing_upper_bound": 3671.424535662424
+      },
+      {
+        "step": 500,
+        "geometric_missing_upper_bound": 1347.935812106405
+      },
+      {
+        "step": 750,
+        "geometric_missing_upper_bound": 494.88446130655103
+      },
+      {
+        "step": 977,
+        "geometric_missing_upper_bound": 199.23867274239026
+      }
+    ],
+    "count_times_source_dimension": 97900,
+    "intermediate_count_bound": 122800.57513570366,
+    "theorem_count_bound": 265165.24540295376
+  },
+  "main_pair": {
+    "variables": [
+      "B",
+      "x1",
+      "J",
+      "F"
+    ],
+    "factor_coefficient_vectors": [
+      [
+        1,
+        0,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1
+      ]
+    ],
+    "total_coefficients": [
+      4,
+      2,
+      -1,
+      1
+    ],
+    "identity": "4 B + 2 x1 - (J-F)",
+    "toy_values": {
+      "B": 7,
+      "x1": 3,
+      "J": 31,
+      "F": 13
+    },
+    "exact_cost": 16,
+    "six_budget_bound": 24
+  },
+  "exchange_counts": [
+    {
+      "m": 1,
+      "chain_pairs": 0,
+      "completion_grid_pairs": 1,
+      "completion_squared_pairs": 2
+    },
+    {
+      "m": 2,
+      "chain_pairs": 1,
+      "completion_grid_pairs": 4,
+      "completion_squared_pairs": 8
+    },
+    {
+      "m": 3,
+      "chain_pairs": 3,
+      "completion_grid_pairs": 9,
+      "completion_squared_pairs": 18
+    },
+    {
+      "m": 10,
+      "chain_pairs": 45,
+      "completion_grid_pairs": 100,
+      "completion_squared_pairs": 200
+    },
+    {
+      "m": 100,
+      "chain_pairs": 4950,
+      "completion_grid_pairs": 10000,
+      "completion_squared_pairs": 20000
+    }
+  ],
+  "linear_algebra": {
+    "projection_example": {
+      "unprojected_summand": "225/256",
+      "projected_summand": "1",
+      "unprojected_total": "257/128"
+    },
+    "fixed_determinant": {
+      "G1": 144,
+      "G_twist": 4900,
+      "ratio": "36/1225",
+      "product_formula": "144 * (1/16) * (1/9) = 1"
+    }
+  },
+  "scales": {
+    "cost_ratios": [
+      {
+        "log_b": 10,
+        "upper_ratio_to_budget": "1/25"
+      },
+      {
+        "log_b": 20,
+        "upper_ratio_to_budget": "1/100"
+      },
+      {
+        "log_b": 100,
+        "upper_ratio_to_budget": "1/2500"
+      }
+    ],
+    "level_example": {
+      "N": 101,
+      "k": 3,
+      "f": 5,
+      "difference_fk_logN_minus_f_log_Nk_minus1": 4.8529531060381714e-06,
+      "upper_bound_2f_over_N": 0.09900990099009901
+    }
+  },
+  "verification": "All exact identities and stated finite assertions passed."
+}

@@ -1,0 +1,23 @@
+{
+  "bound": 100000000,
+  "bit_length": 144251803,
+  "elapsed_seconds": 7.201163902002008,
+  "results": [
+    {
+      "input": "Cstarstar",
+      "gcd": "1"
+    },
+    {
+      "input": "R101",
+      "gcd": "1"
+    },
+    {
+      "input": "R501",
+      "gcd": "1"
+    },
+    {
+      "input": "R501_after_inert9",
+      "gcd": "1"
+    }
+  ]
+}

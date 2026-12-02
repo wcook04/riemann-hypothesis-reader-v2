@@ -1,0 +1,134 @@
+{
+  "scope": "Exact arithmetic, exact finite model, and labelled floating-point illustrations. No Lean build.",
+  "exact_constants": {
+    "level_bracket": "63/2",
+    "level_budget": "32",
+    "moment_lower": "45/4",
+    "moment_upper_shift": "-6",
+    "greedy_gain": "13/32",
+    "greedy_slack_over_two_fifths": "1/160"
+  },
+  "normaliser": {
+    "rows": [
+      {
+        "p": 5,
+        "gain": "17/3",
+        "error": "2/3",
+        "floor_exponent": 5,
+        "residual_valuation": "0"
+      },
+      {
+        "p": 7,
+        "gain": "13/4",
+        "error": "3/5",
+        "floor_exponent": 2,
+        "residual_valuation": "13/20"
+      },
+      {
+        "p": 13,
+        "gain": "0",
+        "error": "3/2",
+        "floor_exponent": -2,
+        "residual_valuation": "1/2"
+      }
+    ],
+    "c_B": "169/153125"
+  },
+  "mean_degree_model": {
+    "variables": 3,
+    "degree": 5,
+    "basis_size": 21,
+    "coordinate_degree_sums": [
+      35,
+      35,
+      35
+    ],
+    "total_degree": 105
+  },
+  "cyclic_restriction_model": {
+    "group_order": 4,
+    "target_dimension": 4,
+    "source_dimension": 2,
+    "moment_terms": [
+      "2",
+      "1",
+      "0",
+      "1"
+    ],
+    "moment": "4",
+    "orbit_operator": [
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "selected_translates": [
+      0,
+      2
+    ],
+    "full_image_span_rank": 4,
+    "restricted_image_span_rank": 2,
+    "loss_equals_translate_count_times_source_codimension": true
+  },
+  "odd_partner_model": {
+    "modulus": 4,
+    "residue": 3,
+    "odd_exponent": 1,
+    "even_exponent_2_returns_to_1": true,
+    "scope": "Congruence illustration, not complete admissible data."
+  },
+  "tradeoff_illustrations": [
+    {
+      "b": 4,
+      "eta": 0.03515625,
+      "count_coefficient": 3.9384103622589044,
+      "printed_count_coefficient": 17.482537807332402,
+      "deficit_using_zeta_le_b_to_minus_8": 0.5625600953729593,
+      "printed_deficit": 0.25
+    },
+    {
+      "b": 10,
+      "eta": 0.0009,
+      "count_coefficient": 13.101317681000456,
+      "printed_count_coefficient": 26.51652454029538,
+      "deficit_using_zeta_le_b_to_minus_8": 0.01440013101317681,
+      "printed_deficit": 0.04
+    },
+    {
+      "b": 100,
+      "eta": 9e-08,
+      "count_coefficient": 36.12716861094091,
+      "printed_count_coefficient": 49.51768775643085,
+      "deficit_using_zeta_le_b_to_minus_8": 1.4400000036127168e-06,
+      "printed_deficit": 0.0004
+    },
+    {
+      "b": 1000,
+      "eta": 9e-12,
+      "count_coefficient": 59.15301954088137,
+      "printed_count_coefficient": 72.54329119262047,
+      "deficit_using_zeta_le_b_to_minus_8": 1.4400000000005914e-10,
+      "printed_deficit": 4e-06
+    }
+  ]
+}

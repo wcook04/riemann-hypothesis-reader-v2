@@ -1,0 +1,365 @@
+{
+ "A17": 21224560896,
+ "A2001_positive": true,
+ "A2001_digits": 5203,
+ "C2001_digits": 2215,
+ "Cstar_digits": 2211,
+ "Cstarstar_digits": 2196,
+ "Cstarstar_mod4": 1,
+ "Cstarstar_matches_06_file": true,
+ "Cstarstar_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+ "Cstarstar_fermat2_ne_1": true,
+ "logA": "11979.5057850156788342498618748",
+ "P0": "51.65733638277071764137741",
+ "upper": "93.85637762526351296907618",
+ "smallest_inert_above_1e10": 10000000019,
+ "gap_1e10": "52.04175709836721368655987",
+ "smallest_inert_above_1e8": 100000007,
+ "gap_1e8": "51.96487295639120033222201",
+ "A2": {
+  "5": {
+   "detX_positive": true,
+   "v2": 216,
+   "Q_digits": 1,
+   "Q_mod4": 1,
+   "R_digits": 1,
+   "R_mod4": 1,
+   "log_detX_sq": "1115.3388376267568859",
+   "inert_share_pct_lt3000": "46.722788819195004485",
+   "inert_share_pct_known": "46.722788819195004485",
+   "new_inert_log_contrib": "0"
+  },
+  "101": {
+   "detX_positive": true,
+   "v2": 600,
+   "Q_digits": 486,
+   "Q_mod4": 3,
+   "Q_matches_15_file": true,
+   "R_digits": 450,
+   "R_mod4": 1,
+   "R_matches_15_file": true,
+   "log_detX_sq": "6703.7985668798631924",
+   "inert_share_pct_lt3000": "49.29543416174599731",
+   "inert_share_pct_known": "50.401340837840718328",
+   "new_inert_log_contrib": "74.137755903066638191",
+   "Q101_no_factor_below_1e6_except_12253": true
+  },
+  "501": {
+   "detX_positive": true,
+   "v2": 2200,
+   "Q_digits": 3405,
+   "Q_mod4": 3,
+   "Q_matches_15_file": true,
+   "R_digits": 3401,
+   "R_mod4": 1,
+   "R_matches_15_file": true,
+   "log_detX_sq": "39323.099506354106324",
+   "inert_share_pct_lt3000": "51.538601826914668885",
+   "inert_share_pct_known": "51.580900347745080801",
+   "new_inert_log_contrib": "16.633089435858797131",
+   "Q501_least_prime_factor_is_4091": true
+  }
+ },
+ "lucas": {
+  "4091": {
+   "prime": true,
+   "mod4": 3,
+   "tree": [
+    {
+     "n": 4091,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  },
+  "12253": {
+   "prime": true,
+   "mod4": 1,
+   "tree": [
+    {
+     "n": 12253,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  },
+  "15503691064220753": {
+   "prime": true,
+   "mod4": 1,
+   "tree": [
+    {
+     "n": 15503691064220753,
+     "base": 3,
+     "n_minus_1": {
+      "2": 4,
+      "133499": 1,
+      "7258336703": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 133499,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 7258336703,
+     "base": 5,
+     "n_minus_1": {
+      "2": 1,
+      "3629168351": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 3629168351,
+     "base": 14,
+     "n_minus_1": {
+      "2": 1,
+      "5": 2,
+      "211": 1,
+      "343997": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 5,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 211,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 343997,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  },
+  "12554781093092723": {
+   "prime": true,
+   "mod4": 3,
+   "tree": [
+    {
+     "n": 12554781093092723,
+     "base": 2,
+     "n_minus_1": {
+      "2": 1,
+      "11": 1,
+      "19": 1,
+      "31": 1,
+      "968882627959": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 11,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 19,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 31,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 968882627959,
+     "base": 11,
+     "n_minus_1": {
+      "2": 1,
+      "3": 1,
+      "7": 1,
+      "23068633999": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 3,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 7,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 23068633999,
+     "base": 11,
+     "n_minus_1": {
+      "2": 1,
+      "3": 1,
+      "71": 1,
+      "54151723": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 3,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 71,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 54151723,
+     "base": 2,
+     "n_minus_1": {
+      "2": 1,
+      "3": 2,
+      "3008429": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 3,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 3008429,
+     "base": 2,
+     "n_minus_1": {
+      "2": 2,
+      "752107": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 752107,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  },
+  "491594075114633": {
+   "prime": true,
+   "mod4": 1,
+   "tree": [
+    {
+     "n": 491594075114633,
+     "base": 3,
+     "n_minus_1": {
+      "2": 3,
+      "7": 1,
+      "83": 1,
+      "49613": 1,
+      "2131793": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 7,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 83,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 49613,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 2131793,
+     "base": 3,
+     "n_minus_1": {
+      "2": 4,
+      "13": 1,
+      "37": 1,
+      "277": 1
+     }
+    },
+    {
+     "n": 2,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 13,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 37,
+     "method": "trial division",
+     "ok": true
+    },
+    {
+     "n": 277,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  },
+  "8101": {
+   "prime": true,
+   "mod4": 1,
+   "tree": [
+    {
+     "n": 8101,
+     "method": "trial division",
+     "ok": true
+    }
+   ]
+  }
+ },
+ "r_minus_1": {
+  "2": 3,
+  "7": 1,
+  "83": 1,
+  "49613": 1,
+  "2131793": 1
+ },
+ "r_base3_ok": true
+}

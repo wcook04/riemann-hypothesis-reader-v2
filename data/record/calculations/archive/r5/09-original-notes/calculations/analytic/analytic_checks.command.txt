@@ -1,0 +1,1 @@
+python3 calculations/analytic/analytic_checks.py

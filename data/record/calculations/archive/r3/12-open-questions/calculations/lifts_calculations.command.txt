@@ -1,0 +1,8 @@
+Working directory: rubinstein-r3-12-open-questions-return/
+Command:
+python3 calculations/lifts_calculations.py > calculations/lifts_calculations.output.json
+
+Result: exit status 0. Assertions passed.
+Dependencies: Python 3 standard library only.
+Arithmetic: exact integers and fractions except the displayed greedy logarithmic estimates.
+Lean compilation: not attempted; lean and lake are unavailable in this environment.

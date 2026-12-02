@@ -1,0 +1,199 @@
+/* Source dock and annotated lines, adapted from the mathematical readers' Lean sheet. */
+dialog.lean-view {
+  width: min(62rem, 94vw);
+  max-width: 100vw;
+  margin: auto;
+  height: auto;
+  max-height: min(88dvh, 64rem);
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.lean-view .modal__bar {
+  padding: 0.65rem 1.35rem;
+}
+.lean-view .modal__title {
+  font: 600 0.95rem var(--sans, sans-serif);
+}
+.lean-view .modal__body {
+  padding: 1.3rem 1.6rem 2rem;
+}
+.lean-view__declaration {
+  overflow-wrap: anywhere;
+}
+.lean-view__declaration h3 {
+  margin: 0.15em 0;
+  font: 500 clamp(1.55rem, 3vw, 2.3rem) / 1.12 var(--serif, Georgia, serif);
+}
+.lean-view__declaration code,
+.lean-view__line code,
+.lean-view__line-number {
+  font-family: var(--mono, ui-monospace, monospace);
+}
+.lean-view__declaration p {
+  margin: 0.4rem 0;
+  font-size: 0.88rem;
+}
+.lean-view a {
+  color: var(--ink);
+  text-underline-offset: 0.17em;
+}
+.lean-view__eyebrow {
+  font: 600 0.78rem/1.4 var(--sans, sans-serif);
+  color: var(--muted);
+}
+.lean-view__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-block: 1px solid var(--rule);
+  margin: 1rem 0;
+  padding: 0.45rem 0;
+}
+.lean-view__toolbar form {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font: 500 0.91rem var(--sans, sans-serif);
+}
+.lean-view__toolbar button,
+.lean-view__toolbar input {
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 3px;
+  padding: 0.25rem 0.55rem;
+  font: inherit;
+}
+.lean-view__toolbar input {
+  width: 4.5em;
+}
+.lean-view__source {
+  font-size: 0.9rem;
+}
+.lean-view__line {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  line-height: 1.64;
+}
+.lean-view__line.is-active {
+  box-shadow: inset 2px 0 var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+}
+.lean-view__line-number {
+  padding: 0 0.55rem 0 0.15rem;
+  text-decoration: none;
+  text-align: right;
+  color: var(--muted) !important;
+  user-select: none;
+}
+.lean-view__line code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  color: var(--ink);
+  font-size: 0.91em;
+}
+.lean-view__line code a {
+  text-decoration: underline dotted;
+  color: inherit;
+}
+.lean-view__line code .lean-t--comment,
+.lean-view__line code .lean-t--doc,
+.lean-view__line code .lean-t--attr {
+  color: var(--muted);
+  font-style: italic;
+}
+.lean-view__line .lean-t--keyword,
+.lean-view__line .lean-t--tactic {
+  color: light-dark(#673d71, #c7a6d6);
+}
+.lean-view__line .lean-t--type,
+.lean-view__line .lean-t--string,
+.lean-view__line .lean-t--number {
+  color: light-dark(#215c68, #9ad2d6);
+}
+.lean-view__note,
+.lean-view__declaration-note,
+.lean-view__line-ties {
+  margin: 0.7rem 0 0.3rem 3.1rem;
+  border-left: 2px solid var(--rule);
+  padding: 0.2rem 0.8rem;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.lean-view__declaration-note p,
+.lean-view__note p,
+.lean-view__line-ties p,
+.lean-view__connections p {
+  margin: 0.25rem 0 0.45rem;
+  font: 400 1rem/1.46 var(--serif, Georgia, serif);
+}
+.lean-view__note .lean-view__eyebrow {
+  display: block;
+}
+.lean-view__note > a {
+  font: 500 0.85rem var(--sans, sans-serif);
+}
+.lean-view__line-ties {
+  margin-top: 0.22rem;
+  font: 0.88rem/1.45 var(--sans, sans-serif);
+}
+.lean-view details summary {
+  cursor: pointer;
+  padding: 0.19rem 0;
+}
+.lean-view__line-ties > div {
+  margin: 0.75rem 0;
+}
+.lean-view__connections {
+  margin: 1.2rem 0;
+  border-top: 1px solid var(--rule);
+  padding: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+.lean-view__connections h4 {
+  font: 500 1.35rem var(--serif, Georgia, serif);
+  margin: 0.5rem 0;
+}
+.lean-view__connections ul {
+  padding-inline-start: 1.35rem;
+}
+.lean-view__connections li {
+  margin: 0.45rem 0;
+}
+@media (max-width: 700px) {
+  dialog.lean-view {
+    width: 100vw;
+    max-height: 95dvh;
+    margin: auto 0 0;
+    border-radius: 7px 7px 0 0;
+  }
+  .lean-view .modal__body {
+    padding: 0.8rem 0.85rem 2.5rem;
+  }
+  .lean-view__line {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+  .lean-view__line-number {
+    padding-right: 0.3rem;
+  }
+  .lean-view__note,
+  .lean-view__declaration-note,
+  .lean-view__line-ties {
+    margin-left: 2.25rem;
+  }
+}
+.lean-view__trail {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+}
+.lean-view__trail nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

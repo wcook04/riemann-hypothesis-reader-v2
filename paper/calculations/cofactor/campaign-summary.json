@@ -1,0 +1,165 @@
+{
+  "schema": "round6-arithmetic-search-ledger/1",
+  "ecm": [
+    {
+      "receipt": "ecm_Cstarstar_high.json",
+      "input": "Cstarstar.txt",
+      "input_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+      "B1": 3000000,
+      "B2": 300000000,
+      "requested_curves": 1,
+      "completed_curves": 0,
+      "incomplete_attempts": 1,
+      "factors": []
+    },
+    {
+      "receipt": "ecm_R101_continue.json",
+      "input": "R101_after_inert21.txt",
+      "input_decimal_sha256": "ed136359502ffbcfd0c5c9a3b98e37a81b8ef964bc722641dff0f91bebf2b420",
+      "B1": 50000,
+      "B2": 5000000,
+      "requested_curves": 16,
+      "completed_curves": 16,
+      "incomplete_attempts": 0,
+      "factors": []
+    },
+    {
+      "receipt": "ecm_R101_high.json",
+      "input": "R101.txt",
+      "input_decimal_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+      "B1": 3000000,
+      "B2": 300000000,
+      "requested_curves": 1,
+      "completed_curves": 1,
+      "incomplete_attempts": 0,
+      "factors": []
+    },
+    {
+      "receipt": "ecm_R101_low.json",
+      "input": "R101.txt",
+      "input_decimal_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+      "B1": 50000,
+      "B2": 5000000,
+      "requested_curves": 64,
+      "completed_curves": 14,
+      "incomplete_attempts": 0,
+      "factors": [
+        "786277963901964499363"
+      ]
+    },
+    {
+      "receipt": "ecm_R501_after_inert9.json",
+      "input": "R501_after_inert9.txt",
+      "input_decimal_sha256": "81d4a6d76a7950530fb3ab28143568b0308780f17e629ecbcd2a3723aada9548",
+      "B1": 50000,
+      "B2": 5000000,
+      "requested_curves": 12,
+      "completed_curves": 2,
+      "incomplete_attempts": 0,
+      "factors": [
+        "2075572333"
+      ]
+    },
+    {
+      "receipt": "ecm_R501_continue.json",
+      "input": "R501_after_inert9_split10.txt",
+      "input_decimal_sha256": "0f5fe624287b8c01af9156c3b65de2e1d131258ff8d986366ca3b9ff56791918",
+      "B1": 50000,
+      "B2": 5000000,
+      "requested_curves": 8,
+      "completed_curves": 3,
+      "incomplete_attempts": 0,
+      "factors": [
+        "759486826966031641"
+      ]
+    },
+    {
+      "receipt": "ecm_R501_low.json",
+      "input": "R501.txt",
+      "input_decimal_sha256": "7d820fd4768595f7c7de12e294e790a5099952a870586aae218789c60fe8d92d",
+      "B1": 50000,
+      "B2": 5000000,
+      "requested_curves": 8,
+      "completed_curves": 1,
+      "incomplete_attempts": 0,
+      "factors": [
+        "362018359"
+      ]
+    }
+  ],
+  "total_completed_target_ecm_curves": 37,
+  "total_incomplete_target_ecm_attempts": 1,
+  "pp1": [
+    {
+      "receipt": "pp1_Cstarstar.json",
+      "input": "Cstarstar.txt",
+      "B1": 50000,
+      "B2_sqrt": 2236,
+      "completed_trials": 4,
+      "factors": []
+    },
+    {
+      "receipt": "pp1_Cstarstar_high.json",
+      "input": "Cstarstar.txt",
+      "B1": 1000000,
+      "B2_sqrt": 10000,
+      "completed_trials": 4,
+      "factors": []
+    },
+    {
+      "receipt": "pp1_R101.json",
+      "input": "R101.txt",
+      "B1": 50000,
+      "B2_sqrt": 2236,
+      "completed_trials": 4,
+      "factors": []
+    },
+    {
+      "receipt": "pp1_R101_high.json",
+      "input": "R101.txt",
+      "B1": 1000000,
+      "B2_sqrt": 10000,
+      "completed_trials": 4,
+      "factors": []
+    }
+  ],
+  "gaussian_trial": {
+    "bound": 1000000,
+    "exponent_bits": 1442099,
+    "input_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+    "gcd": "1",
+    "seconds": 44.308337041,
+    "positive_control_factor": "1000000007",
+    "independent_small_checks": 48
+  },
+  "fresh_prime_exclusion": {
+    "bound": 100000000,
+    "inputs": [
+      {
+        "file": "Cstarstar.txt",
+        "decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+        "gcd": "1"
+      },
+      {
+        "file": "R101.txt",
+        "decimal_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+        "gcd": "1"
+      },
+      {
+        "file": "R501.txt",
+        "decimal_sha256": "7d820fd4768595f7c7de12e294e790a5099952a870586aae218789c60fe8d92d",
+        "gcd": "1"
+      },
+      {
+        "file": "R501_after_inert9.txt",
+        "decimal_sha256": "81d4a6d76a7950530fb3ab28143568b0308780f17e629ecbcd2a3723aada9548",
+        "gcd": "1"
+      }
+    ]
+  },
+  "not_executed": [
+    "Approximately2400 ECM curves at B1=3000000",
+    "ECM campaign at B1=11000000"
+  ],
+  "scalar_inert_divisor_status": "open"
+}

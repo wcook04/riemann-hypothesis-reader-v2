@@ -1,0 +1,7 @@
+PASS: reduced forms [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+PASS: exhaustive reduced-form bound a <= sqrt(23/3) < 3; all three denominators exclude zero
+PASS: outward theta intervals, N=12, 80 decimal digits / 269 binary bits
+PASS: each real coefficient interval has width < 10^-60 and lies within its integer +/- 1/4
+PASS: each imaginary coefficient interval contains zero
+Certified polynomial (descending coefficients): [1, 3491750, -5151296875, 12771880859375]
+Full rational endpoints: class_polynomial_certificate.json

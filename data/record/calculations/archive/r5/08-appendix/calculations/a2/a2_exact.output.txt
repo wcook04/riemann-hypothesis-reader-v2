@@ -1,0 +1,47 @@
+A.2 CERTIFICATE: integer determinants and rigorous logarithmic intervals
+Python: 3.12.14 ; external packages: none
+All 140 moments through A_557 agree by independent differential and path recurrences.
+Unshifted and once-shifted products: every size 1 through 12 passes.
+Exact 2-adic formula and odd-part congruence: 56 size/shift instances pass.
+a=5: all 9 decimal entries enclosed and rounded correctly.
+  log_H ['781.997030994426104094', '781.997030994426104095']
+  Hadamard ['1070.742947932582531156', '1070.742947932582531157']
+  twice_log_det_X ['1115.338837626756885858', '1115.338837626756885859']
+  guaranteed_inert ['483.764591908098162471', '483.764591908098162472']
+  extracted_inert ['521.117409722813891978', '521.117409722813891979']
+  prime_2 ['299.439582001896373668', '299.439582001896373669']
+  extracted_split ['294.781845902046620211', '294.781845902046620212']
+  remaining_cofactor ['0.000000000000000000', '0.000000000000000000']
+  log_factorial_denominator ['333.341806632330781764', '333.341806632330781765']
+  residual digits=1; residual mod 4=1; gcd with all primes <=3000 is 1
+  residual SHA256(decimal): 6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b
+a=101: all 9 decimal entries enclosed and rounded correctly.
+  log_H ['3229.209495335577836307', '3229.209495335577836308']
+  Hadamard ['3715.693775214060068286', '3715.693775214060068287']
+  twice_log_det_X ['6703.798566879863192398', '6703.798566879863192399']
+  guaranteed_inert ['3255.770908811358907722', '3255.770908811358907723']
+  extracted_inert ['3304.666608872334668959', '3304.666608872334668960']
+  prime_2 ['831.776616671934371300', '831.776616671934371301']
+  extracted_split ['330.189479975596828452', '330.189479975596828453']
+  remaining_cofactor ['2237.165861359997323685', '2237.165861359997323686']
+  log_factorial_denominator ['3474.589071544285356090', '3474.589071544285356091']
+  residual digits=486; residual mod 4=3; gcd with all primes <=3000 is 1
+  residual SHA256(decimal): 5c9ac0f8868be95632803df077bac0bc5d964ae4f840186ca70bc16bde1ee540
+  A prime congruent to 3 modulo 4 and greater than 3000 must divide this residual.
+a=501: all 9 decimal entries enclosed and rounded correctly.
+  log_H ['17684.150550566241371251', '17684.150550566241371252']
+  Hadamard ['18396.800068029486231194', '18396.800068029486231195']
+  twice_log_det_X ['39323.099506354106324388', '39323.099506354106324389']
+  guaranteed_inert ['20223.133817891128008410', '20223.133817891128008411']
+  extracted_inert ['20266.575680581290583911', '20266.575680581290583912']
+  prime_2 ['3049.847594463759361435', '3049.847594463759361436']
+  extracted_split ['330.189479975596828452', '330.189479975596828453']
+  remaining_cofactor ['15676.486751333459550589', '15676.486751333459550590']
+  log_factorial_denominator ['21638.948955787864953137', '21638.948955787864953138']
+  residual digits=3405; residual mod 4=3; gcd with all primes <=3000 is 1
+  residual SHA256(decimal): 529a252b884f69ada0e1a49d66994d5dd6c74795a8ebb3ed1291b2d15c823dfe
+  A prime congruent to 3 modulo 4 and greater than 3000 must divide this residual.
+a=5: complete factorisations, 576 minimum permutations, cancellation gain 17, and rational Gram determinant verified.
+All 27 table entries are certified by rational dyadic interval bounds.
+Certificate written to calculations/a2/a2_certificate-r5.json
+ALL CHECKS PASSED

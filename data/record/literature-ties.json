@@ -1,0 +1,2972 @@
+{
+  "schema": "rh-literature-ties/1",
+  "adapted_edition_sha256": "c44b8ee51197ee5c0982982f5d1cd4e34f83273a0e7954df4812f96f8e5a7320",
+  "ties": [
+    {
+      "id": "l001",
+      "ref": "landau",
+      "reference": "E.~Landau, \\\"Uber einen Satz von Tschebyschef, Math.\\ Ann.\\ 61 (1905), 527--550.",
+      "cited_in_edition": true,
+      "location": "Math. Ann. 61 (1905), pp. 547–548, unnumbered Mellin-transform theorem at the bottom of p. 548.",
+      "statement": "For an eventually nonnegative real function, a Mellin integral with finite abscissa of convergence has a singularity at that real abscissa. The source uses the weight $x^{-s-1}$.",
+      "relation": "different_normalisation",
+      "note": "The outline uses $y^{-s}$, shifting the transform parameter by one. Applying the theorem to the nonnegative deficit requires the separately established meromorphic continuation and real residue signs. Page 536 concerns the Dirichlet-series version; pp. 547–548 are the direct continuous-transform source.",
+      "section": "sec-list",
+      "quote": "\\cite[pp.~547--548]{landau}",
+      "tex_lines": [
+        102,
+        102
+      ],
+      "anchor_id": "step:1"
+    },
+    {
+      "id": "l002",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Multiplicative Number Theory I, author-hosted Cambridge text, Lemma 15.1, p. 463; Theorem 15.2, p. 464.",
+      "statement": "Lemma 15.1 assumes a real function bounded and Riemann integrable on finite intervals and eventually nonnegative. Its Mellin transform is singular at a finite convergence boundary. Theorem 15.2 applies this argument to oscillations of prime-counting errors.",
+      "relation": "special_case",
+      "note": "These hypotheses cover the piecewise regular deficit used in the analytic argument; the general measurable-function formal theorem has broader hypotheses. The book's erratum to the $\\pi(x)-\\operatorname{li}(x)$ conclusion of Theorem 15.2 does not affect the $\\psi(x)$ use here. The author-hosted front matter is dated 2006 and another publisher file 2007, so the edition is named explicitly.",
+      "section": "sec-list",
+      "quote": "\\cite[Lemma~15.1 and Theorem~15.2, pp.~463--464]{MV}",
+      "tex_lines": [
+        103,
+        103
+      ],
+      "anchor_id": "step:1"
+    },
+    {
+      "id": "l003",
+      "ref": "jutila",
+      "reference": "M.~Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arith.\\ 27 (1975), 191--198.",
+      "cited_in_edition": true,
+      "location": "Acta Arith. 27 (1975), Theorem 2, printed p. 193 (two-up PDF page 2).",
+      "statement": "For $1/2\\le\\alpha\\le1$, $T\\ge1$ and $\\varepsilon>0$, the sum of $N(\\alpha,T,\\chi_D)$ over nonsquare quadratic discriminants $D\\equiv0,1\\pmod4$ with $|D|\\le X$ is $\\ll_\\varepsilon (XT)^{(7-6\\alpha)/(6-4\\alpha)+\\varepsilon}$.",
+      "relation": "analogue",
+      "note": "This is a real quadratic-character family. The fixed twists $\\psi\\chi_d$ in the outline may be complex, so the theorem is a comparison for the conductor saving, not a direct assertion for that whole family.",
+      "section": "sec-list",
+      "quote": "\\cite[Theorem~2, p.~193]{jutila}",
+      "tex_lines": [
+        429,
+        429
+      ],
+      "anchor_id": "step:4"
+    },
+    {
+      "id": "l004",
+      "ref": "HB",
+      "reference": "D.~R.~Heath-Brown, A mean value estimate for real character sums, Acta Arith.\\ 72 (1995), 235--275.",
+      "cited_in_edition": true,
+      "location": "Acta Arith. 72 (1995), Corollary 1, p. 237; Corollary 2, p. 238; Theorem 3, p. 240.",
+      "statement": "Corollary 1 bounds the mean over real primitive characters by $(QN)^\\varepsilon(Q+N)\\sum_{n\\le N}\\mu^2(n)|a_n|^2$ for arbitrary complex coefficients in the squarefree-supported sum. Theorem 3 gives $\\sum_\\chi N(\\sigma,T,\\chi)\\ll_\\varepsilon (QT)^\\varepsilon Q^{3(1-\\sigma)/(2-\\sigma)}T^{(3-2\\sigma)/(2-\\sigma)}$.",
+      "relation": "stronger_needed",
+      "note": "A fixed complex twist can be absorbed in the coefficients of the mean estimate while retaining the squarefree restriction. Corollary 2 treats unrestricted support with a square-product coefficient sum. The zero-detection and squarefree decomposition needed for the twisted box remain additional arguments. The source improves Jutila in $Q$ and is weaker in $T$.",
+      "section": "sec-list",
+      "quote": "\\cite[Corollary~1, p.~237]{HB}",
+      "tex_lines": [
+        433,
+        433
+      ],
+      "anchor_id": "step:4"
+    },
+    {
+      "id": "l005",
+      "ref": "bargmann62",
+      "reference": "V.~Bargmann, Remarks on a Hilbert space of analytic functions, Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 48 (1962), no.~2, 199--204, \\url{https://doi.org/10.1073/pnas.48.2.199}.",
+      "cited_in_edition": true,
+      "location": "Proc. Natl. Acad. Sci. USA 48 (1962), p. 199, equations (1)–(3) and (7)–(7a).",
+      "statement": "With Gaussian density $\\pi^{-n}e^{-|z|^2}$, the monomials $z^m/\\sqrt{m!}$ are orthonormal. Differentiation and multiplication by the corresponding coordinate are adjoint on the stated domains.",
+      "relation": "special_case",
+      "note": "The one-variable polynomial instance gives $\\|z^j\\|^2=j!$, matching the squared-norm convention in the outline. Arithmetic integrality of CM derivative coordinates is a separate assertion.",
+      "section": "sec-list",
+      "quote": "\\cite[(1)--(3), p.~199]{bargmann62}",
+      "tex_lines": [
+        440,
+        440
+      ],
+      "anchor_id": "step:7"
+    },
+    {
+      "id": "l006",
+      "ref": "CS49",
+      "reference": "S.~Chowla, A.~Selberg, On Epstein's Zeta Function (I), Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 35 (1949), no.~7, 371--374, \\url{https://doi.org/10.1073/pnas.35.7.371}.",
+      "cited_in_edition": true,
+      "location": "Proc. Natl. Acad. Sci. USA 35 (1949), §4, theorem and equation (7), p. 373.",
+      "statement": "For the stated elliptic curve with imaginary quadratic complex multiplication, a complete elliptic period is a Gamma product multiplied by a nonzero algebraic factor. The exponents involve the quadratic character, class number and number of roots of unity.",
+      "relation": "stronger_needed",
+      "note": "This identifies the classical period formula. The algebraic multiplier does not by itself have the finite-prime unit normalisation needed for the divisibility comparison; the outline must supply that arithmetic choice separately.",
+      "section": "sec-list",
+      "quote": "\\cite[\\S4, theorem and (7), p.~373]{CS49}",
+      "tex_lines": [
+        442,
+        442
+      ],
+      "anchor_id": "step:7"
+    },
+    {
+      "id": "l007",
+      "ref": "behrend",
+      "reference": "F.~A.~Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc.\\ Nat.\\ Acad.\\ Sci.\\ U.S.A.\\ 32 (1946), 331--332.",
+      "cited_in_edition": true,
+      "location": "Proc. Nat. Acad. Sci. USA 32 (1946), pp. 331–332.",
+      "statement": "Behrend constructs a subset of the first $N$ integers of size $N\\exp(-O(\\sqrt{\\log N}))$ with no nonconstant three-term arithmetic progression, by encoding lattice points on a sphere.",
+      "relation": "analogue",
+      "note": "The sparse exponent construction uses the same geometric idea. Exclusion of the particular weighted relations and the resulting congruences between Frobenius partners requires the subsequent bounded-coefficient and modular arguments.",
+      "section": "sec-list",
+      "quote": "\\cite[pp.~331--332]{behrend}",
+      "tex_lines": [
+        445,
+        445
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l008",
+      "ref": "shapira",
+      "reference": "A.~Shapira, Behrend-type constructions for sets of linear equations, Acta Arith.\\ 122 (2006), 17--33.",
+      "cited_in_edition": true,
+      "location": "Acta Arith. 122 (2006), Theorem 1, p. 18; Fact 3.4 and Lemma 3.5, p. 27.",
+      "statement": "For fixed coefficient bound $h$, Theorem 1 gives a set of size at least $N\\exp(-c(h)\\sqrt{\\log N})$ avoiding nontrivial solutions of $a_1x_1+a_2x_2-(a_1+a_2)x_3=0$ for the chosen coefficients. Fact 3.4 translates bounded rational linear relations into digit-vector relations once the base is sufficiently large.",
+      "relation": "analogue",
+      "note": "The source provides the bounded-coefficient Behrend method. It does not directly state the simultaneous residue-partner conclusion of the outline. The construction and the reduction from congruences to integer relations must still be checked there.",
+      "section": "sec-list",
+      "quote": "\\cite[Theorem~1, p.~18; Fact~3.4, p.~27]{shapira}",
+      "tex_lines": [
+        446,
+        446
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l009",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, §1.3, equation (1.1), p. 2; Theorem 1.3, pp. 6–7.",
+      "statement": "The seesaw identity interchanges theta integrals when convergence justifies it. In the unitary case, Theorem 1.3 assumes $n<m\\le2n$, Witt index $r\\le n$, a cuspidal representation and first occurrence; its range includes second-term and convergent cases.",
+      "relation": "analogue",
+      "note": "The pairing identity explains the two routes through the comparison. The restricted range of Theorem 1.3 excludes the definite lift from rank $r$ to rank $6r$; that convergence input is supplied by Yamana.",
+      "section": "sec-list",
+      "quote": "\\cite[\\S1.3, (1.1), p.~2]{GQT}",
+      "tex_lines": [
+        450,
+        450
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l010",
+      "ref": "YamanaSW",
+      "reference": "S.~Yamana, The Siegel--Weil formula for unitary groups, Pacific J.\\ Math.\\ 264 (2013), no.~1, 235--257. DOI: \\url{https://doi.org/10.2140/pjm.2013.264.235}.",
+      "cited_in_edition": true,
+      "location": "Pacific J. Math. 264 (2013), p. 236 and Theorem 2, p. 237; publisher edition pp. 235–257.",
+      "statement": "With the notation and hypotheses of Yamana, the Siegel–Weil identity $E(s_0,\\Phi)=\\kappa I(\\Phi)$ holds if $m\\le n$ or $m-r>n$, with $\\kappa=2$ in the first range and $\\kappa=1$ in the second. Here $r$ is the Witt index, and the Schwartz function has the specified archimedean Fock form.",
+      "relation": "different_normalisation",
+      "note": "For the outline comparison, substitute source parameter $n=r_{\\rm outline}$, target dimension $m=6r_{\\rm outline}$, and Witt index zero. Thus the convergent second range applies with $\\kappa=1$. Changing from the source measure to class averages retains the quotient-volume factors; the bespoke formal composite-operator equality is an additional identification.",
+      "section": "sec-list",
+      "quote": "\\cite[Theorem~2, p.~237]{YamanaSW}",
+      "tex_lines": [
+        452,
+        452
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l011",
+      "ref": "GHY",
+      "reference": "W.~T.~Gan, J.~P.~Hanke, J.-K.~Yu, On an exact mass formula of Shimura, Duke Math.\\ J.\\ 107 (2001), 103--133. Page references to the author-hosted text use its pagination, pp.~101--131: \\url{https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf}.",
+      "cited_in_edition": true,
+      "location": "Author-hosted text, §4.3, Propositions 4.4–4.5, p. 110; published Duke Math. J. 107 (2001), pp. 103–133.",
+      "statement": "For the stated totally definite hermitian space and maximal integral lattice, the mass is expressed through discriminant and Gamma factors, Hecke $L$-values and local stabiliser factors.",
+      "relation": "stronger_needed",
+      "note": "This is the classical mass formula used as background. The local derivative gain, dimension spanned by translates and projection-denominator estimates needed by Theorems A–C are further inputs. The author-hosted text is paginated 101–131; the journal range is 103–133.",
+      "section": "sec-list",
+      "quote": "\\cite[Propositions~4.4--4.5, author-version p.~110]{GHY}",
+      "tex_lines": [
+        456,
+        456
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l012",
+      "ref": "BMOR",
+      "reference": "M.~A.~Bennett, G.~Martin, K.~O'Bryant and A.~Rechnitzer, Explicit bounds for primes in arithmetic progressions, Illinois J.\\ Math.\\ 62 (2018), nos.~1--4, 427--532. Theorem~1.2 and (1.10)--(1.12), p.~431; author-hosted published text: \\url{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf}.",
+      "cited_in_edition": true,
+      "location": "Illinois J. Math. 62 (2018), Theorem 1.2 and equations (1.10)–(1.12), p. 431.",
+      "statement": "For $3\\le q\\le10^5$, $(a,q)=1$ and $x\\ge8\\cdot10^9$, the stated constants give $|\\theta(x;q,a)-x/\\varphi(q)|<x/(160\\log x)$.",
+      "relation": "special_case",
+      "note": "The numerical progression $(q,a)=(18480,9239)$ satisfies the range and coprimality conditions. This estimates primes in the progression and does not itself certify a twisting prime with all required zero-free conditions.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:4"
+    },
+    {
+      "id": "l013",
+      "ref": "Platt",
+      "reference": "D.~J.~Platt, Numerical computations concerning the GRH, Math.\\ Comp.\\ 85 (2016), no.~302, 3009--3027, \\url{https://doi.org/10.1090/mcom/3077}. Theorem~7.1, p.~14, is cited from arXiv:1305.3087v1 (14 May 2013), \\url{https://arxiv.org/abs/1305.3087v1}.",
+      "cited_in_edition": true,
+      "location": "arXiv:1305.3087v1, 14 May 2013, Theorem 7.1, p. 14; journal publication Math. Comp. 85 (2016), pp. 3009–3027.",
+      "statement": "For primitive characters of conductor $q\\le400000$, all nontrivial zeros up to height $\\max(10^8/q,7.5\\cdot10^7/q+200)$ for even $q$, and $\\max(10^8/q,3.75\\cdot10^7/q+200)$ for odd $q$, lie on the critical line.",
+      "relation": "special_case",
+      "note": "The title, year and page range belong to the journal article; Theorem 7.1 and p. 14 are pinned to the 2013 preprint. At $d=9239$ this conductor range covers the $75$ twists of primitive conductor at most $400000$, in $47$ conjugation orbits. A certified contour computation adds one orbit of two twists. The edition's separate interval computation, confirmed by a second computation, shows all $3840$ twists zero-free on $\\operatorname{Re} s\\ge3/4$, $|\\operatorname{Im} s|\\le1$; Platt's theorem is not the source of that certificate.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:4"
+    },
+    {
+      "id": "l014",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "Heights in Diophantine Geometry (Cambridge, 2006), §1.3.6 and Lemma 1.3.7, pp. 6–7; Propositions 1.4.2 and 1.4.4, p. 10.",
+      "statement": "The source normalises absolute values by local norms and the inverse global degree. The sum of the corresponding logarithms over all places is zero for each nonzero field element, and the normalisation is compatible with finite extension.",
+      "relation": "different_normalisation",
+      "note": "The outline writes local degrees explicitly before dividing by the global degree. Bombieri–Gubler absorb those factors in the absolute values. Both applications use one fixed nonzero Gram determinant at every place.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l015",
+      "ref": "HBdet",
+      "reference": "D.~R.~Heath-Brown, The density of rational points on curves and surfaces (with an appendix by J.-L.~Colliot-Th\\'el\\`ene), Ann.\\ of Math.\\ 155 (2002), no.~2, 553--598, \\url{https://doi.org/10.2307/3062125}.",
+      "cited_in_edition": true,
+      "location": "Ann. of Math. 155 (2002), §3, Lemma 6 and equations (3.6)-(3.9), printed p. 572 (checked in arXiv:math/0405392v1, the published version).",
+      "statement": "For the integral evaluation determinant constructed in §3, Lemma 6 gives $\\nu_p(\\Delta)\\ge\\nu$ with $\\nu$ determined by (3.6)–(3.7). If the resulting divisibility exceeds the Archimedean bound, (3.9) forces $\\Delta=0$.",
+      "relation": "analogue",
+      "note": "The outline uses the same divisibility-versus-size comparison for a Gram determinant. Its determinant is positive by independence and injectivity, so the comparison bounds the prime-sum remainder rather than proving vanishing.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l016",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF 1.2.8 (15 September 2026), equations 5.4.3, 5.7.6, 5.8.3, 5.11.9, 5.15.1, 19.20.2; §5.11(ii); Table 22.4.1.",
+      "statement": "The cited equations give Gamma products and vertical asymptotics, the digamma and trigamma series, the first lemniscate constant, and Jacobi periods and poles. Section 5.11(ii) bounds the positive-real Stirling remainder by the first omitted term, with its sign.",
+      "relation": "special_case",
+      "note": "These are formula sources for the analytic estimates and numerical examples. The pole residues after the stated change of variable and the final interval arithmetic remain calculations in the outline, not conclusions asserted by the DLMF table alone.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:7"
+    },
+    {
+      "id": "l017",
+      "ref": "rubin",
+      "reference": "K.~Rubin, \\emph{Euler Systems}, Ann.\\ of Math.\\ Stud.\\ 147, Princeton Univ.\\ Press, 2000. The finite-depth discussion in \\S9.3 is cited from the author-distributed text, pp.~179--180: \\url{https://wstein.org/people/rubin/book/hEulerSystems.pdf}.",
+      "cited_in_edition": true,
+      "location": "Euler Systems, author text archived at wstein.org, §9.3, Definition 9.3.1 and Theorem 9.3.3, printed pp. 179–180 (PDF 185–186).",
+      "statement": "For nonzero $M\\in\\mathcal O$, a depth-$M$ Euler system has classes in $H^1(F,W_M)$. Under $\\operatorname{Hyp}(K,T)$, $n_W=n_W^*=0$ and $W_M^{G_K}=0$, Theorem 9.3.3 gives $(M/\\mathfrak a_2)\\mathfrak a_1\\mathcal S_{\\Sigma_p}(K,W_M^*)=0$, with the source-defined local annihilator ideal $\\mathfrak a_1$ and the annihilator $\\mathfrak a_2$ of $\\mathfrak a_1c_K$.",
+      "relation": "stronger_needed",
+      "note": "This directly supports the finite-depth Euler-system comparison and supplies exact hypotheses. The outline requires additional detecting relations to turn annihilation into its module-length bound. The locator is pinned to the author text; the publisher print was not separately page-compared.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:14"
+    },
+    {
+      "id": "l018",
+      "ref": "CS",
+      "reference": "A.~Selberg, S.~Chowla, On Epstein's zeta-function, J.\\ reine angew.\\ Math.\\ 227 (1967), 86--110.",
+      "cited_in_edition": true,
+      "location": "J. reine angew. Math. 227 (1967), p. 110, equation (4); original page reproduced in Elizalde lecture PDF p. 16.",
+      "statement": "The complete elliptic period K is expressed as a Gamma product multiplied by a nonzero algebraic factor. The final page explicitly establishes algebraicity of the successive multipliers before equation (4).",
+      "relation": "stronger_needed",
+      "note": "The original page corroborates the earlier 1949 period formula. It does not fix the multiplier as a unit at the finite primes required by the outline. Access was to reproduced original pages in a conference deck, not to the complete publisher PDF.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:7"
+    },
+    {
+      "id": "l019",
+      "ref": "green",
+      "reference": "J.~A.~Green, The characters of the finite general linear groups, Trans.\\ Amer.\\ Math.\\ Soc.\\ 80 (1955), 402--447.",
+      "cited_in_edition": true,
+      "location": "Trans. Amer. Math. Soc. 80 (1955), §8, Theorem 14, pp. 443–444; distinct-simplex specialisation in Remark (1), p. 444.",
+      "statement": "The irreducible characters of $\\mathrm{GL}_n(\\mathbb F_q)$ correspond to partition-valued functions on the Frobenius orbits of multiplicative characters, with total weighted degree $n$. Partitions $(1)$ on distinct orbits give the special family described in Remark (1).",
+      "relation": "special_case",
+      "note": "After choosing a faithful generating character to identify root orbits with character orbits, monic squarefree labels with nonzero constant term select this family. They do not parameterise all irreducibles. The original AMS pages were read through the complete PDF on a public document mirror.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:12"
+    },
+    {
+      "id": "l020",
+      "ref": "everitt58",
+      "reference": "W.~N.~Everitt, A note on positive definite matrices, Proc.\\ Glasgow Math.\\ Assoc.\\ 3 (1958), no.~4, 173--175, \\url{https://doi.org/10.1017/S2040618500033670}.",
+      "cited_in_edition": true,
+      "location": "Proc. Glasgow Math. Assoc. 3 (1958), no. 4, Theorem 2, p. 173.",
+      "statement": "For two families $f_1,\\ldots,f_n$ and $g_1,\\ldots,g_n$ in a complex inner-product space, $|\\det(\\langle f_i,g_j\\rangle)|^2\\le\\det(\\langle f_i,f_j\\rangle)\\det(\\langle g_i,g_j\\rangle)$.",
+      "relation": "special_case",
+      "note": "Applied to the conjugated families $\\sigma^cv$ and $\\sigma v$, it gives the mixed-pairing bound $|\\sigma(H)|^2\\le H_{\\sigma^c}H_\\sigma$ that lets the introduction's positive determinant enter the product formula.",
+      "section": "sec-list",
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l021",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Studies 97, 2006, Lemma 15.1, p. 463.",
+      "statement": "For a function bounded and Riemann integrable on every finite interval and nonnegative for large arguments, the Mellin integral is analytic to the right of a finite real abscissa of convergence and singular at that real point; nonreal singularities on the same line are allowed.",
+      "relation": "different_normalisation",
+      "note": "Take $A(x)=g(\\log x)/x$ and $x=e^v$. The section proves the measurable version by Tonelli.",
+      "section": "sec-landau",
+      "quote": "\\begin{lemma}[Landau",
+      "tex_lines": [
+        622,
+        622
+      ],
+      "anchor_id": "lem:landau"
+    },
+    {
+      "id": "l022",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Theorem 1.7 and proof, pp. 16–17.",
+      "statement": "A Dirichlet series with nonnegative coefficients is singular at its finite real abscissa of convergence.",
+      "relation": "analogue",
+      "note": "The same nonnegative Taylor-series interchange applies to a density or any positive measure.",
+      "section": "sec-landau",
+      "quote": "The disc $|s-a|<3r/4$ lies in the continuation disc",
+      "tex_lines": [
+        639,
+        639
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l023",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Corollary 1.11, p. 23; equation (5.1), p. 137.",
+      "statement": "For $\\operatorname{Re}s>1$, $-\\zeta^{\\prime}(s)/\\zeta(s)=\\sum_n\\Lambda(n)n^{-s}$.",
+      "relation": "special_case",
+      "note": "Termwise integration supplies the factor $1/s$ in the transform of $\\psi$.",
+      "section": "sec-landau",
+      "quote": "\\int_1^\\infty\\psi(x)x^{-s-1}\\,dx",
+      "tex_lines": [
+        679,
+        679
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l024",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Corollaries 1.10 and 1.14, pp. 22 and 25.",
+      "statement": "The Euler product is nonzero for $\\operatorname{Re}s>1$, and $\\zeta(u)<0$ for $0<u<1$.",
+      "relation": "same",
+      "note": "The section also gives the alternating-series proof of the latter assertion.",
+      "section": "sec-landau",
+      "quote": "(1-2^{1-u})\\zeta(u)",
+      "tex_lines": [
+        699,
+        699
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l025",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Corollary 1.16, p. 26.",
+      "statement": "The constant Laurent coefficient of $\\zeta$ at $1$ is Euler's constant.",
+      "relation": "same",
+      "note": "The displayed expansion follows by division and multiplication by $1/s$.",
+      "section": "sec-landau",
+      "quote": "=1+\\gamma+O(|s-1|)\\qquad(s\\to1),",
+      "tex_lines": [
+        710,
+        710
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l026",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Corollary 10.3, p. 328.",
+      "statement": "The completed zeta function $\\xi$ is entire and satisfies $\\xi(s)=\\xi(1-s)$.",
+      "relation": "special_case",
+      "note": "The gamma factor and $s(s-1)$ introduce no zero in the open critical strip.",
+      "section": "sec-landau",
+      "quote": "\\cite[Corollary~10.3, p.~328]{MV}",
+      "tex_lines": [
+        723,
+        723
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l027",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Same edition, Theorem 15.2 and proof, p. 464.",
+      "statement": "If $\\Theta$ is the supremum of the real parts of zeta zeros, then $\\psi(x)-x=\\Omega_\\pm(x^{\\Theta-\\varepsilon})$ for every $\\varepsilon>0$.",
+      "relation": "special_case",
+      "note": "The section states the fixed-zero consequence at $1/2<\\theta<\\operatorname{Re}\\rho$, with an arbitrary coefficient $C$.",
+      "section": "sec-landau",
+      "quote": "Thus, if $\\frac12<\\theta<\\re\\rho$",
+      "tex_lines": [
+        732,
+        732
+      ],
+      "anchor_id": "passage:one-sided"
+    },
+    {
+      "id": "l028",
+      "ref": "landau",
+      "reference": "E.~Landau, \\\"Uber einen Satz von Tschebyschef, Math.\\ Ann.\\ 61 (1905), 527--550.",
+      "cited_in_edition": true,
+      "location": "Landau, Über einen Satz von Tschebyschef, Math. Ann. 61 (1905), equation (34), p. 547, and the unnumbered integral theorem and Taylor proof, p. 548.",
+      "statement": "For an eventually nonnegative function $\\varphi$, if $\\int_{x_0}^{\\infty}\\varphi(x)x^{-s-1}\\,dx$ has a finite real abscissa $\\beta$, then $\\beta$ is a singularity.",
+      "relation": "different_normalisation",
+      "note": "The substitution $x=e^v$ gives the Laplace integral. The section supplies the measurable form and its Tonelli justification.",
+      "section": "sec-landau",
+      "quote": "\\begin{lemma}[Landau",
+      "tex_lines": [
+        622,
+        622
+      ],
+      "anchor_id": "lem:landau"
+    },
+    {
+      "id": "l029",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Theorem 4.9, p. 122",
+      "statement": "For every nonprincipal Dirichlet character $\\xi$ modulo $q$, $L(1,\\xi)\\ne0$.",
+      "relation": "same",
+      "note": "The Chinese remainder theorem establishes nonprincipality of every twist before this theorem is applied. No primitivity assumption is needed.",
+      "section": "sec-sum",
+      "quote": "Dirichlet's nonvanishing",
+      "tex_lines": [
+        774,
+        774
+      ],
+      "anchor_id": "sec:sum:definition:1"
+    },
+    {
+      "id": "l030",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, (4.27), p. 122",
+      "statement": "If $(a,q)=1$, then $\\varphi(q)^{-1}\\sum_{\\psi\\bmod q}\\overline{\\psi(a)}\\psi(n)$ is $1$ for $n\\equiv a\\pmod q$ and $0$ otherwise.",
+      "relation": "special_case",
+      "note": "Take $a=1$ and multiply by $\\Lambda(n)(1-\\chi_d(n))(1/n-1/y)$ in the finite sum.",
+      "section": "sec-sum",
+      "quote": "By character orthogonality",
+      "tex_lines": [
+        930,
+        930
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l031",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Theorem 11.16, (11.23)-(11.24), p. 378",
+      "statement": "For an absolute $c_1>0$ and $q\\le\\exp(2c_1\\sqrt{\\log x})$, the twisted Mangoldt sum is $E_0(\\xi)x+O(xe^{-c_1\\sqrt{\\log x}})$ in the absence of an exceptional zero. An exceptional real zero $\\lambda$ contributes $-x^\\lambda/\\lambda$ instead.",
+      "relation": "special_case",
+      "note": "The modulus and character are fixed. Their modulus restriction holds eventually, and $x^\\lambda/\\lambda$ is absorbed into the exponential error after a character-dependent threshold.",
+      "section": "sec-sum",
+      "quote": "For a character of modulus $q_\\xi$,",
+      "tex_lines": [
+        941,
+        941
+      ],
+      "anchor_id": "prop:expected"
+    },
+    {
+      "id": "l032",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, (5.1), p. 137",
+      "statement": "For a Dirichlet series $\\alpha(s)=\\sum a_nn^{-s}$ with coefficient sum $A(x)$, $\\alpha(s)=s\\int_0^\\infty A(x)x^{-s-1}\\,dx$ for $\\operatorname{Re}s>\\max(0,\\sigma_c)$.",
+      "relation": "special_case",
+      "note": "Take $a_n=\\xi(n)\\Lambda(n)$, with convergence for $\\operatorname{Re}s>1$. The integrand vanishes below $1$. Passage to $s=1$ additionally uses the integrable fixed-character error proved in the text.",
+      "section": "sec-sum",
+      "quote": "For real $s>1$, partial summation gives",
+      "tex_lines": [
+        957,
+        957
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l033",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Corollary 1.16, (1.28), p. 26",
+      "statement": "The constant coefficient in the Laurent expansion of $\\zeta(s)$ at $1$ is Euler's constant.",
+      "relation": "same",
+      "note": "The source writes this constant as $C_0$; the edition writes $\\gamma$. Logarithmic differentiation gives $-\\zeta'/\\zeta(s)=1/(s-1)-\\gamma+O(s-1)$.",
+      "section": "sec-sum",
+      "quote": "Here the Laurent constant is Euler's constant",
+      "tex_lines": [
+        973,
+        973
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l034",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Theorem 9.2, p. 283, and (9.2), p. 282",
+      "statement": "Every Dirichlet character modulo $Q$ is induced by a unique primitive character of conductor $f\\mid Q$; their $L$-functions differ by the Euler factors at primes dividing $Q$ but not $f$.",
+      "relation": "special_case",
+      "note": "The source product runs over $p\\mid Q$; its factors at $p\\mid f$ are $1$. Under $\\chi_d(p)=1$, the omitted Euler factors are identical before and after twisting and their logarithmic derivatives cancel.",
+      "section": "sec-sum",
+      "quote": "Let $\\eta$ be the unique primitive character inducing $\\psi$",
+      "tex_lines": [
+        994,
+        994
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l035",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Lemma 9.3, pp. 283-284",
+      "statement": "For coprime moduli $q_1,q_2$, a product of characters modulo $q_1q_2$ is primitive if and only if both factors are primitive.",
+      "relation": "special_case",
+      "note": "Take $q_1=f$ and $q_2=d$. The quadratic character modulo the odd prime $d$ is primitive, and $(f,d)=1$ follows from $f\\mid Q$ and $(Q,d)=1$.",
+      "section": "sec-sum",
+      "quote": "$\\eta\\chi_d$ is primitive of conductor $fd$",
+      "tex_lines": [
+        1005,
+        1005
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l036",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Cambridge 2006, Theorems 10.6-10.7, (10.18), pp. 331-332",
+      "statement": "For a primitive character of conductor $q>1$ and parity $a$, the completed function $(q/\\pi)^{(s+a)/2}\\Gamma((s+a)/2)L(s,\\chi)$ is the sum of two incomplete-gamma series related by the root number $\\tau(\\chi)/(i^a\\sqrt q)$.",
+      "relation": "special_case",
+      "note": "The evaluator takes the splitting parameter $z=1$, differentiates locally uniformly convergent sums, and reduces every imprimitive character before evaluation. The principal untwisted contribution is treated by its Laurent constant.",
+      "section": "sec-sum",
+      "quote": "through the theta functional equation",
+      "tex_lines": [
+        834,
+        834
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l037",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Corollary 4.5, equation (4.15), p. 117",
+      "statement": "For a unit $n\\bmod q$, the sum of $\\chi(n)$ over all characters modulo $q$ is $\\varphi(q)$ at $n=1$ and $0$ otherwise.",
+      "relation": "same",
+      "note": "Characters are extended by zero off the units, which makes the displayed identity valid for every positive integer $n$.",
+      "section": "sec-box",
+      "quote": "\\mathbf 1_{n\\equiv1\\,(Q)}=\\frac1{\\varphi(Q)}\\sum_{\\psi\\bmod Q}\\psi(n).",
+      "tex_lines": [
+        1115,
+        1115
+      ],
+      "anchor_id": "eq:Ad"
+    },
+    {
+      "id": "l038",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Theorem 4.8, equation (4.25), p. 121",
+      "statement": "For a Dirichlet character $\\chi$ and $\\operatorname{Re}s>1$, $-L^{\\prime}(s,\\chi)/L(s,\\chi)=\\sum_{n\\ge1}\\Lambda(n)\\chi(n)n^{-s}$.",
+      "relation": "same",
+      "note": "The difference is taken with the twisted logarithmic derivative first. Character averaging then gives the nonnegative weight $\\Lambda(n)(1-\\chi_d(n))$ on the identity class.",
+      "section": "sec-box",
+      "quote": "\\begin{equation}\\label{eq:Ad}",
+      "tex_lines": [
+        1153,
+        1153
+      ],
+      "anchor_id": "eq:Ad"
+    },
+    {
+      "id": "l039",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, equation (4.27), p. 122",
+      "statement": "For $(a,q)=1$, $\\varphi(q)^{-1}\\sum_\\chi\\overline\\chi(a)\\chi(n)$ is the indicator of $n\\equiv a\\pmod q$.",
+      "relation": "same",
+      "note": "At $a=1$ every coefficient is $1$, so zero orders sum without character weights.",
+      "section": "sec-box",
+      "quote": "\\mathbf 1_{n\\equiv a\\,(Q)}=\\frac1{\\varphi(Q)}\\sum_{\\psi\\bmod Q}\\bar\\psi(a)\\psi(n).",
+      "tex_lines": [
+        1233,
+        1233
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l040",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Lemma 15.1, p. 463",
+      "statement": "An eventually nonnegative, locally bounded Riemann-integrable function has a Mellin transform analytic to the right of its convergence abscissa and singular at that real abscissa, when finite.",
+      "relation": "different_normalisation",
+      "note": "After $y=e^v$, the paper has a Laplace transform. Its truncated density is Riemann-integrable on every bounded interval, so the source applies. The simple-pole and residue-sign assertions are supplied separately by the paper.",
+      "section": "sec-box",
+      "quote": "Suppose that $\\sigma_c>\\beta$. Landau's lemma gives a singularity",
+      "tex_lines": [
+        1273,
+        1273
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l041",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Theorem 15.3 and its proof, p. 466",
+      "statement": "If a zeta zero $\\rho$ attains the supremum $\\Theta$ of zero real parts, then the normalised prime error has upper and lower limiting values at least $1/|\\rho|$ in magnitude.",
+      "relation": "analogue",
+      "note": "The source compares shifted positive transforms for the unsmoothed zeta prime error. The paper derives its own boundary inequality from the triangle inequality for the deficit transform and its simple poles.",
+      "section": "sec-box",
+      "quote": "0\\le C-r(\\beta),\\qquad |r(\\beta+it)|\\le C-r(\\beta).",
+      "tex_lines": [
+        1428,
+        1428
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l042",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Theorem 13.7, equation (13.19), and its proof, p. 425",
+      "statement": "Under GRH for all characters modulo $q$, the character prime sum is $\\mathbf1_{\\chi=\\chi_0}x+O(x^{1/2}\\log x\\log(qx))$ for $x\\ge2$.",
+      "relation": "stronger_needed",
+      "note": "The printed theorem assumes the entire character family at a modulus. Its proof treats each character through its primitive inducing character, so GRH for the selected two families suffices here. The omitted prime powers contribute at most $\\omega(Qd)\\log x$. The paper then proves its remainder estimate using the tail identity.",
+      "section": "sec-box",
+      "quote": "\\cite[Theorem~13.7, (13.19), p.~425]{MV} gives",
+      "tex_lines": [
+        1347,
+        1347
+      ],
+      "anchor_id": "eq:goal"
+    },
+    {
+      "id": "l043",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, equation (10.20) and following discussion, p. 334",
+      "statement": "An induced Dirichlet $L$-function is its primitive $L$-function times the removed Euler factors; their zeros lie on $\\operatorname{Re}s=0$.",
+      "relation": "same",
+      "note": "Thus the open-strip GRH hypotheses for the listed imprimitive functions also give GRH for their primitive inducing functions.",
+      "section": "sec-box",
+      "quote": "have zeros only on $\\re s=0$ \\cite[(10.20), p.~334]{MV}, so the",
+      "tex_lines": [
+        1356,
+        1356
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l044",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Corollary 10.3, p. 328",
+      "statement": "The completed function $\\xi(s)=\\tfrac12s(s-1)\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ is entire and satisfies $\\xi(s)=\\xi(1-s)$.",
+      "relation": "special_case",
+      "note": "The gamma and polynomial factors are nonzero in the open critical strip. Reflection therefore transfers a zeta zero left of the critical line to one right of it, where the criterion excludes it.",
+      "section": "sec-box",
+      "quote": "\\cite[Corollary~10.3, p.~328]{MV} then place every nontrivial zero",
+      "tex_lines": [
+        1478,
+        1478
+      ],
+      "anchor_id": "passage:zeta-right-half"
+    },
+    {
+      "id": "l045",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "2006 Cambridge edition, Corollary 10.8, p. 333, and equation (10.20), p. 334",
+      "statement": "For a primitive nonprincipal character, the completed Dirichlet function satisfies the functional equation relating $s$ to $1-s$ for the conjugate character.",
+      "relation": "special_case",
+      "note": "The untwisted character family is closed under conjugation. Pass to primitive inducing characters, reflect a zero in the open strip, then restore the Euler factors, which are nonzero there.",
+      "section": "sec-box",
+      "quote": "\\cite[Corollary~10.8 and (10.20), pp.~333--334]{MV}",
+      "tex_lines": [
+        1388,
+        1389
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l046",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 14.5, p.454, and Corollary 14.7, p.456.",
+      "statement": "For a primitive character of conductor $q>1$ and $T\\ge4$, the count of zeros with $0\\le\\Im s\\le T$, with half weight at the endpoints, is $(T/(2\\pi))\\log(qT/(2\\pi e))+O(\\log(qT))$.",
+      "relation": "different_normalisation",
+      "note": "The text counts zeros with $0<\\Im s\\le H$ at full weight. The difference is $O(\\log(qH))$ by Theorem 10.17, p.351, so the same estimate holds.",
+      "section": "sec-density",
+      "quote": "\\frac H{2\\pi}\\log\\frac{qH}{2\\pi e}+O(\\log(qH)).",
+      "tex_lines": [
+        1533,
+        1533
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l047",
+      "ref": "HB",
+      "reference": "D.~R.~Heath-Brown, A mean value estimate for real character sums, Acta Arith.\\ 72 (1995), 235--275.",
+      "cited_in_edition": true,
+      "location": "Heath-Brown, Acta Arithmetica 72 (1995), Theorem 3, p.240.",
+      "statement": "For real primitive characters of conductor at most $X$, $1/2<\\sigma<1$ and $T\\ge1$, the sum of zero counts is $\\ll_\\varepsilon(XT)^\\varepsilon X^{3(1-\\sigma)/(2-\\sigma)}T^{(3-2\\sigma)/(2-\\sigma)}$.",
+      "relation": "analogue",
+      "note": "The printed theorem concerns real characters. The proof here treats the complex twists by a separate detector.",
+      "section": "sec-density",
+      "quote": "X^{3(1-\\sigma)/(2-\\sigma)}T^{(3-2\\sigma)/(2-\\sigma)}.",
+      "tex_lines": [
+        1554,
+        1554
+      ],
+      "anchor_id": "thm:choice"
+    },
+    {
+      "id": "l048",
+      "ref": "jutila",
+      "reference": "M.~Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arith.\\ 27 (1975), 191--198.",
+      "cited_in_edition": true,
+      "location": "Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arithmetica 27 (1975), Theorem 2, (6), p.193; supplied scan, PDF page 2 right.",
+      "statement": "For $1/2\\le\\sigma<1$, $T\\ge1$ and $\\varepsilon>0$, the sum over nonsquare discriminants $|D|\\le X$ is $\\ll_\\varepsilon(XT)^{(7-6\\sigma)/(6-4\\sigma)+\\varepsilon}$.",
+      "relation": "special_case",
+      "note": "The primitive real family is a subfamily of the discriminants in this nonnegative zero count.",
+      "section": "sec-density",
+      "quote": "\\ll_\\varepsilon (XT)^{(7-6\\sigma)/(6-4\\sigma)+\\varepsilon}.",
+      "tex_lines": [
+        1559,
+        1559
+      ],
+      "anchor_id": "thm:choice"
+    },
+    {
+      "id": "l049",
+      "ref": "HB",
+      "reference": "D.~R.~Heath-Brown, A mean value estimate for real character sums, Acta Arith.\\ 72 (1995), 235--275.",
+      "cited_in_edition": true,
+      "location": "Heath-Brown (1995), Corollary 1, p.237; Corollary 2, p.238.",
+      "statement": "For complex $a_n$, Corollary 1 bounds the real primitive character mean square with squarefree coefficient support by an unspecified constant times $(QN)^\\varepsilon(Q+N)\\sum\\mu(n)^2|a_n|^2$.",
+      "relation": "stronger_needed",
+      "note": "A numerical use requires an explicit value of the implied constant; none is given in these statements. Corollary 2 allows general support with a square-product sum.",
+      "section": "sec-density",
+      "quote": "Its constant depends\non $\\varepsilon$ and is unspecified.",
+      "tex_lines": [
+        1569,
+        1570
+      ],
+      "anchor_id": "passage:density-mean"
+    },
+    {
+      "id": "l050",
+      "ref": "HB",
+      "reference": "D.~R.~Heath-Brown, A mean value estimate for real character sums, Acta Arith.\\ 72 (1995), 235--275.",
+      "cited_in_edition": true,
+      "location": "Heath-Brown (1995), elementary expansion and Pólya–Vinogradov calculation, pp.236–237, preceding (6).",
+      "statement": "Expanding a real-character mean square separates square-product pairs from the other pairs, which are bounded by Pólya–Vinogradov.",
+      "relation": "different_normalisation",
+      "note": "Here the Jacobi denominator is the odd part of $nm$, so both squares and twice squares contribute to the first group; Gaussian weights replace the finite cutoff.",
+      "section": "sec-density",
+      "quote": "We bound the pairs with square odd part separately from the others.",
+      "tex_lines": [
+        1685,
+        1685
+      ],
+      "anchor_id": "passage:density-mean"
+    },
+    {
+      "id": "l051",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 10.17, p.351.",
+      "statement": "For a primitive character modulo $q$, a unit interval at height $T$ contains $O(\\log(q(|T|+2)))$ nontrivial zeros.",
+      "relation": "special_case",
+      "note": "Finitely many unit intervals cover a fixed height range, giving an upper bound uniform in the conductor.",
+      "section": "sec-density",
+      "quote": "For fixed $H>0$ this gives the upper bound $O_H(\\log(2q))$",
+      "tex_lines": [
+        1535,
+        1535
+      ],
+      "anchor_id": "step:4"
+    },
+    {
+      "id": "l052",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), Theorem 11.3, p.360.",
+      "statement": "An absolute zero-free region adjacent to $\\Re s=1$ exists for every Dirichlet character, apart from at most one real zero $\\beta<1$ for a quadratic character.",
+      "relation": "special_case",
+      "note": "In particular every nonprincipal character is nonzero on the closed half-plane with real part at least 1.",
+      "section": "sec-density",
+      "quote": "nonprincipal and their $L$-functions are nonzero on $\\re s\\ge1$",
+      "tex_lines": [
+        1580,
+        1580
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l053",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), Theorem 10.6 and (10.16)–(10.17), pp.331–332.",
+      "statement": "For a primitive character, the two-sided theta series of matching parity transforms under $z\\mapsto1/z$, with conjugate character and a Gauss factor of modulus 1.",
+      "relation": "different_normalisation",
+      "note": "Set $z=qu^2$ and multiply by $u^{j+1/2}/2$ to obtain the theta normalisation used here.",
+      "section": "sec-density",
+      "quote": "The substitution\n$z=qu^2$ and the factor $u^{j+1/2}/2$",
+      "tex_lines": [
+        1628,
+        1629
+      ],
+      "anchor_id": "passage:density-detection"
+    },
+    {
+      "id": "l054",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), Lemma 9.3, p.283.",
+      "statement": "Characters of coprime moduli have primitive product precisely when each factor is primitive.",
+      "relation": "special_case",
+      "note": "The conductors $q_\\xi$ and $d$ are coprime because $q_\\xi\\mid Q$ and $d\\nmid Q$.",
+      "section": "sec-density",
+      "quote": "$\\psi_d=\\xi^*\\chi_d$ is primitive of conductor $q_\\xi d$,",
+      "tex_lines": [
+        1658,
+        1658
+      ],
+      "anchor_id": "passage:density-mean"
+    },
+    {
+      "id": "l055",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), (9.2), p.282.",
+      "statement": "The $L$-function of a character induced to modulus $q$ equals its primitive $L$-function times $\\prod_{p\\mid q}(1-\\chi^*(p)p^{-s})$.",
+      "relation": "same",
+      "note": "Factors at primes already dividing the primitive conductor equal 1. The remaining factors are nonzero for $\\Re s>0$.",
+      "section": "sec-density",
+      "quote": "L(s,\\xi\\chi_d)=L(s,\\psi_d)",
+      "tex_lines": [
+        1662,
+        1662
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l056",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), Theorem 9.18 and (9.16), pp.307–308.",
+      "statement": "Every nonprincipal character modulo $q$ has incomplete sums $O(\\sqrt q\\log q)$; the preceding proof gives an explicit constant for primitive characters.",
+      "relation": "stronger_needed",
+      "note": "The finite bound uses $2\\sqrt m(1+\\log m)$ for possibly imprimitive Jacobi characters, supplied by the pinned explicit proof, rather than assigning a value to the book's implied constant.",
+      "section": "sec-density",
+      "quote": "\\le2\\sqrt{nm}\\bigl(1+\\log(nm)\\bigr)",
+      "tex_lines": [
+        1708,
+        1708
+      ],
+      "anchor_id": "passage:density-mean"
+    },
+    {
+      "id": "l057",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery–Vaughan (2006), Corollary 4.12(b), p.126.",
+      "statement": "For $(a,q)=1$, $\\sum_{p\\le X,\\ p\\equiv a\\pmod q}(\\log p)/p=(\\log X)/\\varphi(q)+O_q(1)$.",
+      "relation": "same",
+      "note": "Use $(a,q)=(9239,18480)$ to contrast the divergent full-class sum with the convergent bad-prime sum.",
+      "section": "sec-density",
+      "quote": "$(\\log X)/\\varphi(Q)+O_Q(1)$",
+      "tex_lines": [
+        1767,
+        1767
+      ],
+      "anchor_id": "passage:density-counting"
+    },
+    {
+      "id": "l058",
+      "ref": "BMOR",
+      "reference": "M.~A.~Bennett, G.~Martin, K.~O'Bryant and A.~Rechnitzer, Explicit bounds for primes in arithmetic progressions, Illinois J.\\ Math.\\ 62 (2018), nos.~1--4, 427--532. Theorem~1.2 and (1.10)--(1.12), p.~431; author-hosted published text: \\url{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf}.",
+      "cited_in_edition": true,
+      "location": "Bennett–Martin–O'Bryant–Rechnitzer, Illinois J.Math. 62 (2018), Theorem 1.2 and (1.10)–(1.12), p.431.",
+      "statement": "For $3\\le q\\le10^5$, $(a,q)=1$ and $X\\ge8\\cdot10^9$, $|\\theta(X;q,a)-X/\\varphi(q)|<X/(160\\log X)$.",
+      "relation": "special_case",
+      "note": "The values $q=18480$, $a=9239$ qualify. Dividing by $\\log X$ gives more than $X(1-24/\\log X)/(3840\\log X)$ eligible primes up to $X$, the supply in the explicit remark.",
+      "section": "sec-density",
+      "quote": "|\\theta(X;Q,9239)-X/3840|<X/(160\\log X)",
+      "tex_lines": [
+        2048,
+        2048
+      ],
+      "anchor_id": "passage:density-counting"
+    },
+    {
+      "id": "l059",
+      "ref": "Platt",
+      "reference": "D.~J.~Platt, Numerical computations concerning the GRH, Math.\\ Comp.\\ 85 (2016), no.~302, 3009--3027, \\url{https://doi.org/10.1090/mcom/3077}. Theorem~7.1, p.~14, is cited from arXiv:1305.3087v1 (14 May 2013), \\url{https://arxiv.org/abs/1305.3087v1}.",
+      "cited_in_edition": true,
+      "location": "Platt, arXiv:1305.3087v1 (2013), Theorem 7.1, p.14.",
+      "statement": "GRH is rigorously verified for every primitive conductor at most 400000 to heights greater than 200.",
+      "relation": "special_case",
+      "note": "At $d=9239$ the qualifying primitive conductors $fd$ have $f\\le43$ and account for $75$ twists in $47$ conjugation orbits. A separate certified contour computation covers one further orbit of conductor $406516$.",
+      "section": "sec-density",
+      "quote": "hypothesis for primitive conductors at most $400000$ covers $75$ of the",
+      "tex_lines": [
+        2108,
+        2108
+      ],
+      "anchor_id": "thm:choice"
+    },
+    {
+      "id": "l060",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, Chapter 5, (5.8.3), (5.7.6), (5.4.3), (5.4.4); online version 1.2.8 (2026), equation identifiers replace page numbers.",
+      "statement": "The gamma product compares $|\\Gamma(x+iy)|$ with $\\Gamma(x)$; the digamma series gives its logarithmic derivative; $|\\Gamma(\\frac12+iy)|^2=\\pi/\\cosh(\\pi y)$ and $|\\Gamma(1+iy)|^2=\\pi y/\\sinh(\\pi y)$.",
+      "relation": "different_normalisation",
+      "note": "Multiply by $\\pi^{-2x}/4$ with $x=(\\operatorname{Re}s+j)/2$. The monotonicity argument in the text places both minima at $s=1\\pm i$: $1/(4\\cosh(\\pi/2))$ for even twists and $1/(8\\pi\\sinh(\\pi/2))$ for odd ones.",
+      "section": "sec-density",
+      "quote": "The product formula for $|\\Gamma(x+iy)/\\Gamma(x)|^2$ shows that",
+      "tex_lines": [
+        1929,
+        1929
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l061",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, (5.11.9), online version 1.2.8 (2026).",
+      "statement": "Uniformly for real $x$ in a bounded interval, $|\\Gamma(x+iy)|\\sim\\sqrt{2\\pi}|y|^{x-1/2}e^{-\\pi|y|/2}$ as $|y|\\to\\infty$.",
+      "relation": "different_normalisation",
+      "note": "After setting $x=(\\sigma+j)/2$, $y=t/2$ and squaring, continuity supplies the lower bound also for bounded $t$.",
+      "section": "sec-density",
+      "quote": "|\\Gamma_j(\\sigma+it)|^2",
+      "tex_lines": [
+        1792,
+        1792
+      ],
+      "anchor_id": "thm:choice"
+    },
+    {
+      "id": "l062",
+      "ref": "HB",
+      "reference": "D.~R.~Heath-Brown, A mean value estimate for real character sums, Acta Arith.\\ 72 (1995), 235--275.",
+      "cited_in_edition": true,
+      "location": "A mean value estimate for real character sums, Acta Arithmetica 72 (1995), Corollary 1, p. 237, and Theorem 3, p. 240; supplied publisher PDF",
+      "statement": "Corollary 1 bounds the mean square over real primitive characters of conductor at most $Q$ for arbitrary complex coefficients supported on squarefree integers, with factor $(QN)^\\varepsilon(Q+N)$. Theorem 3 is a zero-density estimate for the real primitive family.",
+      "relation": "special_case",
+      "note": "Replacing $a_n$ by $a_n\\xi(n)$ preserves squarefree support and does not increase the coefficient square sum because $|\\xi(n)|\\le1$. This verifies the mean-value comparison. The complex-twist zero-density statement still uses the separate detector supplied by the edition.",
+      "section": "sec-density",
+      "quote": "sieve permits arbitrary complex coefficients on squarefree support",
+      "tex_lines": [
+        1567,
+        1567
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l063",
+      "ref": "erdos",
+      "reference": "P.~Erd\\H os, Beweis eines Satzes von Tschebyschef, Acta Litt.\\ Sci.\\ Szeged 5 (1932), 194--198.",
+      "cited_in_edition": true,
+      "location": "Beweis eines Satzes von Tschebyschef, Acta Litt. Sci. Szeged 5 (1932), §1, pp. 194–195.",
+      "statement": "For a positive integer $n$, each prime $n<p\\le2n$ divides $\\binom{2n}{n}$. The paper then bounds the central binomial coefficient to control the prime product.",
+      "relation": "special_case",
+      "note": "The edition uses the divisibility observation and the elementary bound $\\binom{2n}{n}\\le4^n$. It supplies that bound directly and does not need the later argument for Bertrand's postulate.",
+      "section": "sec-cheb",
+      "quote": "If $n<p\\le2n$, the prime $p$ occurs in $(2n)!$",
+      "tex_lines": [
+        2141,
+        2141
+      ],
+      "anchor_id": "passage:size-divisibility"
+    },
+    {
+      "id": "l064",
+      "ref": "erdos",
+      "reference": "P.~Erd\\H os, Beweis eines Satzes von Tschebyschef, Acta Litt.\\ Sci.\\ Szeged 5 (1932), 194--198.",
+      "cited_in_edition": true,
+      "location": "Same paper, §3, p. 196, the factorial formula preceding (4) and equation (5).",
+      "statement": "For a prime $p$ and integer $a\\ge1$, $v_p(a!)=\\sum_{h\\ge1}\\lfloor a/p^h\\rfloor$. Consequently $v_p\\binom{2n}{n}=\\sum_{h\\ge1}(\\lfloor2n/p^h\\rfloor-2\\lfloor n/p^h\\rfloor)$.",
+      "relation": "same",
+      "note": "The sums are finite because terms vanish for $p^h>a$ or $p^h>2n$. With $v_p(p)=1$, counting multiples supplies the same formula in the edition.",
+      "section": "sec-cheb",
+      "quote": "v_p(a!)=\\Bigl\\lfloor\\frac ap\\Bigr\\rfloor+\\Bigl\\lfloor\\frac a{p^2}\\Bigr\\rfloor+\\cdots.",
+      "tex_lines": [
+        2321,
+        2321
+      ],
+      "anchor_id": "eq:ramp"
+    },
+    {
+      "id": "l065",
+      "ref": "silverman",
+      "reference": "J.~H.~Silverman, \\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009 (corrected second printing, 2016), \\url{https://doi.org/10.1007/978-0-387-09494-6}.",
+      "cited_in_edition": true,
+      "location": "The Arithmetic of Elliptic Curves, 2nd ed. (2009), VIII.5.2–5.3 and preceding definitions, p. 225.",
+      "statement": "For a number field $F$, use the absolute values extending $|p|_p=p^{-1}$ and the usual real absolute value, with local degrees $n_v=[F_v:\\mathbf Q_v]$. For $z\\in F^\\times$, $\\prod_v|z|_v^{n_v}=1$; local degrees above one place sum to $[F:\\mathbf Q]$.",
+      "relation": "different_normalisation",
+      "note": "The displayed norm calculation sums over all complex embeddings separately, whereas the source groups each conjugate pair into one complex place of degree $2$. Dividing by $[F:\\mathbf Q]$ gives the averaged convention. Place-dependent family heights are separately defined in the formal source.",
+      "section": "sec-cheb",
+      "quote": "This is\nthe integral case of the product formula",
+      "tex_lines": [
+        2178,
+        2179
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l066",
+      "ref": "everitt58",
+      "reference": "W.~N.~Everitt, A note on positive definite matrices, Proc.\\ Glasgow Math.\\ Assoc.\\ 3 (1958), no.~4, 173--175, \\url{https://doi.org/10.1017/S2040618500033670}.",
+      "cited_in_edition": true,
+      "location": "A note on positive definite matrices, Proc. Glasgow Math. Assoc. 3 (1958), Theorem 2, equation (1.3), p. 173; proof §6, p. 175.",
+      "statement": "For two families $f_1,\\ldots,f_n$ and $g_1,\\ldots,g_n$ in a complex inner-product space, $|\\det(\\langle f_i,g_j\\rangle)|^2\\le\\det(\\langle f_i,f_j\\rangle)\\det(\\langle g_i,g_j\\rangle)$.",
+      "relation": "special_case",
+      "note": "Apply the source to the coordinate families conjugated by $\\sigma^c$ and $\\sigma$. The rational Gram matrix makes the left determinant equal to $\\sigma(H)$; no commutation of $\\sigma$ with complex conjugation is assumed.",
+      "section": "sec-cheb",
+      "quote": "|\\sigma(H)|^2\\le H_{\\sigma^c}H_\\sigma.",
+      "tex_lines": [
+        2195,
+        2195
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l067",
+      "ref": "everitt58",
+      "reference": "W.~N.~Everitt, A note on positive definite matrices, Proc.\\ Glasgow Math.\\ Assoc.\\ 3 (1958), no.~4, 173--175, \\url{https://doi.org/10.1017/S2040618500033670}.",
+      "cited_in_edition": true,
+      "location": "Same paper, §5, equation (5.1), p. 174.",
+      "statement": "For a positive semidefinite hermitian block matrix $A=\\begin{pmatrix}A_1&B\\\\B^*&A_2\\end{pmatrix}$ with all blocks of size $n$, $\\det A+|\\det B|^2\\le\\det A_1\\det A_2$.",
+      "relation": "special_case",
+      "note": "Adjoin an identity block orthogonal to the smaller Gram block until the sizes agree. The determinants of the original matrix and its diagonal blocks are unchanged. Discarding $|\\det B|^2\\ge0$ gives Fischer's bound, and iterating with one-dimensional blocks gives Hadamard's bound. The edition states this padding step.",
+      "section": "sec-cheb",
+      "quote": "Fischer's inequality gives the product\nof the two diagonal Gram determinants",
+      "tex_lines": [
+        2255,
+        2256
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l068",
+      "ref": "milneANT",
+      "reference": "J.~S.~Milne, \\emph{Algebraic Number Theory}, course notes, version~3.08, 19 July 2020, \\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}. Page references are to this version.",
+      "cited_in_edition": true,
+      "location": "Milne, Algebraic Number Theory, v3.08 (19 July 2020), Theorem 6.4(b), printed p.99; Lemma 6.5, printed p.100.",
+      "statement": "If $K,L$ are linearly disjoint number fields and $g$ is the gcd of their discriminants, then $\\mathcal O_{KL}\\subseteq g^{-1}\\mathcal O_K\\mathcal O_L$. For a primitive $q$th root $\\zeta$, $\\mathcal O_{\\mathbb Q(\\zeta)}=\\mathbb Z[\\zeta]$.",
+      "relation": "special_case",
+      "note": "Here $g=1$ because $d\\nmid q$; the reverse inclusion is integrality. At odd $p$, adjoining $(1+\\sqrt{-d})/2$ and $\\sqrt{-d}$ gives the same localisation.",
+      "section": "sec-cm",
+      "quote": "Their integral bases therefore multiply to an integral basis",
+      "tex_lines": [
+        2508,
+        2508
+      ],
+      "anchor_id": "eq:Rp"
+    },
+    {
+      "id": "l069",
+      "ref": "silverman",
+      "reference": "J.~H.~Silverman, \\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009 (corrected second printing, 2016), \\url{https://doi.org/10.1007/978-0-387-09494-6}.",
+      "cited_in_edition": true,
+      "location": "Silverman, The Arithmetic of Elliptic Curves, 2nd ed. (2009), Example IV.2.2.3, p.121; Proposition IV.2.3(a), p.122.",
+      "statement": "An integral Weierstrass equation gives a formal group over its coefficient ring, and $[m](T)=mT+O(T^2)$.",
+      "relation": "different_normalisation",
+      "note": "The parameter here is $x=-2(-U/V)$; multiplication by $-2$ is a unit at odd $p$. The explicit coordinate change verifies that the series is $\\operatorname{sl}(pz)$ in this parameter.",
+      "section": "sec-cm",
+      "quote": "The formal group of this integral Weierstrass equation is defined over",
+      "tex_lines": [
+        2688,
+        2688
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l070",
+      "ref": "silverman",
+      "reference": "J.~H.~Silverman, \\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009 (corrected second printing, 2016), \\url{https://doi.org/10.1007/978-0-387-09494-6}.",
+      "cited_in_edition": true,
+      "location": "Silverman, 2nd ed. (2009), definition IV.7, pp.132–133; Proposition IV.7.2(b), p.133.",
+      "statement": "For a formal-group homomorphism in characteristic $p$ of finite height $h$, writing $f(T)=g(T^{p^h})$ gives $g^{\\prime}(0)\\ne0$.",
+      "relation": "special_case",
+      "note": "Apply to $[p]$ over the residue field. Nonzero residue coefficients lift to units in $\\mathbb Z_{(p)}$; terms of lower degree lift to multiples of $p$.",
+      "section": "sec-cm",
+      "quote": "\\cite[Proposition~IV.7.2(b), pp.~132--133]{silverman} give",
+      "tex_lines": [
+        2703,
+        2703
+      ],
+      "anchor_id": "passage:local-derivatives"
+    },
+    {
+      "id": "l071",
+      "ref": "silverman",
+      "reference": "J.~H.~Silverman, \\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009 (corrected second printing, 2016), \\url{https://doi.org/10.1007/978-0-387-09494-6}.",
+      "cited_in_edition": true,
+      "location": "Silverman, 2nd ed. (2009), Theorem V.3.1(a)(v), (b), pp.144–145.",
+      "statement": "An elliptic curve over a field of characteristic $p$ is supersingular exactly when its formal group has height two; otherwise its height is one.",
+      "relation": "special_case",
+      "note": "The curve has good reduction at every odd $p$, since its discriminant is $-2^{12}$. The classification applies after extension to the residue algebraic closure.",
+      "section": "sec-cm",
+      "quote": "It is supersingular for $p\\equiv3\\pmod4$",
+      "tex_lines": [
+        2699,
+        2699
+      ],
+      "anchor_id": "step:6"
+    },
+    {
+      "id": "l072",
+      "ref": "silverman",
+      "reference": "J.~H.~Silverman, \\emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009 (corrected second printing, 2016), \\url{https://doi.org/10.1007/978-0-387-09494-6}.",
+      "cited_in_edition": true,
+      "location": "Silverman, 2nd ed. (2009), Example V.4.5, p.152.",
+      "statement": "For odd $p$, the curve $Y^2=X^3+X$ is supersingular when $p\\equiv3\\pmod4$ and ordinary when $p\\equiv1\\pmod4$.",
+      "relation": "different_normalisation",
+      "note": "The reduced model $V^2=U^3+4U$ is isomorphic to this curve over $\\overline{\\mathbb F}_p$ by a nonzero fourth-root scaling. Supersingularity and formal-group height are geometric invariants.",
+      "section": "sec-cm",
+      "quote": "Over $\\overline{\\mathbb F}_p$ the reduced curve is isomorphic to",
+      "tex_lines": [
+        2697,
+        2697
+      ],
+      "anchor_id": "sec:cm:theorem:1"
+    },
+    {
+      "id": "l073",
+      "ref": "earlier",
+      "reference": "M.~O.~Rubinstein, \\emph{The Alp\\\"oge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}, Hexagon record 2611.00832v1, 23 November 2026, \\url{https://hexagonmath.org/2611.00832v1}. The linked 265-page text has an internal title-page date of Version~2, 22 November 2026, and a v3 watermark. Theorem and page references, such as Theorem~Le18, pp.~241--242, are to that text.",
+      "cited_in_edition": true,
+      "location": "Rubinstein, earlier guide, internal Version 2 (22 November 2026), Lemma Le4(i), printed p.228, equation (III.375).",
+      "statement": "For $A_n=\\operatorname{sl}^{(n)}(0)$ in the normalisation $(\\operatorname{sl}^{\\prime})^2=1-\\operatorname{sl}^4$, one has $A_n\\in\\mathbb Z$ and $A_n=0$ unless $n\\equiv1\\pmod4$.",
+      "relation": "same",
+      "note": "The multinomial recurrence uses $\\operatorname{sl}^{\\prime\\prime}=-2\\operatorname{sl}^3$, $A_0=0$ and $A_1=1$. The local argument is reproduced in the edition.",
+      "section": "sec-cm",
+      "quote": "A_{n+2}=-2\\sum_{i+j+k=n}\\frac{n!}{i!j!k!}\\,A_iA_jA_k",
+      "tex_lines": [
+        2581,
+        2581
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l074",
+      "ref": "earlier",
+      "reference": "M.~O.~Rubinstein, \\emph{The Alp\\\"oge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}, Hexagon record 2611.00832v1, 23 November 2026, \\url{https://hexagonmath.org/2611.00832v1}. The linked 265-page text has an internal title-page date of Version~2, 22 November 2026, and a v3 watermark. Theorem and page references, such as Theorem~Le18, pp.~241--242, are to that text.",
+      "cited_in_edition": true,
+      "location": "Rubinstein, earlier guide, internal Version 2, Corollary Le16, p.240; Lemma Le17 and Theorem Le18, pp.241–242.",
+      "statement": "For $p\\equiv3\\pmod4$ and $f\\in\\mathbb Z_{(p)}[[T]]$, derivatives of $f(\\operatorname{sl}z)$ have the inert-prime floor except for a possible loss of one at orders divisible by $p^2-1$. If $f$ is odd, the floor holds at every order.",
+      "relation": "special_case",
+      "note": "Take $f(T)=T$. Oddness removes the even exceptional index. The cited source is the 265-page text linked from the Hexagon record; its internal Version 2 and the external Hexagon version identifier differ.",
+      "section": "sec-cm",
+      "quote": "p^{\\lfloor ap/(p^2-1)\\rfloor}\\mid A_a.",
+      "tex_lines": [
+        2606,
+        2606
+      ],
+      "anchor_id": "sec:cm:theorem:1"
+    },
+    {
+      "id": "l075",
+      "ref": "BOSgamma",
+      "reference": "J.~H.~Bruinier, K.~Ono and A.~V.~Sutherland, Class polynomials for nonholomorphic modular functions, J.\\ Number Theory 161 (2016), 204--229, \\url{https://doi.org/10.1016/j.jnt.2015.07.002}.",
+      "cited_in_edition": false,
+      "location": "Author preprint, equations (1.2)–(1.3), p. 2; Lemma 2.3 and equations (2.6)–(2.9), pp. 9–10. Published in Journal of Number Theory 161 (2016), 204–229.",
+      "statement": "For a negative discriminant $D<-4$ not of the form $-3t^2$, the nonholomorphic modular function $\\gamma$ at a CM point of discriminant $D$ equals $(\\Phi_{YY}(j,j)-\\Phi_{XY}(j,j))/\\Phi_Y(j,j)$, where $\\Phi=\\Phi_{|D|}$ and $\\Phi_Y(j,j)\\ne0$. The definition uses $E_2^*=E_2-3/(\\pi\\operatorname{Im}\\tau)$.",
+      "relation": "different_normalisation",
+      "note": "The edition uses a lattice scaled by $\\wp^{\\prime\\prime}(t_0)=2$. Converting the modular forms to $g_2,g_3,s_2$ gives the displayed formula for $\\eta/A$ in the adjacent note. An element of $\\mathbb Q(B)$ must retain the matching of conjugates; a separate minimal polynomial does not do this. Nonvanishing of the denominator in characteristic zero does not imply local invertibility. The discriminant $-9239$ satisfies the source hypotheses.",
+      "section": "sec-cm",
+      "quote": "The translation law fixes $\\eta$ for the chosen CM lattice, and its\nalgebraic identification is needed to extend this theta census.",
+      "tex_lines": [
+        2986,
+        2987
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l076",
+      "ref": "bargmann62",
+      "reference": "V.~Bargmann, Remarks on a Hilbert space of analytic functions, Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 48 (1962), no.~2, 199--204, \\url{https://doi.org/10.1073/pnas.48.2.199}.",
+      "cited_in_edition": true,
+      "location": "Bargmann (1962), p. 199, equations (1)--(3).",
+      "statement": "The holomorphic Hilbert space on $\\mathbb C^r$ has measure $\\pi^{-r}e^{-\\sum|z_i|^2}\\prod dx_i\\,dy_i$ and orthonormal monomials $\\prod z_i^{\\alpha_i}/\\sqrt{\\alpha_i!}$.",
+      "relation": "special_case",
+      "note": "The section uses polynomials and finite Taylor jets; expanding in the displayed orthonormal basis gives $\\|\\sum c_\\alpha z^\\alpha\\|^2=\\sum|c_\\alpha|^2\\alpha!$.",
+      "section": "sec-norm",
+      "quote": "\\Bigl\\|\\sum_jc_jz^j\\Bigr\\|^2=\\sum_j|c_j|^2\\,j!.",
+      "tex_lines": [
+        3173,
+        3173
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l077",
+      "ref": "CS49",
+      "reference": "S.~Chowla, A.~Selberg, On Epstein's Zeta Function (I), Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 35 (1949), no.~7, 371--374, \\url{https://doi.org/10.1073/pnas.35.7.371}.",
+      "cited_in_edition": true,
+      "location": "Chowla--Selberg (1949), section 4, theorem and equation (7), p. 373.",
+      "statement": "For a real Legendre modulus $0<k<1$ such that $iK^{\\prime}/K$ lies in an imaginary quadratic field of fundamental discriminant $-d$, the complete elliptic integral $K$ equals an algebraic factor times $\\sqrt\\pi\\prod_{a=1}^{d-1}\\Gamma(a/d)^{e_K\\chi_d(a)/(4h_K)}$.",
+      "relation": "special_case",
+      "note": "The stated source has a rectangular period lattice. An algebraic isogeny to a rectangular CM lattice transfers the period class to the fixed algebraic model; this determines the period only up to an algebraic multiplier.",
+      "section": "sec-norm",
+      "quote": "\\omega_{\\mathrm{CS}}=\\sqrt\\pi\\,\\prod_{a=1}^{d-1}\\Gamma\\Bigl(\\frac ad\\Bigr)^{e_K\\chi_d(a)/(4h_K)}",
+      "tex_lines": [
+        3289,
+        3289
+      ],
+      "anchor_id": "eq:CS"
+    },
+    {
+      "id": "l078",
+      "ref": "Lerch",
+      "reference": "M.~Lerch, Dal\\v{s}\\'i studie v oboru Malmst\\'enovsk\\'ych \\v{r}ad, Rozpravy \\v{C}esk\\'e Akad., T\\v{r}\\'ida II, 3 (1894), no.~28, 1--63 (including the appended letter from Hermite, pp.~62--63), \\url{https://dml.cz/handle/10338.dmlcz/501780}.",
+      "cited_in_edition": true,
+      "location": "Lerch (1894), printed p. 13, equations (22*) and (22a), PDF page 14.",
+      "statement": "For $0<x<1$, the expansion at $s=0$ of $\\zeta(s,x)$ has linear coefficient $\\log\\Gamma(x)-\\frac12\\log(2\\pi)$.",
+      "relation": "special_case",
+      "note": "Every argument $a/d$ lies in this interval. Differentiating the finite Hurwitz decomposition also differentiates $d^{-s}$, which produces the conductor term $L(0,\\chi_d)\\log d$.",
+      "section": "sec-norm",
+      "quote": "=L'(0,\\chi_d)+L(0,\\chi_d)\\log d.",
+      "tex_lines": [
+        3325,
+        3325
+      ],
+      "anchor_id": "eq:lerch"
+    },
+    {
+      "id": "l079",
+      "ref": "grossPeriods",
+      "reference": "B.~H.~Gross, On the periods of abelian varieties, Notices Int.\\ Congr.\\ Chin.\\ Math.\\ 8 (2020), no.~2, 10--18, \\url{https://doi.org/10.4310/ICCM.2020.v8.n2.a2}. Page references are to the author version arXiv:2005.04194v1, dated 11 May 2020, \\url{https://arxiv.org/abs/2005.04194v1}.",
+      "cited_in_edition": true,
+      "location": "Gross, On the periods of abelian varieties, version dated 11 May 2020, section 3, pp. 4--5, unnumbered class-number and Lerch displays.",
+      "statement": "For an imaginary quadratic field of discriminant $-d$, class number $h$ and $w$ roots of unity, $h=-(w/2)\\sum_{a=1}^{d-1}\\chi_d(a)a/d$ and $L^{\\prime}/L(0,\\chi_d)=(w/(2h))\\sum_a\\chi_d(a)\\log\\Gamma(a/d)-\\log d$.",
+      "relation": "same",
+      "note": "Set $w=e_K$ and $h=h_K$. Positivity of $L(0,\\chi_d)=2h_K/e_K$ permits division, and the prime-discriminant case has $e_K=2$.",
+      "section": "sec-norm",
+      "quote": "L(0,\\chi_d)=-\\frac1d\\sum_{a=1}^{d-1}a\\chi_d(a),",
+      "tex_lines": [
+        3339,
+        3339
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l080",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, digital edition consulted 1 December 2026, equations 25.11.14 (n=0), 25.11.18 and 25.15.3; equation locators replace pagination.",
+      "statement": "For $a>0$, $\\zeta(0,a)=1/2-a$ and $\\zeta^{\\prime}(0,a)=\\log\\Gamma(a)-\\frac12\\log(2\\pi)$. For a nonprincipal character modulo $d$, $L(s,\\chi)=d^{-s}\\sum_{a=1}^{d-1}\\chi(a)\\zeta(s,a/d)$ holds for every $s$.",
+      "relation": "special_case",
+      "note": "The finite sum can be differentiated at zero. Since $\\sum_a\\chi_d(a)=0$, both constant terms disappear, leaving the two finite character-sum formulas used here.",
+      "section": "sec-norm",
+      "quote": "Differentiate the finite Hurwitz decomposition",
+      "tex_lines": [
+        3318,
+        3318
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l081",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, digital edition consulted 1 December 2026, equations 5.4.12--5.4.13 and 25.15.5--25.15.6.",
+      "statement": "The values are $\\psi(1)=-\\gamma$ and $\\psi(1/2)=-\\gamma-2\\log2$. The Dirichlet functional equation holds for primitive characters, with its constant Gauss-sum factor.",
+      "relation": "special_case",
+      "note": "For the primitive real odd quadratic character, logarithmic differentiation of the completed functional equation makes the constant factor disappear. At $0$ and $1$ the resulting identity is $L^{\\prime}/L(0)+L^{\\prime}/L(1)=-\\log(d/\\pi)+\\gamma+\\log2$.",
+      "section": "sec-norm",
+      "quote": "0={}&\\log\\frac d\\pi",
+      "tex_lines": [
+        3354,
+        3354
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l082",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, digital edition consulted 1 December 2026, equations 5.12.1 and 5.5.3.",
+      "statement": "For $\\operatorname{Re}a,\\operatorname{Re}b>0$, $B(a,b)=\\Gamma(a)\\Gamma(b)/\\Gamma(a+b)$. For $z\\notin\\mathbb Z$, $\\Gamma(z)\\Gamma(1-z)=\\pi/\\sin(\\pi z)$.",
+      "relation": "special_case",
+      "note": "Take $(a,b)=(1/4,1/2)$ after the substitution $u=t^4$, then $z=1/4$. Both uses have positive real Gamma arguments and determine the factor $2$ between the Gamma representative and the actual real period.",
+      "section": "sec-norm",
+      "quote": "\\varpi=2\\int_0^1\\frac{dt}{\\sqrt{1-t^4}}",
+      "tex_lines": [
+        3300,
+        3300
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l083",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, digital edition consulted 1 December 2026, equation 5.11.1.",
+      "statement": "Stirling's expansion holds for $\\log\\Gamma(z)$ as $z\\to\\infty$ in a sector $|\\arg z|\\le\\pi-\\delta$, with fixed $\\delta>0$.",
+      "relation": "special_case",
+      "note": "The positive integers give $\\log n!=n\\log n-n+O(\\log n)$, which determines the linear slope in the lemniscate comparison. The final one-sided factorial inequality is proved separately by concavity.",
+      "section": "sec-norm",
+      "quote": "\\mathrm{size}(n)-\\mathrm{ramp}(n)=2n\\log\\frac2\\pi+o(n)",
+      "tex_lines": [
+        3245,
+        3245
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l084",
+      "ref": "siegelTata",
+      "reference": "C.~L.~Siegel, \\emph{On Advanced Analytic Number Theory}, notes by S.~Raghavan, Tata Institute of Fundamental Research, Lectures on Mathematics 23; lectures first published in 1961. Online edition with a later appendix, \\url{https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf}, Chapter~I, \\S1, Theorem~1, p.~13 (PDF p.~17).",
+      "cited_in_edition": true,
+      "location": "Siegel, On Advanced Analytic Number Theory, TIFR 23 (1961), Chapter I, section 1, Theorem 1, p. 13, and discriminant identity, p. 14 (PDF pages 17--18).",
+      "statement": "For $\\tau=x+iy$ with $y>0$, the Epstein zeta of $y^{-1}|m+n\\tau|^2$ has residue $\\pi$ at $1$ and constant term $2\\pi(\\gamma-\\log2-\\log(\\sqrt y|\\eta(\\tau)|^2))$. For periods $(1,\\tau)$ the discriminant is $(2\\pi)^{12}\\eta(\\tau)^{24}$.",
+      "relation": "different_normalisation",
+      "note": "Multiply the zeta function by $(2/\\sqrt d)^s$ and scale the discriminant by $\\lambda^{-12}$. This gives the printed constant term in $Z_\\Lambda$, with $A=|\\lambda|^2y$, and hence the factor $2\\pi^2/\\sqrt d$.",
+      "section": "sec-norm",
+      "quote": "Z_\\Lambda(s)=\\frac{\\pi k}{s-1}",
+      "tex_lines": [
+        3428,
+        3428
+      ],
+      "anchor_id": "eq:CS"
+    },
+    {
+      "id": "l085",
+      "ref": "milneANT",
+      "reference": "J.~S.~Milne, \\emph{Algebraic Number Theory}, course notes, version~3.08, 19 July 2020, \\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}. Page references are to this version.",
+      "cited_in_edition": true,
+      "location": "Milne, Algebraic Number Theory, version 3.08 (19 July 2020), Lemma 6.5, p. 100, and Remark 6.6(c), equation (19) and following cyclotomic discriminant formula, p. 101.",
+      "statement": "For linearly disjoint number fields with coprime discriminants, the ring of integers of the compositum is the product of their integer rings, and its discriminant is the product of the two discriminants raised to the opposite degrees. The cyclotomic discriminant has absolute value $q^{\\varphi(q)}/\\prod_{\\ell\\mid q}\\ell^{\\varphi(q)/(\\ell-1)}$.",
+      "relation": "special_case",
+      "note": "Here $K$ has discriminant $-d$, the cyclotomic field ramifies only above divisors of $q$, and $(d,q)=1$. The degrees are $2$ and $f=\\varphi(q)$, giving the displayed root discriminant.",
+      "section": "sec-norm",
+      "quote": "\\mathrm{rd}_E=\\sqrt d\\,q\\prod_{\\ell\\mid q}\\ell^{-1/(\\ell-1)},",
+      "tex_lines": [
+        3487,
+        3487
+      ],
+      "anchor_id": "eq:LeanOmega"
+    },
+    {
+      "id": "l086",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "2006 edition, Proposition 1.2.7 p.3; Lemma 1.3.7 pp.6–7; Proposition 1.4.4 p.10.",
+      "statement": "The absolute value on a complete field extends uniquely to a finite extension, with $|x|_L=|N_{L/K}x|_K^{1/[L:K]}$. Normalising each place by its local degree gives the product formula on a number field.",
+      "relation": "different_normalisation",
+      "note": "The edition keeps $|\\ell|_\\ell=\\ell^{-1}$ and writes the local degrees as exponents. Its finite-embedding calculation groups exactly $e_{\\mathfrak l}f_{\\mathfrak l}$ embeddings at each place.",
+      "section": "sec-det",
+      "quote": "The index by finite embeddings gives the same weights.",
+      "tex_lines": [
+        3647,
+        3647
+      ],
+      "anchor_id": "passage:complete-to-a-basis"
+    },
+    {
+      "id": "l087",
+      "ref": "GHY",
+      "reference": "W.~T.~Gan, J.~P.~Hanke, J.-K.~Yu, On an exact mass formula of Shimura, Duke Math.\\ J.\\ 107 (2001), 103--133. Page references to the author-hosted text use its pagination, pp.~101--131: \\url{https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf}.",
+      "cited_in_edition": true,
+      "location": "Author-hosted version, §4 (4.2)–(4.3), Propositions 4.4–4.5, pp.109–110 (PDF pp.9–10).",
+      "statement": "For a maximal lattice in a totally definite hermitian space over a quadratic extension of a totally real field, the mass is expressed using its motivic $L$-value, unitary Tamagawa number $2$ and the stated local correction factors.",
+      "relation": "special_case",
+      "note": "The proof checks finite unramifiedness and local maximality of the standard lattice. The exceptional local factors then disappear, and division by the rank-one formula fixes the normalisation of the mass ratio.",
+      "section": "sec-det",
+      "quote": "The extension $E/F$ is unramified at every finite place.",
+      "tex_lines": [
+        3921,
+        3921
+      ],
+      "anchor_id": "eq:vdim"
+    },
+    {
+      "id": "l088",
+      "ref": "YamanaSW",
+      "reference": "S.~Yamana, The Siegel--Weil formula for unitary groups, Pacific J.\\ Math.\\ 264 (2013), no.~1, 235--257. DOI: \\url{https://doi.org/10.2140/pjm.2013.264.235}.",
+      "cited_in_edition": true,
+      "location": "Pacific J. Math.264 (2013), Theorem 2 p. 237; setup pp.235–236.",
+      "statement": "For the doubled unitary group of rank $2n$ and hermitian target dimension $m$ with Witt index $r_V$, the value at $s_0=\\delta(m-n)/2$ is the theta integral with multiplier $1$ when $m-r_V>n$.",
+      "relation": "different_normalisation",
+      "note": "Here $\\delta=1$, $n=r$, $m=6r$, $r_V=0$, so $s_0=5r/2$. The integral's Haar measures must still be matched to the formal class-sum normalisation; the separate compressed-determinant lemma fixes the latter from its operator.",
+      "section": "sec-det",
+      "quote": "The comparison lifts here have source rank $r$ and definite target rank $r+t=6r$.",
+      "tex_lines": [
+        4212,
+        4212
+      ],
+      "anchor_id": "eq:onelift"
+    },
+    {
+      "id": "l089",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv1207.4709v3, §11.4 p. 53; §1.3 equation (1.1), p.2; §2.5 p. 11.",
+      "statement": "The range table places $m>2d(n)$ in the convergent range. The doubled seesaw expresses the inner product through the theta integral; the paper uses self-dual additive measures and Tamagawa group measures.",
+      "relation": "analogue",
+      "note": "For unitary groups $d(n)=n$ and the comparison ranks are $r$ and $6r$. Theorem 1.3 and the later second-term formula impose another range. The edition uses the convergent mechanism and proves the final finite-dimensional normalisation separately.",
+      "section": "sec-det",
+      "quote": "The Rallis inner product formula enters as an operator identity for a lift followed by its adjoint",
+      "tex_lines": [
+        4212,
+        4212
+      ],
+      "anchor_id": "eq:onelift"
+    },
+    {
+      "id": "l090",
+      "ref": "DLMFBarnes",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, \\S5.17, Barnes' $G$-function (double gamma function), equations (5.17.2) and (5.17.5), \\url{https://dlmf.nist.gov/5.17}, accessed 1 December 2026.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF §5.17, equations(5.17.2), (5.17.5), (5.17.7); online edition accessed 1 December 2026.",
+      "statement": "At integers $u\\ge1$, $G(u+1)=\\prod_{j=1}^{u-1}j!$. Its positive-real asymptotic expansion gives the quadratic, logarithmic and constant terms displayed in the edition, with remainder $O(u^{-2})$.",
+      "relation": "special_case",
+      "note": "The linear term in the Barnes expansion cancels against the mass denominator. The remaining constant is universal, so the resulting mass error is uniform in the changing field.",
+      "section": "sec-det",
+      "quote": "The factorial product is $G(u+1)$, where $G$ is Barnes' function.",
+      "tex_lines": [
+        3979,
+        3979
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l091",
+      "ref": "kirschmer",
+      "reference": "M.~Kirschmer, Determinant groups of Hermitian lattices over local fields, Arch.\\ Math.\\ 113 (2019), no.~4, 337--347, \\url{https://doi.org/10.1007/s00013-019-01348-z}. Author version: arXiv:1904.04518v1, \\url{https://arxiv.org/abs/1904.04518v1}.",
+      "cited_in_edition": true,
+      "location": "Author version arXiv:1904.04518v1 (9 April 2019), Definition 2.2, p. 3, and Definition 4.1, p. 6.",
+      "statement": "For lattices in a fixed hermitian space, isometry means membership in one orbit of its unitary group; the lattice automorphism group is its stabiliser. Over a number field, two lattices are in the same genus exactly when their completions are isometric at every finite prime.",
+      "relation": "same",
+      "note": "The class relation is global isometry in the fixed space, while the genus relation is finite-place isometry. No assertion that a definite genus is a single class is used.",
+      "section": "sec-det",
+      "quote": "These conventions are given in \\cite[Definitions~2.2 and~4.1, author-version pp.~3 and~6]{kirschmer}",
+      "tex_lines": [
+        3711,
+        3711
+      ],
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l092",
+      "ref": "borel",
+      "reference": "A.~Borel, Some finiteness properties of adele groups over number fields, Publ.\\ Math.\\ IH\\'ES 16 (1963), 5--30.",
+      "cited_in_edition": true,
+      "location": "Some finiteness properties of adele groups over number fields, Theorem 5.1, printed p. 19 (NUMDAM PDF p. 16, including its cover).",
+      "statement": "For a linear algebraic group $G$ over a number field $k$, there are finitely many double cosets $G_{\\mathbb A}^{0}\\backslash G_{\\mathbb A}/G_k$, with $G_{\\mathbb A}^{0}$ the integral adelic subgroup used in the paper. Commensurability gives the corresponding finiteness for any compact open finite-adelic level.",
+      "relation": "special_case",
+      "note": "Inversion exchanges Borel's order of the two quotients with $G(k)\\backslash G(\\mathbb A_f)/K$. Definiteness supplies the compact archimedean group in the algebraic-modular-form setting; the theorem itself does not require this extra restriction.",
+      "section": "sec-det",
+      "quote": "At a fixed level the definite unitary class set is finite \\cite[Theorem~5.1, p.~19]{borel}.",
+      "tex_lines": [
+        3711,
+        3711
+      ],
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l093",
+      "ref": "GV",
+      "reference": "M.~Greenberg, J.~Voight, Lattice methods for algebraic modular forms on classical groups, in \\emph{Computations with Modular Forms}, Contrib.\\ Math.\\ Comput.\\ Sci.\\ 6, Springer, Cham, 2014, 147--179, \\url{https://doi.org/10.1007/978-3-319-03847-6_6}. Page references are to the author version, pp.~1--32, \\url{https://jvoight.github.io/articles/orthohecke-240123.pdf}.",
+      "cited_in_edition": true,
+      "location": "Lattice methods for algebraic modular forms on classical groups, author version orthohecke-240123.pdf, section 2, equation (1), Proposition 2.3 and Lemma 2.4, pp. 4-5.",
+      "statement": "Let $F$ be totally real, $G$ reductive with compact $G(F_\\infty)$, $W$ a finite-dimensional algebraic coefficient representation, and $K$ compact open. For representatives $x_i$ of $G(F)\\backslash G(\\mathbb A_f)/K$ and $\\Gamma_i=G(F)\\cap x_iKx_i^{-1}$, evaluation is an isomorphism $M(W,K)\\simeq\\bigoplus_i W^{\\Gamma_i}$.",
+      "relation": "same",
+      "note": "This gives the exact ambient dimension $\\sum_i\\dim W^{\\Gamma_i}$. Replacing each invariant dimension by $\\dim W$ yields an upper bound; equality requires trivial stabiliser action.",
+      "section": "sec-det",
+      "quote": "the evaluation isomorphism is \\cite[Lemma~2.4, author-version p.~5]{GV}.",
+      "tex_lines": [
+        3711,
+        3711
+      ],
+      "anchor_id": "eq:blocklift"
+    },
+    {
+      "id": "l094",
+      "ref": "bargmann62",
+      "reference": "V.~Bargmann, Remarks on a Hilbert space of analytic functions, Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 48 (1962), no.~2, 199--204, \\url{https://doi.org/10.1073/pnas.48.2.199}.",
+      "cited_in_edition": true,
+      "location": "Remarks on a Hilbert space of analytic functions, PNAS 48 (1962), p. 199, equations (1), (2), (7) and (7a).",
+      "statement": "For the Gaussian measure $\\pi^{-n}e^{-\\sum_j|z_j|^2}\\prod_jdx_jdy_j$, the holomorphic monomials $z^\\alpha/\\sqrt{\\alpha!}$ form an orthonormal basis. Differentiation $Y_j=\\partial/\\partial z_j$ and multiplication $Z_j=z_j$ are adjoint, with $[Y_j,Z_k]=\\delta_{jk}$.",
+      "relation": "same",
+      "note": "The edition uses the same Gaussian variance and a pairing conjugate-linear in its first argument. Its factorial differential norm follows on polynomials without requiring domain statements for the unbounded operators on the full Hilbert space.",
+      "section": "sec-det",
+      "quote": "see also the adjoint operators in \\cite[p.~199, (7)--(7a)]{bargmann62}",
+      "tex_lines": [
+        4127,
+        4127
+      ],
+      "anchor_id": "eq:fischer"
+    },
+    {
+      "id": "l095",
+      "ref": "shimura78",
+      "reference": "G.~Shimura, On certain reciprocity-laws for theta functions and modular forms, Acta Math.\\ 141 (1978), 35--71, \\url{https://doi.org/10.1007/BF02545742}.",
+      "cited_in_edition": true,
+      "location": "On certain reciprocity-laws for theta functions and modular forms, Acta Math. 141 (1978), Theorem 3.10 and (3.38), p. 54; Proposition 3.13 and (3.43)-(3.44), pp. 57-58.",
+      "statement": "For $f\\in T_{\\tau,k,\\xi}(\\mathbb Q^{\\mathrm{ab}})$ and a metaplectic adelic element $y$ with projection $x$, Theorem 3.10 gives a unique transformed theta form $f^y\\in T_{\\tau,k,\\eta}(\\mathbb Q^{\\mathrm{ab}})$, where $\\eta=|\\nu(x)|^{-1}\\xi$, satisfying the stated reciprocity identity at finite-adelic torsion arguments. For integral $k$ it descends to the corresponding ordinary adelic group. At a CM point, (3.44) identifies Galois-conjugate arithmetic theta values after division by a nonvanishing modular factor.",
+      "relation": "analogue",
+      "note": "This supplies the classical conjugation law after its coefficient field, period and normalising factor are matched. It supplies no quantitative bound for the heights of all conjugate minors; that bound additionally uses the area and jet estimates specified in the edition.",
+      "section": "sec-det",
+      "quote": "his reciprocity law for theta functions identifies the conjugate theta data \\cite[Theorem~3.10, p.~54; (3.44), pp.~57--58]{shimura78}.",
+      "tex_lines": [
+        4136,
+        4136
+      ],
+      "anchor_id": "eq:Hsigma"
+    },
+    {
+      "id": "l096",
+      "ref": "weil",
+      "reference": "A.~Weil, Sur la formule de Siegel dans la th\\'eorie des groupes classiques, Acta Math.\\ 113 (1965), 1--87.",
+      "cited_in_edition": true,
+      "location": "Sur la formule de Siegel dans la theorie des groupes classiques, sections 51-52: quotient normalisation and Proposition 8, pp. 75-76; Theorem 5, pp. 76-77.",
+      "statement": "In Weil's type-I setting, the strict condition $(B)$ is $m>2n+4\\varepsilon-2$. Under this condition, Theorem 5 equates the Eisenstein-Siegel distribution and the absolutely convergent theta integral for the invariant Haar quotient measure normalised to total volume one. Proposition 8 separately gives convergence when the Witt index $r$ is zero or $m-r>n+2\\varepsilon-1$.",
+      "relation": "different_normalisation",
+      "note": "Anisotropy alone establishes convergence in Proposition 8; it does not remove condition $(B)$ from Theorem 5. The finite weighted genus sum is divided by its mass when one passes from stabiliser-volume-one measure to quotient-volume-one measure. The unitary ranks and coefficient in the edition are also checked separately against Yamana's theorem.",
+      "section": "sec-det",
+      "quote": "in Weil's convergent-range form \\cite[\\S\\S51--52, Theorem~5, pp.~75--77]{weil}",
+      "tex_lines": [
+        4202,
+        4202
+      ],
+      "anchor_id": "step:8"
+    },
+    {
+      "id": "l097",
+      "ref": "kudla",
+      "reference": "S.~S.~Kudla, Seesaw dual reductive pairs, in \\emph{Automorphic Forms of Several Variables} (Katata, 1983), Progr.\\ Math.\\ 46, Birkh\\\"auser, 1984, 244--268.",
+      "cited_in_edition": true,
+      "location": "Seesaw dual reductive pairs (1984), section 1, Definition 1.3 and equation (1.14), printed p. 249; EPFL PDF spread 3.",
+      "statement": "For two nested weak dual pairs in a common symplectic group, the common Weil representation gives a theta-lift pairing identity for cuspidal forms on the two smaller groups, with restriction of each lift to the corresponding subgroup.",
+      "relation": "analogue",
+      "note": "The edition states the interchange under absolute convergence of the displayed double integral and writes the conjugated kernel for its pairing convention. This isolates the Fubini identity; it does not determine the later Bessel gluing constant.",
+      "section": "sec-det",
+      "quote": "The classical seesaw identity explains the interchange \\cite[\\S1, Definition~1.3 and (1.14), p.~249]{kudla}.",
+      "tex_lines": [
+        3754,
+        3754
+      ],
+      "anchor_id": "eq:classicalseesaw"
+    },
+    {
+      "id": "l098",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "Heights in Diophantine Geometry, Cambridge University Press, 2006, Example 1.2.5, pp. 2–3; §1.4.1, pp. 9–10; Propositions 1.4.2 and 1.4.4, p. 10.",
+      "statement": "The rational finite absolute values are normalised by $|p|_p=p^{-1}$. The product formula sums their logarithms with the archimedean logarithm; the normalised places in a finite extension satisfy the same formula.",
+      "relation": "special_case",
+      "note": "For the integer $\\Delta$, prime factorisation alone gives $U=\\sum_{p\\text{ not inert}}v_p(\\Delta)\\log p\\ge0$. The determinant argument later uses the number-field extension and its local-degree weights.",
+      "section": "sec-abc",
+      "quote": "U=\\sum_{p\\text{ not inert}}v_p(\\Delta)\\log p.",
+      "tex_lines": [
+        4716,
+        4716
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l099",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "Heights in Diophantine Geometry, Cambridge University Press, 2006, §1.3.6 and Lemma 1.3.7, p. 6, proof p. 7.",
+      "statement": "For a finite separable extension, the local logarithms weighted by local degree sum to the logarithm of the field norm.",
+      "relation": "different_normalisation",
+      "note": "The index uses $v_\\ell(\\ell)=1$ at every embedding above $\\ell$ and one uniform allowance $\\delta_\\ell$. Passing to the number-field norm averages these embedding bounds with total local weight one above each rational prime.",
+      "section": "sec-abc",
+      "quote": "if there are numbers $\\delta_\\ell\\ge0$, chosen once for all finite embeddings and twists, with",
+      "tex_lines": [
+        4768,
+        4768
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l100",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Multiplicative Number Theory I (Cambridge, 2006), proof of Lemma 11.1, p. 359, referring to (4.22)",
+      "statement": "For the principal character modulo $Q$, away from the pole, $L'(s,\\psi_0)/L(s,\\psi_0)=\\zeta'(s)/\\zeta(s)+\\sum_{p\\mid Q}\\log p/(p^s-1)$.",
+      "relation": "special_case",
+      "note": "Remove the pole by multiplying by $s-1$ before evaluating at $1$. The value of the regularised zeta logarithmic derivative is $\\gamma$. The twisted principal character removes instead the factors $1-\\chi_d(p)p^{-s}$; these match the untwisted ones under the splitting hypothesis.",
+      "section": "sec-sqrt",
+      "quote": "For the first identity and its logarithmic derivative, see",
+      "tex_lines": [
+        5134,
+        5134
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l101",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Multiplicative Number Theory I (Cambridge, 2006), Theorem 11.16, pp. 378–379",
+      "statement": "There is an absolute $c>0$ such that, when the character modulus $v\\le\\exp(2c\\sqrt{\\log t})$, the weighted prime count has its principal main term and error $O(te^{-c\\sqrt{\\log t}})$, with an additional term $-t^\\beta/\\beta$ when the character has an exceptional real zero $\\beta$.",
+      "relation": "special_case",
+      "note": "The finitely many moduli $Q,Qd,1,d$ are fixed. Hence the modulus condition eventually holds, and each fixed exceptional term is eventually absorbed by a weaker exponential error. No uniformity in the growing construction modulus is asserted.",
+      "section": "sec-sqrt",
+      "quote": "For fixed $Q$ and $d$ and every $B>0$,",
+      "tex_lines": [
+        5175,
+        5175
+      ],
+      "anchor_id": "lem:pnt"
+    },
+    {
+      "id": "l102",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Multiplicative Number Theory I (Cambridge, 2006), Corollaries 11.18 and 11.19, pp. 380–381",
+      "statement": "For each fixed $A>0$, uniform inverse-logarithm estimates hold for character counts and primes in reduced residue classes when the modulus is at most $(\\log t)^A$, with an ineffective threshold arising from Siegel's theorem.",
+      "relation": "analogue",
+      "note": "These uniform statements clarify the distinction from the fixed-modulus use of Theorem 11.16. The proof here fixes $Q,d$ first and needs no varying-modulus Siegel–Walfisz estimate.",
+      "section": "sec-sqrt",
+      "quote": "The uniform forms in \\cite[Cor.~11.18, p.~380, and Cor.~11.19, p.~381]{MV}",
+      "tex_lines": [
+        5183,
+        5183
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l103",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Multiplicative Number Theory I (Cambridge, 2006), Theorem 2.4, pp. 46–48",
+      "statement": "For $u\\ge2$, the Chebyshev function satisfies $\\psi(u)\\asymp u$. The proof bounds $\\psi(u)-\\psi(u/2)$ and sums dyadically.",
+      "relation": "stronger_needed",
+      "note": "The text needs a numerical upper bound for every cutoff. Its binomial-coefficient argument supplies $\\psi(u)<4u\\log2<6u$ directly, including the finite initial range, rather than assigning the constant $6$ to the source's asymptotic statement.",
+      "section": "sec-sqrt",
+      "quote": "Each prime power $p^i\\in(n,2n]$ contributes $1$ to $v_p\\binom{2n}{n}$",
+      "tex_lines": [
+        5244,
+        5244
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l104",
+      "ref": "behrend",
+      "reference": "F.~A.~Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc.\\ Nat.\\ Acad.\\ Sci.\\ U.S.A.\\ 32 (1946), 331--332.",
+      "cited_in_edition": true,
+      "location": "Proceedings of the National Academy of Sciences 32 (1946), pp. 331–332, sphere construction.",
+      "statement": "The digit-image of a large sphere gives a large integer set with no nonconstant three-term arithmetic progression.",
+      "relation": "stronger_needed",
+      "note": "The partner condition needs bounded positive weighted relations. Strict convexity excludes them on one sphere, and Shapira records the bounded-coefficient form; passage to the multiplicative congruences is a further argument.",
+      "section": "sec-seesaw",
+      "quote": "Its exponent set uses Behrend's sphere construction",
+      "tex_lines": [
+        5280,
+        5280
+      ],
+      "anchor_id": "eq:coupling"
+    },
+    {
+      "id": "l105",
+      "ref": "shapira",
+      "reference": "A.~Shapira, Behrend-type constructions for sets of linear equations, Acta Arith.\\ 122 (2006), 17--33.",
+      "cited_in_edition": true,
+      "location": "Acta Arithmetica 122 (2006), Theorem 1, p. 18; Fact 3.4 and digit argument, p. 27.",
+      "statement": "For bounded integer coefficients, a three-variable translation-invariant equation has a set of size $n\\exp(-c\\sqrt{\\log n})$ with no nontrivial solution.",
+      "relation": "special_case",
+      "note": "The theorem is stated for each equation. The single-sphere convexity argument supplies the simultaneous exclusion of positive weighted relations in a bounded range used here.",
+      "section": "sec-seesaw",
+      "quote": "This condition limits the number of large weights that a sequence of partners can meet.",
+      "tex_lines": [
+        5280,
+        5280
+      ],
+      "anchor_id": "eq:coupling"
+    },
+    {
+      "id": "l106",
+      "ref": "green",
+      "reference": "J.~A.~Green, The characters of the finite general linear groups, Trans.\\ Amer.\\ Math.\\ Soc.\\ 80 (1955), 402--447.",
+      "cited_in_edition": true,
+      "location": "Transactions of the American Mathematical Society 80 (1955), §8, Theorem 14, p. 443.",
+      "statement": "Irreducible characters of $\\mathrm{GL}_r(\\mathbb F_q)$ are parametrised by partition-valued data on character orbits, with the dimension condition determined by orbit degrees.",
+      "relation": "special_case",
+      "note": "The labels used here assign partition $(1)$ to each orbit selected by a squarefree degree-$r$ polynomial after the character-orbit identification. They form a selected family of irreducibles, not the full character table.",
+      "section": "sec-seesaw",
+      "quote": "These labels select a part of the irreducible character table.",
+      "tex_lines": [
+        5359,
+        5359
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l107",
+      "ref": "kudla",
+      "reference": "S.~S.~Kudla, Seesaw dual reductive pairs, in \\emph{Automorphic Forms of Several Variables} (Katata, 1983), Progr.\\ Math.\\ 46, Birkh\\\"auser, 1984, 244--268.",
+      "cited_in_edition": true,
+      "location": "Seesaw dual reductive pairs (1984), §1, Definition 1.3 and equation (1.14), p. 249; EPFL PDF spread 3.",
+      "statement": "Nested weak dual pairs acting through a common Weil representation give an adjoint pairing identity for cuspidal forms on the two smaller groups, with the theta lifts restricted to those groups.",
+      "relation": "analogue",
+      "note": "The section writes the conjugated kernel for the chosen inner-product convention. Its specialised identity additionally unfolds a Bessel period, glues finite tensors and applies branching.",
+      "section": "sec-seesaw",
+      "quote": "In Kudla's seesaw",
+      "tex_lines": [
+        5476,
+        5476
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l108",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, §1.3, equation (1.1), p. 2.",
+      "statement": "The doubled seesaw writes the inner product of two theta lifts as a triple integral and interchanges the source and target integrations.",
+      "relation": "analogue",
+      "note": "The exchange requires convergence. The text states the rapid-decay and clean Schwartz hypotheses separately and keeps its own measures.",
+      "section": "sec-seesaw",
+      "quote": "the global doubled exchange is written",
+      "tex_lines": [
+        5476,
+        5476
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l109",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, §1.7, p. 3; §11.4, p. 53.",
+      "statement": "In the unitary case the doubled theta integral converges when the target Witt index $w$ is zero or $M-w>n$.",
+      "relation": "same",
+      "note": "The table verifies this criterion for every displayed arrow. It does not apply the stronger hypothesis $M>2n$ at every stage.",
+      "section": "sec-seesaw",
+      "quote": "Weil's convergence criterion for the theta integral on the doubled side",
+      "tex_lines": [
+        5490,
+        5490
+      ],
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l110",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, Theorem 1.3, pp. 6–7; range restated before Proposition 11.1, p. 53.",
+      "statement": "The stated inner-product theorem assumes $n<M\\le2n$, $w\\le n$, a cuspidal source and vanishing of lower lifts in the target Witt tower.",
+      "relation": "stronger_needed",
+      "note": "The auxiliary ranks $(r,6r)$ lie outside this interval. The section uses the convergent-range unitary Siegel–Weil formula instead.",
+      "section": "sec-seesaw",
+      "quote": "Gan, Qiu and Takeda's Theorem~1.3, pp.~6--7, assumes",
+      "tex_lines": [
+        5499,
+        5499
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l111",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, §2.5, p. 11.",
+      "statement": "Additive measures are self-dual; the relevant unimodular adelic groups carry Tamagawa measures; compact-group integration uses volume one.",
+      "relation": "different_normalisation",
+      "note": "The text gives the full finite lattice stabilisers volume one, so quotient volumes, lift indices and local measure conversion factors remain in its constants.",
+      "section": "sec-seesaw",
+      "quote": "Gan, Qiu and Takeda use Tamagawa measures",
+      "tex_lines": [
+        5532,
+        5532
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l112",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "arXiv:1207.4709v3, §11.2, pp. 51–52.",
+      "statement": "For unitary source and target dimensions $n,M$, choose splitting characters restricting to $\\omega_{E/F}^{n}$ and $\\omega_{E/F}^{M}$ on the rational ideles.",
+      "relation": "special_case",
+      "note": "The constructed Gaussian character and its powers satisfy these restrictions. Compatibility of the four Weil models across the full seesaw remains additional data.",
+      "section": "sec-seesaw",
+      "quote": "For source and target ranks $n_{\\mathrm{lit}},m_{\\mathrm{lit}}$",
+      "tex_lines": [
+        5338,
+        5338
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l113",
+      "ref": "YamanaSW",
+      "reference": "S.~Yamana, The Siegel--Weil formula for unitary groups, Pacific J.\\ Math.\\ 264 (2013), no.~1, 235--257. DOI: \\url{https://doi.org/10.2140/pjm.2013.264.235}.",
+      "cited_in_edition": true,
+      "location": "Pacific Journal of Mathematics 264 (2013), setup pp. 235–236 and Theorem 2, p. 237.",
+      "statement": "With a split doubled skew-hermitian source of dimension $2n$, target dimension $M$ and Witt index $w$, compatible additive and splitting characters and polynomial Fock data, $E(s_0)=\\kappa I$ for $M\\le n$ or $M-w>n$, where $s_0=\\delta(M-n)/2$, with coefficients $2$ and $1$ respectively.",
+      "relation": "different_normalisation",
+      "note": "Take division algebra $E$, hence $\\delta=1$, and $(n,M,w)=(r,6r,0)$. This gives $s_0=5r/2$ and coefficient $1$ in the source’s convention. The quotient volume and the finite-stabiliser measure conversion of the text are retained.",
+      "section": "sec-seesaw",
+      "quote": "Here $s_0=5r/2$ and $\\kappa=1$.",
+      "tex_lines": [
+        5530,
+        5530
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l114",
+      "ref": "hida",
+      "reference": "H.~Hida, Congruences of cusp forms and special values of their zeta functions, Invent.\\ Math.\\ 63 (1981), 225--261.",
+      "cited_in_edition": true,
+      "location": "Theorems A and B, pp. 226–227; §4, (4.3), Proposition 4.3 and (4.6), pp. 244–245, Inventiones 63 (1981)",
+      "statement": "For a primitive elliptic cusp form $f$ of weight $k$ and conductor $N$, Hida defines $c(f)$ from a special zeta value and its period and proves $c(f)^2=e(N)^{2r(f)}d(f)\\in\\mathbb Z$; a prime $p\\mid c(f)^2$ with $p>k-2$, and $p\\nmid e(N)N$ when $k>2$, yields a congruent normalised eigenform that is not Galois conjugate to $f$. In \\S4 he proves $|d(T;L)|=[L^*:L]$ for a lattice with nondegenerate rational form, and that the projection of a self-dual $L\\subset W_1\\perp W_2$ to $W_1$ is dual to $L\\cap W_1$.",
+      "relation": "analogue",
+      "note": "The lattice mechanism is relevant to projection denominators. The theorem concerns modular forms and its prime restrictions, so it does not establish the quantitative unitary Selmer-length bound used here. The DVR annihilator identity is proved directly in the edition.",
+      "section": "sec-thmC",
+      "quote": "Hida's relation between a special-value integer, a cohomological lattice discriminant",
+      "tex_lines": [
+        6162,
+        6162
+      ],
+      "anchor_id": "passage:projection-denominators"
+    },
+    {
+      "id": "l115",
+      "ref": "rubin",
+      "reference": "K.~Rubin, \\emph{Euler Systems}, Ann.\\ of Math.\\ Stud.\\ 147, Princeton Univ.\\ Press, 2000. The finite-depth discussion in \\S9.3 is cited from the author-distributed text, pp.~179--180: \\url{https://wstein.org/people/rubin/book/hEulerSystems.pdf}.",
+      "cited_in_edition": true,
+      "location": "§9.3, Definition 9.3.1 and Theorem 9.3.3, p. 179, Euler Systems, Annals of Mathematics Studies 147 (2000)",
+      "statement": "A finite-depth Euler system consists of compatible cohomology classes with coefficients in $W_M=T/MT$. Under $\\operatorname{Hyp}(K,T)$, vanishing of the two stated error terms and the invariant condition, Theorem 9.3.3 gives an annihilator of the relevant dual Selmer group in terms of the initial Euler-system class and a local correction ideal.",
+      "relation": "stronger_needed",
+      "note": "Theorem 9.3.3 concludes annihilation; the length estimate of Theorem C also needs the number of detecting relations. The 1999 draft numbers the results IX.3.1 and IX.3.3, pp. 136–137; the edition cites the 2000 pagination.",
+      "section": "sec-thmC",
+      "quote": "Compare Rubin's Euler systems of finite depth",
+      "tex_lines": [
+        6172,
+        6172
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l116",
+      "ref": "TW",
+      "reference": "R.~Taylor, A.~Wiles, Ring-theoretic properties of certain Hecke algebras, Ann.\\ of Math.\\ 141 (1995), 553--572.",
+      "cited_in_edition": true,
+      "location": "§4, Lemmas 5–6 and the final auxiliary-prime construction, pp. 13–16 of the 7 October 1994 author manuscript, hecke.pdf",
+      "statement": "In the paper’s two-dimensional modular deformation problem, auxiliary primes satisfy $q\\equiv1\\pmod{p^m}$ and have distinct residual Frobenius eigenvalues. The final construction makes the dual Selmer localisation injective, then uses a minimal set of primes to obtain an isomorphism and kill the modified dual Selmer group. Lemmas 5–6 control the resulting deformation-ring generators.",
+      "relation": "analogue",
+      "note": "The residual irreducibility, local deformation and parity hypotheses belong to the source. It is a model for choosing detecting primes; the higher-rank unitary triangular-cost bound is proved separately in the formal source. Page numbers refer to the author manuscript.",
+      "section": "sec-thmC",
+      "quote": "auxiliary-prime relations of the kind introduced by Taylor and Wiles",
+      "tex_lines": [
+        6172,
+        6172
+      ],
+      "anchor_id": "passage:projection-denominators"
+    },
+    {
+      "id": "l117",
+      "ref": "shin",
+      "reference": "S.~W.~Shin, Galois representations arising from some compact Shimura varieties, Ann.\\ of Math.\\ 173 (2011), 1645--1741.",
+      "cited_in_edition": true,
+      "location": "Theorem 1.2, pp. 1647–1648, Annals of Mathematics 173 (2011)",
+      "statement": "For a conjugate self-dual cohomological cuspidal representation of $\\mathrm{GL}_m$ over a CM field, with slight regularity in even rank, Shin constructs a continuous semisimple $\\ell$-adic representation. The theorem gives the stated local-global compatibility away from $\\ell$, purity, and potentially semistable or crystalline properties and Hodge–Tate weights at $\\ell$.",
+      "relation": "analogue",
+      "note": "The unitary eigensystem must first be placed under the theorem’s general-linear hypotheses, and the geometric Frobenius and local Langlands normalisations must agree. The pinned attachment condition is a separate formal construction. This citation does not identify an arbitrary unitary eigensystem directly with the source’s cuspidal representation.",
+      "section": "sec-thmC",
+      "quote": "The published existence theorems concern cohomological conjugate self-dual cuspidal representations",
+      "tex_lines": [
+        6296,
+        6296
+      ],
+      "anchor_id": "passage:galois-attachment"
+    },
+    {
+      "id": "l118",
+      "ref": "CH",
+      "reference": "G.~Chenevier, M.~Harris, Construction of automorphic Galois representations, II, Camb.\\ J.\\ Math.\\ 1 (2013), 53--73.",
+      "cited_in_edition": true,
+      "location": "General Hypotheses 1.1, p. 57, and Theorem 3.2.3, pp. 66–67, Cambridge Journal of Mathematics 1 (2013), 53–73",
+      "statement": "For a cohomological conjugate self-dual cuspidal representation of $\\mathrm{GL}_n$ over a CM field, Chenevier and Harris construct a continuous semisimple $\\ell$-adic representation without Shin’s slight-regularity condition. Away from $\\ell$ the theorem gives the displayed dominance relation for Frobenius-semisimplified Weil–Deligne representations. At $\\ell$ it gives de Rham regularity, the specified Hodge–Tate weights, crystalline compatibility at spherical places and semistability at Iwahori places.",
+      "relation": "analogue",
+      "note": "The dominance relation leaves the full monodromy operator undetermined. Transfer from the unitary group and the twist $|\\cdot|^{(1-n)/2}$ still have to be matched. An early preprint numbers a related result Proposition 3.2.3.",
+      "section": "sec-thmC",
+      "quote": "Shin assumes slight regularity in even rank, which Chenevier and Harris remove.",
+      "tex_lines": [
+        6296,
+        6296
+      ],
+      "anchor_id": "passage:galois-attachment"
+    },
+    {
+      "id": "l119",
+      "ref": "kudla",
+      "reference": "S.~S.~Kudla, Seesaw dual reductive pairs, in \\emph{Automorphic Forms of Several Variables} (Katata, 1983), Progr.\\ Math.\\ 46, Birkh\\\"auser, 1984, 244--268.",
+      "cited_in_edition": true,
+      "location": "§1, Definition 1.3 and equation (1.14), p. 249; discussion on p. 250, Seesaw dual reductive pairs (1984)",
+      "statement": "For nested weakly dual reductive pairs in the same symplectic group, the theta kernels have a common restriction. With the cusp-form hypotheses and compatible pairings, integrating this restriction in either order gives the seesaw adjointness identity.",
+      "relation": "analogue",
+      "note": "The matched kernels and convergence justify exchanging integrals. Nonzero coordinates and the scalar introduced by distinct normalisations require additional verification. The source explicitly discusses the cusp-form restriction; it does not state every normalisation-specific exchange used in the chain.",
+      "section": "sec-thmC",
+      "quote": "Exchanging lifts and transposed lifts gives an integer $e$",
+      "tex_lines": [
+        6075,
+        6075
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l120",
+      "ref": "rallis",
+      "reference": "S.~Rallis, Injectivity properties of liftings associated to Weil representations, Compositio Math.\\ 52 (1984), 139--169.",
+      "cited_in_edition": true,
+      "location": "Proposition 1.1, pp. 149–150, Compositio Mathematica 52 (1984)",
+      "statement": "For the symplectic–orthogonal theta lifts in the paper, assume $m>2(k+k^{\\prime})+2$ and at least one lifted form cuspidal. Lifts of different symplectic ranks are orthogonal; for equal ranks their inner product is a convolution pairing with the integrable kernel constructed from the two Schwartz functions.",
+      "relation": "analogue",
+      "note": "This is a classical origin of the lift-adjoint operator identity. The source is not a unitary statement, and its ranks and hypotheses must not be replaced by the present ones without a separate theorem. Theorem 1.6, p. 156, also concerns an anisotropic quadratic form and a lift to $\\mathrm{Sp}_1$, so it supplies no general unitary rank-one injectivity claim.",
+      "section": "sec-thmC",
+      "quote": "Z_j(\\eta)\\Delta_j(\\eta)=C_j\\rho_j(\\eta)^D,",
+      "tex_lines": [
+        6099,
+        6099
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l121",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "Theorem 1.3, pp. 6–7; §11.4, p. 53, arXiv:1207.4709v3",
+      "statement": "The Rallis inner-product theorem assumes $n+\\epsilon_0<m\\le2(n+\\epsilon_0)$, target Witt index at most $n$, and a cuspidal source representation whose lower lifts vanish. It expresses the theta inner product through the specified $L$-value and normalised local doubling integrals.",
+      "relation": "stronger_needed",
+      "note": "The auxiliary comparison ranks $r$ and $6r$ lie outside that theorem’s range. The convergent-range unitary Siegel–Weil theorem supplies the analytic identity, but the fixed determinant constant and the arithmetic operator require matching their own measures, level indices and Schwartz data. Neither the three-class source nor this citation alone evaluates that constant.",
+      "section": "sec-thmC",
+      "quote": "Z_j(\\eta)\\Delta_j(\\eta)=C_j\\rho_j(\\eta)^D,",
+      "tex_lines": [
+        6099,
+        6099
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l122",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "Theorem 1.4, p. 7; Proposition 11.6 and Theorem 11.7, pp. 55–57, arXiv:1207.4709v3",
+      "statement": "In the stated Rallis range and with lower-lift vanishing, a nonzero global lift implies all local lifts are nonzero and the specified $L$-value is holomorphic and nonzero. The converse is stated under additional cases, or after a permitted change of the target at real places.",
+      "relation": "stronger_needed",
+      "note": "For $\\mathbb Q(i)/\\mathbb Q$, the real-place condition needs checking for the chosen spaces. A pair of finite Fourier transforms does not establish this global criterion. A rank-one to rank-one lift is also outside the strict inequality $n<m$ in this theorem.",
+      "section": "sec-thmC",
+      "quote": "A numerical chain still requires the Hermitian spaces, the local",
+      "tex_lines": [
+        6289,
+        6289
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l123",
+      "ref": "GQT",
+      "reference": "W.~T.~Gan, Y.~Qiu, S.~Takeda, The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula, Invent.\\ Math.\\ 198 (2014), 739--831. Author version: \\url{https://arxiv.org/abs/1207.4709v3}; Page references are to this author version.",
+      "cited_in_edition": true,
+      "location": "§2.5, p. 11, arXiv:1207.4709v3",
+      "statement": "Additive Haar measures are self-dual with respect to the chosen local additive characters. The paper uses Tamagawa measures on unimodular algebraic adelic groups, and volume-one measures on its compact groups.",
+      "relation": "different_normalisation",
+      "note": "The example fixes finite integral-stabiliser and real-torus volumes separately. Quotient volumes and level-index factors must be retained before comparing Rallis or seesaw scalars across these conventions.",
+      "section": "sec-thmC",
+      "quote": "With $\\operatorname{vol}(K_0)=\\operatorname{vol}(T(\\R))=1$",
+      "tex_lines": [
+        6262,
+        6262
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l124",
+      "ref": "YamanaSW",
+      "reference": "S.~Yamana, The Siegel--Weil formula for unitary groups, Pacific J.\\ Math.\\ 264 (2013), no.~1, 235--257. DOI: \\url{https://doi.org/10.2140/pjm.2013.264.235}.",
+      "cited_in_edition": true,
+      "location": "Splitting-character convention p. 236; Theorem 2, p. 237, Pacific Journal of Mathematics 264 (2013)",
+      "statement": "Fix a nontrivial additive character and a unitary splitting character with the prescribed restriction to the ground-field ideles. For the polynomial Fock Schwartz space, if $m\\le n$ or $m-r>n$, the Siegel Eisenstein series is holomorphic at the stated point and equals $\\kappa$ times the theta integral, regularised as specified. The coefficient is $2$ in the first range and $1$ in the convergent range $m-r>n$.",
+      "relation": "different_normalisation",
+      "note": "The splitting convention allows the explicit dyadically ramified character constructed here. The theorem’s measures and polynomial Fock condition must be checked before applying it to a concrete chain; it does not by itself produce two nonzero lifts or their arithmetic determinant.",
+      "section": "sec-thmC",
+      "quote": "Classical unitary theta correspondence permits a ramified splitting",
+      "tex_lines": [
+        6277,
+        6277
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l125",
+      "ref": "CoatesSinnott",
+      "reference": "J.~Coates, W.~Sinnott, An analogue of Stickelberger's theorem for the higher $K$-groups, Invent.\\ Math.\\ 24 (1974), 149--161.",
+      "cited_in_edition": true,
+      "location": "Theorem 2.1, p. 157, with notation fixed on pp. 156–157, Inventiones Mathematicae 24 (1974)",
+      "statement": "Let $F$ be a totally real abelian extension of $\\mathbb Q$ of conductor $f$, let $\\ell$ be odd, and form its cyclotomic $\\ell$-power tower. Write $A_\\infty^-$ for the minus part of the direct limit of the $\\ell$-primary class groups and $G_\\infty=\\operatorname{Gal}(F_\\infty/F)$. For odd positive $k$, the invariants $(A_\\infty^-(k))^{G_\\infty}$ are annihilated by $S_k(b)$ whenever $b>0$ and $(b,f\\ell)=1$.",
+      "relation": "analogue",
+      "note": "This is an annihilation statement for the indicated twisted class-group module. Its identification with the modules of the cyclotomic Selmer argument, the passage to the finite-level setting, and a bound on length are separate inputs.",
+      "section": "sec-thmC",
+      "quote": "the Stickelberger annihilation theorem of Coates and Sinnott",
+      "tex_lines": [
+        6172,
+        6172
+      ],
+      "anchor_id": "step:14"
+    },
+    {
+      "id": "l126",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "§1.3.6 and Lemma 1.3.7, pp. 6–7; Propositions 1.4.2 and 1.4.4, p. 10, Cambridge (2006).",
+      "statement": "Normalising absolute values through local norms preserves the product formula in finite extensions. For a nonzero element of a number field, the sum of its normalised logarithmic absolute values is zero.",
+      "relation": "different_normalisation",
+      "note": "The edition uses $|\\ell|_\\ell=\\ell^{-1}$ at every embedding, then averages the norm formula by the field degree. This is the same weighted formula expressed using embeddings and one common algebraic multiplier.",
+      "section": "sec-thmC",
+      "quote": "The same $H$ is used at every prime.",
+      "tex_lines": [
+        6073,
+        6073
+      ],
+      "anchor_id": "passage:local-twists"
+    },
+    {
+      "id": "l127",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Theorem 4.9, pp. 122–123, Multiplicative Number Theory I, Cambridge (2006).",
+      "statement": "For a nonprincipal Dirichlet character $\\chi$, $L(1,\\chi)\\ne0$.",
+      "relation": "same",
+      "note": "This settles the endpoint before any quadratic twist is chosen. The principal character is treated by its Euler-product residue.",
+      "section": "sec-dirichlet",
+      "quote": "The point $s=1$ is settled first.",
+      "tex_lines": [
+        6308,
+        6308
+      ],
+      "anchor_id": "sec:dirichlet:theorem:1"
+    },
+    {
+      "id": "l128",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Corollaries 10.3 and 10.8, pp. 328 and 333, Cambridge (2006).",
+      "statement": "The completed zeta function is entire and invariant under $s\\mapsto1-s$. For primitive $\\chi$ of conductor $q>1$, the completed Dirichlet function is entire and equals its conjugate-character reflection times the nonzero root number.",
+      "relation": "special_case",
+      "note": "The proof first passes to the primitive inducing character. In the open strip its gamma factors are finite and nonzero. The conductor-one case uses Corollary 10.3.",
+      "section": "sec-dirichlet",
+      "quote": "The completed functional equation gives",
+      "tex_lines": [
+        6389,
+        6389
+      ],
+      "anchor_id": "step:15"
+    },
+    {
+      "id": "l129",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Lemma 15.1, p. 463, Cambridge (2006).",
+      "statement": "A locally bounded, locally Riemann-integrable function of eventual nonnegative sign has a Mellin transform singular at its finite abscissa of convergence.",
+      "relation": "special_case",
+      "note": "The smoothed prime sum meets these regularity assumptions. A logarithmic change of variable gives the Laplace form used in the criterion.",
+      "section": "star-what-is-classical-and-what-is-new",
+      "quote": "The analytic reduction in Steps",
+      "tex_lines": [
+        6444,
+        6444
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l130",
+      "ref": "GV",
+      "reference": "M.~Greenberg, J.~Voight, Lattice methods for algebraic modular forms on classical groups, in \\emph{Computations with Modular Forms}, Contrib.\\ Math.\\ Comput.\\ Sci.\\ 6, Springer, Cham, 2014, 147--179, \\url{https://doi.org/10.1007/978-3-319-03847-6_6}. Page references are to the author version, pp.~1--32, \\url{https://jvoight.github.io/articles/orthohecke-240123.pdf}.",
+      "cited_in_edition": true,
+      "location": "Proposition 2.3 and Lemma 2.4, p. 5, author version orthohecke-240123.pdf (32 pages).",
+      "statement": "For a reductive group over a totally real field, compact at infinity, an open compact level and a finite-dimensional irreducible algebraic weight, the finite adelic double-class set is finite. Evaluation identifies the space of algebraic modular forms with the direct sum of the stabiliser-invariant weight spaces.",
+      "relation": "same",
+      "note": "The definite source and terminal groups satisfy compactness at infinity. The intervening group is treated separately. Gross's original citation is retained; this accessible primary exposition gives the precise finite-class statement used here.",
+      "section": "star-what-is-classical-and-what-is-new",
+      "quote": "For a compact group at infinity, their finite class description",
+      "tex_lines": [
+        6448,
+        6448
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l131",
+      "ref": "BLS",
+      "reference": "J.~Brillhart, D.~H.~Lehmer and J.~L.~Selfridge, New primality criteria and factorizations of $2^m\\pm1$, Math.\\ Comp.\\ 29 (1975), no.~130, 620--647, \\url{https://doi.org/10.1090/S0025-5718-1975-0384673-1}.",
+      "cited_in_edition": false,
+      "location": "Theorem 1, p. 622, Mathematics of Computation 29 (1975), 620–647.",
+      "statement": "For odd $N>1$ with the complete prime factorisation $N-1=\\prod_i p_i^{a_i}$, suppose each $p_i$ has a base $u_i$ with $u_i^{N-1}\\equiv1\\pmod N$ and $u_i^{(N-1)/p_i}\\not\\equiv1\\pmod N$. Then $N$ is prime.",
+      "relation": "special_case",
+      "note": "The certificates use one base for all prime factors and require gcd equal to one, which implies the stated noncongruences. Every factor of $N-1$ is certified prime.",
+      "section": "sec-examples",
+      "quote": "Lucas's criterion proves the two large primes:",
+      "tex_lines": [
+        6964,
+        6964
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l132",
+      "ref": "krattenthaler",
+      "reference": "C.~Krattenthaler, Advanced determinant calculus, S\\'em.\\ Lothar.\\ Combin.\\ 42 (1999), Art.~B42q, 67~pp., \\url{https://www.mat.univie.ac.at/~slc/wpapers/s42kratt.pdf}.",
+      "cited_in_edition": true,
+      "location": "Section 2.7, Theorem 11 and (2.30), p. 20, Sém. Lothar. Combin. 42 (1999), B42q, 67-page author text.",
+      "statement": "If $\\sum_{k\\ge0}\\mu_kz^k$ has Jacobi continued fraction with numerator $\\mu_0$, linear denominator coefficients $a_j$ and quadratic coefficients $b_j$, its order-$s$ Hankel determinant is $\\mu_0^s\\prod_{j=1}^{s-1}b_j^{s-j}$.",
+      "relation": "special_case",
+      "note": "Use $\\mu_0=1$, $a_j=-d_j$ and $b_j=\\beta_{2j-1}\\beta_{2j}$. The cited theorem covers shift zero; the nonzero-shift formula has the local triangular proof.",
+      "section": "sec-examples",
+      "quote": "At $\\ell=0$ this is Heilermann's Hankel product",
+      "tex_lines": [
+        6867,
+        6867
+      ],
+      "anchor_id": "passage:worked-gram"
+    },
+    {
+      "id": "l133",
+      "ref": "hornJohnson",
+      "reference": "R.~A.~Horn and C.~R.~Johnson, \\emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013, \\url{https://doi.org/10.1017/CBO9781139020411}.",
+      "cited_in_edition": false,
+      "location": "Section 0.8.7, p. 28, Matrix Analysis, second edition, Cambridge University Press, 2013.",
+      "statement": "For finite compatible matrices $A,B$, each size-$r$ minor of $AB$ is the sum over size-$r$ intermediate index sets of the corresponding products of minors.",
+      "relation": "special_case",
+      "note": "Taking $B=A^*$ gives the squared-modulus minors used for the finite weighted Gram matrix.",
+      "section": "sec-examples",
+      "quote": "Cauchy--Binet then gives a sum of squared minors",
+      "tex_lines": [
+        6944,
+        6944
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l134",
+      "ref": "hornJohnson",
+      "reference": "R.~A.~Horn and C.~R.~Johnson, \\emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013, \\url{https://doi.org/10.1017/CBO9781139020411}.",
+      "cited_in_edition": false,
+      "location": "Problem 2.1.P23, p. 93, Matrix Analysis, second edition, Cambridge University Press, 2013.",
+      "statement": "For a complex square matrix with columns $a_i$, $|\\det A|\\le\\prod_i\\lVert a_i\\rVert_2$.",
+      "relation": "special_case",
+      "note": "Apply in an orthonormal basis of the span and square to obtain the Gram bound, with logarithmic squared-length convention.",
+      "section": "sec-examples",
+      "quote": "Hadamard gives the upper bound on $H$;",
+      "tex_lines": [
+        6938,
+        6938
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l135",
+      "ref": "siegelTata",
+      "reference": "C.~L.~Siegel, \\emph{On Advanced Analytic Number Theory}, notes by S.~Raghavan, Tata Institute of Fundamental Research, Lectures on Mathematics 23; lectures first published in 1961. Online edition with a later appendix, \\url{https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf}, Chapter~I, \\S1, Theorem~1, p.~13 (PDF p.~17).",
+      "cited_in_edition": true,
+      "location": "Chapter I, Section 1, Theorem 1, p. 13 (PDF p. 17), Tata Lectures 23, online edition with the later appendix.",
+      "statement": "For $z=x+iy$ with $y>0$ and $Q(u,v)=y^{-1}|u+vz|^2$, the Epstein zeta has residue $\\pi$ at $1$ and constant term $2\\pi(\\gamma-\\log2-\\log(\\sqrt y|\\eta(z)|^2))$.",
+      "relation": "different_normalisation",
+      "note": "The appendix uses this Epstein normalisation, then includes the two units and the factor $(2/\\sqrt d)^s/2$ in the class sum for the Dedekind zeta function.",
+      "section": "sec-examples",
+      "quote": "Its class average is evaluated by Kronecker's limit formula",
+      "tex_lines": [
+        7098,
+        7098
+      ],
+      "anchor_id": "passage:average-cm-periods"
+    },
+    {
+      "id": "l136",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "Equation 19.20.2 and Table 22.4.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "statement": "The integral $\\int_0^1(1-t^4)^{-1/2}\\,dt$ equals $\\Gamma(1/4)^2/(4\\sqrt{2\\pi})$. The Jacobi pole table locates the poles of $\\operatorname{sd}$.",
+      "relation": "different_normalisation",
+      "note": "The integral is $\\varpi/2$ in A.1. Apply the stated rescaling of $\\operatorname{sd}$ before identifying the pole lattice and nearest radius. The residue signs and the explicit tail estimate are derived locally.",
+      "section": "sec-examples",
+      "quote": "For the second, put $\\varpi=\\Gamma(\\frac14)^2/(2\\sqrt{2\\pi})=2.62205\\ldots$",
+      "tex_lines": [
+        6553,
+        6553
+      ],
+      "anchor_id": "eq:exsizeasym"
+    },
+    {
+      "id": "l137",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "Section 5.11(ii), error bound for equation 5.11.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "statement": "For positive real arguments, the remainder after truncating the logarithmic Stirling expansion is bounded in magnitude by the first omitted term and has its sign.",
+      "relation": "special_case",
+      "note": "The arguments here are positive. Keeping $1/(12n)$ leaves error at most $1/(360n^3)$; add the independently proved pole error before testing the residual.",
+      "section": "sec-examples",
+      "quote": "The pole estimate and the signed Stirling remainder give",
+      "tex_lines": [
+        6613,
+        6613
+      ],
+      "anchor_id": "eq:exsizeasym"
+    },
+    {
+      "id": "l138",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "Equation 5.15.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "statement": "The trigamma function satisfies $\\psi^{\\prime}(z)=\\sum_{k=0}^\\infty(z+k)^{-2}$ away from its poles.",
+      "relation": "special_case",
+      "note": "For $y>0$, substitute $z=y+1$. Positivity and comparison with the integral of $(y+t)^{-2}$ give the strict curvature bound $0<F^{\\prime\\prime}(y)<1/y$ used for the finite blocks.",
+      "section": "sec-examples",
+      "quote": "The positive-part definition makes $r$ convex, while the trigamma series",
+      "tex_lines": [
+        6637,
+        6637
+      ],
+      "anchor_id": "eq:exmatch"
+    },
+    {
+      "id": "l139",
+      "ref": "RS94",
+      "reference": "M.~Rubinstein and P.~Sarnak, Chebyshev's bias, Experiment.\\ Math.\\ 3 (1994), no.~3, 173--197, \\url{https://doi.org/10.1080/10586458.1994.10504289}.",
+      "cited_in_edition": false,
+      "location": "Section 3.1, p. 184, Experimental Mathematics 3 (1994).",
+      "statement": "The Grand Simplicity Hypothesis takes the nonnegative ordinates of primitive Dirichlet zeros to be linearly independent over $\\mathbf Q$.",
+      "relation": "analogue",
+      "note": "The residual $\\Delta(n)/\\sqrt n$ is, under RH for $\\zeta$ and $L(s,\\chi_4)$, an absolutely convergent sum of terms $\\pm2\\cos(\\gamma\\log n)/(1/4+\\gamma^2)$. Joint linear independence, as in this hypothesis, together with disjoint ordinates gives limiting extrema $\\pm0.20175939785582799649\\ldots$ by Kronecker's theorem, so the certified $0.17\\sqrt n$ envelope on $1649\\le n\\le10^8$ fails for infinitely many larger orders.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exmatch"
+    },
+    {
+      "id": "l140",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I, first edition (2006), equation (5.1), p. 137, and Theorem 5.1, p. 138",
+      "statement": "For a Dirichlet series $\\alpha(s)=\\sum a_nn^{-s}$ and $A(x)=\\sum_{n\\le x}a_n$, partial summation gives $\\alpha(s)=s\\int_1^\\infty A(x)x^{-s-1}\\,dx$ in the convergence half-plane; Perron inversion uses symmetric truncation and half-weights at jumps.",
+      "relation": "different_normalisation",
+      "note": "The smoothing used here has kernel $\\int_n^\\infty(1/n-1/y)y^{-s}\\,dy=n^{-s}/(s(s-1))$ for $\\Re s>1$. This produces the denominator in the transform; absolute convergence in that half-plane justifies exchanging sum and integral.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:PhiA"
+    },
+    {
+      "id": "l141",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 12.12 and equations (12.14)–(12.19), p. 407.",
+      "statement": "The truncated explicit formula has a height-independent lower term and an error whose absolute integral on $[c,Z]$ is $O(Z^2\\log^2(ZTq)/T)$ for fixed $c>1$.",
+      "relation": "different_normalisation",
+      "note": "Integrate against $t^{-2}$ on a fixed interval before taking $T\\to\\infty$. This supplies the second denominator $1-z$ and makes the zero series absolutely summable. The primitive lower terms are then summed using the parity balance.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:explicitR"
+    },
+    {
+      "id": "l142",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Corollary 11.17 and (11.28)–(11.29), p. 379; Corollary 11.20, p. 381.",
+      "statement": "Prime-counting functions in a reduced residue class have their expected principal term and a decaying PNT error, with a possible exceptional-zero term retained explicitly.",
+      "relation": "special_case",
+      "note": "The moduli in the arithmetic PNT application are fixed before the cutoff grows. Any fixed exceptional-zero term is absorbed after a modulus-dependent threshold. Removing prime powers costs only $O(\\sqrt x\\log^2x)$; replacing a real cutoff by its floor changes the endpoint contribution by at most $O(\\log x)$.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "lem:pnt"
+    },
+    {
+      "id": "l143",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), equation (4.22), p. 121.",
+      "statement": "The principal character satisfies $L(s,1_q)=\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})$.",
+      "relation": "same",
+      "note": "The finite product is analytic and nonzero at $1$. Multiplication by the zeta residue gives $\\prod_{p\\mid q}(1-p^{-1})=\\varphi(q)/q$. At $q=1$ the product is empty and equals $1$.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "sec:dirichlet:theorem:1"
+    },
+    {
+      "id": "l144",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), equation (9.2), p. 282, and equation (10.20), p. 334.",
+      "statement": "Induction from conductor $f$ to modulus $q$ multiplies the primitive $L$-function by the factors $1-\\chi^*(p)p^{-s}$ at the extra primes.",
+      "relation": "same",
+      "note": "The finite factors are nonzero for $\\operatorname{Re}s>0$. In the centring calculation the omitted factors agree before and after twisting because $\\chi_d(p)=1$ for $p\\mid Q$, so their logarithmic derivatives cancel exactly.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:induced-character"
+    },
+    {
+      "id": "l145",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 2.4, p. 46, proof pp. 47–48.",
+      "statement": "Chebyshev\\'s bound gives $\\psi(x)\\asymp x$ for $x\\ge2$.",
+      "relation": "same",
+      "note": "The text proves the explicit upper bound $\\psi(x)\\le6x$ for all real $x\\ge0$ by its own binomial and dyadic argument. Chebyshev's theorem gives the order of magnitude; the constant $6$ comes from that argument.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:5"
+    },
+    {
+      "id": "l146",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 11.3, p. 360, and Theorem 11.4, pp. 362–364.",
+      "statement": "An absolute logarithmic zero-free region exists for Dirichlet $L$-functions, with at most one exceptional real zero for a quadratic character; logarithmic derivatives satisfy corresponding bounds with its pole term separated.",
+      "relation": "analogue",
+      "note": "For a fixed finite family of characters, shrinking rectangles eventually avoid each exceptional zero. The pinned formal proof uses a weaker explicit region with exponent $26$ and its own Tauberian lemma for Taylor coefficients, so the theorem is the classical comparison for that region.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "prop:expected"
+    },
+    {
+      "id": "l147",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), §4.4, equation (4.36), p. 134.",
+      "statement": "For negative fundamental discriminant $D$, the class-number formula is $L(1,\\chi_D)=2\\pi h/(w\\sqrt{-D})$, with $w=6$ at $D=-3$, $w=4$ at $D=-4$, and $w=2$ otherwise.",
+      "relation": "special_case",
+      "note": "For $D=-d$, the odd quadratic functional equation gives $L(0,\\chi_d)=2h/w$. This cancels the Gamma-product exponent and fixes the factor $2$ in the squared period.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:CS"
+    },
+    {
+      "id": "l148",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), equations (10.18)–(10.19), p. 332, and Corollary 10.8, p. 333.",
+      "statement": "For primitive $\\chi$ of conductor $q>1$ and parity $\\kappa$, the completion is $L(s,\\chi)\\Gamma((s+\\kappa)/2)(q/\\pi)^{(s+\\kappa)/2}$; its functional equation relates $s,\\chi$ to $1-s,\\overline\\chi$ with the stated root number.",
+      "relation": "special_case",
+      "note": "The character here is real and odd, so the paired logarithmic derivatives give $-\\log(d/\\pi)+\\gamma+\\log2$. Both the parity and the conductor power are necessary for the final $2\\pi^2$.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:gamma-to-period"
+    },
+    {
+      "id": "l149",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Corollary 11.18, p. 380.",
+      "statement": "For any fixed $A>0$, once $x\\ge x_0(A)$ and $q\\le(\\log x)^A$, $\\psi(x,\\chi)=E_0(\\chi)x+O(xe^{-c_1\\sqrt{\\log x}})$.",
+      "relation": "special_case",
+      "note": "Fix $q=4$ here, or $q=23$ in A.3. Partial summation gives convergent error integrals; comparison with logarithmic derivatives at $s=1$ identifies the weighted constants. No uniform square-root error is inferred.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exramp"
+    },
+    {
+      "id": "l150",
+      "ref": "MV",
+      "reference": "H.~L.~Montgomery, R.~C.~Vaughan, \\emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2006.",
+      "cited_in_edition": true,
+      "location": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Corollary 4.12(b), p. 126.",
+      "statement": "For fixed $q$ and $(a,q)=1$, $\\sum_{p\\le x,\\ p\\equiv a\\pmod q}(\\log p)/p=(\\log x)/\\varphi(q)+O_q(1)$.",
+      "relation": "special_case",
+      "note": "This gives divergent logarithmically weighted mass in the eligible class. A bad-prime count $B(X)\\ll X^{1-\\kappa}$ has finite weighted mass by dyadic summation. The weighted-subfamily refinement therefore only needs divergence in the chosen subfamily; no positive-density hypothesis is necessary.",
+      "section": "sec-dirichlet",
+      "quote": "\\sum_{d\\in\\mathcal D}\\frac{\\log d}{d}=\\infty.",
+      "tex_lines": [
+        6425,
+        6425
+      ],
+      "anchor_id": null
+    },
+    {
+      "id": "l151",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, §5.11(i), equation (5.11.1), and §5.11(ii), error bound for positive real arguments.",
+      "statement": "For positive $x$, the Stirling expansion of $\\log\\Gamma(x)$ has a remainder bounded in magnitude by the first omitted term, with its sign.",
+      "relation": "special_case",
+      "note": "This supplies the asymptotic factorial scale. The particular finite bound $\\log(a!)\\le a\\log a-a+1+\\tfrac12\\log a$ is proved directly by the trapezoid inequality for the concave function $\\log t$; it is not inferred from asymptotic notation.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:sinfty"
+    },
+    {
+      "id": "l152",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, equation (19.20.2), first lemniscate constant.",
+      "statement": "$\\int_0^1(1-t^4)^{-1/2}\\,dt=\\Gamma(1/4)^2/(4\\sqrt{2\\pi})$.",
+      "relation": "different_normalisation",
+      "note": "The lemniscate parameter is $\\varpi=\\sqrt2K(1/\\sqrt2)$; its sine has real period $2\\varpi$, while the chosen Weierstrass differential has least positive real period $\\varpi$. The relation $\\omega_{\\mathrm{CS}}=2\\varpi$ is an algebraic change of representative.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:period-scale"
+    },
+    {
+      "id": "l153",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, §25.15(i), equation (25.15.4) and the paragraph after (25.15.1).",
+      "statement": "An imprimitive Dirichlet $L$-function equals its inducing primitive $L$-function times the omitted finite Euler factors. A nonprincipal character gives an entire function, while the principal residue is $\\varphi(q)/q$.",
+      "relation": "same",
+      "note": "The explicit induced-character examples use only this identity at $s\\ne1$ and the separate pole or nonprincipal value at $1$. Modulus enlargement by new primes preserves all zeros in the open right half-plane.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "sec:dirichlet:theorem:1"
+    },
+    {
+      "id": "l154",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, equations (25.11.18), (25.15.3), (25.15.5) and (5.5.3).",
+      "statement": "Lerch gives $\\zeta'(0,a)=\\log\\Gamma(a)-\\frac12\\log(2\\pi)$; the Hurwitz representation and primitive-character functional equation determine $L'/L$, with Gamma reflection relating complementary arguments.",
+      "relation": "special_case",
+      "note": "For primitive odd $\\chi_4$, substitute $a=1/4,3/4$. For $\\chi_{23}$, sum the twenty-two nonzero residue classes. The displayed local derivation checks the conductor and parity factors.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exL4"
+    },
+    {
+      "id": "l155",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, equations (20.2.1)–(20.2.4), (23.15.7) and (23.17.5).",
+      "statement": "Theta functions have convergent nome series for $|q|<1$; their values and $\\theta_1'(0,q)$ express Klein’s invariant $J$, with $j=1728J$.",
+      "relation": "different_normalisation",
+      "note": "DLMF uses $q=e^{\\pi i\\tau}$. The certificate sums through index 12, attaches explicit geometric tails, and never substitutes the elliptic-curve nome $e^{2\\pi i\\tau}$ into those series.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exH23"
+    },
+    {
+      "id": "l156",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, equations (23.3.10) and (23.3.12).",
+      "statement": "The Weierstrass function satisfies $(\\wp')^2=4\\wp^3-g_2\\wp-g_3$ and $\\wp''=6\\wp^2-g_2/2$.",
+      "relation": "different_normalisation",
+      "note": "With $g_2=-4A$, $g_3=-4B$, the residue of $-2\\wp/\\wp'$ at a half-period with value $e$ is $-e/(3e^2+A)$. Nonvanishing of $B$ and $\\Delta$ makes this a nonzero simple-pole contribution.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:extau"
+    },
+    {
+      "id": "l157",
+      "ref": "DLMF",
+      "reference": "\\emph{NIST Digital Library of Mathematical Functions}, version~1.2.8, released 15 September 2026, \\url{https://dlmf.nist.gov/}, accessed 1 December 2026. The text cites equations (5.4.3), (5.7.6), (5.8.3), (5.11.9), (5.15.1), (19.20.2), \\S5.11(ii), and Table~22.4.1.",
+      "cited_in_edition": true,
+      "location": "NIST DLMF, version 1.2.8, equations (23.3.4), (23.6.2)–(23.6.4), (20.4.6), (20.7.5) and (23.15.9).",
+      "statement": "The discriminant is sixteen times the squared product of the three root differences; the root differences are theta fourth powers, and $\\theta_2\\theta_3\\theta_4=2\\eta^3$.",
+      "relation": "different_normalisation",
+      "note": "For full period $\\omega=2\\omega_1$ in DLMF notation, substitution gives $\\Delta=(2\\pi)^{12}\\eta(\\tau)^{24}/\\omega^{12}$. Multiplication by area removes $|\\omega|^2$ after taking the sixth root.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:average-cm-periods"
+    },
+    {
+      "id": "l158",
+      "ref": "milneANT",
+      "reference": "J.~S.~Milne, \\emph{Algebraic Number Theory}, course notes, version~3.08, 19 July 2020, \\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}. Page references are to this version.",
+      "cited_in_edition": true,
+      "location": "Milne, Algebraic Number Theory, version 3.08 (19 July 2020), Theorem 7.15 and Lemma 7.16, p. 112, with the normalised absolute values on pp. 111–112.",
+      "statement": "For $a\\ne0$ in a number field, $\\prod_v|a|_v=1$, with $|a|_{\\mathfrak p}=N\\mathfrak p^{-\\operatorname{ord}_{\\mathfrak p}a}$ and the square of the usual modulus at a complex place.",
+      "relation": "different_normalisation",
+      "note": "The edition uses $v_p(p)=1$ at each embedding and sums over all embeddings; local degrees convert this to the ideal normalisation. The product formula applies to the fixed nonzero completed determinant, and the twist varies only on the estimating side.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:complete-to-a-basis"
+    },
+    {
+      "id": "l159",
+      "ref": "milneANT",
+      "reference": "J.~S.~Milne, \\emph{Algebraic Number Theory}, course notes, version~3.08, 19 July 2020, \\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}. Page references are to this version.",
+      "cited_in_edition": true,
+      "location": "Milne, Algebraic Number Theory, version 3.08 (19 July 2020), §8, the Frobenius element and Proposition 8.14, pp. 141–142.",
+      "statement": "At an unramified prime of residue size $q$, arithmetic Frobenius acts by $x\\mapsto x^q$ on the residue field; changing the prime above it conjugates the Frobenius element.",
+      "relation": "special_case",
+      "note": "The abelian compositum makes this element independent of the prime above $p$. This convention produces $F_p=g_{-p}c$; geometric Frobenius would be its inverse.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:Fp"
+    },
+    {
+      "id": "l160",
+      "ref": "milneANT",
+      "reference": "J.~S.~Milne, \\emph{Algebraic Number Theory}, course notes, version~3.08, 19 July 2020, \\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}. Page references are to this version.",
+      "cited_in_edition": true,
+      "location": "Milne, Algebraic Number Theory, version 3.08 (19 July 2020), Theorem 8.31, p. 147.",
+      "statement": "For a finite Galois extension, unramified primes with Frobenius in a conjugacy class have density equal to its size divided by the group order.",
+      "relation": "stronger_needed",
+      "note": "This provides primes in finite Galois neighbourhoods. The nonempty-open, arbitrary-accuracy attachment and restriction to the required prime-norm places also need the proof’s transfer and approximation argument.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:galois-attachment"
+    },
+    {
+      "id": "l161",
+      "ref": "GHY",
+      "reference": "W.~T.~Gan, J.~P.~Hanke, J.-K.~Yu, On an exact mass formula of Shimura, Duke Math.\\ J.\\ 107 (2001), 103--133. Page references to the author-hosted text use its pagination, pp.~101--131: \\url{https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf}.",
+      "cited_in_edition": true,
+      "location": "Gan–Hanke–Yu, author-hosted text, §5, equation (5.12), p. 113.",
+      "statement": "For the compact open level $K$ and its finite-index congruence subgroup $K(c)$ defined in §5, equation (5.12) states $\\operatorname{Mass}(K(c))=[K:K(c)]\\operatorname{Mass}(K)$, with mass computed using reciprocal rational stabiliser orders.",
+      "relation": "same",
+      "note": "The same orbit-stabiliser calculation applies to any finite-index compact open subgroup. This is the factor between the mass at maximal level and the class count at the finer level used in the text.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:vdim"
+    },
+    {
+      "id": "l162",
+      "ref": "siegelTata",
+      "reference": "C.~L.~Siegel, \\emph{On Advanced Analytic Number Theory}, notes by S.~Raghavan, Tata Institute of Fundamental Research, Lectures on Mathematics 23; lectures first published in 1961. Online edition with a later appendix, \\url{https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf}, Chapter~I, \\S1, Theorem~1, p.~13 (PDF p.~17).",
+      "cited_in_edition": true,
+      "location": "Siegel, On Advanced Analytic Number Theory, TIFR Lectures 23, online edition, Chapter I, §2, Proposition 3, p. 16 (PDF p. 20).",
+      "statement": "For an integral determinant-one modular transformation, eta changes by a square-root factor and a multiplier of absolute value one.",
+      "relation": "special_case",
+      "note": "Take absolute values and combine with the transformation of $\\operatorname{Im}\\tau$. This proves invariance of $\\sqrt{\\operatorname{Im}\\tau}|\\eta(\\tau)|^2$ without choosing a phase multiplier.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exKron"
+    },
+    {
+      "id": "l163",
+      "ref": "bargmann62",
+      "reference": "V.~Bargmann, Remarks on a Hilbert space of analytic functions, Proc.\\ Natl.\\ Acad.\\ Sci.\\ USA 48 (1962), no.~2, 199--204, \\url{https://doi.org/10.1073/pnas.48.2.199}.",
+      "cited_in_edition": true,
+      "location": "Bargmann, Remarks on a Hilbert space of analytic functions, PNAS 48 (1962), p. 199, equations (5)–(6).",
+      "statement": "The Gaussian Hilbert space has exponential reproducing vectors: evaluation at a point is integration against the corresponding exponential kernel.",
+      "relation": "analogue",
+      "note": "The Gaussian branching example evaluates a polynomial at $w=2-i$ in either integration order. The global chain also requires its automorphic data, normalisations and ramification condition.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:seesaw"
+    },
+    {
+      "id": "l164",
+      "ref": "green",
+      "reference": "J.~A.~Green, The characters of the finite general linear groups, Trans.\\ Amer.\\ Math.\\ Soc.\\ 80 (1955), 402--447.",
+      "cited_in_edition": true,
+      "location": "Green, The characters of the finite general linear groups, Trans. Amer. Math. Soc. 80 (1955), §8, Theorem 14, p. 443.",
+      "statement": "The irreducible characters of the finite general linear group are parametrised by partition-valued functions $\\nu(g)$ on simplexes of character data, with $\\sum_g|\\nu(g)|d(g)$ equal to the rank.",
+      "relation": "special_case",
+      "note": "The edition chooses a faithful multiplicative character to identify the orbit data, then assigns the partition $(1)$ to each orbit present in its squarefree-label family. The preceding argument uses Theorem 13 for the primary circle-product construction.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:Ggroup"
+    },
+    {
+      "id": "l165",
+      "ref": "rubin",
+      "reference": "K.~Rubin, \\emph{Euler Systems}, Ann.\\ of Math.\\ Stud.\\ 147, Princeton Univ.\\ Press, 2000. The finite-depth discussion in \\S9.3 is cited from the author-distributed text, pp.~179--180: \\url{https://wstein.org/people/rubin/book/hEulerSystems.pdf}.",
+      "cited_in_edition": true,
+      "location": "Rubin, Euler Systems (2000), §1.5, Definition 1.5.1, p. 21 (author-distributed text).",
+      "statement": "A Selmer group is a subgroup of global first Galois cohomology defined by specified local conditions through the restriction maps.",
+      "relation": "different_normalisation",
+      "note": "The formal cocycle condition $c(\\gamma)=0$ chooses representatives when $\\rho(\\gamma)-1$ is invertible. Its length convention over larger coefficient rings normalises the length of $\\mathcal O/\\ell$ to one.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:projection-denominators"
+    },
+    {
+      "id": "l166",
+      "ref": "hornJohnson",
+      "reference": "R.~A.~Horn and C.~R.~Johnson, \\emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013, \\url{https://doi.org/10.1017/CBO9781139020411}.",
+      "cited_in_edition": false,
+      "location": "Horn and Johnson, Matrix Analysis, 2nd ed. (2013), §0.8.7, p. 28.",
+      "statement": "For an $n\\times m$ matrix $A$ and an $m\\times n$ matrix $B$, $\\det(AB)$ is the sum over $n$-element subsets $I$ of the products $\\det A_{[n],I}\\det B_{I,[n]}$ (the Cauchy–Binet formula).",
+      "relation": "special_case",
+      "note": "Set $A=X^*$ and $B=Y$ and apply ordinary Cauchy–Schwarz to their maximal-minor vectors. After factoring a positive semidefinite metric, this gives the mixed Gram determinant inequality. The two families here are indexed by $\\sigma$ and $\\sigma^c$.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:CSdet"
+    },
+    {
+      "id": "l167",
+      "ref": "etingofLie",
+      "reference": "P.~Etingof, \\emph{Lie Groups and Lie Algebras}, lecture notes for MIT 18.745, \\url{https://math.mit.edu/~etingof/lnlg.pdf}.",
+      "cited_in_edition": false,
+      "location": "Etingof, Lie Groups and Lie Algebras I (MIT 18.745 lecture notes), Proposition 28.1, p. 125; type A in §§28.3–28.4, pp. 126–128.",
+      "statement": "For a dominant integral highest weight $\\lambda$, $\\dim L_\\lambda=\\prod_{\\alpha>0}(\\alpha,\\lambda+\\rho)/(\\alpha,\\rho)$. In type A this is the product over pairs $i<j$.",
+      "relation": "special_case",
+      "note": "The coefficient representation has two weight blocks, and only the $m(k-1)$ cross-block pairs contain the large weight $\\kappa(\\tau)$. These pairs give the leading logarithmic contribution as the field degree and level vary.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:nsize"
+    },
+    {
+      "id": "l168",
+      "ref": "trefethenAC",
+      "reference": "L.~N.~Trefethen, Quantifying the ill-conditioning of analytic continuation, BIT Numer.\\ Math.\\ 60 (2020), 901--915, \\url{https://doi.org/10.1007/s10543-020-00802-7}.",
+      "cited_in_edition": false,
+      "location": "Trefethen, Quantifying the ill-conditioning of analytic continuation, BIT Numer. Math. 60 (2020), Lemma 2.1, p. 904.",
+      "statement": "A bounded analytic function in $0<\\operatorname{Re}w<1$, bounded by $1$ and with left boundary bound $\\varepsilon$, is bounded at $w$ by $\\varepsilon^{1-\\operatorname{Re}w}$.",
+      "relation": "different_normalisation",
+      "note": "Affine rescaling and an exponential boundary normaliser give the two-boundary Hadamard interpolation on $1/2\\le\\operatorname{Re}s\\le2$. The auxiliary analytic function is bounded in the strip; without a growth condition the strip estimate fails.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:density-detection"
+    },
+    {
+      "id": "l169",
+      "ref": "hurwitz",
+      "reference": "A.~Hurwitz, Ueber die Entwickelungscoefficienten der lemniscatischen Functionen, Math.\\ Ann.\\ 51 (1899), 196--226.",
+      "cited_in_edition": true,
+      "location": "Hurwitz, Math. Ann. 51 (1899), §1, equation (5) and the following paragraph, p. 200 (volume scan PDF p. 211).",
+      "statement": "If an analytic function satisfies an ordinary differential equation whose right side is a polynomial with integer coefficients in its lower derivatives, integral initial derivatives give integral derivatives at the origin.",
+      "relation": "special_case",
+      "note": "Apply the recurrence to $\\operatorname{sl}''=-2\\operatorname{sl}^3$ with initial derivatives $0,1$. This gives the integrality of $A_n$; the sharp exponent at inert primes comes from the separate height-two argument.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:lemniscate-triplication"
+    },
+    {
+      "id": "l170",
+      "ref": "KatzCartier",
+      "reference": "N.~M.~Katz, Divisibilities, congruences, and Cartier duality, J.\\ Fac.\\ Sci.\\ Univ.\\ Tokyo Sect.\\ IA Math.\\ 28 (1981), no.~3, 667--678 (issued 1982), author scan \\url{https://web.math.princeton.edu/~nmk/old/divcongCartier.pdf}.",
+      "cited_in_edition": false,
+      "location": "Katz, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981), §II, (2.1)–(2.2), p. 669, and Main Theorem 3.11(I), p. 672 (author scan PDF pp. 3 and 6).",
+      "statement": "For the height-two group $G(\\alpha)$ with $\\alpha\\in R^\\times$ and $[p](X)=pX+\\alpha X^{p^2}$ over the integers $R$ of a finite extension of $\\mathbb Q_p$, and an integral function satisfying $\\sum_{[p]\\lambda=0}f(X+_G\\lambda)=0$, Katz proves, for the normalised invariant derivation $D$, $v_p((D^nf)(0))\\ge\\lfloor np/(p^2-1)\\rfloor$.",
+      "relation": "analogue",
+      "note": "The trace condition is a hypothesis of the theorem. The lemniscate argument of the earlier text instead keeps an exceptional order and then uses oddness. A direct application of Katz's theorem needs both the integral coordinate comparison and the trace condition.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:local-derivatives"
+    },
+    {
+      "id": "l171",
+      "ref": "FS",
+      "reference": "G.~Frobenius, L.~Stickelberger, \\\"Uber die Addition und Multiplication der elliptischen Functionen, J.\\ reine angew.\\ Math.\\ 88 (1880), 146--184.",
+      "cited_in_edition": true,
+      "location": "Frobenius and Stickelberger, J. reine angew. Math. 88 (1880), §10, equations (1)–(10), pp. 182–184.",
+      "statement": "The addition formulas express determinants formed from values and derivatives of elliptic functions in terms of products and sums of their sigma-function arguments.",
+      "relation": "analogue",
+      "note": "These are elliptic determinant identities of the same type. A determinant of the derivatives $A_{4i+4j+1}$ needs its own confluence and normalisation calculation, which the appendix carries out separately.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exH"
+    },
+    {
+      "id": "l172",
+      "ref": "milne",
+      "reference": "S.~C.~Milne, Hankel determinants of Eisenstein series, in \\emph{Symbolic Computation, Number Theory, Special Functions, Physics and Combinatorics}, Dev.\\ Math.\\ 4, Kluwer, 2001, 171--188. Author version: arXiv:math/0009130v3, \\url{https://arxiv.org/abs/math/0009130v3}; author-manuscript page references are to its pp.~1--13.",
+      "cited_in_edition": true,
+      "location": "S. C. Milne, Hankel determinants of Eisenstein series, arXiv:math/0009130v3, Theorem 2.5 and equations (2.35)–(2.37), pp. 8–9.",
+      "statement": "The Hankel determinants built from $E_{2(\\nu+1)}$ factor into a power of the modular discriminant and homogeneous polynomials in $E_4^3,E_6^2$, with an additional $E_4$ in one residue class of sizes.",
+      "relation": "analogue",
+      "note": "The input sequence there consists of Eisenstein series; the appendix's lemniscate-derivative determinant is a different sequence with the same Hankel shape.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exH"
+    },
+    {
+      "id": "l173",
+      "ref": "Laurent1991",
+      "reference": "M.~Laurent, Sur quelques r\\'esultats r\\'ecents de transcendance, Ast\\'erisque 198--200 (1991), 209--230, \\url{https://www.numdam.org/item/AST_1991__198-199-200__209_0/}.",
+      "cited_in_edition": false,
+      "location": "Laurent, Astérisque 198–200 (1991), §6.1, p. 219, and §6.3, Lemmas 3–4, pp. 224–225 (NUMDAM PDF pp. 12, 17–18).",
+      "statement": "In the six-exponentials argument, interpolation determinants have an analytic upper estimate and, when nonzero, a Liouville lower estimate; their incompatibility bounds the matrix rank.",
+      "relation": "analogue",
+      "note": "The interpolation-determinant method bounds one algebraic determinant analytically from above and arithmetically from below. The theta Gram determinant here follows the same pattern with different local divisibility and denominator estimates.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:gram-volume"
+    },
+    {
+      "id": "l174",
+      "ref": "RVY",
+      "reference": "F.~Rodriguez Villegas and T.~Yang, Central values of Hecke $L$-functions of CM number fields, Duke Math.\\ J.\\ 98 (1999), no.~3, 541--564. Page references are to the author manuscript, \\url{https://people.math.wisc.edu/~tonghaiyang/center.pdf}.",
+      "cited_in_edition": false,
+      "location": "Rodriguez Villegas and Yang, author manuscript, Theorem 0.1 and (0.1), pp. 1–2, hypotheses on p. 1.",
+      "statement": "For the specified canonical Hecke characters over a CM extension of a totally real field of class number one, with real units, splitting at primes dividing $2\\mathfrak f$ and the stated parity, the central value is a positive explicit constant times the squared modulus of a class sum of theta values.",
+      "relation": "analogue",
+      "note": "This is prior work on CM theta values and the nonvanishing of central values under explicit local hypotheses. The construction here seeks an eventual prime-sum estimate for Dirichlet $L$-functions, so its rank estimate and half-plane conclusion are separate.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:period-scale"
+    },
+    {
+      "id": "l175",
+      "ref": "Liu2011",
+      "reference": "Y.~Liu, Arithmetic theta lifting and $L$-derivatives for unitary groups, I, Algebra Number Theory 5 (2011), no.~7, 849--921, \\url{https://msp.org/ant/2011/5-7/ant-v5-n7-p01-p.pdf}.",
+      "cited_in_edition": false,
+      "location": "Liu, Algebra Number Theory 5 (2011), §2C, Proposition 2.3 and the unfolding at (2-2), pp. 861–862.",
+      "statement": "Let $f\\in\\pi$ and $f^{\\vee}\\in\\pi^{\\vee}$ be decomposable cuspidal forms on the source unitary group, and let $\\varphi_s$ be a decomposable standard section in the doubled induced representation. For $\\operatorname{Re}s>n$, their doubled Eisenstein integral, including the factor $\\chi^{-1}(\\det g_2)$, equals the product over all places of $\\int\\langle\\pi_v(g)f_v,f_v^{\\vee}\\rangle\\varphi_{s,v}(\\gamma_0\\iota(g,1))\\,dg$.",
+      "relation": "stronger_needed",
+      "note": "The proof removes the non-open orbits by cuspidality. The text uses a clean Schwartz support condition with rapidly decreasing source forms, and that replacement is a separate argument, given in the pinned formal source.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:onelift"
+    },
+    {
+      "id": "l176",
+      "ref": "EHLS2020",
+      "reference": "E.~Eischen, M.~Harris, J.~Li and C.~Skinner, $p$-adic $L$-functions for unitary groups, Forum Math.\\ Pi 8 (2020), e9, 160~pp., \\url{https://doi.org/10.1017/fmp.2020.4}.",
+      "cited_in_edition": false,
+      "location": "Eischen, Harris, Li and Skinner, Forum Math. Pi 8 (2020), §4.1.4, pp. 45–48, especially (51), p. 47; measure conventions in §1.4.3.",
+      "statement": "For factorizable vectors $\\varphi,\\varphi^{\\vee}$ in the specified cuspidal representation and its dual, a factorizable Siegel section, and nonzero global pairing, unfolding for sufficiently large $\\operatorname{Re}s$ gives $I(\\varphi,\\varphi^{\\vee},f,s)=\\langle\\varphi,\\varphi^{\\vee}\\rangle\\prod_v I_v$. Here $I_v$ is the local matrix-coefficient zeta integral divided by the local pairing. The global pairing is Tamagawa-normalised, and the chosen unramified local pairings equal one.",
+      "relation": "different_normalisation",
+      "note": "The global measure and the local-pairing factors must be retained when passing to weighted class sums. The clean-datum extension and the global constant are established in the text.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "step:11"
+    },
+    {
+      "id": "l177",
+      "ref": "MNSVFrames",
+      "reference": "D.~G.~Mixon, T.~Needham, C.~Shonkwiler and S.~Villar, Three proofs of the Benedetto--Fickus theorem, in \\emph{Sampling, Approximation, and Signal Analysis}, Appl.\\ Numer.\\ Harmon.\\ Anal., Birkh\\\"auser, Cham, 2023, 371--391, \\url{https://doi.org/10.1007/978-3-031-41130-4_14}.",
+      "cited_in_edition": false,
+      "location": "Proposition 1 and its proof, author PDF p. 2; published chapter pp. 371–391, 2023.",
+      "statement": "For a $d\\times n$ matrix $Z$ whose columns have norm one, the frame potential $\\|Z^*Z\\|_{\\mathrm{HS}}^2$ is at least $n^2/d$, with equality when $ZZ^*=(n/d)I$; the proof expands $\\|ZZ^*-(n/d)I\\|_{\\mathrm{HS}}^2$.",
+      "relation": "analogue",
+      "note": "This is a classical model for the orbit-operator variance calculation. The paper attributes the bound to Welch. The automorphic application still needs its independently established moment and projected-energy estimates, the controlled number of translates and the ramified-source restriction.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:secondmoment"
+    },
+    {
+      "id": "l178",
+      "ref": "sutherland783L20",
+      "reference": "A.~V.~Sutherland, The Hilbert class polynomial, Lecture~20, MIT 18.783 Elliptic Curves, Fall 2023, \\url{https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf}.",
+      "cited_in_edition": false,
+      "location": "Sutherland, MIT 18.783 Elliptic Curves (Fall 2023), Lecture 20, §20.3, definition p. 5 and Theorem 20.12, p. 6.",
+      "statement": "The polynomial whose roots are the distinct CM $j$-invariants for an imaginary quadratic order has coefficients in $\\mathbb Z$.",
+      "relation": "special_case",
+      "note": "Take the maximal order of discriminant $-23$. This is the algebraic input that converts the newly computed intervals for its three symmetric functions into exact integer coefficients.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exH23"
+    },
+    {
+      "id": "l179",
+      "ref": "sutherland783L15",
+      "reference": "A.~V.~Sutherland, Elliptic curves over $\\mathbb C$ (part 2), Lecture~15, MIT 18.783 Elliptic Curves, Fall 2023, \\url{https://math.mit.edu/classes/18.783/2023/LectureNotes15.pdf}.",
+      "cited_in_edition": false,
+      "location": "Sutherland, MIT 18.783 Elliptic Curves (Fall 2023), Lecture 15, Lemma 15.10, pp. 6–7, and Theorem 15.11, p. 7.",
+      "statement": "The indicated fundamental region gives one representative of each modular orbit in the upper half-plane, and $j$ identifies these representatives with isomorphism classes of complex elliptic curves.",
+      "relation": "special_case",
+      "note": "At discriminant $-23$ its inequalities become $|b|\\le a\\le c$, with the stated boundary convention. They imply $3a^2\\le23$, so the values $a=1,2$ exhaust the reduced forms.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exH23"
+    },
+    {
+      "id": "l180",
+      "ref": "sutherland785L12",
+      "reference": "A.~V.~Sutherland, The different and the discriminant, Lecture~12, MIT 18.785 Number Theory I, Fall 2021, \\url{https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf}.",
+      "cited_in_edition": false,
+      "location": "Sutherland, MIT 18.785 Number Theory I (Fall 2021), Lecture 12, Example 12.21, p. 8.",
+      "statement": "For $\\alpha^3-\\alpha-1=0$, the discriminant of $\\mathbb Z[\\alpha]$ is $-23$; the index-squared discriminant relation forces $\\mathcal O_F=\\mathbb Z[\\alpha]$.",
+      "relation": "same",
+      "note": "This is the exact cubic field used in the appendix, so reduction of coefficients in the power basis is integral and the prime-factorisation criterion applies without an index exception.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "appendix:A.3"
+    },
+    {
+      "id": "l181",
+      "ref": "sutherland785L6",
+      "reference": "A.~V.~Sutherland, Ideal norms and the Dedekind--Kummer theorem, Lecture~6, MIT 18.785 Number Theory I, Fall 2021, \\url{https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf}.",
+      "cited_in_edition": false,
+      "location": "Sutherland, MIT 18.785 Number Theory I (Fall 2021), Lecture 6, Proposition 6.7, p. 4, Theorem 6.10, p. 5, and Theorem 6.14, p. 9.",
+      "statement": "For a monogenic integral closure, factor degrees and multiplicities of the minimal polynomial modulo a prime give residue degrees and ramification indices. Ideal norm is multiplicative and sends a prime of degree $f$ to the $f$th power of the underlying prime.",
+      "relation": "special_case",
+      "note": "The factors of $X^3-X-1$ at the listed inert primes have degrees 1 and 2, giving $v_p(\\mathrm N u)=v_1(u)+2v_2(u)$. The example at 11 checks the linear valuation directly and recovers the quadratic valuation from the exact norm.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "appendix:A.3"
+    },
+    {
+      "id": "l182",
+      "ref": "grayToeplitz",
+      "reference": "R.~M.~Gray, \\emph{Toeplitz and Circulant Matrices: A Review}, author PDF, \\url{https://ee.stanford.edu/~gray/toeplitz.pdf}.",
+      "cited_in_edition": false,
+      "location": "Gray, Toeplitz and Circulant Matrices: A Review, Theorem 3.1, pp. 34–35 (PDF pp. 42–43).",
+      "statement": "Every circulant matrix has the common unitary Fourier eigenbasis, and its eigenvalues are the discrete Fourier transform of its first row. Circulant matrices commute.",
+      "relation": "special_case",
+      "note": "The class group here has order three. The adjoint remains circulant, so the common eigenbasis also permits the rearrangements of $P^*P$ used to obtain powers of $\\Pi$.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:exM"
+    },
+    {
+      "id": "l183",
+      "ref": "BG",
+      "reference": "E.~Bombieri and W.~Gubler, \\emph{Heights in Diophantine Geometry}, New Mathematical Monographs 4, Cambridge University Press, 2006, \\url{https://doi.org/10.1017/CBO9780511542879}.",
+      "cited_in_edition": true,
+      "location": "Bombieri and Gubler, Heights in Diophantine Geometry (2006), §1.3.6 and Lemma 1.3.7, pp. 6–7; Propositions 1.4.2 and 1.4.4, p. 10.",
+      "statement": "The product of the appropriately normalised absolute values of a nonzero number-field element is $1$.",
+      "relation": "special_case",
+      "note": "For an algebraic integer divisible by rational primes, its nonzero rational norm gives the scalar comparison after summing over embeddings. The determinant application must first account for denominators, completion, and lift-volume factors; one complex embedding is insufficient.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "passage:size-divisibility"
+    },
+    {
+      "id": "l184",
+      "ref": "rallis",
+      "reference": "S.~Rallis, Injectivity properties of liftings associated to Weil representations, Compositio Math.\\ 52 (1984), 139--169.",
+      "cited_in_edition": true,
+      "location": "Rallis, Compositio Math. 52 (1984), §1, Proposition 1.1, pp. 149–150; Remark 1.2, p. 152.",
+      "statement": "In the symplectic–orthogonal setting of §1 with cuspidal input, assume $m>2(k+k')+2$ and that at least one of the two theta lifts is cuspidal. The lifts are orthogonal when $k\\ne k'$. For $k=k'$ the pairing of the lifts equals $\\langle\\psi_1*\\mathcal L(\\phi,\\phi'),\\psi_2^{\\Delta}\\rangle$, with an integrable convolution kernel $\\mathcal L(\\phi,\\phi')$ on $\\mathrm{Sp}_k(\\mathbb A)$.",
+      "relation": "analogue",
+      "note": "This is the operator form of the seesaw pairing in a different dual pair. The unitary identity for clean Schwartz data and its twist-uniform determinant normalisation are established in the text.",
+      "section": null,
+      "quote": null,
+      "tex_lines": null,
+      "anchor_id": "eq:onelift"
+    }
+  ]
+}

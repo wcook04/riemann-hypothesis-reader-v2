@@ -1,0 +1,4 @@
+Working directory: unpacked return root
+Command: python3 calculations/steps_5_8.py
+Exit code: 0
+Actual stdout: calculations/steps_5_8.output.txt

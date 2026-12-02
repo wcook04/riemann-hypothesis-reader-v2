@@ -1,0 +1,50 @@
+{
+  "lambda_1": 12,
+  "alternating_paths": [
+    {
+      "k": 0,
+      "alternating_path_weight": 1,
+      "weight_divided_by_4_to_k": 1
+    },
+    {
+      "k": 1,
+      "alternating_path_weight": -12,
+      "weight_divided_by_4_to_k": -3
+    },
+    {
+      "k": 2,
+      "alternating_path_weight": 144,
+      "weight_divided_by_4_to_k": 9
+    },
+    {
+      "k": 3,
+      "alternating_path_weight": -1728,
+      "weight_divided_by_4_to_k": -27
+    },
+    {
+      "k": 4,
+      "alternating_path_weight": 20736,
+      "weight_divided_by_4_to_k": 81
+    },
+    {
+      "k": 5,
+      "alternating_path_weight": -248832,
+      "weight_divided_by_4_to_k": -243
+    },
+    {
+      "k": 6,
+      "alternating_path_weight": 2985984,
+      "weight_divided_by_4_to_k": 729
+    }
+  ],
+  "signed_height_example": {
+    "z": "2",
+    "common_multiplier": "1/2",
+    "product_at_every_place": "1",
+    "archimedean_exponent": "-log(2)",
+    "all_finite_allowances": 0,
+    "admissible_height_bound": "-log(2)",
+    "conjugate_log_size": "log(2)",
+    "scalar_inequality": "-h = log(2) <= log(2)"
+  }
+}

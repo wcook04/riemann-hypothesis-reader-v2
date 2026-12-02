@@ -1,0 +1,42 @@
+STEP 5: Chebyshev at n=10
+product(11,13,17,19)= 46189 binomial(20,10)= 184756 cofactor= 4 4^10= 1048576
+logD <= log binomial <= 10log4: 10.7404969534825638 12.1267913146024544 13.8629436111989062
+
+STEP 6: a local partner in Q(sqrt(-7),zeta8), p=3
+h= 1 power= 3 zeta exponent= 3 Frobenius coefficient= -1 difference/3 coefficient= -2 partner= 5
+h= 2 power= 9 zeta exponent= 1 Frobenius coefficient= 1 difference/3 coefficient= 800 partner= 1
+h= 3 power= 27 zeta exponent= 3 Frobenius coefficient= -1 difference/3 coefficient= -32296336802 partner= 5
+At h=1: alpha^3-F_3(alpha)=-6sqrt(-7)zeta8^3=3*(-2sqrt(-7)zeta8^3).
+
+STEP 6: theta derivative at p+1 from the normal form
+d= 9239 p= 19 (-d/p)=-1; n= 20
+rho= 1/360 v(c)= -17/18 v([z^20]theta)= -1 v(20!)= 1 v(theta^(20)(0))= 0
+The elliptic rate would give floor(20*19/(19^2-1))= 1
+Input facts: W integral, W(0)=1; Xi has no degree<20; its degree20 coefficient is a unit.
+
+STEP 6: choosing the cheaper end of one coupling
+Rows (19,0,0),(-2,1,0),(-3,0,1) satisfy x+2y+3z=0 mod19; determinant19.
+a= 1900 p= 19 partner weight= 30 direct cost= 100 partner cost= 30 remaining ramp= 70
+a= 1900 p= 19 partner weight= 120 direct cost= 100 partner cost= 120 remaining ramp= 0
+
+STEP 7: Gaussian factorial, numerator and denominator
+coefficient= -1/10 monomial squared norm=5!=120; total squared norm= 6/5
+v3(144/120)=2*1-1=1; v5(144/120)=2*0-1=-1.
+
+STEP 7: three Schur rows (4,2,1), M/Omega=3, L=10
+squared growth factor= 104976 *exp( 7/10 )
+norm exponent= 6.1307435157923293844 squared exponent= 12.261487031584658769
+These are the row-charge factors in the general estimate, before its other prefactors.
+
+STEP 8: two algebraic vectors and determinant Cauchy-Schwarz
+sigma(H)= 1 - sqrt(2) H_sigma=H_sigma^c= -1 + sqrt(2)
+|sigma(H)|^2= 3 - 2*sqrt(2) H_sigma*H_sigma^c= 3 - 2*sqrt(2)
+Hadamard upper bound at sigma= -2 + 2*sqrt(2) greater than H_sigma= -1 + sqrt(2)
+
+APPENDIX A.1: interval-certified counterexamples to the literal range
+n= 101 delta= [3.1378893217550085400701649, 3.1378893217550085400701650] lower endpoint^2 > (17/100)^2*n: True
+n= 201 delta= [4.5744074998480638330750820, 4.5744074998480638330750821] lower endpoint^2 > (17/100)^2*n: True
+n= 501 delta= [6.2618015261753419061828982, 6.2618015261753419061828983] lower endpoint^2 > (17/100)^2*n: True
+n= 1645 delta= [6.9262694326205124913036383, 6.9262694326205124913036384] lower endpoint^2 > (17/100)^2*n: True
+
+CHECKS PASSED

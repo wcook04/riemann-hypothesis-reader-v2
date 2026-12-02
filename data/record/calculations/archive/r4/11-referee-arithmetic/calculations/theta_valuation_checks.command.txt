@@ -1,0 +1,1 @@
+python3 theta_valuation_checks.py > theta_valuation_checks.output.json

@@ -1,0 +1,2 @@
+Working directory in return ZIP: calculations/a1
+python arithmetic_ramp_verify.py --limit 100000000 > arithmetic_ramp_verify.log

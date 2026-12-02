@@ -1,0 +1,58 @@
+[
+  {
+    "source": "round4/rubinstein-r4-06-main-term-and-lifts-return/calculations/cancellation_refinement.py",
+    "copy": "audit/later/calculations/reproduced/cancellation_refinement.py",
+    "sha256": "11db2017f1ed5a6063acc6c4a811bbf21f2e1098b1dd7fd494542cc3d66b8d09",
+    "command": "python3 audit/later/calculations/reproduced/cancellation_refinement.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/cancellation_refinement.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-06-main-term-and-lifts-return/calculations/square_root_checks.py",
+    "copy": "audit/later/calculations/reproduced/square_root_checks.py",
+    "sha256": "945d1c74c7aa17fa1360a2d34ea82ff4f205a7662e61d8c6497b097183acb329",
+    "command": "python3 audit/later/calculations/reproduced/square_root_checks.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/square_root_checks.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-06-main-term-and-lifts-return/calculations/seesaw_normalisation.py",
+    "copy": "audit/later/calculations/reproduced/seesaw_normalisation.py",
+    "sha256": "10ea4378fec8d69b423676097cffe9997b7d309269dea97bf0d3322ba1fd3951",
+    "command": "python3 audit/later/calculations/reproduced/seesaw_normalisation.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/seesaw_normalisation.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-07-theorems-a-b-c-return/calculations/check_ab.py",
+    "copy": "audit/later/calculations/reproduced/check_ab.py",
+    "sha256": "2ba3f1e689b6f0ca4c840e8aad37edc8065a85ad8e08093de1cbbc4d2aa66809",
+    "command": "python3 audit/later/calculations/reproduced/check_ab.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/check_ab.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-07-theorems-a-b-c-return/calculations/congruence_lattice.py",
+    "copy": "audit/later/calculations/reproduced/congruence_lattice.py",
+    "sha256": "92c94edbf512a4b22a7853cdb4698e94611e12c9e531e06ee59526f7a99b04f7",
+    "command": "python3 audit/later/calculations/reproduced/congruence_lattice.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/congruence_lattice.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-09-adapted-notes-return/calculations/mainterm_lifts/mainterm_checks.py",
+    "copy": "audit/later/calculations/reproduced/mainterm_checks.py",
+    "sha256": "a5edaaff9ff7b68eb78cf984470b42e6ed8c79cdf0242fa9f4d4be7338754762",
+    "command": "python3 audit/later/calculations/reproduced/mainterm_checks.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/mainterm_checks.out.txt"
+  },
+  {
+    "source": "round4/rubinstein-r4-13-formal-ties-return/calculations/automorphic-calculations.py",
+    "copy": "audit/later/calculations/reproduced/automorphic-calculations.py",
+    "sha256": "2f0342c2d049b46dd839a39d53564b917ab998479090bb20141bc11001107da7",
+    "command": "python3 audit/later/calculations/reproduced/automorphic-calculations.py",
+    "exit_code": 0,
+    "output": "audit/later/calculations/reproduced/automorphic-calculations.out.txt"
+  }
+]

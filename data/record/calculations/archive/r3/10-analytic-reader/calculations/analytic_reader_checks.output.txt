@@ -1,0 +1,45 @@
+{
+  "landau_boundary": {
+    "signed_cosine_transform": "s/(s**2 + 1)",
+    "nonnegative_one_plus_cosine_transform": "s/(s**2 + 1) + 1/s",
+    "nonnegative_transform_residues": {
+      "0": "1",
+      "I": "1/2",
+      "-I": "1/2"
+    },
+    "interpretation": "Both have abscissa 0. Positivity forces the real singularity and permits nonreal boundary poles."
+  },
+  "mixed_gram": {
+    "H": "1 + sqrt(2)",
+    "H_sigma": "-1 + sqrt(2)",
+    "H_sigma_c": "-1 + sqrt(2)",
+    "sigma_H_from_mixed_gram": "1 - sqrt(2)",
+    "mixed_gram_matrix": "Matrix([[1 - sqrt(2), sqrt(1 - sqrt(2))], [sqrt(1 - sqrt(2)), 2]])",
+    "cauchy_schwarz_gap": "0"
+  },
+  "scale_comparison": {
+    "log_b_over_log_x1_asymptotic": "x**(5*epsilon/6)",
+    "log_x1_over_log_x_asymptotic": "x**(epsilon/6)/log(x)",
+    "interpretation": "For every fixed epsilon>0 both ratios tend to infinity; the floor changes log x1 by o(1)."
+  },
+  "lemniscate": {
+    "A17": "21224560896",
+    "A17_factorisation": "2^8 * 3^6 * 7^2 * 11 * 211",
+    "inert_prime_above_derivative_order": 211,
+    "A2001_digits": 5203,
+    "tested_inert_primes_below_2001": 155,
+    "valuation_mismatches": [],
+    "forced_part_division_remainder": 0,
+    "C2001_digits": 2215,
+    "C2001_mod4": 1,
+    "known_split_factor_8101": true,
+    "scope": "No factorisation of the remaining cofactor or trial division up to 10^7 is performed.",
+    "logarithms_30_decimal_places": {
+      "log_A2001_squared": "23959.011570031357668499723749512018",
+      "log_forced_P2001": "13762.881561837944881402805325188657",
+      "log_C2001_squared": "10196.130008193412787096918424323361",
+      "log_2001_factorial": "13214.125752848390489718783420129890"
+    }
+  },
+  "checks": "All exact assertions passed."
+}

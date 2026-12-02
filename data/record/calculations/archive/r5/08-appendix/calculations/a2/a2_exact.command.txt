@@ -1,0 +1,1 @@
+python3 calculations/a2/a2_exact.py --output calculations/a2/a2_certificate.json > calculations/a2/a2_exact.output.txt

@@ -1,0 +1,11 @@
+A.2 ALL-SHIFT TWO-ADIC CERTIFICATE
+Python: 3.12.14 ; external packages: none
+Independent differential/path recurrences agree for 148 moments through A_589.
+All-shift valuation, signed odd part modulo 4, and normalised Gram valuation: 240 cases pass.
+Full tridiagonal-power block identity: 69 exact cases pass.
+Truncation check: det((T^2)_[2])=60904305 differs from det((T_[2])^2)=893025.
+a=5, s=8: v2(det X)=216, v2(H)=301.
+a=101, s=8: v2(det X)=600, v2(H)=315.
+a=501, s=8: v2(det X)=2200, v2(H)=317.
+Certificate written to calculations/a2/a2_two_adic.json
+ALL CHECKS PASSED

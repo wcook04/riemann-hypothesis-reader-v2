@@ -1,0 +1,132 @@
+{
+  "description": "Release replay of the finite interval and integer calculations at d = 9239.",
+  "python": "3.12.7",
+  "numerical_input_manifest_sha256": "87d0eec8353c986fa950f65b59ebe11ce39414448c8b0658544195ce15699996",
+  "deposited_input_replay": {
+    "regenerated_inputs": false,
+    "centering_characters": 3840,
+    "nonzero_value_enclosures": 7679,
+    "inducing_conductors": 64,
+    "characters": 3840,
+    "conjugation_orbits": 1952,
+    "contour_segments": 130319,
+    "all_winding_numbers_zero": true,
+    "cutoffs": 4504,
+    "covered_intervals": 4503,
+    "strict_remainder_bound": "23/200",
+    "largest_interval_envelope": "[0.114546500624657593717439944793649971516151801633776878411745 +/- 8.73e-62]",
+    "range": [
+      100000000,
+      10000000000000
+    ],
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "seconds": 31.65,
+    "input_hashes_checked": 141
+  },
+  "independent_input_regeneration": {
+    "centering_characters": 3840,
+    "centering_ball_matches_deposit": true,
+    "centering_seconds": 65.80418037500021,
+    "theta_conductors_regenerated": 64,
+    "theta_orbits_regenerated": 1952,
+    "all_theta_orbit_records_match_deposit": true,
+    "theta_generator_elapsed_seconds": 277.76433279199955,
+    "fresh_contour_replay": {
+      "characters": 3840,
+      "orbits": 1952,
+      "segments_rechecked": 130319,
+      "all_zero_counts_zero": true,
+      "elapsed_seconds": 48.20021637500031
+    },
+    "minimum_margin_over_analytic_error_exceeds": 437296,
+    "minimum_margin_conductor": 18480,
+    "minimum_margin_conrey_label": 5339,
+    "grid_rows_regenerated": 4504,
+    "all_grid_rows_match_deposit": true,
+    "sieve_seconds": 69.31153895900025,
+    "progression_primes": 90122833,
+    "inert_primes": 45063068,
+    "progression_primes_sha256_uint64_le": "13a0469ec40e4c02c08b4011954dc7ef0ef960f14778efb1461dea6af2c4ed1c",
+    "inert_primes_sha256_uint64_le": "87002ee5524399b711f4dd5513da3852dc2a09f2431a2efdd7eab8361f1ae345"
+  },
+  "root_number_comparison": {
+    "conductors": 64,
+    "characters_checked": 3840,
+    "largest_error_bound": 2.912067812294893e-08,
+    "perturbation_controls_at_conductor_5": {
+      "neg": 2.0000000000059868,
+      "conj": 1.0514622242431333
+    }
+  },
+  "independent_rectangle_replay": {
+    "conductors": 64,
+    "orbits": 1952,
+    "characters": 3840,
+    "boxes": 1600085,
+    "result_file": "independent/family-results.json",
+    "result_file_sha256": "afb380c37a471ce969b6faf423a71dff9edf2834cb148687866cde5c1f37b6eb"
+  },
+  "earlier_independent_rectangle_replay": {
+    "conductors": 64,
+    "orbits": 1952,
+    "characters": 3840,
+    "boxes": 1600085
+  },
+  "exact_examples": {
+    "theta_valuation_zero": 118,
+    "theta_valuation_one": 6,
+    "theta_undetermined": 2276,
+    "lemniscate_cofactor_digits": 2196,
+    "composite": true,
+    "cofactor_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+    "trial_prime_limit": 100000000,
+    "gcd_with_primorial": "1"
+  },
+  "end_to_end_regeneration": {
+    "regenerated_inputs": true,
+    "centering_characters": 3840,
+    "nonzero_value_enclosures": 7679,
+    "inducing_conductors": 64,
+    "characters": 3840,
+    "conjugation_orbits": 1952,
+    "contour_segments": 130319,
+    "all_winding_numbers_zero": true,
+    "cutoffs": 4504,
+    "covered_intervals": 4503,
+    "strict_remainder_bound": "23/200",
+    "largest_interval_envelope": "[0.114546500624657593717439944793649971516151801633776878411745 +/- 8.73e-62]",
+    "range": [
+      100000000,
+      10000000000000
+    ],
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "seconds": 1152.93,
+    "input_hashes_checked": 141
+  },
+  "verification_program_sha256": {
+    "certificates/replay.py": "eb8e656d077256069eecc769db758fdbdd09e4da76af6a9e25fb334ff9065ea4",
+    "certificates/check_examples.py": "72c403c4f2100410ab097e611ed2c34f1683d3a4bc0a2bb11ce15521008d5194",
+    "certificates/independent/indep_rootnumber_check.py": "7088304010b9bca0c67249f753126f43d1ed0b4d4fb82e26d069bac617a3113c",
+    "certificates/independent/indep_zero_free.py": "44abf387356e5b8fe587cd257b80b5443844a89500cf6f2fdca4be53c0be3565",
+    "paper/calculations/density/check.py": "46ae81b783a5c134c7b4758dc7679ceda4d75275ffa8189ec6743a84eed00e41",
+    "paper/calculations/density/independent_204.py": "3c27ad2bc85c1e1f54f78c6c12d9f088f7620be2facc6a199edf1a27e0c51e6e"
+  },
+  "density_comparison": {
+    "precision_bits": 320,
+    "epsilon_by_parity": [
+      "1/134",
+      "1/140"
+    ],
+    "conductor_parity_cells": 124,
+    "conjugation_orbits": 1952,
+    "first_decimal_exponent_passing_printed_bound": 204,
+    "printed_bound_ratio_at_204_less_than": "0.87306671595296",
+    "exact_integral_ratio_at_203_certified_between": [
+      "1.056",
+      "1.061"
+    ],
+    "method": "256 weighted Jensen and endpoint-secant panels per integral"
+  }
+}

@@ -1,0 +1,118 @@
+/** Exercise both question editions and their exact passage links on a served release. */
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const base = new URL(process.argv[2] || "http://127.0.0.1:8000/");
+const screenshots = process.env.READER_SCREENSHOTS;
+const browser = await chromium.launch({
+  channel: process.env.BROWSER_CHANNEL || undefined,
+});
+const outline = "#questions/outline%3Alem%3Alandau%2Fsign-is-needed";
+const short = "#questions/short%3A01-n002%2F1";
+const title = "What does nonnegativity force at the convergence boundary?";
+try {
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage({
+      viewport: { width, height: width === 390 ? 844 : 900 },
+    });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    const requests = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (r) => requests.push(r.url()));
+    await page.goto(new URL("#questions?section=sec-landau", base).href);
+    const first = page.locator('.q-index a[href*="sign-is-needed"]');
+    await first.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL((u) => u.hash === outline + "?section=sec-landau");
+    await page.getByRole("heading", { name: title }).waitFor();
+    await page.locator(".q-answer .q-copy math").first().waitFor();
+    assert.ok(
+      requests.every((url) => !url.endsWith("question-search.json")),
+      "answer text index is lazy",
+    );
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+    if (screenshots) {
+      await mkdir(screenshots, { recursive: true });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({
+        path: path.join(screenshots, "questions-" + width + ".png"),
+        animations: "disabled",
+      });
+    }
+    const sources = page.locator(".q-sources summary");
+    await sources.focus();
+    await page.keyboard.press("Enter");
+    assert.ok((await page.locator(".q-sources[open] li").count()) > 0);
+    await page.locator(".q-passage").click();
+    await page
+      .locator('details[data-question="sign-is-needed"][open]')
+      .waitFor();
+    await page.goBack();
+    await page.getByRole("heading", { name: title }).waitFor();
+
+    await page.goto(new URL(short, base).href);
+    await page.locator(".q-copy math").first().waitFor();
+    await page.locator(".q-passage").click();
+    await page.waitForURL((u) => u.hash.includes("record=01-n002"));
+    await page
+      .locator('.record[data-record="01-n002"]:visible')
+      .first()
+      .waitFor();
+    await page.locator('.q-links:visible a[href*="01-n002"]').first().click();
+    await page.waitForURL((u) => u.hash.startsWith(short));
+    await page.locator(".q-answer").waitFor();
+
+    await page.goto(new URL("#questions", base).href);
+    await page
+      .getByRole("searchbox", { name: "Search questions and answers" })
+      .fill("signed density");
+    await first.waitFor();
+    assert.ok(requests.some((url) => url.endsWith("question-search.json")));
+    await page
+      .getByRole("button", { name: "Short edition", exact: true })
+      .click();
+    assert.equal(await first.count(), 0);
+    await page.goto(new URL("#questions?record=unknown", base).href);
+    await page.getByText("0 questions", { exact: true }).waitFor();
+
+    await page.goto(new URL("#/read/sec-box", base).href);
+    await page.getByRole("button", { name: "Search the reader" }).click();
+    const search = page.getByRole("combobox");
+    await search.fill(title);
+    await page.getByRole("option").first().filter({ hasText: title }).waitFor();
+    await search.press("Enter");
+    await page.waitForURL((u) => u.hash === outline);
+    await page.getByRole("heading", { name: title }).waitFor();
+
+    await page.goto(new URL("#/read/sec-box", base).href);
+    await page.getByRole("button", { name: "Search the reader" }).click();
+    await search.fill("New.Data.exists_hasSum_inner_singleLift");
+    await page.getByRole("button", { name: "Lean", exact: true }).click();
+    await page
+      .getByRole("option")
+      .first()
+      .filter({ hasText: "New.Data.exists_hasSum_inner_singleLift" })
+      .click();
+    await page.waitForURL((u) =>
+      u.hash.startsWith(
+        "#/read/sec-box?lean=New.Data.exists_hasSum_inner_singleLift&leanLine=",
+      ),
+    );
+    await page
+      .getByRole("region", { name: "Annotated source lines" })
+      .waitFor();
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log("Question and source journeys passed at " + width + " px.");
+  }
+} finally {
+  await browser.close();
+}

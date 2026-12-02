@@ -1,0 +1,25 @@
+Q=18480; phi(Q)=3840; d=9239; p=21121
+Both d and p are prime by complete trial division.
+p modulo Q, p^2 modulo Q, p^3 modulo Q: [2641, 7921, 1]
+Euler criterion: p^((d-1)/2) modulo d = 9238 = d-1.
+p^3 = 9422007154561
+Orders modulo Q: p -> 3; d -> 2.
+Each prime 2,3,5,7,11 dividing Q has Legendre symbol +1 modulo d.
+Nonzero inert exponents among 1,...,18: [3, 9, 15]
+Admitted ramified exponents among 1,...,12: [2, 4, 6, 8, 10, 12]
+Ramified finite-sum checks; coefficients below multiply log(d):
+  y=1; J=0; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=85359120; J=0; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=85359121; J=1; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=85359122; J=1; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=170718242; J=1; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=7286179537892640; J=1; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=7286179537892641; J=2; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=7286179537892642; J=2; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=1865825642408106084385683/2; J=3; direct=closed and limit-direct=tail: exact; tail bound: exact
+  y=53088412258405419545971241954881; J=4; direct=closed and limit-direct=tail: exact; tail bound: exact
+At y=d^2 the contribution is 0; at y=2d^2 it is log(d)/(2d^2).
+Exact ramified limit: log(9239)/85359120.
+Decimal rendering of the ramified limit: 1.06973794173027382903937399745495841e-7
+This is the ramified component only; the full c_d is not evaluated.
+All exact checks passed.

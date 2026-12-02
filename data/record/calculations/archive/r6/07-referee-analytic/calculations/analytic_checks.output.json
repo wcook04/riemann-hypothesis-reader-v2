@@ -1,0 +1,38 @@
+{
+  "symbolic_assertions_passed": true,
+  "Phi_double_pole_coefficient": "-1/phi",
+  "Phi_simple_pole_coefficient": "c + ld",
+  "inverse_Mellin_residue_at_zero": "c*exp(-u) + ld*exp(-u) - u*exp(-u)/phi",
+  "tail_derivative_identity": true,
+  "zero_kernel_identity": true,
+  "existing_cancellation_constants": {
+    "coarse": 127,
+    "rank_45": "39991/891",
+    "rank_65": 65,
+    "completion_43": "42500/999"
+  },
+  "integer_remainder_coefficient": 245763,
+  "ceiling_remainder_coefficient": "943729921/3840",
+  "original_floor_coefficient": 491538,
+  "formal_floor_coefficient": 491552,
+  "functional_equation_diagnostic": {
+    "Q": 4,
+    "d": 7,
+    "digits": 85,
+    "checks": [
+      {
+        "s": "(0.3 + 0.7j)",
+        "absolute_residual": "8.04305873354379518e-87"
+      },
+      {
+        "s": "(0.8 + 1.25j)",
+        "absolute_residual": "1.65811903557238391e-86"
+      },
+      {
+        "s": "(1.4 + 0.4j)",
+        "absolute_residual": "0.0"
+      }
+    ]
+  },
+  "scope": "Symbolic identities and a high-precision numerical diagnostic. No zero-count computation and no Lean verification."
+}

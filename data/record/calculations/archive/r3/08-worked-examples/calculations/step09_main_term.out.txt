@@ -1,0 +1,13 @@
+STEP 9: cancellation of the shared h
+D=100; E=5; delta=100; m=10; toy near-full-rank parameter b=20
+n=100; h=1000000000000; c=99999999998300; m*rem=22; rem=11/5
+  lower D(h-3E)=99999999998500; c+2delta=99999999998500: equal
+  (n-D)h=0; n*m*rem=2200; after dropping h: 2200
+  bound retaining n=22; paper coarse=39; formal coarse=44
+n=99; h=1000; c=98300; m*rem=1195/99; rem=239/198
+  lower D(h-3E)=98500; c+2delta=98500: equal
+  (n-D)h=-1000; n*m*rem=1195; after dropping h: 2195
+  bound retaining n=2195/99; paper coarse=39; formal coarse=44
+For n=D, changing h leaves the bound m*rem<=22 unchanged.
+For n<D, h>=0 makes its remaining coefficient nonpositive; dropping it preserves the upper bound.
+Scope: the same toy c satisfies both displayed inequalities; arithmetic consistency is exact.

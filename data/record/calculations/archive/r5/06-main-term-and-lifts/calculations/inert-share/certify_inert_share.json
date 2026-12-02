@@ -1,0 +1,736 @@
+{
+  "scope": "Exact derivative and valuation checks; interval logarithms; residual factorisation incomplete",
+  "precision_bits": 256,
+  "A2001_digits": 5203,
+  "A2001_decimal_sha256": "359d0b2aaf65d3d27c6e7114f0100fe7e442de382d6cacf11eca8d8ad30972a8",
+  "v2_A2001": 1000,
+  "inert_valuations": [
+    {
+      "prime": 3,
+      "valuation": 750
+    },
+    {
+      "prime": 7,
+      "valuation": 291
+    },
+    {
+      "prime": 11,
+      "valuation": 183
+    },
+    {
+      "prime": 19,
+      "valuation": 105
+    },
+    {
+      "prime": 23,
+      "valuation": 87
+    },
+    {
+      "prime": 31,
+      "valuation": 64
+    },
+    {
+      "prime": 43,
+      "valuation": 46
+    },
+    {
+      "prime": 47,
+      "valuation": 42
+    },
+    {
+      "prime": 59,
+      "valuation": 33
+    },
+    {
+      "prime": 67,
+      "valuation": 29
+    },
+    {
+      "prime": 71,
+      "valuation": 28
+    },
+    {
+      "prime": 79,
+      "valuation": 25
+    },
+    {
+      "prime": 83,
+      "valuation": 24
+    },
+    {
+      "prime": 103,
+      "valuation": 19
+    },
+    {
+      "prime": 107,
+      "valuation": 18
+    },
+    {
+      "prime": 127,
+      "valuation": 15
+    },
+    {
+      "prime": 131,
+      "valuation": 15
+    },
+    {
+      "prime": 139,
+      "valuation": 14
+    },
+    {
+      "prime": 151,
+      "valuation": 13
+    },
+    {
+      "prime": 163,
+      "valuation": 12
+    },
+    {
+      "prime": 167,
+      "valuation": 11
+    },
+    {
+      "prime": 179,
+      "valuation": 11
+    },
+    {
+      "prime": 191,
+      "valuation": 10
+    },
+    {
+      "prime": 199,
+      "valuation": 10
+    },
+    {
+      "prime": 211,
+      "valuation": 9
+    },
+    {
+      "prime": 223,
+      "valuation": 8
+    },
+    {
+      "prime": 227,
+      "valuation": 8
+    },
+    {
+      "prime": 239,
+      "valuation": 8
+    },
+    {
+      "prime": 251,
+      "valuation": 7
+    },
+    {
+      "prime": 263,
+      "valuation": 7
+    },
+    {
+      "prime": 271,
+      "valuation": 7
+    },
+    {
+      "prime": 283,
+      "valuation": 7
+    },
+    {
+      "prime": 307,
+      "valuation": 6
+    },
+    {
+      "prime": 311,
+      "valuation": 6
+    },
+    {
+      "prime": 331,
+      "valuation": 6
+    },
+    {
+      "prime": 347,
+      "valuation": 5
+    },
+    {
+      "prime": 359,
+      "valuation": 5
+    },
+    {
+      "prime": 367,
+      "valuation": 5
+    },
+    {
+      "prime": 379,
+      "valuation": 5
+    },
+    {
+      "prime": 383,
+      "valuation": 5
+    },
+    {
+      "prime": 419,
+      "valuation": 4
+    },
+    {
+      "prime": 431,
+      "valuation": 4
+    },
+    {
+      "prime": 439,
+      "valuation": 4
+    },
+    {
+      "prime": 443,
+      "valuation": 4
+    },
+    {
+      "prime": 463,
+      "valuation": 4
+    },
+    {
+      "prime": 467,
+      "valuation": 4
+    },
+    {
+      "prime": 479,
+      "valuation": 4
+    },
+    {
+      "prime": 487,
+      "valuation": 4
+    },
+    {
+      "prime": 491,
+      "valuation": 4
+    },
+    {
+      "prime": 499,
+      "valuation": 4
+    },
+    {
+      "prime": 503,
+      "valuation": 3
+    },
+    {
+      "prime": 523,
+      "valuation": 3
+    },
+    {
+      "prime": 547,
+      "valuation": 3
+    },
+    {
+      "prime": 563,
+      "valuation": 3
+    },
+    {
+      "prime": 571,
+      "valuation": 3
+    },
+    {
+      "prime": 587,
+      "valuation": 3
+    },
+    {
+      "prime": 599,
+      "valuation": 3
+    },
+    {
+      "prime": 607,
+      "valuation": 3
+    },
+    {
+      "prime": 619,
+      "valuation": 3
+    },
+    {
+      "prime": 631,
+      "valuation": 3
+    },
+    {
+      "prime": 643,
+      "valuation": 3
+    },
+    {
+      "prime": 647,
+      "valuation": 3
+    },
+    {
+      "prime": 659,
+      "valuation": 3
+    },
+    {
+      "prime": 683,
+      "valuation": 2
+    },
+    {
+      "prime": 691,
+      "valuation": 2
+    },
+    {
+      "prime": 719,
+      "valuation": 2
+    },
+    {
+      "prime": 727,
+      "valuation": 2
+    },
+    {
+      "prime": 739,
+      "valuation": 2
+    },
+    {
+      "prime": 743,
+      "valuation": 2
+    },
+    {
+      "prime": 751,
+      "valuation": 2
+    },
+    {
+      "prime": 787,
+      "valuation": 2
+    },
+    {
+      "prime": 811,
+      "valuation": 2
+    },
+    {
+      "prime": 823,
+      "valuation": 2
+    },
+    {
+      "prime": 827,
+      "valuation": 2
+    },
+    {
+      "prime": 839,
+      "valuation": 2
+    },
+    {
+      "prime": 859,
+      "valuation": 2
+    },
+    {
+      "prime": 863,
+      "valuation": 2
+    },
+    {
+      "prime": 883,
+      "valuation": 2
+    },
+    {
+      "prime": 887,
+      "valuation": 2
+    },
+    {
+      "prime": 907,
+      "valuation": 2
+    },
+    {
+      "prime": 911,
+      "valuation": 2
+    },
+    {
+      "prime": 919,
+      "valuation": 2
+    },
+    {
+      "prime": 947,
+      "valuation": 2
+    },
+    {
+      "prime": 967,
+      "valuation": 2
+    },
+    {
+      "prime": 971,
+      "valuation": 2
+    },
+    {
+      "prime": 983,
+      "valuation": 2
+    },
+    {
+      "prime": 991,
+      "valuation": 2
+    },
+    {
+      "prime": 1019,
+      "valuation": 1
+    },
+    {
+      "prime": 1031,
+      "valuation": 1
+    },
+    {
+      "prime": 1039,
+      "valuation": 1
+    },
+    {
+      "prime": 1051,
+      "valuation": 1
+    },
+    {
+      "prime": 1063,
+      "valuation": 1
+    },
+    {
+      "prime": 1087,
+      "valuation": 1
+    },
+    {
+      "prime": 1091,
+      "valuation": 1
+    },
+    {
+      "prime": 1103,
+      "valuation": 1
+    },
+    {
+      "prime": 1123,
+      "valuation": 1
+    },
+    {
+      "prime": 1151,
+      "valuation": 1
+    },
+    {
+      "prime": 1163,
+      "valuation": 1
+    },
+    {
+      "prime": 1171,
+      "valuation": 1
+    },
+    {
+      "prime": 1187,
+      "valuation": 1
+    },
+    {
+      "prime": 1223,
+      "valuation": 1
+    },
+    {
+      "prime": 1231,
+      "valuation": 1
+    },
+    {
+      "prime": 1259,
+      "valuation": 1
+    },
+    {
+      "prime": 1279,
+      "valuation": 1
+    },
+    {
+      "prime": 1283,
+      "valuation": 1
+    },
+    {
+      "prime": 1291,
+      "valuation": 1
+    },
+    {
+      "prime": 1303,
+      "valuation": 1
+    },
+    {
+      "prime": 1307,
+      "valuation": 1
+    },
+    {
+      "prime": 1319,
+      "valuation": 1
+    },
+    {
+      "prime": 1327,
+      "valuation": 1
+    },
+    {
+      "prime": 1367,
+      "valuation": 1
+    },
+    {
+      "prime": 1399,
+      "valuation": 1
+    },
+    {
+      "prime": 1423,
+      "valuation": 1
+    },
+    {
+      "prime": 1427,
+      "valuation": 1
+    },
+    {
+      "prime": 1439,
+      "valuation": 1
+    },
+    {
+      "prime": 1447,
+      "valuation": 1
+    },
+    {
+      "prime": 1451,
+      "valuation": 1
+    },
+    {
+      "prime": 1459,
+      "valuation": 1
+    },
+    {
+      "prime": 1471,
+      "valuation": 1
+    },
+    {
+      "prime": 1483,
+      "valuation": 1
+    },
+    {
+      "prime": 1487,
+      "valuation": 1
+    },
+    {
+      "prime": 1499,
+      "valuation": 1
+    },
+    {
+      "prime": 1511,
+      "valuation": 1
+    },
+    {
+      "prime": 1523,
+      "valuation": 1
+    },
+    {
+      "prime": 1531,
+      "valuation": 1
+    },
+    {
+      "prime": 1543,
+      "valuation": 1
+    },
+    {
+      "prime": 1559,
+      "valuation": 1
+    },
+    {
+      "prime": 1567,
+      "valuation": 1
+    },
+    {
+      "prime": 1571,
+      "valuation": 1
+    },
+    {
+      "prime": 1579,
+      "valuation": 1
+    },
+    {
+      "prime": 1583,
+      "valuation": 1
+    },
+    {
+      "prime": 1607,
+      "valuation": 1
+    },
+    {
+      "prime": 1619,
+      "valuation": 1
+    },
+    {
+      "prime": 1627,
+      "valuation": 1
+    },
+    {
+      "prime": 1663,
+      "valuation": 1
+    },
+    {
+      "prime": 1667,
+      "valuation": 1
+    },
+    {
+      "prime": 1699,
+      "valuation": 1
+    },
+    {
+      "prime": 1723,
+      "valuation": 1
+    },
+    {
+      "prime": 1747,
+      "valuation": 1
+    },
+    {
+      "prime": 1759,
+      "valuation": 1
+    },
+    {
+      "prime": 1783,
+      "valuation": 1
+    },
+    {
+      "prime": 1787,
+      "valuation": 1
+    },
+    {
+      "prime": 1811,
+      "valuation": 1
+    },
+    {
+      "prime": 1823,
+      "valuation": 1
+    },
+    {
+      "prime": 1831,
+      "valuation": 1
+    },
+    {
+      "prime": 1847,
+      "valuation": 1
+    },
+    {
+      "prime": 1867,
+      "valuation": 1
+    },
+    {
+      "prime": 1871,
+      "valuation": 1
+    },
+    {
+      "prime": 1879,
+      "valuation": 1
+    },
+    {
+      "prime": 1907,
+      "valuation": 1
+    },
+    {
+      "prime": 1931,
+      "valuation": 1
+    },
+    {
+      "prime": 1951,
+      "valuation": 1
+    },
+    {
+      "prime": 1979,
+      "valuation": 1
+    },
+    {
+      "prime": 1987,
+      "valuation": 1
+    },
+    {
+      "prime": 1999,
+      "valuation": 1
+    }
+  ],
+  "C2001_digits": 2215,
+  "known_split_factors": [
+    {
+      "prime": 8101,
+      "valuation": 1,
+      "primality": "exact trial division"
+    },
+    {
+      "prime": "491594075114633",
+      "valuation": 1,
+      "primality_certificate": {
+        "prime": "491594075114633",
+        "base": "3",
+        "factors": [
+          {
+            "prime": "2",
+            "exponent": 3,
+            "certificate": {
+              "prime": "2",
+              "trial_bound": 1
+            }
+          },
+          {
+            "prime": "7",
+            "exponent": 1,
+            "certificate": {
+              "prime": "7",
+              "trial_bound": 2
+            }
+          },
+          {
+            "prime": "83",
+            "exponent": 1,
+            "certificate": {
+              "prime": "83",
+              "trial_bound": 9
+            }
+          },
+          {
+            "prime": "49613",
+            "exponent": 1,
+            "certificate": {
+              "prime": "49613",
+              "trial_bound": 222
+            }
+          },
+          {
+            "prime": "2131793",
+            "exponent": 1,
+            "certificate": {
+              "prime": "2131793",
+              "trial_bound": 1460
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "residual_digits": 2196,
+  "residual_mod4": 1,
+  "residual_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+  "fermat_compositeness": {
+    "base": 2,
+    "residue_file": "C2001_after_split15_fermat_witness.txt",
+    "residue_is_one": false
+  },
+  "new_factors": [],
+  "remaining_digits": 2196,
+  "remaining_mod4": 1,
+  "full_inert_share_percent": {
+    "lower": {
+      "lower_numerator": "516573363827705",
+      "upper_numerator": "516573363827709",
+      "denominator": "10000000000000",
+      "lower": "51.6573363827705",
+      "upper": "51.6573363827709",
+      "arb_interval": "[51.657336382770717641377409515408842547689520138367728439196788877604249815 +/- 3.12e-73]"
+    },
+    "upper": {
+      "lower_numerator": "938563776252633",
+      "upper_numerator": "938563776252637",
+      "denominator": "10000000000000",
+      "lower": "93.8563776252633",
+      "upper": "93.8563776252637",
+      "arb_interval": "[93.85637762526351296907618356270284407962674690944263308018026038154508563979 +/- 7.60e-75]"
+    }
+  },
+  "parity_gap_percent": {
+    "lower_numerator": "3844207155962",
+    "upper_numerator": "3844207155966",
+    "denominator": "10000000000000",
+    "lower": "0.3844207155962",
+    "upper": "0.3844207155966",
+    "arb_interval": "[0.3844207155964960451824626049594528978081658669958376419532189878198145817905 +/- 6.09e-77]"
+  },
+  "parity_gap_hypothesis": "For the 2196-digit original N: N \u2261 1 (mod 4), all primes \u2264 10^10 excluded by exact trial division. If N has any inert prime factor, its total inert multiplicity is positive and even.",
+  "least_possible_inert_prime": 10000000019,
+  "next_inert_share_lower_percent": {
+    "lower_numerator": "520417570983670",
+    "upper_numerator": "520417570983674",
+    "denominator": "10000000000000",
+    "lower": "52.0417570983670",
+    "upper": "52.0417570983674",
+    "arb_interval": "[52.041757098367213686559872120368295445497686005363566081150007865424064397 +/- 1.03e-73]"
+  },
+  "exact_full_inert_share": "Unresolved unless every prime factor of the residual is classified.",
+  "wall_seconds": 1.1439906070008874
+}

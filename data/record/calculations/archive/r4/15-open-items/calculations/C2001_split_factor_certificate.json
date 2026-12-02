@@ -1,0 +1,58 @@
+{
+  "primality": {
+    "prime": "491594075114633",
+    "p_minus_one_factorisation": [
+      [
+        2,
+        3
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        83,
+        1
+      ],
+      [
+        49613,
+        1
+      ],
+      [
+        2131793,
+        1
+      ]
+    ],
+    "base": 3,
+    "fermat_residue": 1,
+    "proper_order_gcds": [
+      {
+        "q": 2,
+        "gcd": 1
+      },
+      {
+        "q": 7,
+        "gcd": 1
+      },
+      {
+        "q": 83,
+        "gcd": 1
+      },
+      {
+        "q": 49613,
+        "gcd": 1
+      },
+      {
+        "q": 2131793,
+        "gcd": 1
+      }
+    ],
+    "criterion": "Lucas primality criterion with the complete factorisation of p-1; each q checked by exact trial division."
+  },
+  "mod4": 1,
+  "exponent": 1,
+  "quotient_file": "C2001_residual_after_split15.txt",
+  "quotient_digits": 2196,
+  "quotient_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+  "quotient_composite_base2_fermat_residue_file": "C2001_after_split15_fermat_base2_residue.txt"
+}

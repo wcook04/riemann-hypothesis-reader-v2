@@ -1,0 +1,4318 @@
+{
+ "schema": "rh-round-eight-adjudication/1",
+ "baseline": {
+  "short_tex_sha256": "b949fcf71d1e68b0cde78da9eaf3e70b4cb4be39593f57c9dc1e54ce8c42501b",
+  "expansions_sha256": "050f2a4da3c58c25f4056259cc66f82f16ce4025823ba018b5d5d50a94036d60",
+  "rows_sha256": "df3412e1793bea57114c5dd0dfc9f8de87f9f7e50371085b562b6a0d8f52d47c",
+  "full_edition_tex_sha256": "c44b8ee51197ee5c0982982f5d1cd4e34f83273a0e7954df4812f96f8e5a7320",
+  "outline_pdf_sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+  "lean_revision": "72fead102f663d5c7a407964a13dc0cf9d977207"
+ },
+ "short_edition_sha256": "a188a8f49164722fdcd046aeaa06a675f400769f1c33f50f69a4de5548670ea1",
+ "receipt": {
+  "archives_supplied": 15,
+  "unique_returns": 14,
+  "duplicate": {
+   "job": 6,
+   "sha256": "74444a0dbaa4fd7feadeec766b24fd1297243ae1c98e59d54c6580ffc51209d3"
+  },
+  "no_return_supplied": [
+   7
+  ]
+ },
+ "returns": [
+  {
+   "job": 1,
+   "title": "rubinstein-r8-01-cold-read",
+   "sha256": "11d285fa701f85bd9350bea893599d001cbc02c206bb3fde7de432dcf26ba988",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "Centring and criterion need only splitting and coprime conductors, not the numerical modulus."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "accepted",
+     "reason": "Distinguish the two uses of the same twist-free box before the residue calculation."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "Explain why n is replaced by its odd part."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "accepted",
+     "reason": "Expose the arithmetic mechanism before the binomial example."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "The residue is an embedding index, not a prime or a point."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "accepted",
+     "reason": "Announce the relation between the elementary congruence and the local estimate."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "accepted",
+     "reason": "Disambiguate vectors/embeddings and the reason to leave the single-variable example."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "accepted",
+     "reason": "The displayed integral equals squared norm, as used by the determinant accounting."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "accepted",
+     "reason": "Supply domain/codomain and the actual chain before defining its Gram vectors."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "accepted",
+     "reason": "Identify the space in the rank estimates; S is its ramified subspace."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "accepted",
+     "reason": "Explain why completion is logically necessary, not a technical artefact."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "accepted",
+     "reason": "Make the two ramp cutoffs visible before the identity."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "accepted",
+     "reason": "The quadratic cost ratio alone does not prove simultaneous existence."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "accepted",
+     "reason": "Directly link the general statement required by Section 15; avoid implying a proof at the larger modulus from a special case alone."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "accepted",
+     "reason": "State the purpose of the two routes before ranks."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "Say what P is before the normalisation."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "accepted",
+     "reason": "Make the cancellation mechanism visible before the seesaw proof."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "accepted",
+     "reason": "Identify the local family used in the product formula."
+    },
+    {
+     "proposal": "short_edits/29",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/30",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Preserve the expansion at the surviving phrase of the edited passage."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Reanchor to the unique surviving phrase of the same mathematical passage."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Reanchor to the unique surviving phrase of the same mathematical passage."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Reanchor to the unique surviving phrase of the same mathematical passage."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "adapted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/3",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/4",
+     "result": "adapted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "reading_log": 23,
+    "findings": 9,
+    "open_items": 4
+   },
+   "counts": {
+    "superseded": 13,
+    "accepted": 24,
+    "adapted": 2
+   },
+   "outcome": "Added the source and target of the theta-lift composite, the role of the rank preimage, and the limits of the certificate examples."
+  },
+  {
+   "job": 2,
+   "title": "rubinstein-r8-02-referee",
+   "sha256": "04bd946b9f3b38420395a8cecaa97adb3140b3da07acc7e3263dd2988cf97f81",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "Make the large-scale hypothesis visible; the rank inequality by itself does not give the stated bound."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "Identify the actual theorem proving the signed height allowance, rather than leaving it attributed to existence of regular twists."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "The progression modulus is one, but the character conductor d is still present."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    }
+   ],
+   "recommendations_reviewed": {
+    "step_checks": 197,
+    "findings": 11,
+    "open_items": 4
+   },
+   "counts": {
+    "superseded": 8,
+    "accepted": 3
+   },
+   "outcome": "Repaired the arithmetic condition in the completion bound, the product-formula algebraicity step, source codimension and the general-modulus deduction."
+  },
+  {
+   "job": 3,
+   "title": "rubinstein-r8-03-at-a-glance",
+   "sha256": "fdb84afc056e5a4c884f4f2f2145a39a2ac0fc8ee7b09f912d072702789afc23",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "accepted",
+     "reason": "Abstract should distinguish exposition from a new proof; the subsequent sentences name both analytic and arithmetic mechanisms."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "The first displayed statement is the classical input, not yet the zero criterion."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "accepted",
+     "reason": "A skimmer must see why the signed inequality suffices and that the twists must be zero-free in the same box."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "accepted",
+     "reason": "The elementary prime estimate and norm inequality are tools, whereas the ramp transfers divisibility to the smoothed sum."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "accepted",
+     "reason": "The Frobenius partner couples two places for odd h; the normal form is not the elliptic single-derivative floor."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "accepted",
+     "reason": "The classical period is not merely a special-function identity: its logarithmic derivative cancels the linear prime-sum term."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "accepted",
+     "reason": "The common nonzero scalar is independent of twist and source; the coefficient function can vary with twist but is fixed before the source."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "accepted",
+     "reason": "Two separate outputs of A are necessary: uniform upper bound and index; the level cancels a remaining linear term."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "Classical identities alone do not provide a uniform comparison for the same family."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/29",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/30",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/31",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/32",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/33",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/34",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/35",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/36",
+     "result": "accepted",
+     "reason": "Short mathematical subject and direct reference."
+    },
+    {
+     "proposal": "short_edits/37",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/38",
+     "result": "accepted",
+     "reason": "Compress but keep the dependency."
+    },
+    {
+     "proposal": "short_edits/39",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/40",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/41",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/42",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/43",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    }
+   ],
+   "recommendations_reviewed": {
+    "glance": 23,
+    "findings": 5,
+    "open_items": 3
+   },
+   "counts": {
+    "accepted": 11,
+    "superseded": 33
+   },
+   "outcome": "Added section openings showing where Theorems A and B supply the common family for C, and where the independent choice of prime enters the analytic argument."
+  },
+  {
+   "job": 4,
+   "title": "rubinstein-r8-04-literature-register",
+   "sha256": "41512643e813bd6ee2ddc367c21a6f7e8eb1b65c59baaa120c4c28c3fb4ebaab",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "State the algebraic sign and the quantity being iterated."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "accepted",
+     "reason": "State the contradiction as a conditional with the named inputs."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "accepted",
+     "reason": "Standard introduction of a running character."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "accepted",
+     "reason": "Name the operation."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "accepted",
+     "reason": "Fix B before taking the threshold."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "accepted",
+     "reason": "Introduce the displayed goal directly."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "Use the named proposition and retain both inequalities."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "accepted",
+     "reason": "Refer to the specified point, not a candidate."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "accepted",
+     "reason": "Do not repeat nonvanishing after identifying multiplicities."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "accepted",
+     "reason": "Use the contradiction hypothesis."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "accepted",
+     "reason": "Name the property, not the geometric shorthand."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "accepted",
+     "reason": "Define the counted event and its range explicitly."
+    },
+    {
+     "proposal": "short_edits/29",
+     "result": "accepted",
+     "reason": "Use lower bound rather than a coined detector; the later link still names the detector declaration."
+    },
+    {
+     "proposal": "short_edits/30",
+     "result": "accepted",
+     "reason": "State the precise range."
+    },
+    {
+     "proposal": "short_edits/31",
+     "result": "accepted",
+     "reason": "Use standard infinitude syntax."
+    },
+    {
+     "proposal": "short_edits/32",
+     "result": "accepted",
+     "reason": "Use one concrete navigational sentence for the anchored material."
+    },
+    {
+     "proposal": "short_edits/33",
+     "result": "accepted",
+     "reason": "Retain scope and distinguish computations from the formal proof."
+    },
+    {
+     "proposal": "short_edits/34",
+     "result": "accepted",
+     "reason": "Use the standard positive part terminology."
+    },
+    {
+     "proposal": "short_edits/35",
+     "result": "accepted",
+     "reason": "Specify the aggregation unit rather than narrating a step."
+    },
+    {
+     "proposal": "short_edits/36",
+     "result": "accepted",
+     "reason": "Name the rounding error and retain the squared factor."
+    },
+    {
+     "proposal": "short_edits/37",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/38",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/39",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/40",
+     "result": "accepted",
+     "reason": "State the missing datum without implying completion."
+    },
+    {
+     "proposal": "short_edits/41",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/42",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/43",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/44",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/45",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/46",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/47",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/48",
+     "result": "accepted",
+     "reason": "Refer to the inequalities that suffice."
+    },
+    {
+     "proposal": "short_edits/49",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/50",
+     "result": "accepted",
+     "reason": "Combine adjacent proof steps; positivity is already displayed."
+    },
+    {
+     "proposal": "short_edits/51",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/52",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/53",
+     "result": "accepted",
+     "reason": "Identify the linear algebra operation and preserve the scope."
+    },
+    {
+     "proposal": "short_edits/54",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/55",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/56",
+     "result": "accepted",
+     "reason": "Name the remaining estimate."
+    },
+    {
+     "proposal": "short_edits/57",
+     "result": "accepted",
+     "reason": "Introduce the residue sets directly."
+    },
+    {
+     "proposal": "short_edits/58",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/59",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/60",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/61",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/62",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/63",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/64",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/65",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/66",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/67",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/68",
+     "result": "accepted",
+     "reason": "Concise description of the triangle inequality."
+    },
+    {
+     "proposal": "short_edits/69",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/70",
+     "result": "accepted",
+     "reason": "State the threshold condition explicitly."
+    },
+    {
+     "proposal": "short_edits/71",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/72",
+     "result": "accepted",
+     "reason": "Name the fixed data, without implying a different construction."
+    },
+    {
+     "proposal": "short_edits/73",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/74",
+     "result": "accepted",
+     "reason": "Name the measure normalisation."
+    },
+    {
+     "proposal": "short_edits/75",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/76",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/77",
+     "result": "accepted",
+     "reason": "Use the existing term chain consistently."
+    },
+    {
+     "proposal": "short_edits/78",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/79",
+     "result": "accepted",
+     "reason": "Name the identity rather than describe movement."
+    },
+    {
+     "proposal": "short_edits/80",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/81",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/82",
+     "result": "accepted",
+     "reason": "State multiplicities directly, retaining defined role names."
+    },
+    {
+     "proposal": "short_edits/83",
+     "result": "accepted",
+     "reason": "Retain both uniformities without sequencing prose."
+    },
+    {
+     "proposal": "short_edits/84",
+     "result": "accepted",
+     "reason": "Direct use of a cited formal result."
+    },
+    {
+     "proposal": "short_edits/85",
+     "result": "accepted",
+     "reason": "Retain the factor of two and identify the summands."
+    },
+    {
+     "proposal": "short_edits/86",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/87",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/88",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/89",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/90",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/91",
+     "result": "accepted",
+     "reason": "Concise navigation to the supporting estimates."
+    },
+    {
+     "proposal": "short_edits/92",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/93",
+     "result": "accepted",
+     "reason": "Make the local quantifier explicit."
+    },
+    {
+     "proposal": "short_edits/94",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/95",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/96",
+     "result": "accepted",
+     "reason": "Use literal names and retain four distinct anchors."
+    },
+    {
+     "proposal": "short_edits/97",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/98",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/99",
+     "result": "accepted",
+     "reason": "Standard Dirichlet-character register."
+    },
+    {
+     "proposal": "short_edits/100",
+     "result": "accepted",
+     "reason": "Concise navigational prose."
+    },
+    {
+     "proposal": "short_edits/101",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/102",
+     "result": "accepted",
+     "reason": "Navigation rather than narration."
+    },
+    {
+     "proposal": "short_edits/103",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/104",
+     "result": "accepted",
+     "reason": "Use the ordinary word bound."
+    },
+    {
+     "proposal": "short_edits/105",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/106",
+     "result": "accepted",
+     "reason": "Use concordance language rather than review process narration."
+    },
+    {
+     "proposal": "short_edits/107",
+     "result": "accepted",
+     "reason": "Preserve the separate provenance."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/11",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/12",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/13",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/14",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/15",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/16",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/17",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/18",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/19",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/20",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/21",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/22",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/23",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/24",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/25",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/26",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/27",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/28",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/29",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/30",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/31",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/32",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/33",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/35",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/36",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "expansion_edits/37",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/38",
+     "result": "accepted",
+     "reason": "Anchor the same expansion on the corresponding revised mathematical phrase."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "Keep the original note or tie attached to the corresponding mathematical claim."
+    },
+    {
+     "proposal": "expansion_edits/34",
+     "result": "consolidated",
+     "reason": "The source expansion was consolidated with the canonical treatment."
+    },
+    {
+     "proposal": "expansion_edits/39",
+     "result": "consolidated",
+     "reason": "The source expansion was consolidated with the canonical treatment."
+    }
+   ],
+   "recommendations_reviewed": {
+    "style_rules": 15,
+    "findings": 4,
+    "open_items": 4
+   },
+   "counts": {
+    "superseded": 84,
+    "accepted": 75,
+    "consolidated": 2
+   },
+   "outcome": "Selected sentence-level edits that name the operation being performed while preserving the verified constants and shared notation."
+  },
+  {
+   "job": 5,
+   "title": "rubinstein-r8-05-notation",
+   "sha256": "36d4058dd1d1aeb150e3479fe08eefe9027c739d9a7570db4ba39ff057e85d43",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "m is the number of lifts, not the number of vectors."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "accepted",
+     "reason": "Use L consistently in the first statement of the bound."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "accepted",
+     "reason": "Mark forward cutoff definition explicitly."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "accepted",
+     "reason": "K already denotes the imaginary quadratic field. The enlarged deficit constant is C_* ."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "accepted",
+     "reason": "Parity and theta-kernel argument otherwise unbound."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "accepted",
+     "reason": "Distinguish the Jacobi symbol from the Legendre symbol at d."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "accepted",
+     "reason": "F and its degree are local to the norm comparison; use the integer-ring macro."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "Explicit forward pointer to a now printed definition of both quantities."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "accepted",
+     "reason": "N and x1 have types before the first floor estimate."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "accepted",
+     "reason": "Disambiguate the lattice and the von Mangoldt function."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "accepted",
+     "reason": "Name the Weierstrass function and retain the nonstandard Gaussian sigma normalisation."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/29",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/30",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/31",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/32",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/33",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/34",
+     "result": "accepted",
+     "reason": "Bind multi-index, dimension and measure."
+    },
+    {
+     "proposal": "short_edits/35",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/36",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/37",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/38",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/39",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/40",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/41",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/42",
+     "result": "accepted",
+     "reason": "Declare g_i, source forms and map before product G."
+    },
+    {
+     "proposal": "short_edits/43",
+     "result": "accepted",
+     "reason": "Trivial-twist subscript has not yet been defined."
+    },
+    {
+     "proposal": "short_edits/44",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/45",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/46",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/47",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/48",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/49",
+     "result": "accepted",
+     "reason": "Specify twist and map before determinant."
+    },
+    {
+     "proposal": "short_edits/50",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/51",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/52",
+     "result": "accepted",
+     "reason": "Bind index and explicitly distinguish common multiplier from previous operator."
+    },
+    {
+     "proposal": "short_edits/53",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/54",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/55",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/56",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/57",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/58",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/59",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/60",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/61",
+     "result": "accepted",
+     "reason": "Print the missing rank and level-prime conditions from ss-data before using pi_N."
+    },
+    {
+     "proposal": "short_edits/62",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/63",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/64",
+     "result": "accepted",
+     "reason": "Define norm-one rational points."
+    },
+    {
+     "proposal": "short_edits/65",
+     "result": "accepted",
+     "reason": "Specify support consists of one side of conjugate prime pairs."
+    },
+    {
+     "proposal": "short_edits/66",
+     "result": "accepted",
+     "reason": "Define all three parts of the normalisation on the page, from ss-source."
+    },
+    {
+     "proposal": "short_edits/67",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/68",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/69",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/70",
+     "result": "accepted",
+     "reason": "Use the coordinate convention alpha(tau) from eq:alpha, not treating residue tau as a function."
+    },
+    {
+     "proposal": "short_edits/71",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/72",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/73",
+     "result": "accepted",
+     "reason": "Define conjugate squared norm before Theorem A."
+    },
+    {
+     "proposal": "short_edits/74",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/75",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/76",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/77",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/78",
+     "result": "accepted",
+     "reason": "Bind the candidate zero, as in the analytic criterion."
+    },
+    {
+     "proposal": "short_edits/79",
+     "result": "accepted",
+     "reason": "Define the induced character before the Euler-factor identity."
+    },
+    {
+     "proposal": "short_edits/80",
+     "result": "accepted",
+     "reason": "Define the only special function used in the example, rather than rely on an expansion-only introduction."
+    },
+    {
+     "proposal": "short_edits/81",
+     "result": "accepted",
+     "reason": "Define H_m and its index."
+    },
+    {
+     "proposal": "short_edits/82",
+     "result": "accepted",
+     "reason": "Give the operator formula and explicit expansion pointer, without restoring a full model derivation."
+    },
+    {
+     "proposal": "short_edits/83",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/84",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/85",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/86",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/87",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/88",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/89",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/90",
+     "result": "accepted",
+     "reason": "Point directly to twist-uniform index definition."
+    },
+    {
+     "proposal": "short_edits/91",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/92",
+     "result": "accepted",
+     "reason": "The local cutoff may be x or x1 in the application; avoids silently identifying the two weights."
+    },
+    {
+     "proposal": "short_edits/93",
+     "result": "accepted",
+     "reason": "The next clause gives the gain/error semantics, and the normaliser equation points to their exact definition."
+    },
+    {
+     "proposal": "short_edits/94",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/95",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/96",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/97",
+     "result": "accepted",
+     "reason": "Specify the localisation convention."
+    },
+    {
+     "proposal": "short_edits/98",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/99",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/100",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/101",
+     "result": "accepted",
+     "reason": "Distinguish it from the full conductor norm."
+    },
+    {
+     "proposal": "short_edits/102",
+     "result": "accepted",
+     "reason": "The variable h here is a group element, not the baseline."
+    },
+    {
+     "proposal": "short_edits/103",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/104",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/105",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/106",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/107",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/108",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/109",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "short_edits/110",
+     "result": "accepted",
+     "reason": "Define Pi and class matrices on the page; the model-specific coefficients are still in the expansion."
+    },
+    {
+     "proposal": "short_edits/111",
+     "result": "retained",
+     "reason": "Kept the coordinated notation of the selected section and its dependent equations."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "Reconcile the glossary with the short paper without renaming local variables across all older derivations."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "superseded",
+     "reason": "A selected expansion revision replaces this passage."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "accepted",
+     "reason": "Fix actual mismatch between printed and glossary V."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "Match the indexed scalar of the paper."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "accepted",
+     "reason": "Identify the now-printed exact local gain."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "Use the printed L convention."
+    },
+    {
+     "proposal": "expansion_edits/11",
+     "result": "accepted",
+     "reason": "Keep local derivations intact while identifying printed symbols."
+    },
+    {
+     "proposal": "expansion_edits/12",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "accepted",
+     "reason": "Keep expansion at the same mathematical step after notation edit."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "accepted",
+     "reason": "Keep expansion at the same mathematical step after notation edit."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Preserve the same mathematical annotation at the revised defining phrase."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Preserve the same mathematical annotation at the revised defining phrase."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Preserve the same mathematical annotation at the revised defining phrase."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Preserve the same mathematical annotation at the revised defining phrase."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "expansion_edits/13",
+     "result": "consolidated",
+     "reason": "The source expansion was consolidated with the canonical treatment."
+    }
+   ],
+   "recommendations_reviewed": {
+    "symbols": 235,
+    "findings": 8,
+    "open_items": 4
+   },
+   "counts": {
+    "superseded": 48,
+    "accepted": 46,
+    "retained": 43,
+    "consolidated": 1
+   },
+   "outcome": "Defined variables at first use and retained consistent notation across related displays. Coordinated rewrites replace competing local symbol changes."
+  },
+  {
+   "job": 6,
+   "title": "rubinstein-r8-06-first-two-pages",
+   "sha256": "74444a0dbaa4fd7feadeec766b24fd1297243ae1c98e59d54c6580ffc51209d3",
+   "proposals": [
+    {
+     "proposal": "short_sections/1",
+     "result": "accepted",
+     "reason": "Present the quantified target, order of choices, same-family comparison and square-root deduction before a direct map to the three theorems. Preserve the theorem verbatim."
+    },
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "Keep attribution and the source version, not the revision history."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "accepted",
+     "reason": "Remove revision-history wording."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "Theorem 3.2 only proves the strict region. Supply the boundary residue estimate instead of citing a result not printed there."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "accepted",
+     "reason": "Rank equals the dimension of the span only for a maximal family."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "superseded",
+     "reason": "A selected expansion revision replaces this passage."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "Make explicit the scale limit needed by the proof."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "superseded",
+     "reason": "A selected expansion revision replaces this passage."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "State the same qualified limit as the detailed expansion."
+    },
+    {
+     "proposal": "expansion_edits/11",
+     "result": "accepted",
+     "reason": "The short remark reports the computation, rather than proving it."
+    },
+    {
+     "proposal": "expansion_edits/12",
+     "result": "accepted",
+     "reason": "The printed proof uses a global bound K, not the earlier truncation notation."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Place the expansion at the precise revised statement it explains."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "accepted",
+     "reason": "Place the expansion at the precise revised statement it explains."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "adapted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/19",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "adapted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "adapted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/16",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "row_edits/17",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/18",
+     "result": "accepted",
+     "reason": "Align with the revised text and state the specific mathematical contribution of the linked result."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/3",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "consolidated",
+     "reason": "The source expansion was consolidated with the canonical treatment."
+    }
+   ],
+   "recommendations_reviewed": {
+    "section_report": 2,
+    "findings": 6,
+    "open_items": 2
+   },
+   "counts": {
+    "accepted": 28,
+    "superseded": 5,
+    "adapted": 3,
+    "consolidated": 1
+   },
+   "outcome": "Rewrote the introduction around the order of choices, the same-family comparison and its two-scale conclusion. Scoped the analytic criterion to a strict half-plane."
+  },
+  {
+   "job": 8,
+   "title": "rubinstein-r8-08-cm-period-determinant",
+   "sha256": "8a9ec1b25ff1384ac27daeedad23c5d0c2172130c9992ac9f0270cf4b25a85a3",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "accepted",
+     "reason": "Lead with the arithmetic input and its destination."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "Supply the linear-disjointness hypothesis of Milne Lemma 6.5 and cite ramification as well as integral basis."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "accepted",
+     "reason": "The prime is rational, odd, and unramified; distinguish inert and ramified cases."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "accepted",
+     "reason": "Give the optimising Cauchy radius and keep the zeroth derivative explicit."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "Make the coefficient embedding local and the algebraicity obligation accessible."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "accepted",
+     "reason": "Show why the exponential of the discarded part is integral, including factorial denominators."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "Identify the exact low-degree input; the expansion proves the valuation and explains the canonical support."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "accepted",
+     "reason": "Congruence of complex-coordinate expressions must be interpreted in one p-adic coefficient ring, not in C."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "accepted",
+     "reason": "The sparse exponent is a representative modulo p, not necessarily the literal support of the canonical exponent; display the output ramp."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "accepted",
+     "reason": "Explain the cancellation at the head of the section."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "accepted",
+     "reason": "Specify the Gaussian measure and factorial convention."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "accepted",
+     "reason": "Avoid redefining fields and state the common multiplier and algebraicity explicitly."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "accepted",
+     "reason": "Distinguish the vacuum root from a generator of the different; the expansion gives its construction."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "accepted",
+     "reason": "Make the cancellation of the area visible and avoid suggesting conjugate lattices are all principal."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "accepted",
+     "reason": "Separate degree-one scaling from its degree-j squared contribution."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "accepted",
+     "reason": "Expose the exact cancellation of the linear Stirling term."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "accepted",
+     "reason": "Only the chosen positive Gamma product has the exact subsequent modulus."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "accepted",
+     "reason": "State the output and distinguish the good target space from all forms."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "accepted",
+     "reason": "Keep the normalisation and the integral metric in a single compact paragraph."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "accepted",
+     "reason": "Keep both proofs but remove repeated descriptive material."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "accepted",
+     "reason": "The determinant comparison applies to any independent family with bounds c and delta, not just the selected family. Specify coordinate action."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "accepted",
+     "reason": "The individual shortness estimate holds for the chosen family, not arbitrary independent forms."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "Give the positive-definite metric argument."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "accepted",
+     "reason": "Identify the controlled spanning set and its common-scalar requirement."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "accepted",
+     "reason": "The block inequality is immediate from the Schur complement and positive definiteness."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "accepted",
+     "reason": "Relate one-lift twist to the m-fold chain twist."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "accepted",
+     "reason": "State the operator identity and take determinants directly; preserve the essential projection."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "accepted",
+     "reason": "Product formula needs algebraicity of both factors; state it explicitly. Field isomorphisms are abstract, not continuous."
+    },
+    {
+     "proposal": "short_edits/29",
+     "result": "accepted",
+     "reason": "Coprimality alone does not establish signed chain and auxiliary bounds; specify simultaneous family, chosen after universal matrices."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/11",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/12",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/13",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/14",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/15",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/16",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/17",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/18",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/19",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/20",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/21",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/22",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/23",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/24",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/25",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/26",
+     "result": "accepted",
+     "reason": "State the result that the reader opens."
+    },
+    {
+     "proposal": "expansion_edits/27",
+     "result": "accepted",
+     "reason": "Clarify the ring in which both conjugated coordinates are compared."
+    },
+    {
+     "proposal": "expansion_edits/28",
+     "result": "accepted",
+     "reason": "Separate local admissibility from the quantitative simultaneous twist requirement."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Open the derivation at the period class, not at an exact arbitrary representative."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "accepted",
+     "reason": "Open at the matching main terms."
+    },
+    {
+     "proposal": "expansion_edits/29",
+     "result": "accepted",
+     "reason": "Open the construction at the cancellation rather than its repeated summary."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "accepted",
+     "reason": "Locate the coordinate basis and metric."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "accepted",
+     "reason": "Attach the exchange-factor formula to its description."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/16",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/17",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/18",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/19",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/20",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/21",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/22",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/23",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/24",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/25",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/26",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/27",
+     "result": "adapted",
+     "reason": "Match the mathematical scope and anchor of the short passage. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/28",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/29",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/30",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/31",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/32",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/33",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/34",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/35",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/36",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/48",
+     "result": "accepted",
+     "reason": "Anchor the compressed consequence and narrow the verdict to the substitution ingredient."
+    },
+    {
+     "proposal": "row_edits/37",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/38",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/39",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/40",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/41",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/49",
+     "result": "accepted",
+     "reason": "Retain the product formula tie after shortening."
+    },
+    {
+     "proposal": "row_edits/42",
+     "result": "adapted",
+     "reason": "Match the mathematical scope and anchor of the short passage. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/43",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/44",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/45",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "row_edits/46",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/47",
+     "result": "accepted",
+     "reason": "Match the mathematical scope and anchor of the short passage."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/3",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/4",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/5",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "section_report": 3,
+    "findings": 6,
+    "open_items": 3
+   },
+   "counts": {
+    "accepted": 106,
+    "superseded": 4,
+    "adapted": 2
+   },
+   "outcome": "Restored the residue-ring interpretation of the partner congruence, area normalisation across ideal classes and the simultaneous family for the completed determinant."
+  },
+  {
+   "job": 9,
+   "title": "rubinstein-r8-09-main-term-and-seesaw",
+   "sha256": "04e7ddbab74ecf3c19af5f47739c2657f4a0c9211cb658a7756d50bf3aac71d8",
+   "proposals": [
+    {
+     "proposal": "short_sections/1",
+     "result": "accepted",
+     "reason": "Expose exact centring cancellation, the common-family choice, and the signed main inequality; state the general modulus used at the endpoint."
+    },
+    {
+     "proposal": "short_sections/2",
+     "result": "accepted",
+     "reason": "Isolate the division, the power of x and fixed-character tail argument; make the general modulus explicit."
+    },
+    {
+     "proposal": "short_sections/3",
+     "result": "accepted",
+     "reason": "Put the two routes and quantifiers before normalisation, restore admissibility and joint invariance, and distinguish proof outline from the pinned theorem."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "Names the actual result, including quantifier order."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "accepted",
+     "reason": "Distinguish integer improvement from real-cutoff method."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "accepted",
+     "reason": "Match the general-modulus endpoint."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "Restore the modulus hypothesis in the expansion."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "accepted",
+     "reason": "Keep admissibleTranslations and supportedTranslations separate, and specify the joint invariance in IsChainDatum."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "Distinguish classical adjointness from the new arithmetic statement."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Anchor the sufficient constants to the actual scale condition."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "accepted",
+     "reason": "Place the source construction at the definition."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/16",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/17",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/18",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/19",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/20",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/21",
+     "result": "adapted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/22",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/23",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/24",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/25",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/26",
+     "result": "adapted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/27",
+     "result": "adapted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/28",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/29",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/30",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/31",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/32",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/33",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/34",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/35",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/36",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/37",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/38",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/39",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/40",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/41",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/42",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/43",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/44",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/45",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/46",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "row_edits/47",
+     "result": "accepted",
+     "reason": "Place the operative hypothesis or comparison beside the revised text, with the pinned declaration’s actual scope."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "consolidated",
+     "reason": "The source expansion was consolidated with the canonical treatment."
+    }
+   ],
+   "recommendations_reviewed": {
+    "section_report": 3,
+    "findings": 6,
+    "open_items": 2
+   },
+   "counts": {
+    "accepted": 55,
+    "superseded": 1,
+    "adapted": 3,
+    "consolidated": 1
+   },
+   "outcome": "Rewrote the sections on the arithmetic bound, square-root exponent and seesaw. Stated admissibility, uniformity and the order of choices. Distinguished centring identities from the exported bound."
+  },
+  {
+   "job": 10,
+   "title": "rubinstein-r8-10-theorems-and-endpoint",
+   "sha256": "952c5d92bc48dd65a683c8d03a1e4d195b41fdfc4ad00606f8f39d55bfe285ef",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "accepted",
+     "reason": "Identify the role of both conclusions and name the ambient source."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "State the quantitative cancellation rather than an exact cancellation."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "accepted",
+     "reason": "Anchor the sharper aggregate estimate to the exact formal one-place inequality."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "accepted",
+     "reason": "Expose the absorption and the blockwise index argument."
+    },
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "State which family B selects."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "accepted",
+     "reason": "Expose order of proof and specify subspaces and orthogonal projection."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "Print the missing preimage/rank argument that turns a second moment into a dimension gain. The trace proof is in the attached moment expansion."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "accepted",
+     "reason": "Specify stopping condition, initial value, quotient loss, and the nonzero normalisation. Arithmetic is independently proved in the variable-budget expansion."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "accepted",
+     "reason": "Place target positivity before defining the missed share."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "accepted",
+     "reason": "Define the missed share only after proving D positive."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "accepted",
+     "reason": "Identify use in the common-family argument."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "accepted",
+     "reason": "Keep the fixed completion and the squared units."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "accepted",
+     "reason": "Show the completion cost and absorption explicitly, without repeating the full product-formula display."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "accepted",
+     "reason": "Make endpoint mechanism glanceable."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "accepted",
+     "reason": "Verify all the arithmetic conditions explicitly; distinguish base modulus from auxiliary q."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "accepted",
+     "reason": "Directly cite the general-modulus theorem rather than silently treating the fixed-Q section as universal; retain the centring bridge."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "accepted",
+     "reason": "Specify why the criterion transfers from its fixed-modulus presentation."
+    },
+    {
+     "proposal": "short_edits/19",
+     "result": "accepted",
+     "reason": "Separate the special point 1 and give the existing literature anchor."
+    },
+    {
+     "proposal": "short_edits/20",
+     "result": "accepted",
+     "reason": "Make reflection for imprimitive characters explicit."
+    },
+    {
+     "proposal": "short_edits/21",
+     "result": "accepted",
+     "reason": "Identify novelty as the quantitative conjunction, not priority claims about individual classical operations."
+    },
+    {
+     "proposal": "short_edits/22",
+     "result": "accepted",
+     "reason": "A.5 is not an f=1 model; distinguish model computations from the general comparison."
+    },
+    {
+     "proposal": "short_edits/23",
+     "result": "accepted",
+     "reason": "A basis of the whole target need not be available; specify maximality and near-spanning rank."
+    },
+    {
+     "proposal": "short_edits/24",
+     "result": "accepted",
+     "reason": "Keep the complete commit in the link target and avoid an unbreakable overfull line."
+    },
+    {
+     "proposal": "short_edits/25",
+     "result": "accepted",
+     "reason": "Identify what the pin fixes."
+    },
+    {
+     "proposal": "short_edits/26",
+     "result": "accepted",
+     "reason": "State the scope and independent nature of the external verification, not verification of this exposition."
+    },
+    {
+     "proposal": "short_edits/27",
+     "result": "accepted",
+     "reason": "Add DOI found in independent mathematical bibliography; year retained pending publisher confirmation."
+    },
+    {
+     "proposal": "short_edits/28",
+     "result": "accepted",
+     "reason": "University of Szeged journal archive verifies article and bibliographic data."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "accepted",
+     "reason": "The lemma states an aggregate bound; the one-place bound is a proof step. Preserve the sharper /120."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "accepted",
+     "reason": "Make the variable rule readable independently of the printed preceding paragraph."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "superseded",
+     "reason": "A selected expansion revision replaces this passage."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "Title describes the two inequalities."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "Anchor the actual residual rather than an exact cancellation."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/16",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/17",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/18",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/19",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/20",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/21",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/22",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/40",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/23",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/24",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/25",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/26",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/27",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/28",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/29",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/30",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/31",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/32",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/33",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/34",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/35",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/36",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/37",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/38",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "row_edits/39",
+     "result": "accepted",
+     "reason": "Attach the inference to its precise mathematical phrase and preserve the statement comparison."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/3",
+     "result": "consolidated",
+     "reason": "The newly accepted r8-12-chain-height ties this same signed-height claim to the same declaration."
+    },
+    {
+     "proposal": "new_rows/4",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "section_report": 10,
+    "findings": 8,
+    "open_items": 5
+   },
+   "counts": {
+    "accepted": 73,
+    "superseded": 3,
+    "consolidated": 1
+   },
+   "outcome": "Added the rank-nullity preimage argument, source restriction loss, target positivity, signed height of the chain and the proof at the enlarged modulus."
+  },
+  {
+   "job": 11,
+   "title": "rubinstein-r8-11-expansions",
+   "sha256": "573544eb0474c947304852240f7a34b88494d1f1e909263f32c5f3cb6af54689",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "State the analytic output."
+    },
+    {
+     "proposal": "expansion_edits/4",
+     "result": "accepted",
+     "reason": "The canonical proof is at the final arithmetic comparison; retain the introductory proposition, labels and subsequent division."
+    },
+    {
+     "proposal": "expansion_edits/5",
+     "result": "accepted",
+     "reason": "Keep the canonical statement label and prior local alias on one proposition."
+    },
+    {
+     "proposal": "expansion_edits/6",
+     "result": "accepted",
+     "reason": "Use canonical equation label; the older local label is unreferenced in the TeX and reader rows."
+    },
+    {
+     "proposal": "expansion_edits/7",
+     "result": "accepted",
+     "reason": "Use canonical equation label; the older local label is unreferenced in the TeX and reader rows."
+    },
+    {
+     "proposal": "expansion_edits/9",
+     "result": "accepted",
+     "reason": "Define the quantities and retained coefficients where the expansion is opened."
+    },
+    {
+     "proposal": "expansion_edits/10",
+     "result": "accepted",
+     "reason": "Give the missing estimate for the ramified restriction contribution, and justify positivity of the division denominator."
+    },
+    {
+     "proposal": "expansion_edits/11",
+     "result": "accepted",
+     "reason": "State why the denominator is positive."
+    },
+    {
+     "proposal": "expansion_edits/13",
+     "result": "accepted",
+     "reason": "Identify a map rather than a new theorem."
+    },
+    {
+     "proposal": "expansion_edits/14",
+     "result": "accepted",
+     "reason": "Explain logical versus reading order; retain all step labels."
+    },
+    {
+     "proposal": "expansion_edits/15",
+     "result": "accepted",
+     "reason": "Recover the precise hypotheses before opening the derivation."
+    },
+    {
+     "proposal": "expansion_edits/16",
+     "result": "accepted",
+     "reason": "Open with the actual conclusion."
+    },
+    {
+     "proposal": "expansion_edits/17",
+     "result": "accepted",
+     "reason": "Keep the necessary scales and quantifiers without restating the theorem and three printed formulas."
+    },
+    {
+     "proposal": "expansion_edits/18",
+     "result": "accepted",
+     "reason": "Describe the actual remaining content."
+    },
+    {
+     "proposal": "expansion_edits/19",
+     "result": "accepted",
+     "reason": "Separate the level window from the retained-budget proof."
+    },
+    {
+     "proposal": "expansion_edits/20",
+     "result": "accepted",
+     "reason": "Define the quantities and state the purpose."
+    },
+    {
+     "proposal": "expansion_edits/21",
+     "result": "accepted",
+     "reason": "Place the existing proof immediately below the canonical statement."
+    },
+    {
+     "proposal": "expansion_edits/22",
+     "result": "accepted",
+     "reason": "Recall coordinates, scale, and inert restriction."
+    },
+    {
+     "proposal": "expansion_edits/23",
+     "result": "accepted",
+     "reason": "Show the exact Frobenius and resolution calculation from the full edition."
+    },
+    {
+     "proposal": "expansion_edits/24",
+     "result": "accepted",
+     "reason": "Make the link from the polynomial congruence to the normal form explicit."
+    },
+    {
+     "proposal": "expansion_edits/26",
+     "result": "accepted",
+     "reason": "Define the full-source missing share before its recurrence."
+    },
+    {
+     "proposal": "expansion_edits/27",
+     "result": "accepted",
+     "reason": "Supply the recurrence solution and ceiling calculation, not merely the formula."
+    },
+    {
+     "proposal": "expansion_edits/28",
+     "result": "accepted",
+     "reason": "Retain the nontrivial bound from the duplicate, remove the dangling expansion reference."
+    },
+    {
+     "proposal": "expansion_edits/29",
+     "result": "accepted",
+     "reason": "Remove the repeated printed proof and move its six reader rows onto the exact printed steps."
+    },
+    {
+     "proposal": "expansion_edits/30",
+     "result": "accepted",
+     "reason": "Point at the actual printed derivation."
+    },
+    {
+     "proposal": "expansion_edits/31",
+     "result": "accepted",
+     "reason": "Remove a dangling reference and state precisely what is retained."
+    },
+    {
+     "proposal": "expansion_edits/32",
+     "result": "accepted",
+     "reason": "The retained estimate is the output."
+    },
+    {
+     "proposal": "drop_expansions/1",
+     "result": "accepted",
+     "reason": "The complete proof now carries all three canonical labels and the reader note."
+    },
+    {
+     "proposal": "drop_expansions/2",
+     "result": "accepted",
+     "reason": "No distinct claim, label or reader row; the printed refinements paragraph and intro-final-allowance and intro-certificates give both entry points."
+    },
+    {
+     "proposal": "drop_expansions/3",
+     "result": "accepted",
+     "reason": "Identical normalisation identity, with the longer entry also giving the ramp and negative-floor example."
+    },
+    {
+     "proposal": "drop_expansions/4",
+     "result": "accepted",
+     "reason": "The canonical labelled entry now contains the proof of the stopping bound, ramification loss, and the small b illustration; duplicate had no rows or labels."
+    },
+    {
+     "proposal": "expansion_edits/2",
+     "result": "accepted",
+     "reason": "The notation table is a document-wide reference."
+    },
+    {
+     "proposal": "expansion_edits/3",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/8",
+     "result": "accepted",
+     "reason": "Open the sharper estimate directly at the refinement."
+    },
+    {
+     "proposal": "expansion_edits/33",
+     "result": "superseded",
+     "reason": "Bound to the phrase in the selected printed edition."
+    },
+    {
+     "proposal": "expansion_edits/12",
+     "result": "accepted",
+     "reason": "Roadmap belongs at the paper plan."
+    },
+    {
+     "proposal": "expansion_edits/25",
+     "result": "accepted",
+     "reason": "Open at the actual generalisation, rather than at the fixed stop."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/16",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/17",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/18",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/19",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/20",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/21",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/24",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/22",
+     "result": "accepted",
+     "reason": "Replace retired full-edition mark with its closest surviving printed or expansion label."
+    },
+    {
+     "proposal": "row_edits/23",
+     "result": "accepted",
+     "reason": "The definition exists in the pinned source but has no declaration-registry key. Use a direct pinned source link, not a broken registry anchor."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Preserve the mathematical attachment at the surviving passage."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "expansion_review": 110,
+    "findings": 9,
+    "open_items": 5
+   },
+   "counts": {
+    "superseded": 6,
+    "accepted": 59
+   },
+   "outcome": "Consolidated four overlapping expansions and restored the proofs of the variable stopping rule, theta-product Frobenius calculation and final allowance. All surviving expansions have a location in the full edition."
+  },
+  {
+   "job": 12,
+   "title": "rubinstein-r8-12-lean-ties",
+   "sha256": "46aee6ae51dcf1c0c47896e0a7daf125a1b0b2e0a0d806c56d49cb4d4d6a4f25",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "accepted",
+     "reason": "The main exported declaration asserts nonvanishing with the principal pole excluded; it does not state the pole residue. The final sentence is proved separately by the Euler product."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "The displayed equation number is (2.4), not (2.8); the mathematical comparison is partial because the explicit centring is not exported at general modulus."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "adapted",
+     "reason": "Move from the threshold-only fragment to the statement of the bound; the general-modulus extension belongs to the endpoint, not an old step number. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "The source uses floor and an absolute increment estimate; the attached sentence is specifically the ceiling-monotonicity method, not a fragment of the exported statement."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "The declaration proves the terminal bound 2 log N but does not state the intermediate factorial bound anchored in this row."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "The cited Laplace-power lemma is used for the centring terms, not for the ramp. The two integrated prime sums are the direct formal counterpart; the individual ramp integral is not the exported statement."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "The formal theorem states a punctured limit for the entire regularisation, not the full Laurent expansion of the unregularised logarithmic derivative."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "The old target establishes existence of a good prime, not the threshold dependency. Anchor the threshold clause to the eventual remainder estimate, which actually quantifies the cutoff after the prime."
+    },
+    {
+     "proposal": "row_edits/15",
+     "result": "accepted",
+     "reason": "The linked theorem concerns the ring of integers, not the coordinate expansion of a field element. The preceding integral generation identity is the correct direct anchor."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "The pair encodes the generator actions; the existing note is mathematically sound but the row should explain the two factors rather than require a long external source detour."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "The old note omits the essential conditional inputs: existence of the family alone is not the chain height bound."
+    },
+    {
+     "proposal": "row_edits/10",
+     "result": "accepted",
+     "reason": "The completion estimate is exactly the specialised conclusion of the declaration, with n prime the size of the basis complement; this is not merely a partial comparison."
+    },
+    {
+     "proposal": "row_edits/11",
+     "result": "accepted",
+     "reason": "The identity is exact, but the note should expose why the explicit centre is harmless here even though it matters after absolute values."
+    },
+    {
+     "proposal": "row_edits/12",
+     "result": "adapted",
+     "reason": "The statement of the sign is exactly the conclusion of the linked declaration; move the anchor away from the independent derivation through the finite and infinite sizes. Reconciled placement or overlapping fields with the chosen edition."
+    },
+    {
+     "proposal": "row_edits/13",
+     "result": "accepted",
+     "reason": "Retain the correct verdict on the terminal inequality, but distinguish the printed 128 chain from the theorem and source proof."
+    },
+    {
+     "proposal": "row_edits/14",
+     "result": "accepted",
+     "reason": "The explicit centring dictionary remains an unexported bridge, not an open mathematical identity. The old final sentence can be read as an open endpoint."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/3",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/4",
+     "result": "adapted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/5",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/6",
+     "result": "adapted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/7",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/8",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "tie_review": 179,
+    "missing_ties": 8,
+    "findings": 6,
+    "open_items": 3
+   },
+   "counts": {
+    "accepted": 20,
+    "adapted": 4
+   },
+   "outcome": "Verified source coordinates throughout and revised the relations on individually inspected ties. Distinguished the principal pole residue from the formal nonvanishing statement."
+  },
+  {
+   "job": 13,
+   "title": "rubinstein-r8-13-literature",
+   "sha256": "3c25edaaa437636f43e6869156d48979fa3c44d5120e53faa75f5a6462afdfff",
+   "proposals": [
+    {
+     "proposal": "short_edits/1",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "accepted",
+     "reason": "Bare book citation repeats the immediately preceding exact locator; make source location precise."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "accepted",
+     "reason": "DLMF section 25.10(i) explicitly states zero-free line and 25.4.3 supplies reflection, so the one citation covers both actual inputs."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "accepted",
+     "reason": "DLMF already occurs in full bibliography; add the entry to the short bibliography for the new printed citation."
+    },
+    {
+     "proposal": "row_edits/7",
+     "result": "accepted",
+     "reason": "State exactly how much the Rallis theorem supplies."
+    },
+    {
+     "proposal": "row_edits/8",
+     "result": "accepted",
+     "reason": "Publisher PDF, page index 23, visibly ends on numbered page 257; full bibliography was correct."
+    },
+    {
+     "proposal": "row_edits/9",
+     "result": "accepted",
+     "reason": "Do not attribute both classical inputs to Corollary 10.3."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "accepted",
+     "reason": "Record the author erratum without changing the formula."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "Supply the omitted hypotheses and the exact theorem clauses."
+    },
+    {
+     "proposal": "row_edits/6",
+     "result": "accepted",
+     "reason": "Do not equate a period class with an integral normaliser."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "Prevent an unjustified factorwise evaluation at the special point."
+    },
+    {
+     "proposal": "row_edits/5",
+     "result": "accepted",
+     "reason": "Distinguish convergence from the coefficient in Theorem 2."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "accepted",
+     "reason": "Record the author erratum without changing the formula."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    },
+    {
+     "proposal": "new_rows/2",
+     "result": "adapted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "citation_check": 19,
+    "lit_review": 130,
+    "findings": 8,
+    "open_items": 5
+   },
+   "counts": {
+    "superseded": 1,
+    "accepted": 13,
+    "adapted": 1
+   },
+   "outcome": "Updated bibliography data and locators, separated the zero-free boundary from reflection and audited the original literature rows. Source-page receipts document the checks accomplished."
+  },
+  {
+   "job": 14,
+   "title": "rubinstein-r8-14-frontend",
+   "sha256": "71e7e3eff440f935b3bf599195d16dc3f6ced54fe668a9cefda5866288336a7e",
+   "proposals": [],
+   "recommendations_reviewed": {
+    "data_requests": 12,
+    "findings": 19,
+    "open_items": 3
+   },
+   "counts": {},
+   "outcome": "Used the prototype and its twelve data requests to build the standalone reader. The backend resolves nested links and uses edition-specific source and reference maps."
+  },
+  {
+   "job": 15,
+   "title": "rubinstein-r8-15-sceptical-expert",
+   "sha256": "05ef53d19da42455651979f4be928a1918ac9d36548810168250ee06605fb4fe",
+   "proposals": [
+    {
+     "proposal": "short_edits/5",
+     "result": "accepted",
+     "reason": "General modulus hypotheses suffice for splitting and the cancellation at s=1."
+    },
+    {
+     "proposal": "short_edits/6",
+     "result": "accepted",
+     "reason": "Numerical certificate has this fixed modulus."
+    },
+    {
+     "proposal": "short_edits/7",
+     "result": "accepted",
+     "reason": "Uniform statement as used for Dirichlet GRH."
+    },
+    {
+     "proposal": "short_edits/8",
+     "result": "accepted",
+     "reason": "Same modulus throughout."
+    },
+    {
+     "proposal": "short_edits/9",
+     "result": "accepted",
+     "reason": "Restrict the explicit numerical certificates to their actual parameters."
+    },
+    {
+     "proposal": "short_edits/12",
+     "result": "accepted",
+     "reason": "Restore the exact bridge from local divisibility to twice the finite-prime sum, including half-weight at the ramified prime."
+    },
+    {
+     "proposal": "short_edits/16",
+     "result": "accepted",
+     "reason": "Expose the exact signed quantitative input to the chain comparison, not merely a qualitative explanation of congruences."
+    },
+    {
+     "proposal": "short_edits/1",
+     "result": "accepted",
+     "reason": "Includes ramified prime powers of weight log d."
+    },
+    {
+     "proposal": "short_edits/2",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/3",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/4",
+     "result": "accepted",
+     "reason": "The same general proof, not an unsupported extrapolation."
+    },
+    {
+     "proposal": "short_edits/10",
+     "result": "accepted",
+     "reason": "Identify both meanings of deg; this is the factor shared by dimension and moment bounds."
+    },
+    {
+     "proposal": "short_edits/11",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/13",
+     "result": "accepted",
+     "reason": "Distinguish global integral forms from local submodule and identify the uniform colength input."
+    },
+    {
+     "proposal": "short_edits/14",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/15",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/17",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "short_edits/18",
+     "result": "superseded",
+     "reason": "The selected revision rewrites the same passage."
+    },
+    {
+     "proposal": "expansion_edits/1",
+     "result": "accepted",
+     "reason": "The sharper 6 allowance is not printed in the short section."
+    },
+    {
+     "proposal": "row_edits/4",
+     "result": "accepted",
+     "reason": "The general modulus is now introduced before the application."
+    },
+    {
+     "proposal": "row_edits/2",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "row_edits/1",
+     "result": "accepted",
+     "reason": "The printed scope is general enough for the later change of level."
+    },
+    {
+     "proposal": "row_edits/3",
+     "result": "superseded",
+     "reason": "Retained the placement or wording supported by the chosen edition."
+    },
+    {
+     "proposal": "new_rows/1",
+     "result": "accepted",
+     "reason": "Linked to the edition phrase and the checked evidence."
+    }
+   ],
+   "recommendations_reviewed": {
+    "assessment": 6,
+    "findings": 7,
+    "open_items": 3
+   },
+   "counts": {
+    "accepted": 15,
+    "superseded": 9
+   },
+   "outcome": "Generalised the stated modulus under the verified arithmetic hypotheses, retained the finite certificate box, and exposed local quantitative inputs and the limits of the printed proof outline."
+  }
+ ],
+ "revised_edition": {
+  "short_pages": 18,
+  "expansion_pages": 146,
+  "expansions": 106,
+  "printed_and_expansion_rows": {
+   "notes": 396,
+   "ties": 513,
+   "literature_ties": 132
+  },
+  "page_budget": "Two additional pages expose the general-modulus endpoint, common-family signed heights, local gain, preimage/rank argument and primitive-character passage while retaining the original 11-point setting and margins."
+ }
+}

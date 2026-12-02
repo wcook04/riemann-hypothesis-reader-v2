@@ -1,0 +1,372 @@
+{
+  "a4_seven": {
+    "curve": "y^2=x^3+Ax+B, alpha^3=alpha+1; coefficients in source",
+    "tau": {
+      "25": [
+        3650526946817644576593937006943610140802535540486274285568000000,
+        6406228209002012810333878729937394369259512261813512385331200000,
+        4835918599855169737922578258928774452955833574970042718617600000
+      ],
+      "27": [
+        -4912219379530858905424652137118949375151982602821895487351685120000000,
+        -8620344080842890807632145770358598575530210034599019712541097984000000,
+        -6507305221990173199437080261160089415214982458521986761343631360000000
+      ],
+      "29": [
+        7645728338113906804460749524542510964463040299772053436514748889825280000000,
+        13417317902745537441471668715060450394261974745279997882409844205420544000000,
+        10128433625714521481623710746367864317659393924900094015281355575787520000000
+      ],
+      "31": [
+        -13629718661495049110906397717479423550895432526009825382257758531439340552192000000,
+        -23918488876283428769605306386858394441130706562945265621820961921260475908096000000,
+        -18055533063076315501180740435085113315820697441721406829888847504835929440256000000
+      ],
+      "33": [
+        27588995574903805023761781424841114139775870173360500986809429049009580158809538560000000,
+        48415312168577522999984856659991590311803825045861639541965484807284211062008709120000000,
+        36547637860420906089814849707303617827841189515993352357681345744277775762965135360000000
+      ]
+    },
+    "trace_tau25": "20623418040163273205626967538688379328319273771398908293939200000",
+    "trace_tau27": "-27751268582572923115148116933677026955885912725509659984742318080000000",
+    "tau25_over_7cubed_mod7": [
+      4,
+      0,
+      1
+    ],
+    "tau27_coefficient_valuations": [
+      4,
+      4,
+      5
+    ],
+    "trace_valuations": [
+      4,
+      4
+    ],
+    "trace_units_mod7": [
+      6,
+      3
+    ],
+    "factorial_units_mod7": [
+      3,
+      6
+    ],
+    "Pi_over_7cubed_first_column_mod7": [
+      "0",
+      "2*d",
+      "-2*d"
+    ],
+    "residue_field": "F_7[d]/(d^2-6)",
+    "Pi_over_7cubed_rank_mod7": 2,
+    "residue_matrix_calculation": {
+      "entries_as_a_plus_b_d": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "principal_minor": [
+        3,
+        0
+      ],
+      "roots_as_a_plus_b_d": [
+        [
+          5,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tau25_scaled_at_roots": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    "constant_eigenvalue": {
+      "numerator": "229861507953522066779817130400043536142869907798969946221483153261516210535176271468186298649212431069473669120000",
+      "denominator": "13"
+    },
+    "augmentation_determinant": {
+      "numerator": "52836312838667088364733952477292487554881196539198772601005716454257690011678752628946008837982291970536688699614695619946065892273395443352625002998878421264097269749916415316350711979203301160052174134658878048462438400000000",
+      "denominator": "169"
+    },
+    "determinant": {
+      "numerator": "12145034543800055021770740613010861674412010596422166160988191285961951880871933330973370612183144603726863108759423513695537345321625477467613875225636749818257894920221662466328947784432304055632061005699485163963841979043919585208666780535108157219492647150246328417194725263737602965825195624688507891791863461061170149982208000000000000",
+      "denominator": "2197"
+    },
+    "seven_valuations": {
+      "constant_line": 5,
+      "augmentation_plane": 6,
+      "total": 11
+    },
+    "seven_units_mod7": {
+      "constant_line": 6,
+      "augmentation_plane": 2,
+      "total": 5
+    },
+    "determinant_valuations": {
+      "5": 12,
+      "7": 11,
+      "11": 6,
+      "17": 3,
+      "19": 3
+    },
+    "guaranteed_entry_order": 3,
+    "guaranteed_determinant_order": 9,
+    "actual_determinant_order": 11,
+    "guaranteed_increment_three_blocks": 27,
+    "actual_increment_three_blocks": 33
+  },
+  "fock_shift": [
+    {
+      "source_degree": 0,
+      "output_degree": 25,
+      "derivative_order": 25,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "15511210043330985984000000"
+      }
+    },
+    {
+      "source_degree": 0,
+      "output_degree": 27,
+      "derivative_order": 27,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "10888869450418352160768000000"
+      }
+    },
+    {
+      "source_degree": 0,
+      "output_degree": 29,
+      "derivative_order": 29,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "8841761993739701954543616000000"
+      }
+    },
+    {
+      "source_degree": 2,
+      "output_degree": 25,
+      "derivative_order": 27,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "15511210043330985984000000"
+      }
+    },
+    {
+      "source_degree": 2,
+      "output_degree": 27,
+      "derivative_order": 29,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "10888869450418352160768000000"
+      }
+    },
+    {
+      "source_degree": 2,
+      "output_degree": 29,
+      "derivative_order": 31,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "8841761993739701954543616000000"
+      }
+    },
+    {
+      "source_degree": 4,
+      "output_degree": 25,
+      "derivative_order": 29,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "15511210043330985984000000"
+      }
+    },
+    {
+      "source_degree": 4,
+      "output_degree": 27,
+      "derivative_order": 31,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "10888869450418352160768000000"
+      }
+    },
+    {
+      "source_degree": 4,
+      "output_degree": 29,
+      "derivative_order": 33,
+      "multiplier": {
+        "numerator": "1",
+        "denominator": "8841761993739701954543616000000"
+      }
+    }
+  ],
+  "greedy": {
+    "D": 10000,
+    "source_dimension": 100,
+    "b": 10,
+    "rate": "1/250",
+    "contraction_factor": "249/250",
+    "threshold": "1/50",
+    "geometric_steps": 977,
+    "exponential_sufficient_steps": 979,
+    "geometric_missed_share": 0.019923867274239025,
+    "exponential_missed_share_bound": 0.019920618063955876,
+    "number_times_source_dimension": 97900,
+    "paper_upper_budget_5Dlog1plus2b2": 265165.24540295376,
+    "stages": [
+      {
+        "l": 0,
+        "geometric_missed_share": 1.0
+      },
+      {
+        "l": 100,
+        "geometric_missed_share": 0.6697825712726462
+      },
+      {
+        "l": 250,
+        "geometric_missed_share": 0.3671424535662424
+      },
+      {
+        "l": 500,
+        "geometric_missed_share": 0.13479358121064047
+      },
+      {
+        "l": 750,
+        "geometric_missed_share": 0.0494884461306551
+      },
+      {
+        "l": 977,
+        "geometric_missed_share": 0.019923867274239025
+      }
+    ],
+    "scope": "Numerical model of the abstract spreading inequality; not admissible RH parameters."
+  },
+  "budgets": {
+    "normalised_cost_examples": [
+      {
+        "log_b": 10,
+        "archimedean_cost_over_allowance_for_unit_constant": "1/25",
+        "denominator_cost_over_allowance_for_unit_constant": "1/25"
+      },
+      {
+        "log_b": 100,
+        "archimedean_cost_over_allowance_for_unit_constant": "1/2500",
+        "denominator_cost_over_allowance_for_unit_constant": "1/2500"
+      },
+      {
+        "log_b": 1000,
+        "archimedean_cost_over_allowance_for_unit_constant": "1/250000",
+        "denominator_cost_over_allowance_for_unit_constant": "1/250000"
+      }
+    ],
+    "triangular_counts": [
+      {
+        "m": 1,
+        "surviving_pairs": 0,
+        "coarse_square_bound": 1
+      },
+      {
+        "m": 2,
+        "surviving_pairs": 1,
+        "coarse_square_bound": 4
+      },
+      {
+        "m": 3,
+        "surviving_pairs": 3,
+        "coarse_square_bound": 9
+      },
+      {
+        "m": 4,
+        "surviving_pairs": 6,
+        "coarse_square_bound": 16
+      },
+      {
+        "m": 10,
+        "surviving_pairs": 45,
+        "coarse_square_bound": 100
+      },
+      {
+        "m": 10000,
+        "surviving_pairs": 49995000,
+        "coarse_square_bound": 100000000
+      }
+    ],
+    "four_height_charges_example": {
+      "B": 100,
+      "x1": 20,
+      "J": 700,
+      "F": 150,
+      "u": 550,
+      "sum": -110,
+      "six_B_minus_u": 50
+    },
+    "scope": "Arithmetic checks of derived formulas, not computations of automorphic data."
+  },
+  "norm_five_branch": {
+    "pi": "2+i",
+    "norm_pi": 5,
+    "vector_e": "(0,2-i)",
+    "orthogonal_complement": "Q(i)*(1,0)",
+    "source_polynomial": "z*w^2+3*z^3",
+    "restricted_polynomial": "(3-4i)*z+3*z^3",
+    "degree_one_branch": "(3-4i)*z",
+    "normalising_factor": "(3-4i)^(-1)",
+    "normalising_factor_squared_norm": "1/25",
+    "scope": "Fock and branching analogue, not a specialisation of admissible Data."
+  }
+}

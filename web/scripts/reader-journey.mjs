@@ -1,0 +1,299 @@
+/** Exercise the public reading path against an already served static build. */
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+
+const base = new URL(process.argv[2] || "http://127.0.0.1:8000/");
+const captures = process.env.READER_SCREENSHOTS;
+const browser = await chromium.launch({
+  channel: process.env.BROWSER_CHANNEL || undefined,
+});
+const page = await browser.newPage({
+  viewport: { width: 1440, height: 900 },
+  colorScheme: "light",
+  reducedMotion: "reduce",
+});
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+async function snapshot(name) {
+  if (!captures) return;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+  });
+  await mkdir(captures, { recursive: true });
+  await page.screenshot({
+    path: path.join(captures, name + ".png"),
+    animations: "disabled",
+  });
+}
+async function contrast() {
+  const ratios = await page
+    .locator(".read-nav,.topbar__view[href='#map'],.mode-switch__side")
+    .evaluateAll((els) => {
+      function luminance(rgb) {
+        return rgb
+          .match(/\d+(?:\.\d+)?/g)
+          .slice(0, 3)
+          .map(Number)
+          .map((v) => {
+            const s = v / 255;
+            return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          })
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      }
+      return els.map((el) => {
+        let bg = "",
+          node = el;
+        while (node) {
+          bg = getComputedStyle(node).backgroundColor;
+          if (!["transparent", "rgba(0, 0, 0, 0)"].includes(bg)) break;
+          node = node.parentElement;
+        }
+        const l1 = luminance(getComputedStyle(el).color),
+          l2 = luminance(bg);
+        return {
+          label: el.textContent,
+          ratio: (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05),
+        };
+      });
+    });
+  for (const { label, ratio } of ratios)
+    assert.ok(ratio >= 4.5, label + " has text contrast " + ratio.toFixed(2));
+}
+async function readFile(file) {
+  const response = await page.request.get(new URL(file, base).href);
+  assert.ok(response.ok(), file + " returned " + response.status());
+  return response.json();
+}
+try {
+  const index = await readFile("data/reader.json");
+  await page.goto(base.href);
+  await page.locator('.title-page [data-document="front"]').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page
+    .getByRole("region", { name: "Proof overview" })
+    .getByRole("link", { name: "Explore the argument map" })
+    .waitFor();
+  await contrast();
+  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await contrast();
+  await page.getByRole("button", { name: "Use light theme" }).click();
+  await contrast();
+  await snapshot("opening-desktop");
+  const sample = index.sections.find((s) => s.id === "sec-landau");
+  const data = await readFile(sample.file);
+  const expInfo = index.expansions.find(
+    (e) => e.section === sample.id && e.count.notes && e.count.ties,
+  );
+  assert.ok(expInfo, "a nested, annotated expansion is available");
+  const exp = await readFile(expInfo.file);
+  const [anchor, items] = Object.entries(exp.anchors).find(([, a]) =>
+    a.records.some((id) => exp.records[id].kind === "ties"),
+  );
+  const rid = items.records.find((id) => exp.records[id].kind === "ties");
+  const address =
+    base.href +
+    "#/read/" +
+    sample.id +
+    "?" +
+    new URLSearchParams({
+      expansion: exp.id,
+      owner: exp.id,
+      anchor,
+      record: rid,
+    });
+  await page.goto(address);
+  const evidence = page.locator('.right-rail [data-record="' + rid + '"]');
+  await evidence.waitFor();
+  await snapshot("expanded-desktop");
+  assert.ok(
+    (
+      await evidence
+        .getByRole("link", { name: /Lean source/ })
+        .getAttribute("href")
+    ).includes("#L"),
+  );
+  await evidence.getByRole("link", { name: "Read annotated Lean" }).click();
+  await page
+    .getByRole("dialog", { name: "Annotated Lean" })
+    .locator("[data-lean-line]")
+    .first()
+    .waitFor();
+  await snapshot("annotated-lean");
+  await page.keyboard.press("Escape");
+  await page.waitForURL(address);
+  await page.getByRole("dialog",{name:"Annotated Lean"}).waitFor({state:"detached"});
+  await page.locator("#paper").focus();
+  await page.keyboard.press("?");
+  const tour = page.locator('[data-tour-step="1"]:not([inert])');
+  await tour.waitFor();
+  await tour.getByRole("button", { name: "Next" }).click();
+  await page.locator('[data-tour-step="2"]:not([inert])').waitFor();
+  await page.keyboard.press("Escape");
+  await page.waitForURL(address);
+  await evidence.waitFor();
+  const manual = page.getByRole("button", { name: /^Manual: the pane stays/ });
+  assert.equal(await manual.getAttribute("aria-pressed"), "true");
+  await page
+    .getByRole("button", { name: /^Auto select: the pane follows/ })
+    .click();
+  await page
+    .locator(
+      '.mode-switch__side[aria-label^="Auto select:"][aria-pressed="true"]',
+    )
+    .waitFor();
+  await page.locator(".prose .topic-phrase[data-topic-anchor]").first().hover();
+  await page.locator(".right-rail .evidence-panel").waitFor();
+  await manual.click();
+  await page
+    .locator('.mode-switch__side[aria-label^="Manual:"][aria-pressed="true"]')
+    .waitFor();
+  await page.waitForURL(/anchor=/);
+  assert.ok(new URL(page.url()).hash.includes("anchor="));
+  await page.getByRole("button", { name: "Contents and topics" }).click();
+  const topicKeys = page
+    .getByRole("group", { name: "Filter by mathematical topic" })
+    .getByRole("button");
+  await topicKeys.first().waitFor();
+  assert.equal(await topicKeys.count(), 6);
+  await topicKeys.first().click();
+  assert.equal(await topicKeys.first().getAttribute("aria-pressed"), "true");
+  await snapshot("contents-and-topics");
+  await page.keyboard.press("Escape");
+  await page.goto(address);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  const inline = page.locator('.insert--evidence [data-record="' + rid + '"]');
+  await inline.waitFor();
+  await inline.scrollIntoViewIfNeeded();
+  await snapshot("nested-evidence-mobile");
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    390,
+  );
+  await page.goto(base.href + "#/read/" + sample.id);
+  await page.getByRole("button", { name: "Next marked passage" }).click();
+  await page.waitForURL(/anchor=/);
+  const marked = page.url();
+  await page.locator("#paper").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForURL(
+    (url) => url.href !== marked && url.hash.includes("anchor="),
+  );
+  await page.getByRole("button", { name: "Previous marked passage" }).click();
+  await page.waitForURL(marked);
+  await page.getByRole("button", { name: "Contents and topics" }).click();
+  const quiet = page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Quiet reading" });
+  await quiet.click();
+  await page.locator(".read[data-quiet]").waitFor({ state: "attached" });
+  await page.reload();
+  await quiet.waitFor();
+  assert.equal(await quiet.getAttribute("aria-pressed"), "true");
+  await quiet.click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("link", { name: "Questions", exact: true }).click();
+  const findQuestion = page.getByRole("searchbox", {
+    name: "Search questions and answers",
+  });
+  await findQuestion.fill("Landau");
+  const qUrl = page.url();
+  await findQuestion.press("ArrowRight");
+  assert.equal(page.url(), qUrl);
+  await page.locator(".q-index a").first().click();
+  await page.locator(".q-answer").waitFor();
+  await page.goto(base.href + "#/read/" + sample.id);
+  const [printed, g] = Object.entries(data.anchors).find(([, a]) =>
+    a.records.some((id) => data.records[id].kind === "literature_ties"),
+  );
+  const r = g.records.find((id) => data.records[id].kind === "literature_ties");
+  await page.getByRole("button", { name: "Contents and topics" }).click();
+  await page.getByRole("link", { name: /Browse this section/ }).click();
+  await page.getByRole("searchbox").fill(r);
+  await page.locator(".passage-index a").click();
+  await page.locator('.insert--evidence [data-record="' + r + '"]').waitFor();
+  assert.equal(
+    new URLSearchParams(page.url().split("?")[1]).get("anchor"),
+    printed,
+  );
+  await page
+    .getByRole("button", { name: "Close evidence", exact: true })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("link", { name: "Reading guide", exact: true }).click();
+  await page.getByRole("link", { name: "Glossary", exact: true }).click();
+  await page.getByRole("searchbox").fill("von Mangoldt");
+  await page
+    .locator(".reader-guide a[href*='term=']")
+    .filter({ hasText: /von Mangoldt/i })
+    .first()
+    .click();
+  await page.locator(".reader-guide math").first().waitFor();
+  await page
+    .getByRole("link", { name: /Full record/ })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await page.waitForURL(/#archive/);
+  await page.goBack();
+  await page.locator("dialog[open] .guide-tabs").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await page.getByRole("link", { name: "Proof maps", exact: true }).click();
+  const mapNav = page.getByRole("navigation", {
+    name: "Proof maps",
+    exact: true,
+  });
+  for (const name of ["Argument", "Proof map", "Evidence"]) {
+    await mapNav.getByRole("link", { name, exact: true }).click();
+    await page.locator(".m-page .m-diagram").waitFor();
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      390,
+    );
+  }
+  await snapshot("evidence-map-phone");
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("combobox", {
+    name: "Search the paper, notes and maps",
+  });
+  await search.fill("LFunction_ne_zero_of_half_lt_re");
+  await page
+    .getByRole("option", { name: /Lean comparison/i })
+    .first()
+    .click();
+  await page.waitForURL(/#\/read\/.+record=/);
+  await page.locator(".insert--evidence .record").waitFor();
+  await page.getByRole("button", { name: "Search the reader" }).click();
+  await search.waitFor();
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto(base.href);
+  await page.locator(".title-page .prose").waitFor();
+  await snapshot("opening-phone-dark");
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+  for (const url of Object.values(index.documents).filter(
+    (u) => !/^https?:/.test(u),
+  )) {
+    const response = await page.request.get(new URL(url, base).href);
+    assert.ok(response.ok(), url + " returned " + response.status());
+    assert.equal((await response.body()).subarray(0, 5).toString(), "%PDF-");
+  }
+  assert.deepEqual(errors, []);
+  console.log(
+    "Two-pane reading, topics, Auto/Manual, contrast, passage arrows, quiet mode, question browser, tour, annotated Lean, PDFs, search, maps and archive history passed.",
+  );
+} finally {
+  await browser.close();
+}

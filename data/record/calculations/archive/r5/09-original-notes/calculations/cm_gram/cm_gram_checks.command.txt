@@ -1,0 +1,6 @@
+Actual successful command, from the supplied packet root:
+PYTHONPATH=audit/appendix/deps python3 audit/cm_gram/calculations/cm_gram_checks.py > audit/cm_gram/calculations/cm_gram_checks.output.json
+
+Dependency: sympy and python-flint 0.9.0; certified precision 256 bits. The appendix dependency directory supplied python-flint to this run.
+Standalone return reproduction after installing those dependencies:
+python3 calculations/cm_gram/cm_gram_checks.py > calculations/cm_gram/cm_gram_checks.output.json

@@ -1,0 +1,99 @@
+{
+  "schema": "appendix-ecm-campaign/1",
+  "python": "3.12.14",
+  "python_flint": "0.9.0",
+  "libflint_sha256": "871a4132fd1e9f3638391b2208e07088f8e3e72a10e41d45f58b150a60c2a1a9",
+  "input_file": "Cstarstar.txt",
+  "input_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+  "input_digits": 2196,
+  "requested_curves": 1,
+  "B1": 3000000,
+  "B2": 300000000,
+  "curve_timeout_seconds": 1800.0,
+  "positive_control": [
+    {
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_elapsed_seconds": 0.0014247489998524543,
+      "seed1": 20261201000,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    },
+    {
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_elapsed_seconds": 0.0011854459989990573,
+      "seed1": 20261201001,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    },
+    {
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_elapsed_seconds": 0.001195755998196546,
+      "seed1": 20261201002,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    },
+    {
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_elapsed_seconds": 0.0012946530005137902,
+      "seed1": 20261201003,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    },
+    {
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_elapsed_seconds": 0.0011873399998876266,
+      "seed1": 20261201004,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    },
+    {
+      "return_code": 2,
+      "factor": "1000000007",
+      "proper_factor": true,
+      "native_elapsed_seconds": 0.0011993529988103546,
+      "seed1": 20261201005,
+      "seed2": 137,
+      "B1": 2000,
+      "B2": 20000,
+      "input_decimal_sha256": "529c0e824db25dab77b6286275ae37ebebee1d15766c05a477ff713768b90e6e"
+    }
+  ],
+  "curve_receipts": [
+    {
+      "curve": 1,
+      "B1": 3000000,
+      "B2": 300000000,
+      "seed1": 202612016101,
+      "seed2": 139,
+      "input_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+      "status": "incomplete_interrupted",
+      "curve_description_sha256": "fc43a1814c746007e3eef5bea29cd6337756637fba08b83a636a92acdb55d898",
+      "driver_exit_code": 130,
+      "termination": "Interrupted by the controlling tool before a native return. No no-factor result is claimed."
+    }
+  ],
+  "completed_curves": 0,
+  "scope": "An unsuccessful completed curve excludes no factor size; a timeout is incomplete.",
+  "finished": true,
+  "termination_reason": "The requested campaign is far beyond the bounded session; retain the attempted curve as incomplete."
+}

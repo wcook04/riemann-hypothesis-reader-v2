@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Inspection of the identified original printed pages. This updates source access and supports the specified inputs. It does not independently establish the full paper argument.",
+  "sources": {
+    "landau-volume": {
+      "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000001/full/1300,/0/default.jpg",
+      "sha256": "f7b71fea1a970525395c47598b3682c88fa22ba106de9a139a80f3bc42da26df"
+    },
+    "landau-eq34": {
+      "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000571/full/1300,/0/default.jpg",
+      "sha256": "a7ca346d2b536a73029e099b3a0224d50189d7efb134725ca39dd92a55545ab0"
+    },
+    "landau-theorem": {
+      "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000572/full/1300,/0/default.jpg",
+      "sha256": "0bb8dc8ac77937b5938f423521e4f673b7226b869f5b21a47e1c988d7dfd76f9"
+    },
+    "bargmann-199": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png",
+      "sha256": "d4659c005ce56dbea8f0efef07d2de86f7241f03bdfae7cee08c39644ebc5c3a"
+    },
+    "chowla-selberg-373": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6397/1063041/f44bf15b5744/pnas01544-0033.png",
+      "sha256": "60d2c1be0a1bd325aafb0b27e58940253667510a0ccdc66c249f26328d121b57"
+    }
+  },
+  "rows": [
+    {
+      "row": "l001",
+      "source_page_check": "checked",
+      "sources": [
+        "landau-volume",
+        "landau-eq34",
+        "landau-theorem"
+      ],
+      "supported": "The title page of volume 61 gives 1905. Equation (34) on p. 547 uses the Mellin weight x^(−s−1). The theorem at the foot of p. 548 gives a singularity at a finite real abscissa when the integrand function has eventual nonnegative sign."
+    },
+    {
+      "row": "l028",
+      "source_page_check": "checked",
+      "sources": [
+        "landau-volume",
+        "landau-eq34",
+        "landau-theorem"
+      ],
+      "supported": "The title page of volume 61 gives 1905. Equation (34) on p. 547 uses the Mellin weight x^(−s−1). The theorem at the foot of p. 548 gives a singularity at a finite real abscissa when the integrand function has eventual nonnegative sign."
+    },
+    {
+      "row": "l005",
+      "source_page_check": "checked",
+      "sources": [
+        "bargmann-199"
+      ],
+      "supported": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    {
+      "row": "l076",
+      "source_page_check": "checked",
+      "sources": [
+        "bargmann-199"
+      ],
+      "supported": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    {
+      "row": "l094",
+      "source_page_check": "checked",
+      "sources": [
+        "bargmann-199"
+      ],
+      "supported": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    {
+      "row": "l006",
+      "source_page_check": "checked",
+      "sources": [
+        "chowla-selberg-373"
+      ],
+      "supported": "The theorem in section 4, equation (7), concerns a real Legendre modulus with iK′/K imaginary quadratic. It evaluates the complete elliptic integral up to an algebraic factor. Transfer to a different CM model or integral normalization requires a separate argument."
+    },
+    {
+      "row": "l077",
+      "source_page_check": "checked",
+      "sources": [
+        "chowla-selberg-373"
+      ],
+      "supported": "The theorem in section 4, equation (7), concerns a real Legendre modulus with iK′/K imaginary quadratic. It evaluates the complete elliptic integral up to an algebraic factor. Transfer to a different CM model or integral normalization requires a separate argument."
+    }
+  ]
+}

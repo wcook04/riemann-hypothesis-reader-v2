@@ -1,0 +1,62 @@
+{
+  "schema": "rubinstein-remainder-certificate/1",
+  "Q": 18480,
+  "d": 9239,
+  "phi_Q": 3840,
+  "c_ball": "[-0.003721789078745664261991638434490283664648843776265857868 +/- 3.90e-22]",
+  "printed_c_interval": {
+    "lower": "-0.003721789078745664263",
+    "upper": "-0.003721789078745664261",
+    "decimal_exponent": 0,
+    "strict_enclosure_verified": true
+  },
+  "constant_radius_less_than": "4e-22",
+  "rows": [
+    {
+      "y": 100000000,
+      "inert_prime_terms": 714,
+      "contributing_higher_powers": 1,
+      "S_d_ball": "[0.001083387621665372799960176961752215323438291100771822405 +/- 4.44e-58]",
+      "R_ball": "[8.1244233401085535809998656500735555848401090610699e-6 +/- 3.91e-22]",
+      "sqrt_y_R_ball": "[0.08124423340108553580999865650073555584840 +/- 3.91e-18]",
+      "printed_R_interval": {
+        "lower": "8.124423340108",
+        "upper": "8.124423340109",
+        "decimal_exponent": -6,
+        "strict_enclosure_verified": true
+      },
+      "certified_sign": "+"
+    },
+    {
+      "y": 1000000000,
+      "inert_prime_terms": 6649,
+      "contributing_higher_powers": 1,
+      "S_d_ball": "[0.00167621531210741398275529053451812470446981372913102613 +/- 6.85e-57]",
+      "R_ball": "[1.3205791482836728297614970919297575535758914231973e-6 +/- 3.91e-22]",
+      "sqrt_y_R_ball": "[0.04176037939101644167143437997395574913750 +/- 1.24e-17]",
+      "printed_R_interval": {
+        "lower": "1.320579148283",
+        "upper": "1.320579148284",
+        "decimal_exponent": -6,
+        "strict_enclosure_verified": true
+      },
+      "certified_sign": "+"
+    },
+    {
+      "y": 10000000000,
+      "inert_prime_terms": 59204,
+      "contributing_higher_powers": 1,
+      "S_d_ball": "[0.0022745186383949878880301325578337722808374999077722839 +/- 5.10e-56]",
+      "R_ball": "[-7.6291980084854417484209164758451415247759326211320e-9 +/- 3.91e-22]",
+      "sqrt_y_R_ball": "[-0.0007629198008485441748420916475845141524776 +/- 3.91e-17]",
+      "printed_R_interval": {
+        "lower": "-7.629198008486",
+        "upper": "-7.629198008485",
+        "decimal_exponent": -9,
+        "strict_enclosure_verified": true
+      },
+      "certified_sign": "-"
+    }
+  ],
+  "scope": "Certified finite values at the three displayed cutoffs; no assertion of a threshold for the eventual bound."
+}

@@ -1,0 +1,575 @@
+{
+  "certificate": "Step 8 exact algebraic models",
+  "arithmetic": "Python standard library; rational coefficients and exact quotient-ring algebra",
+  "main_rational_model": {
+    "y": [
+      "3/5",
+      "0"
+    ],
+    "z": [
+      "0",
+      "2"
+    ],
+    "maps": {
+      "1": [
+        "1",
+        "1"
+      ],
+      "2": [
+        "1",
+        "1/2"
+      ],
+      "3": [
+        "1/3",
+        "1"
+      ]
+    },
+    "gamma": {
+      "1": "1",
+      "2": "1",
+      "3": "1"
+    },
+    "Z": {
+      "1": "1",
+      "2": "1/4",
+      "3": "1/9"
+    },
+    "G": {
+      "1": "36/25",
+      "2": "9/25",
+      "3": "4/25"
+    },
+    "selected_gram": "9/25",
+    "completed_gram": "36/25",
+    "n_prime": 1,
+    "delta_log_prime_coefficients": {
+      "5": "1"
+    },
+    "height_multipliers": {
+      "index": "25",
+      "denominator": "1",
+      "volume": "1/36"
+    },
+    "local_rows": [
+      {
+        "prime": 2,
+        "twist": "2",
+        "carrying_scalar": "1",
+        "local_index_loss": 0,
+        "G_twist": "9/25",
+        "Z_1_over_Z_twist": "4",
+        "G_fixed": "36/25",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/4",
+        "gamma_selected": "1",
+        "scaled_Gram": "9/25",
+        "denominator_factor": "1",
+        "A_index_scaled_Gram": "9",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1/9"
+      },
+      {
+        "prime": 3,
+        "twist": "3",
+        "carrying_scalar": "1",
+        "local_index_loss": 0,
+        "G_twist": "4/25",
+        "Z_1_over_Z_twist": "9",
+        "G_fixed": "36/25",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/9",
+        "gamma_selected": "1",
+        "scaled_Gram": "4/25",
+        "denominator_factor": "1",
+        "A_index_scaled_Gram": "4",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1/4"
+      },
+      {
+        "prime": 5,
+        "twist": "1",
+        "carrying_scalar": "5",
+        "local_index_loss": 1,
+        "G_twist": "36/25",
+        "Z_1_over_Z_twist": "1",
+        "G_fixed": "36/25",
+        "v_p_fixed": -2,
+        "abs_fixed_p": "25",
+        "gamma_selected": "1",
+        "scaled_Gram": "36/25",
+        "denominator_factor": "1",
+        "A_index_scaled_Gram": "36",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1/36"
+      }
+    ],
+    "uniform_map_place_cases_checked": 9,
+    "ledger_log_prime_coefficients": {
+      "c": {
+        "3": "2",
+        "5": "-2"
+      },
+      "2_delta": {
+        "5": "2"
+      },
+      "n_prime_B_aux": {
+        "2": "2"
+      },
+      "n_prime_B_denom": {},
+      "B_volume": {
+        "2": "-2",
+        "3": "-2"
+      }
+    },
+    "ledger_sum": "0 (each coefficient of log(prime) vanishes exactly)",
+    "product_formula_exact_product": "1",
+    "other_primes": "Trivial twist and carrying scalar 1; denominator support proves every local assertion."
+  },
+  "rational_selected_volume_one_model": {
+    "y": [
+      "1",
+      "0"
+    ],
+    "z": [
+      "0",
+      "1"
+    ],
+    "maps": {
+      "1": [
+        "1",
+        "6"
+      ],
+      "a": [
+        "1/2",
+        "1"
+      ],
+      "b": [
+        "1/3",
+        "1"
+      ]
+    },
+    "gamma": {
+      "1": "1",
+      "a": "1",
+      "b": "1"
+    },
+    "Z": {
+      "1": "36",
+      "a": "1/4",
+      "b": "1/9"
+    },
+    "G": {
+      "1": "36",
+      "a": "1/4",
+      "b": "1/9"
+    },
+    "selected_gram": "1",
+    "completed_gram": "36",
+    "n_prime": 1,
+    "delta_log_prime_coefficients": {
+      "2": "1",
+      "3": "1"
+    },
+    "height_multipliers": {
+      "index": "36",
+      "denominator": "1",
+      "volume": "1/1296"
+    },
+    "local_rows": [
+      {
+        "prime": 2,
+        "twist": "a",
+        "carrying_scalar": "2",
+        "local_index_loss": 1,
+        "G_twist": "1/4",
+        "Z_1_over_Z_twist": "144",
+        "G_fixed": "36",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/4",
+        "gamma_selected": "1",
+        "scaled_Gram": "1/4",
+        "denominator_factor": "1",
+        "A_index_scaled_Gram": "9",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1/9"
+      },
+      {
+        "prime": 3,
+        "twist": "b",
+        "carrying_scalar": "3",
+        "local_index_loss": 1,
+        "G_twist": "1/9",
+        "Z_1_over_Z_twist": "324",
+        "G_fixed": "36",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/9",
+        "gamma_selected": "1",
+        "scaled_Gram": "1/9",
+        "denominator_factor": "1",
+        "A_index_scaled_Gram": "4",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1/4"
+      }
+    ],
+    "uniform_map_place_cases_checked": 6,
+    "ledger_log_prime_coefficients": {
+      "c": {},
+      "2_delta": {
+        "2": "2",
+        "3": "2"
+      },
+      "n_prime_B_aux": {
+        "2": "2",
+        "3": "2"
+      },
+      "n_prime_B_denom": {},
+      "B_volume": {
+        "2": "-4",
+        "3": "-4"
+      }
+    },
+    "ledger_sum": "0 (each coefficient of log(prime) vanishes exactly)",
+    "product_formula_exact_product": "1",
+    "other_primes": "Trivial twist and carrying scalar 1; denominator support proves every local assertion."
+  },
+  "nonzero_auxiliary_denominator_model": {
+    "y": [
+      "1/2",
+      "0"
+    ],
+    "z": [
+      "0",
+      "1/3"
+    ],
+    "maps": {
+      "1": [
+        "4",
+        "9"
+      ],
+      "xi": [
+        "1",
+        "1"
+      ]
+    },
+    "gamma": {
+      "1": "1",
+      "xi": "3"
+    },
+    "Z": {
+      "1": "1296",
+      "xi": "1"
+    },
+    "G": {
+      "1": "36",
+      "xi": "1/36"
+    },
+    "selected_gram": "4",
+    "completed_gram": "36",
+    "n_prime": 1,
+    "delta_log_prime_coefficients": {
+      "2": "1"
+    },
+    "height_multipliers": {
+      "index": "4",
+      "denominator": "9",
+      "volume": "1/1296"
+    },
+    "local_rows": [
+      {
+        "prime": 2,
+        "twist": "xi",
+        "carrying_scalar": "2",
+        "local_index_loss": 1,
+        "G_twist": "1/36",
+        "Z_1_over_Z_twist": "1296",
+        "G_fixed": "36",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/4",
+        "gamma_selected": "3",
+        "scaled_Gram": "1/4",
+        "denominator_factor": "1/9",
+        "A_index_scaled_Gram": "1",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1"
+      },
+      {
+        "prime": 3,
+        "twist": "xi",
+        "carrying_scalar": "1",
+        "local_index_loss": 0,
+        "G_twist": "1/36",
+        "Z_1_over_Z_twist": "1296",
+        "G_fixed": "36",
+        "v_p_fixed": 2,
+        "abs_fixed_p": "1/9",
+        "gamma_selected": "3",
+        "scaled_Gram": "1/4",
+        "denominator_factor": "1/9",
+        "A_index_scaled_Gram": "1",
+        "A_denominator_denominator_factor": "1",
+        "A_volume_ratio": "1"
+      }
+    ],
+    "uniform_map_place_cases_checked": 4,
+    "ledger_log_prime_coefficients": {
+      "c": {
+        "2": "2"
+      },
+      "2_delta": {
+        "2": "2"
+      },
+      "n_prime_B_aux": {
+        "3": "2"
+      },
+      "n_prime_B_denom": {
+        "3": "2"
+      },
+      "B_volume": {
+        "2": "-4",
+        "3": "-4"
+      }
+    },
+    "ledger_sum": "0 (each coefficient of log(prime) vanishes exactly)",
+    "product_formula_exact_product": "1",
+    "other_primes": "Trivial twist and carrying scalar 1; denominator support proves every local assertion."
+  },
+  "negative_scalar_conjugate_model": {
+    "field": "Q(alpha,i), alpha^4-2alpha^2-1=0, alpha>0; degree 8",
+    "fixed_complex_conjugation": "c(alpha)=alpha, c(i)=-i",
+    "sigma": "sigma(alpha)=i/alpha=i*(alpha^3-2alpha), sigma(i)=i",
+    "sigma_c": "c sigma c; sigma_c(alpha)=-i/alpha, sigma_c(i)=i",
+    "V_columns_are_vectors": [
+      [
+        "1*alpha",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "Gram_original": [
+      [
+        "1*alpha^2",
+        "1*alpha"
+      ],
+      [
+        "1*alpha",
+        "2"
+      ]
+    ],
+    "Gram_coordinate_conjugates": [
+      [
+        "-2 + 1*alpha^2",
+        "2*alpha*i + -1*alpha^3*i"
+      ],
+      [
+        "-2*alpha*i + 1*alpha^3*i",
+        "2"
+      ]
+    ],
+    "mixed_Gram": [
+      [
+        "2 + -1*alpha^2",
+        "-2*alpha*i + 1*alpha^3*i"
+      ],
+      [
+        "-2*alpha*i + 1*alpha^3*i",
+        "2"
+      ]
+    ],
+    "H": "1+sqrt(2)",
+    "sigma_H": "1-sqrt(2)<0",
+    "H_sigma": "sqrt(2)-1>0",
+    "H_sigma_c": "sqrt(2)-1>0",
+    "mixed_identity_exact": true,
+    "determinant_Cauchy_Schwarz_equality_exact": true,
+    "norm_from_Q_sqrt2": "-1",
+    "norm_from_Q_alpha": "1",
+    "norm_from_splitting_field": "1",
+    "uniform_covolume_bound": "c=log(1+sqrt(2)); equality at the original embedding.",
+    "scope": "The displayed equality concerns determinant Cauchy-Schwarz. It does not identify the negative scalar conjugate with a positive Gram determinant."
+  },
+  "combined_quartic_model": {
+    "coordinate_field": "F=Q(alpha), alpha=positive fourth root of 2; [F:Q]=4; signature (2,1)",
+    "normal_closure_for_automorphisms": "L=Q(alpha,i); [L:Q]=8",
+    "fixed_conjugation": "c(alpha)=alpha, c(i)=-i",
+    "sigma": "sigma(alpha)=i*alpha, sigma(i)=i",
+    "sigma_c": "c sigma c; sigma_c(alpha)=-i*alpha, sigma_c(i)=i",
+    "selected_y": [
+      "alpha",
+      "0"
+    ],
+    "auxiliary_z": [
+      "0",
+      "1"
+    ],
+    "maps": {
+      "1": [
+        "1",
+        "6"
+      ],
+      "a": [
+        "1/2",
+        "1"
+      ],
+      "b": [
+        "1/3",
+        "1"
+      ]
+    },
+    "selected_Gram": "sqrt(2)",
+    "fixed_completed_Gram": "36*sqrt(2)",
+    "negative_scalar_conjugate": "-36*sqrt(2)",
+    "positive_coordinate_conjugate_Grams": "36*sqrt(2) at all four embeddings",
+    "four_coordinate_field_embeddings": [
+      {
+        "alpha_image": "1*alpha",
+        "H_image": "36*alpha^2",
+        "coordinate_Gram": "36*alpha^2"
+      },
+      {
+        "alpha_image": "1*alpha*i",
+        "H_image": "-36*alpha^2",
+        "coordinate_Gram": "36*alpha^2"
+      },
+      {
+        "alpha_image": "-1*alpha",
+        "H_image": "36*alpha^2",
+        "coordinate_Gram": "36*alpha^2"
+      },
+      {
+        "alpha_image": "-1*alpha*i",
+        "H_image": "-36*alpha^2",
+        "coordinate_Gram": "36*alpha^2"
+      }
+    ],
+    "norm_F_over_Q_fixed": "6718464",
+    "height_multipliers": {
+      "index": "18*sqrt(2)=36/sqrt(2)",
+      "denominator": "1",
+      "volume": "1/1296"
+    },
+    "global_multiplier_times_fixed": "1 exactly",
+    "local_rows": [
+      {
+        "prime": 2,
+        "twist": "a",
+        "carrying_scalar": "1*alpha^3",
+        "index_loss": "3/4",
+        "all_scaled_y_images": {
+          "1": "2",
+          "a": "1",
+          "b": "2/3"
+        },
+        "twisted_Gram": "1/4*alpha^2",
+        "ratio": "144",
+        "v_p_twisted_Gram": "-3/2",
+        "v_p_ratio": "4",
+        "v_p_fixed": "5/2",
+        "A_index_times_twisted_Gram": "9",
+        "A_volume_times_ratio": "1/9"
+      },
+      {
+        "prime": 3,
+        "twist": "b",
+        "carrying_scalar": "3/2*alpha^3",
+        "index_loss": "1",
+        "all_scaled_y_images": {
+          "1": "3",
+          "a": "3/2",
+          "b": "1"
+        },
+        "twisted_Gram": "1/9*alpha^2",
+        "ratio": "324",
+        "v_p_twisted_Gram": "-2",
+        "v_p_ratio": "4",
+        "v_p_fixed": "2",
+        "A_index_times_twisted_Gram": "4",
+        "A_volume_times_ratio": "1/4"
+      }
+    ],
+    "uniform_map_place_cases_checked": 6,
+    "ledger_log_prime_coefficients": {
+      "c": {
+        "2": "1/2"
+      },
+      "2_delta": {
+        "2": "3/2",
+        "3": "2"
+      },
+      "n_prime_B_aux": {
+        "2": "2",
+        "3": "2"
+      },
+      "n_prime_B_denom": {},
+      "B_volume": {
+        "2": "-4",
+        "3": "-4"
+      }
+    },
+    "ledger_sum": "0 exactly",
+    "prime_ideal_factorisation_certificate": {
+      "at_2": "x^4-2 is Eisenstein: one prime, e=4, f=1",
+      "at_3": "(x^2+x+2)(x^2+2x+2) modulo 3, both irreducible; e=1, f=2 at each",
+      "power_basis_discriminant": -2048,
+      "other_primes": "H=36*alpha^2 is a unit away from 2 and 3"
+    },
+    "normalised_local_degree_rows": [
+      {
+        "prime": 2,
+        "ramification_index": 4,
+        "residue_degree": 1,
+        "local_degree": 4,
+        "normalised_weight": "1",
+        "v_p_fixed_with_v_p_p_equal_1": "5/2",
+        "integer_prime_ideal_valuation": "10",
+        "log_abs_prime_ideal_coefficient": "-10"
+      },
+      {
+        "prime": 3,
+        "ramification_index": 1,
+        "residue_degree": 2,
+        "local_degree": 2,
+        "normalised_weight": "1/2",
+        "v_p_fixed_with_v_p_p_equal_1": "2",
+        "integer_prime_ideal_valuation": "2",
+        "log_abs_prime_ideal_coefficient": "-4"
+      },
+      {
+        "prime": 3,
+        "ramification_index": 1,
+        "residue_degree": 2,
+        "local_degree": 2,
+        "normalised_weight": "1/2",
+        "v_p_fixed_with_v_p_p_equal_1": "2",
+        "integer_prime_ideal_valuation": "2",
+        "log_abs_prime_ideal_coefficient": "-4"
+      }
+    ],
+    "normalised_archimedean_log": {
+      "2": "5/2",
+      "3": "2"
+    },
+    "normalised_finite_log": {
+      "2": "-5/2",
+      "3": "-2"
+    },
+    "normalised_product_formula_sum": "0 exactly",
+    "mixed_Gram_identity_checked_in_one_fixed_involution": true,
+    "determinant_Cauchy_Schwarz_is_equality": true
+  },
+  "scope": "Exact illustrative instances of the abstract determinant comparison; no new Lean compilation and no instantiation of the automorphic asymptotic data.",
+  "all_exact_checks_passed": true,
+  "verification_summary": {
+    "models_checked": 5,
+    "exact_signed_comparison_ledgers": 4,
+    "rational_product_formulas": 3,
+    "mixed_Gram_models_with_fixed_involution": 2,
+    "normalised_number_field_product_formulas": 1,
+    "local_twist_rows_checked": 9,
+    "uniform_map_place_cases_checked": 25,
+    "algebraic_embeddings_enumerated": 12,
+    "quartic_prime_ideal_rows_checked": 3
+  }
+}

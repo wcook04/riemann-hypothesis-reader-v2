@@ -1,0 +1,36 @@
+STEP 10: scale of the stated cost bounds
+epsilon=1/200; x=2^k; L=x^epsilon=log(b); normalised cost scale m^2/(x*L^2)
+x=2^600; L=2^3; m=2^300; ratio=2^(-6); gain 1/m=2^(-300)
+  counterfactual m=x^(2/3)=2^400: ratio=2^194
+x=2^1200; L=2^6; m=2^600; ratio=2^(-12); gain 1/m=2^(-600)
+  counterfactual m=x^(2/3)=2^800: ratio=2^388
+x=2^1800; L=2^9; m=2^900; ratio=2^(-18); gain 1/m=2^(-900)
+  counterfactual m=x^(2/3)=2^1200: ratio=2^582
+These are ratios of stated scales; hidden constants are not evaluated, and admissible data require m<=2sqrt(x).
+
+Absorption of the errors in (M), at L=log(b)=128
+paper allowance divided by E = 87.216608493924982909192885037956
+formal allowance divided by E = 88.216608493924982909192885037956
+coarse sufficient inequalities: paper <=127 E<=L E; formal <=128 E<=L E
+This checks only the final absorption, not a threshold for existence of all proof data.
+
+Distant-tail exponent calculation
+epsilon=1/200; eta=7/200; B=4800; x=2^60000
+paper: (log x1)^(-B) <= 2^B*x^(-4)=2^(-235200) <= x^(-2)=2^(-120000)
+formal: log x1>=x^(epsilon/12)=2^25, hence tail <=2^(-120000)
+phi(18480)=3840; C=245763; real coefficients: paper=491538, formal=491552
+x^epsilon=2^300 exceeds both fixed coefficients
+integer exponent=-1/2+6epsilon=-47/100; after absorption=-93/200=-1/2+eta
+Scope: conditional arithmetic conversion once the fixed-modulus PNT estimate applies; its onset is not computed.
+
+Real cutoffs for d=23,Q=3; centring constant cancels in every difference
+y=15/2; floor=7; ceiling=8; exact S(y) log coefficients={7: Fraction(2, 105)}
+  R(y)-R(floor y)= 0.0025685194766254800748206758228582335
+  R(y)-R(ceil y)= -0.0001625752488029692486272545487231981
+  12/y= 1.6 ; 1/(phi(Q)y)= 0.06666666666666666666666667
+y=21/2; floor=10; ceiling=11; exact S(y) log coefficients={7: Fraction(2, 21)}
+  R(y)-R(floor y)= -0.0058626044746653986269219378883139509
+  R(y)-R(ceil y)= 0.006412300899218607665865892053101691
+  12/y= 1.142857142857142857142857 ; 1/(phi(Q)y)= 0.04761904761904761904761905
+S is increasing in these intervals; R increases in the first and decreases in the second.
+All exact scale/constant assertions and numerical cutoff comparisons: PASS

@@ -1,0 +1,253 @@
+{
+  "dependencies": {
+    "python": "3.12.14",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "derivatives": {
+    "maximum_n": 6001,
+    "nonzero_indices": 1501,
+    "first_values": {
+      "1": "1",
+      "5": "-12",
+      "9": "3024",
+      "13": "-4390848",
+      "17": "21224560896",
+      "49": "95456111477403507591246533149443969676177966104576"
+    },
+    "sequence_sha256": "4d85e11a57312db223d5c4cb708dd78004119298bc8439d8da141ba09e5ad018",
+    "independent_cubic_recurrence_maximum_n": 65
+  },
+  "sharp_bound_scan": {
+    "range": "primes p=3 mod 4 and indices a=1 mod 4 with p<=a<=6001",
+    "pairs": 321157,
+    "equalities": 320030,
+    "excesses": 1127,
+    "violations": 0,
+    "equality_fraction": "320030/321157",
+    "equality_percent": 99.64908129045918,
+    "excess_csv": "cm_excess_valuations.csv",
+    "maximum_excess": 6,
+    "maximum_excess_pairs": [
+      {
+        "p": 3,
+        "a": 5833,
+        "forced": 2187,
+        "actual": 2193,
+        "excess": 6
+      }
+    ]
+  },
+  "prime_congruence_scan": {
+    "maximum_prime": 199,
+    "maximum_index": 6001,
+    "pairs_checked": 265865,
+    "violations": 0
+  },
+  "example_2001": {
+    "decimal_digits": 5203,
+    "inert_primes_below_2001": 155,
+    "all_inert_exponents_equal_forced": true,
+    "exponents": {
+      "2": 1000,
+      "3": 750,
+      "7": 291,
+      "11": 183
+    },
+    "split_primes_below_6000": 383,
+    "split_divisors_below_6000": [],
+    "valuation_at_8101": 1,
+    "larger_inert_factors": "not excluded by this computation"
+  },
+  "split_prime_scan": {
+    "split_primes_below_2000": 147,
+    "vanishing_pairs": 35,
+    "heuristic_expected_excluding_r1": 35.83788053571357,
+    "first_prime": 157,
+    "pairs": [
+      {
+        "p": 157,
+        "r": 101
+      },
+      {
+        "p": 181,
+        "r": 105
+      },
+      {
+        "p": 181,
+        "r": 165
+      },
+      {
+        "p": 233,
+        "r": 229
+      },
+      {
+        "p": 337,
+        "r": 193
+      },
+      {
+        "p": 353,
+        "r": 245
+      },
+      {
+        "p": 409,
+        "r": 361
+      },
+      {
+        "p": 449,
+        "r": 109
+      },
+      {
+        "p": 601,
+        "r": 573
+      },
+      {
+        "p": 673,
+        "r": 441
+      },
+      {
+        "p": 709,
+        "r": 69
+      },
+      {
+        "p": 821,
+        "r": 133
+      },
+      {
+        "p": 853,
+        "r": 497
+      },
+      {
+        "p": 853,
+        "r": 781
+      },
+      {
+        "p": 877,
+        "r": 633
+      },
+      {
+        "p": 881,
+        "r": 829
+      },
+      {
+        "p": 953,
+        "r": 617
+      },
+      {
+        "p": 977,
+        "r": 953
+      },
+      {
+        "p": 997,
+        "r": 581
+      },
+      {
+        "p": 997,
+        "r": 913
+      },
+      {
+        "p": 1093,
+        "r": 977
+      },
+      {
+        "p": 1181,
+        "r": 757
+      },
+      {
+        "p": 1193,
+        "r": 281
+      },
+      {
+        "p": 1229,
+        "r": 253
+      },
+      {
+        "p": 1429,
+        "r": 833
+      },
+      {
+        "p": 1429,
+        "r": 1309
+      },
+      {
+        "p": 1433,
+        "r": 505
+      },
+      {
+        "p": 1489,
+        "r": 1013
+      },
+      {
+        "p": 1601,
+        "r": 1041
+      },
+      {
+        "p": 1657,
+        "r": 641
+      },
+      {
+        "p": 1669,
+        "r": 973
+      },
+      {
+        "p": 1669,
+        "r": 1529
+      },
+      {
+        "p": 1709,
+        "r": 709
+      },
+      {
+        "p": 1873,
+        "r": 281
+      },
+      {
+        "p": 1993,
+        "r": 1529
+      }
+    ]
+  },
+  "triplication": {
+    "numerator_identity": true,
+    "denominator_identity": true,
+    "reduction_mod_3": "-T^9"
+  },
+  "sigma_example": {
+    "g2": 4,
+    "g3": 0,
+    "derivative_order": 401,
+    "derivative_integral": true,
+    "valuation_at_3": 48,
+    "model_floor": 150
+  },
+  "theta_p19": {
+    "U18": "2*A**8 + 1048176*A**6 + 2156779008*A**4 + 279192489984*A**2 + 2111592333312",
+    "T20_plus_U18_zero_mod_19": true,
+    "unit_assertion": "uses pinned theorem New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one; not proved by symbolic calculation"
+  },
+  "partner_example": {
+    "d": 9239,
+    "p": 19,
+    "q": 4490640,
+    "partner_of_1": 4490621,
+    "partner_of_1_h2": 361,
+    "euler_criterion": 18,
+    "one_beta_integer_coefficient": "-25814938992389877430801489706376082"
+  },
+  "restricted_partner_example": {
+    "p": 258721,
+    "q": 4490640,
+    "partner_of_1": 4231919,
+    "partner_mod_Q": 18479
+  },
+  "ramp_example": {
+    "p": 19,
+    "h": 1,
+    "a": 57,
+    "kappa_partner": 2,
+    "nominal_gain": "3",
+    "source_cost": "3",
+    "partner_cost": 2,
+    "retained_gain": "1"
+  }
+}

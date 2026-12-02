@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "Python": "3.12.14",
+  "python_flint": "0.9.0",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "independent_sieve_outputs_byte_identical": true,
+  "command_template": "python3 calculations/run_grid.py",
+  "complete_constant_recomputed": false,
+  "constant_ledger_reverified": true,
+  "results_sha256": {
+    "progression_grid.raw.tsv": "a91039a50271f4fe21c194bd6c67888d9aa14ec12ffed2cba49a1500756a8541",
+    "progression_grid.independent.tsv": "a91039a50271f4fe21c194bd6c67888d9aa14ec12ffed2cba49a1500756a8541",
+    "log_error_certificate.json": "b48170b672806f8090ef813fb132ee440fcd55a09cf407e5a30029d156947cf0",
+    "dense_remainder_grid.output.json": "e631e2bd1cd214dc1f8dbaae4847d25a0f8f350af0021b987a76462dab364705",
+    "continuous_interval_certificate.json": "9e255096c9ca14543ae06ee3cc75acdfaf13aa67acb2f49e7157015429bfbe38"
+  },
+  "receipt_amendment": "After the full run, the static_assert diagnostic was corrected from binary64 significand to 64-bit significand. Arithmetic and all TSV values are unchanged. certify_grid.py was rerun to record the corrected source hash; this receipt updates the resulting JSON hash.",
+  "compiler_options": [
+    "-O3",
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra"
+  ],
+  "second_sieve_extra_definitions": [
+    "-DSIEVE_ALL_MULTIPLES",
+    "-DBLOCK_BITS=22"
+  ]
+}

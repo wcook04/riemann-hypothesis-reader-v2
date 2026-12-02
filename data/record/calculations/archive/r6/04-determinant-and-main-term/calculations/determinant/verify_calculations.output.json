@@ -1,0 +1,104 @@
+{
+  "noninvariant_compression_example": [
+    {
+      "eta": "1",
+      "Z": "1",
+      "Delta": "3",
+      "product": "3",
+      "rho": "1",
+      "C": "3"
+    },
+    {
+      "eta": "2",
+      "Z": "4",
+      "Delta": "3/2",
+      "product": "6",
+      "rho": "2",
+      "C": "3"
+    },
+    {
+      "eta": "3",
+      "Z": "9",
+      "Delta": "1",
+      "product": "9",
+      "rho": "3",
+      "C": "3"
+    },
+    {
+      "eta": "1/2",
+      "Z": "1/4",
+      "Delta": "6",
+      "product": "3/2",
+      "rho": "1/2",
+      "C": "3"
+    }
+  ],
+  "exact_constant_checks": {
+    "original_budget": "42500/999",
+    "improved_budget": "34400/999",
+    "earlier_stopping_budget": "18200/999",
+    "earlier_stopping_integer_cutoff": "582400/999",
+    "completion_cost_budget": "1350002/124875",
+    "completion_cost_integer_cutoff": "43200064/124875",
+    "rank_share_at_64": "4194299/4194304",
+    "completion_ratio_at_L40": "1/1280000",
+    "old_limit": 42,
+    "stronger_rank_limit": 34,
+    "earlier_stopping_limit": 18,
+    "completion_cost_limit": 10
+  },
+  "early_stop_ratio_certificate": {
+    "identity": "b^4-19b^2+19=(b^2-25)(b^2+6)+169",
+    "range": "b>=5",
+    "consequence": "(b^4-19)/(2b^2-19)<=b^2",
+    "ramification_bound": "1+2log b<=2b-1<=b^2 for b>=1"
+  },
+  "completion_cost_stopping_certificate": {
+    "threshold": "tau=1/(4u^2b)",
+    "baseline_ratio": "(19/b^4)/(tau/2)=152u^2/b^3<=1 for u^2<=b,b>=500",
+    "ramification_ratio": "(8/b^7)/tau=32u^2/b^6<=1 for u^2<=b,b>=500",
+    "completion_identity": "2tau(2u^2b^2+b)=b+1/(2u^2)<=3b/2",
+    "rank_bound": "1-1/(2u^2b)>=999/1000 for u>=1,b>=500",
+    "log_budget": "8(1+log(8u^2b))/L<=8+16/10^6+32/L",
+    "completion_to_error_at_L40": "3/2560000"
+  },
+  "rational_product_formula_model": {
+    "G1": "72/1225",
+    "finite_product": "1225/72",
+    "all_factors_product": "1",
+    "logarithmic_accounting_exponential": "1"
+  },
+  "barnes_symbolic_cancellation": "exact zero after subtraction",
+  "barnes_numerical_sanity_only": [
+    {
+      "rank": 1,
+      "remainder": "-0.0035173895042218125664100761628369971",
+      "rank_squared_times_remainder": "-0.0035173895042218125664100761628369971"
+    },
+    {
+      "rank": 2,
+      "remainder": "-0.00098801878212306406310137869662639244",
+      "rank_squared_times_remainder": "-0.0039520751284922562524055147865055697"
+    },
+    {
+      "rank": 5,
+      "remainder": "-0.00016512157704650110383966154120316431",
+      "rank_squared_times_remainder": "-0.0041280394261625275959915385300791078"
+    },
+    {
+      "rank": 10,
+      "remainder": "-0.000041568145496490179111196609300529383",
+      "rank_squared_times_remainder": "-0.0041568145496490179111196609300529383"
+    },
+    {
+      "rank": 100,
+      "remainder": "-0.00000041665674672609580030663403336507264",
+      "rank_squared_times_remainder": "-0.0041665674672609580030663403336507264"
+    }
+  ],
+  "factorial_bound_spot_checks": {
+    "ranks": "1..60",
+    "identity": "(prod(j!, j=1..r-1))^2 <= r^(r^2)",
+    "status": "exact finite checks; general proof is j!<=r^j"
+  }
+}

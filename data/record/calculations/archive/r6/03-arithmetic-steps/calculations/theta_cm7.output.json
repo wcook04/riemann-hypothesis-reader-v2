@@ -1,0 +1,124 @@
+{
+  "discriminant": -7,
+  "normalisation": {
+    "A": "3*sqrt(7)",
+    "eta": "-2*sqrt(7)/7",
+    "B": -1,
+    "g2": "5/4",
+    "g3": "sqrt(7)/8",
+    "wp_second_derivative_at_halfperiod": 2
+  },
+  "cutoff": 480,
+  "inert_primes": [
+    3,
+    5,
+    13,
+    17,
+    19,
+    31,
+    41,
+    47,
+    59,
+    61
+  ],
+  "pairs": 2400,
+  "summaries": [
+    {
+      "p": 3,
+      "pairs": 240,
+      "units": 3,
+      "below_elliptic_floor": 239,
+      "equal_to_elliptic_floor": 1,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 5,
+      "pairs": 240,
+      "units": 8,
+      "below_elliptic_floor": 238,
+      "equal_to_elliptic_floor": 2,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 13,
+      "pairs": 240,
+      "units": 48,
+      "below_elliptic_floor": 234,
+      "equal_to_elliptic_floor": 6,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 17,
+      "pairs": 240,
+      "units": 80,
+      "below_elliptic_floor": 232,
+      "equal_to_elliptic_floor": 8,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 19,
+      "pairs": 240,
+      "units": 99,
+      "below_elliptic_floor": 231,
+      "equal_to_elliptic_floor": 9,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 31,
+      "pairs": 240,
+      "units": 184,
+      "below_elliptic_floor": 225,
+      "equal_to_elliptic_floor": 15,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 41,
+      "pairs": 240,
+      "units": 210,
+      "below_elliptic_floor": 220,
+      "equal_to_elliptic_floor": 20,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 47,
+      "pairs": 240,
+      "units": 215,
+      "below_elliptic_floor": 217,
+      "equal_to_elliptic_floor": 23,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 59,
+      "pairs": 240,
+      "units": 224,
+      "below_elliptic_floor": 211,
+      "equal_to_elliptic_floor": 29,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    },
+    {
+      "p": 61,
+      "pairs": 240,
+      "units": 228,
+      "below_elliptic_floor": 210,
+      "equal_to_elliptic_floor": 30,
+      "above_elliptic_floor": 0,
+      "covered_by_residue_formula": 240
+    }
+  ],
+  "all_multiples_checked": 335,
+  "exact_initial_unit_checks": 153,
+  "residue_formula_checks": 2400,
+  "all_even_orders_consequence": "For each of the ten listed primes and every even n>=0, write n=m*(p+1)+r with 0<=r<p. Then v_p(theta^(n)(0))=v_p(n!)-m-v_p(m!). This is a written deduction from the 153 exact initial unit checks and Corollary cor:theta-unit-residues, not an extrapolation from the 2400 sample values.",
+  "exact_arithmetic": "fmpq in Q[s]/(s^2-7), integer binomial derivative recurrences",
+  "seconds": 0.4120084880014474,
+  "scope": "This is the class-number-one CM theta at d=7. It is not the requested d=9239 census and d=7 is not in the prime progression 9239 modulo 18480."
+}

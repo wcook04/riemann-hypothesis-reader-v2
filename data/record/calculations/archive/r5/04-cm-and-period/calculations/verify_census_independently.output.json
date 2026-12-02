@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "implementation": "independent standard-library integer-pair arithmetic",
+  "verified": "exact class-polynomial composition; all 1390 Hensel certificates; all 700 prime ideals; every nonzero local derivative valuation from original bivariate polynomials",
+  "analytic_selection_scope": "The interval identification of the CM half-period is certified by the separately replayed build_weber_model.py, not by this local verifier.",
+  "totals": {
+    "nonzero_local_valuations": 84000,
+    "nonzero_pairs": 1200,
+    "minimum_equalities": 1199,
+    "average_equalities": 926,
+    "local_prime_equalities": 81808,
+    "local_embedding_equalities": 162476,
+    "p_le_n_pairs": 991,
+    "p_le_n_minimum_equalities": 991,
+    "p_le_n_average_equalities": 840
+  },
+  "prime_summary": [
+    {
+      "p": 19,
+      "minimum_equalities": 120,
+      "average_equalities": 71
+    },
+    {
+      "p": 23,
+      "minimum_equalities": 119,
+      "average_equalities": 93
+    },
+    {
+      "p": 29,
+      "minimum_equalities": 120,
+      "average_equalities": 97
+    },
+    {
+      "p": 31,
+      "minimum_equalities": 120,
+      "average_equalities": 105
+    },
+    {
+      "p": 41,
+      "minimum_equalities": 120,
+      "average_equalities": 94
+    },
+    {
+      "p": 47,
+      "minimum_equalities": 120,
+      "average_equalities": 88
+    },
+    {
+      "p": 59,
+      "minimum_equalities": 120,
+      "average_equalities": 82
+    },
+    {
+      "p": 61,
+      "minimum_equalities": 120,
+      "average_equalities": 115
+    },
+    {
+      "p": 67,
+      "minimum_equalities": 120,
+      "average_equalities": 103
+    },
+    {
+      "p": 71,
+      "minimum_equalities": 120,
+      "average_equalities": 78
+    }
+  ],
+  "minimum_exceptions": [
+    {
+      "p": 23,
+      "n": 11,
+      "floor": 0,
+      "minimum": 1,
+      "maximum": 2,
+      "weighted_average": "202/139",
+      "minimum_equals_floor": false,
+      "average_equals_floor": false
+    }
+  ],
+  "local_certificate_sha256": {
+    "local-p19.json": "54b681e3aff1af48f3d4ba0820c32f2d61a61b02a34b40b45edfca86cb5e63b5",
+    "local-p23.json": "932954588565c5beeb58a3524778b15512aff6acdd1541297ba495778f7c2aea",
+    "local-p29.json": "c19dfcc9b2fb209c0f93fab805484123a1be73785ad169369f2eadbfc5c29c53",
+    "local-p31.json": "375db788a9103cf08711c1350f37a5d94ffeba5f674901410eea9a165d771032",
+    "local-p41.json": "f1586fd3a07f0437400ad5b69b53754e955aaaddf3ae17ce7ec4eefe00512e3c",
+    "local-p47.json": "d9ee093321ab29c2446246dbe365675fcb7c9c074ea0d624e7e34889d7aa80cf",
+    "local-p59.json": "4cb36ddd88548dda67b483cf2e0afdfce3251a27a94018685461a857c4686fd9",
+    "local-p61.json": "d71fd6c6f7285439eb951524931d14e1d7c21a7560304da6fcbb858e25bdbaf6",
+    "local-p67.json": "04604375b8c593e87481dd8239de74895cb2f9d1db3f582e5900080ed2a8960a",
+    "local-p71.json": "7a8ca3f98dd65f267c555861cb8bfeef5856fb37d6a1f104a266592966bd1e06"
+  }
+}

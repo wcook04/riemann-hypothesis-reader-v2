@@ -1,0 +1,53 @@
+{
+  "schema": "native-flint-pp1/1",
+  "input": "R101.txt",
+  "input_decimal_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+  "input_digits": 450,
+  "positive_control": {
+    "return_code": 1,
+    "factor": "1000000007",
+    "proper_factor": true,
+    "native_seconds": 0.0010828220001712907
+  },
+  "B1": 1000000,
+  "B2_sqrt": 10000,
+  "trials": [
+    {
+      "c": 3,
+      "status": "completed",
+      "seconds": 5.8345039560008445,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 5.655577321002056
+    },
+    {
+      "c": 4,
+      "status": "completed",
+      "seconds": 4.0777977209982055,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 3.955854528998316
+    },
+    {
+      "c": 5,
+      "status": "completed",
+      "seconds": 4.924912914000743,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 4.764805189999606
+    },
+    {
+      "c": 6,
+      "status": "completed",
+      "seconds": 4.1158935189996555,
+      "return_code": 0,
+      "factor": null,
+      "proper_factor": false,
+      "native_seconds": 4.013601324000774
+    }
+  ],
+  "scope": "An unsuccessful p+1 search gives no factor-size exclusion."
+}

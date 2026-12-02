@@ -1,0 +1,11 @@
+{
+  "factor": 491594075114633,
+  "prime_certified": true,
+  "exponent": 1,
+  "mod4": 1,
+  "input_digits": 2211,
+  "quotient_digits": 2196,
+  "product_verified": true,
+  "quotient_composite_certified": true,
+  "quotient_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54"
+}

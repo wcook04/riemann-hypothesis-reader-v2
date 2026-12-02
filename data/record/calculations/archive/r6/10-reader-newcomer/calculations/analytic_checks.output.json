@@ -1,0 +1,107 @@
+{
+  "scope": "Finite numerical normalisation checks and exact rational algebra only; no Lean elaboration or proof certification.",
+  "mpmath_version": "1.3.0",
+  "precision_decimal_digits": 80,
+  "theta_involution_checks": [
+    {
+      "character": "quadratic_mod_4",
+      "q": 4,
+      "parity": 1,
+      "u": "0.2",
+      "reflected_u": "1.25",
+      "absolute_residual": "2.8002719e-82",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quadratic_mod_4",
+      "q": 4,
+      "parity": 1,
+      "u": "0.7",
+      "reflected_u": "0.357142857142857142857142857143",
+      "absolute_residual": "2.1922436e-84",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quadratic_mod_4",
+      "q": 4,
+      "parity": 1,
+      "u": "1.3",
+      "reflected_u": "0.192307692307692307692307692308",
+      "absolute_residual": "6.5888861e-83",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quadratic_mod_5",
+      "q": 5,
+      "parity": 0,
+      "u": "0.2",
+      "reflected_u": "1.0",
+      "absolute_residual": "4.6836448e-82",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quadratic_mod_5",
+      "q": 5,
+      "parity": 0,
+      "u": "0.7",
+      "reflected_u": "0.285714285714285714285714285714",
+      "absolute_residual": "8.5875282e-82",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quadratic_mod_5",
+      "q": 5,
+      "parity": 0,
+      "u": "1.3",
+      "reflected_u": "0.153846153846153846153846153846",
+      "absolute_residual": "1.9795203e-82",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quartic_mod_5",
+      "q": 5,
+      "parity": 1,
+      "u": "0.2",
+      "reflected_u": "1.0",
+      "absolute_residual": "9.8833106e-83",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quartic_mod_5",
+      "q": 5,
+      "parity": 1,
+      "u": "0.7",
+      "reflected_u": "0.285714285714285714285714285714",
+      "absolute_residual": "9.8833106e-83",
+      "terms_per_sum": 400
+    },
+    {
+      "character": "quartic_mod_5",
+      "q": 5,
+      "parity": 1,
+      "u": "1.3",
+      "reflected_u": "0.153846153846153846153846153846",
+      "absolute_residual": "1.7203668e-82",
+      "terms_per_sum": 400
+    }
+  ],
+  "detector_at_beta_three_quarters": {
+    "delta": "1/36",
+    "right_boundary_weight": "1/6",
+    "full_interpolation_exponent_in_T": "-2/27",
+    "exported_weaker_exponent_in_T": "-1/18",
+    "bad_prime_exponent_in_X": "71/72"
+  },
+  "tail_and_interpolation_algebra": {
+    "epsilon": "1/200",
+    "B": 4800,
+    "tail_exponent_in_x": "-2",
+    "integer_exponent": "-47/100",
+    "final_exponent": "-93/200",
+    "integer_coefficient": 245763,
+    "adapted_ceiling_coefficient_exact": "943729921/3840",
+    "original_floor_coefficient": 491538,
+    "pinned_formal_floor_coefficient": 491552
+  },
+  "status": "passed"
+}

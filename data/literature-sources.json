@@ -1,0 +1,1745 @@
+{
+  "schema": 1,
+  "rows": {
+    "l001": {
+      "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000572/full/1300,/0/default.jpg",
+      "sources": [
+        {
+          "label": "Page 548, theorem",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000572/full/1300,/0/default.jpg"
+        },
+        {
+          "label": "Page 547, equation (34)",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000571/full/1300,/0/default.jpg"
+        },
+        {
+          "label": "Volume title page",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000001/full/1300,/0/default.jpg"
+        }
+      ],
+      "locator": "Math. Ann. 61 (1905), pp. 547–548, unnumbered Mellin-transform theorem at the bottom of p. 548.",
+      "status": "confirmed",
+      "basis": "The title page of volume 61 gives 1905. Equation (34) on p. 547 uses the Mellin weight x^(−s−1). The theorem at the foot of p. 548 gives a singularity at a finite real abscissa when the integrand function has eventual nonnegative sign."
+    },
+    "l002": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 463",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 464",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=2"
+        }
+      ],
+      "locator": "Multiplicative Number Theory I, author-hosted Cambridge text, Lemma 15.1, p. 463; Theorem 15.2, p. 464.",
+      "status": "confirmed",
+      "basis": "Lemma 15.1 is the Mellin singularity lemma under finite-interval boundedness and Riemann integrability with eventual positivity. Theorem 15.2 applies it to the two-sided oscillation of the prime-counting error. The first edition’s erratum affects the separate prime-counting-function statement (15.2), not (15.1)."
+    },
+    "l003": {
+      "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27116.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27116.pdf"
+        }
+      ],
+      "locator": "Acta Arith. 27 (1975), Theorem 2, printed p. 193 (two-up PDF page 2).",
+      "status": "partial",
+      "basis": "The paper is identified. The cited theorem page and the transfer to a fixed complex twist still require checking."
+    },
+    "l004": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sources": [
+        {
+          "label": "Heath-Brown, journal article",
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575"
+        }
+      ],
+      "locator": "Acta Arith. 72 (1995), Corollary 1, p. 237; Corollary 2, p. 238; Theorem 3, p. 240.",
+      "status": "confirmed",
+      "basis": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    "l005": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png",
+      "sources": [
+        {
+          "label": "Page 199, Bargmann",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png"
+        }
+      ],
+      "locator": "Proc. Natl. Acad. Sci. USA 48 (1962), p. 199, equations (1)–(3) and (7)–(7a).",
+      "status": "confirmed",
+      "basis": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    "l006": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6397/1063041/f44bf15b5744/pnas01544-0033.png",
+      "sources": [
+        {
+          "label": "Page 373, Chowla and Selberg",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6397/1063041/f44bf15b5744/pnas01544-0033.png"
+        }
+      ],
+      "locator": "Proc. Natl. Acad. Sci. USA 35 (1949), §4, theorem and equation (7), p. 373.",
+      "status": "confirmed",
+      "basis": "The theorem in section 4, equation (7), concerns a real Legendre modulus with iK′/K imaginary quadratic. It evaluates the complete elliptic integral up to an algebraic factor. Transfer to a different CM model or integral normalization requires a separate argument."
+    },
+    "l007": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/"
+        }
+      ],
+      "locator": "Proc. Nat. Acad. Sci. USA 32 (1946), pp. 331–332.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l008": {
+      "url": "https://www.impan.pl/shop/publication/transaction/download/product/82460",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://www.impan.pl/shop/publication/transaction/download/product/82460"
+        }
+      ],
+      "locator": "Acta Arith. 122 (2006), Theorem 1, p. 18; Fact 3.4 and Lemma 3.5, p. 27.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l009": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, §1.3, equation (1.1), p. 2; Theorem 1.3, pp. 6–7.",
+      "status": "confirmed",
+      "basis": "Theorem 1.3 gives the first-occurrence identity in its dimension range. The rank-r to rank-6r lift lies outside that range."
+    },
+    "l010": {
+      "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf",
+      "sources": [
+        {
+          "label": "Yamana, journal article",
+          "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf"
+        }
+      ],
+      "locator": "Pacific J. Math. 264 (2013), p. 236 and Theorem 2, p. 237; publisher edition pp. 235-257.",
+      "status": "confirmed",
+      "basis": "Theorem 2 and its setup give the convergent unitary identity and its dimension-dependent coefficient."
+    },
+    "l011": {
+      "url": "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf"
+        }
+      ],
+      "locator": "Author-hosted text, §4.3, Propositions 4.4–4.5, p. 110; published Duke Math. J. 107 (2001), pp. 103–133.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l021": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 463",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1"
+        }
+      ],
+      "locator": "Montgomery and Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge Studies 97, 2006, Lemma 15.1, p. 463.",
+      "status": "confirmed",
+      "basis": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    "l022": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=16",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 16",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=16"
+        }
+      ],
+      "locator": "Same edition, Theorem 1.7 and proof, pp. 16–17.",
+      "status": "confirmed",
+      "basis": "Theorem 1.7 establishes a singularity at a finite real abscissa for a Dirichlet series with nonnegative coefficients."
+    },
+    "l023": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=23",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 23",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=23"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 137",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/09.0_pp_137_167_Dirichlet_series_II.pdf#page=1"
+        }
+      ],
+      "locator": "Same edition, Corollary 1.11, p. 23; equation (5.1), p. 137.",
+      "status": "confirmed",
+      "basis": "Corollary 1.11 is the Mangoldt logarithmic-derivative identity. Equation (5.1) supplies the Mellin relation to the summatory function."
+    },
+    "l024": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=22",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 22",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=22"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 25",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=25"
+        }
+      ],
+      "locator": "Same edition, Corollaries 1.10 and 1.14, pp. 22 and 25.",
+      "status": "confirmed",
+      "basis": "Corollary 1.10 gives the Euler product and reciprocal series; Corollary 1.14 yields the negative sign on the real interval (0,1)."
+    },
+    "l025": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=26",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 26",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=26"
+        }
+      ],
+      "locator": "Same edition, Corollary 1.16, p. 26.",
+      "status": "confirmed",
+      "basis": "Corollary 1.16 identifies Euler’s constant in the Laurent expansion."
+    },
+    "l026": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 328",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3"
+        }
+      ],
+      "locator": "Same edition, Corollary 10.3, p. 328.",
+      "status": "confirmed",
+      "basis": "Corollary 10.3 gives the entire completed zeta function and reflection. The following paragraph recalls the classical zero-free boundary as a separate input."
+    },
+    "l027": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=2",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 464",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=2"
+        }
+      ],
+      "locator": "Same edition, Theorem 15.2 and proof, p. 464.",
+      "status": "confirmed",
+      "basis": "Theorem 15.2, equation (15.1), gives the two-sided oscillation of the Chebyshev error."
+    },
+    "l028": {
+      "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000572/full/1300,/0/default.jpg",
+      "sources": [
+        {
+          "label": "Page 548, theorem",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000572/full/1300,/0/default.jpg"
+        },
+        {
+          "label": "Page 547, equation (34)",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000571/full/1300,/0/default.jpg"
+        },
+        {
+          "label": "Volume title page",
+          "url": "https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0061:00000001/full/1300,/0/default.jpg"
+        }
+      ],
+      "locator": "Landau, Über einen Satz von Tschebyschef, Math. Ann. 61 (1905), equation (34), p. 547, and the unnumbered integral theorem and Taylor proof, p. 548.",
+      "status": "confirmed",
+      "basis": "The title page of volume 61 gives 1905. Equation (34) on p. 547 uses the Mellin weight x^(−s−1). The theorem at the foot of p. 548 gives a singularity at a finite real abscissa when the integrand function has eventual nonnegative sign."
+    },
+    "l029": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 122",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15"
+        }
+      ],
+      "locator": "Cambridge 2006, Theorem 4.9, p. 122",
+      "status": "confirmed",
+      "basis": "Theorem 4.9 states nonvanishing at 1 for a nonprincipal Dirichlet character."
+    },
+    "l030": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 122",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15"
+        }
+      ],
+      "locator": "Cambridge 2006, (4.27), p. 122",
+      "status": "confirmed",
+      "basis": "Equation (4.27) is character orthogonality in an invertible class."
+    },
+    "l031": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=21",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 378",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=21"
+        }
+      ],
+      "locator": "Cambridge 2006, Theorem 11.16, (11.23)-(11.24), p. 378",
+      "status": "confirmed",
+      "basis": "Theorem 11.16 gives the prime-sum estimate over the specified modulus range; equation (11.24) retains the term from a possible exceptional real zero. At fixed modulus the term enters the error eventually."
+    },
+    "l032": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/09.0_pp_137_167_Dirichlet_series_II.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 137",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/09.0_pp_137_167_Dirichlet_series_II.pdf#page=1"
+        }
+      ],
+      "locator": "Cambridge 2006, (5.1), p. 137",
+      "status": "confirmed",
+      "basis": "Equation (5.1) gives partial summation as a Mellin integral for real part greater than the maximum of zero and the abscissa."
+    },
+    "l033": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=26",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 26",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=26"
+        }
+      ],
+      "locator": "Cambridge 2006, Corollary 1.16, (1.28), p. 26",
+      "status": "confirmed",
+      "basis": "Corollary 1.16 identifies Euler’s constant in the Laurent expansion."
+    },
+    "l034": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 282",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=1"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 283",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2"
+        }
+      ],
+      "locator": "Cambridge 2006, Theorem 9.2, p. 283, and (9.2), p. 282",
+      "status": "confirmed",
+      "basis": "Theorem 9.2 identifies the unique primitive inducing character; equation (9.2) supplies the finite Euler product."
+    },
+    "l035": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 283",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2"
+        }
+      ],
+      "locator": "Cambridge 2006, Lemma 9.3, pp. 283-284",
+      "status": "confirmed",
+      "basis": "Lemma 9.3 states primitivity of a product for coprime moduli exactly when both factors are primitive."
+    },
+    "l036": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=6",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 331",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=6"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 332",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=7"
+        }
+      ],
+      "locator": "Cambridge 2006, Theorems 10.6-10.7, (10.18), pp. 331-332",
+      "status": "confirmed",
+      "basis": "Theorems 10.6–10.7 give parity and the primitive-character incomplete-Gamma expansion with the normalized Gauss factor."
+    },
+    "l037": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=10",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 117",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=10"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Corollary 4.5, equation (4.15), p. 117",
+      "status": "confirmed",
+      "basis": "Corollary 4.5 gives character orthogonality on the group of units."
+    },
+    "l038": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=14",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 121",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=14"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Theorem 4.8, equation (4.25), p. 121",
+      "status": "confirmed",
+      "basis": "Equation (4.25) gives the twisted Mangoldt logarithmic derivative for real part greater than one."
+    },
+    "l039": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 122",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15"
+        }
+      ],
+      "locator": "2006 Cambridge edition, equation (4.27), p. 122",
+      "status": "confirmed",
+      "basis": "Equation (4.27) is character orthogonality in an invertible class."
+    },
+    "l040": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 463",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Lemma 15.1, p. 463",
+      "status": "confirmed",
+      "basis": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    "l041": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=4",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 466",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=4"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Theorem 15.3 and its proof, p. 466",
+      "status": "confirmed",
+      "basis": "Theorem 15.3 states both signed lower bounds when a zero attains the supremum."
+    },
+    "l042": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=7",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 425",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=7"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Theorem 13.7, equation (13.19), and its proof, p. 425",
+      "status": "confirmed",
+      "basis": "Theorem 13.7, equation (13.19), gives the conditional square-root estimate with two logarithmic factors."
+    },
+    "l043": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=9",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 334",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=9"
+        }
+      ],
+      "locator": "2006 Cambridge edition, equation (10.20) and following discussion, p. 334",
+      "status": "confirmed",
+      "basis": "Equation (10.20) and the following discussion identify the missing Euler factors and the zeros of those factors on the imaginary axis."
+    },
+    "l044": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 328",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Corollary 10.3, p. 328",
+      "status": "confirmed",
+      "basis": "Corollary 10.3 gives the entire completed zeta function and reflection. The following paragraph recalls the classical zero-free boundary as a separate input."
+    },
+    "l045": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=8",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 333",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=8"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 334",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=9"
+        }
+      ],
+      "locator": "2006 Cambridge edition, Corollary 10.8, p. 333, and equation (10.20), p. 334",
+      "status": "confirmed",
+      "basis": "Corollary 10.8 gives the primitive completed L-function and conjugate-character reflection; equation (10.20) records the imprimitive adjustment."
+    },
+    "l046": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=3",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 454",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=3"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 456",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=5"
+        }
+      ],
+      "locator": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 14.5, p.454, and Corollary 14.7, p.456.",
+      "status": "confirmed",
+      "basis": "Theorem 14.5 defines the endpoint half-weight and zero count; Corollary 14.7 gives the asymptotic for primitive characters, q>1 and T at least 4."
+    },
+    "l047": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sources": [
+        {
+          "label": "Heath-Brown, journal article",
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575"
+        }
+      ],
+      "locator": "Heath-Brown, Acta Arithmetica 72 (1995), Theorem 3, p.240.",
+      "status": "confirmed",
+      "basis": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    "l048": {
+      "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27116.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa27/aa27116.pdf"
+        }
+      ],
+      "locator": "Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arithmetica 27 (1975), Theorem 2, (6), p.193; supplied scan, PDF page 2 right.",
+      "status": "partial",
+      "basis": "The paper is identified. The cited theorem page and its hypotheses for this comparison still require checking."
+    },
+    "l049": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sources": [
+        {
+          "label": "Heath-Brown, journal article",
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575"
+        }
+      ],
+      "locator": "Heath-Brown (1995), Corollary 1, p.237; Corollary 2, p.238.",
+      "status": "confirmed",
+      "basis": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    "l050": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sources": [
+        {
+          "label": "Heath-Brown, journal article",
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575"
+        }
+      ],
+      "locator": "Heath-Brown (1995), elementary expansion and Pólya–Vinogradov calculation, pp.236–237, preceding (6).",
+      "status": "confirmed",
+      "basis": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    "l051": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=26",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 351",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=26"
+        }
+      ],
+      "locator": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 10.17, p.351.",
+      "status": "confirmed",
+      "basis": "Theorem 10.17 counts zeros in a unit-height rectangle. The stated bound includes primitive characters."
+    },
+    "l052": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=3",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 360",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=3"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), Theorem 11.3, p.360.",
+      "status": "confirmed",
+      "basis": "Theorem 11.3 gives a region containing the line Re(s)=1, except possibly for a real zero strictly to its left. It supports the Dirichlet zero-free boundary as used."
+    },
+    "l053": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=6",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 331",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=6"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 332",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=7"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), Theorem 10.6 and (10.16)–(10.17), pp.331–332.",
+      "status": "confirmed",
+      "basis": "Theorem 10.6 gives the parity-specific theta transformation of a primitive character with its normalized Gauss factor."
+    },
+    "l054": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 283",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), Lemma 9.3, p.283.",
+      "status": "confirmed",
+      "basis": "Lemma 9.3 states primitivity of a product for coprime moduli exactly when both factors are primitive."
+    },
+    "l055": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 282",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=1"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), (9.2), p.282.",
+      "status": "confirmed",
+      "basis": "Equation (9.2) gives the finite product relating a character to its primitive inducing character."
+    },
+    "l056": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=26",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 307",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=26"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 308",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=27"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), Theorem 9.18 and (9.16), pp.307–308.",
+      "status": "confirmed",
+      "basis": "Theorem 9.18 gives the Pólya–Vinogradov bound for nonprincipal characters; (9.16) on p. 307 gives constant one for primitive characters."
+    },
+    "l057": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=18",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 125",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=18"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 126",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=19"
+        },
+        {
+          "label": "Authors’ errata, page 1",
+          "url": "https://websites.umich.edu/hlm/mnt1err.pdf"
+        }
+      ],
+      "locator": "Montgomery–Vaughan (2006), Corollary 4.12(b), p.126.",
+      "status": "confirmed",
+      "basis": "Corollary 4.12(b) gives the weighted prime sum. The authors’ errata replace n by p in the printed congruence under the prime sum on p. 126."
+    },
+    "l058": {
+      "url": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5",
+      "sources": [
+        {
+          "label": "Bennett et al., Theorem 1.2",
+          "url": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5"
+        }
+      ],
+      "locator": "Bennett–Martin–O'Bryant–Rechnitzer, Illinois J.Math. 62 (2018), Theorem 1.2 and (1.10)–(1.12), p.431.",
+      "status": "confirmed",
+      "basis": "Theorem 1.2 and equations (1.10)–(1.12) give the coefficient 1/160 and threshold 8×10^9 throughout the stated modulus range; the reduced class modulo 18480 meets those hypotheses."
+    },
+    "l059": {
+      "url": "https://arxiv.org/pdf/1305.3087v1#page=14",
+      "sources": [
+        {
+          "label": "Platt, Theorem 7.1",
+          "url": "https://arxiv.org/pdf/1305.3087v1#page=14"
+        }
+      ],
+      "locator": "Platt, arXiv:1305.3087v1 (2013), Theorem 7.1, p.14.",
+      "status": "confirmed",
+      "basis": "Theorem 7.1 certifies all primitive moduli through 400000 to the specified parity-dependent height, exceeding 200. The later whole-box computation in this edition is separate."
+    },
+    "l060": {
+      "url": "https://dlmf.nist.gov/5.8.E3",
+      "sources": [
+        {
+          "label": "DLMF 5.8.3",
+          "url": "https://dlmf.nist.gov/5.8.E3"
+        },
+        {
+          "label": "DLMF 5.7.6",
+          "url": "https://dlmf.nist.gov/5.7.E6"
+        },
+        {
+          "label": "DLMF 5.4.3",
+          "url": "https://dlmf.nist.gov/5.4.E3"
+        },
+        {
+          "label": "DLMF 5.4.4",
+          "url": "https://dlmf.nist.gov/5.4.E4"
+        }
+      ],
+      "locator": "NIST DLMF, Chapter 5, (5.8.3), (5.7.6), (5.4.3), (5.4.4); online version 1.2.8 (2026), equation identifiers replace page numbers.",
+      "status": "confirmed",
+      "basis": "The product and digamma expansion give the modulus and its logarithmic derivative. The formula at 1+iy follows from that at iy by the Gamma recurrence; the half-integer identity is printed directly."
+    },
+    "l061": {
+      "url": "https://dlmf.nist.gov/5.11.E9",
+      "sources": [
+        {
+          "label": "DLMF 5.11.9",
+          "url": "https://dlmf.nist.gov/5.11.E9"
+        }
+      ],
+      "locator": "NIST DLMF, (5.11.9), online version 1.2.8 (2026).",
+      "status": "confirmed",
+      "basis": "DLMF gives vertical Gamma asymptotics uniformly for the real part in a bounded interval."
+    },
+    "l062": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sources": [
+        {
+          "label": "Heath-Brown, journal article",
+          "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575"
+        }
+      ],
+      "locator": "A mean value estimate for real character sums, Acta Arithmetica 72 (1995), Corollary 1, p. 237, and Theorem 3, p. 240; supplied publisher PDF",
+      "status": "confirmed",
+      "basis": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    "l063": {
+      "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf",
+      "sources": [
+        {
+          "label": "Erdős, original scan",
+          "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf"
+        }
+      ],
+      "locator": "Beweis eines Satzes von Tschebyschef, Acta Litt. Sci. Szeged 5 (1932), §1, pp. 194–195.",
+      "status": "confirmed",
+      "basis": "Section 1 derives the bound on the prime product using the central binomial coefficient."
+    },
+    "l064": {
+      "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf",
+      "sources": [
+        {
+          "label": "Erdős, original scan",
+          "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf"
+        }
+      ],
+      "locator": "Same paper, §3, p. 196, the factorial formula preceding (4) and equation (5).",
+      "status": "confirmed",
+      "basis": "Section 3 computes factorial valuations by summing integer parts."
+    },
+    "l065": {
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-0-387-09494-6"
+        }
+      ],
+      "locator": "The Arithmetic of Elliptic Curves, 2nd ed. (2009), VIII.5.2–5.3 and preceding definitions, p. 225.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l066": {
+      "url": "https://doi.org/10.1017/S2040618500033670",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/S2040618500033670"
+        }
+      ],
+      "locator": "A note on positive definite matrices, Proc. Glasgow Math. Assoc. 3 (1958), Theorem 2, equation (1.3), p. 173; proof §6, p. 175.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l067": {
+      "url": "https://doi.org/10.1017/S2040618500033670",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/S2040618500033670"
+        }
+      ],
+      "locator": "Same paper, §5, equation (5.1), p. 174.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l068": {
+      "url": "https://www.jmilne.org/math/CourseNotes/ANT.pdf",
+      "sources": [
+        {
+          "label": "Milne’s course notes",
+          "url": "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+        }
+      ],
+      "locator": "Milne, Algebraic Number Theory, v3.08 (19 July 2020), Theorem 6.4(a)-(c), p. 99; Lemma 6.5, p. 100.",
+      "status": "confirmed",
+      "basis": "Milne’s Theorem 6.4 gives the cyclotomic degree, integers and ramification. Lemma 6.5 is the compositum input."
+    },
+    "l069": {
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-0-387-09494-6"
+        }
+      ],
+      "locator": "Silverman, The Arithmetic of Elliptic Curves, 2nd ed. (2009), Example IV.2.2.3, p.121; Proposition IV.2.3(a), p.122.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l070": {
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-0-387-09494-6"
+        }
+      ],
+      "locator": "Silverman, 2nd ed. (2009), definition IV.7, pp.132–133; Proposition IV.7.2(b), p.133.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l071": {
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-0-387-09494-6"
+        }
+      ],
+      "locator": "Silverman, 2nd ed. (2009), Theorem V.3.1(a)(v), (b), pp.144–145.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l072": {
+      "url": "https://doi.org/10.1007/978-0-387-09494-6",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-0-387-09494-6"
+        }
+      ],
+      "locator": "Silverman, 2nd ed. (2009), Example V.4.5, p.152.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l073": {
+      "url": "https://hexagonmath.org/2611.00832v1",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://hexagonmath.org/2611.00832v1"
+        }
+      ],
+      "locator": "Rubinstein, earlier guide, internal Version 2 (22 November 2026), Lemma Le4(i), printed p.228, equation (III.375).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l074": {
+      "url": "https://hexagonmath.org/2611.00832v1",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://hexagonmath.org/2611.00832v1"
+        }
+      ],
+      "locator": "Rubinstein, earlier guide, internal Version 2, Corollary Le16, p.240; Lemma Le17 and Theorem Le18, pp.241–242.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l075": {
+      "url": "https://doi.org/10.1016/j.jnt.2015.07.002",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1016/j.jnt.2015.07.002"
+        }
+      ],
+      "locator": "Author preprint, equations (1.2)–(1.3), p. 2; Lemma 2.3 and equations (2.6)–(2.9), pp. 9–10. Published in Journal of Number Theory 161 (2016), 204–229.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l076": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png",
+      "sources": [
+        {
+          "label": "Page 199, Bargmann",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png"
+        }
+      ],
+      "locator": "Bargmann (1962), p. 199, equations (1)--(3).",
+      "status": "confirmed",
+      "basis": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    "l077": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6397/1063041/f44bf15b5744/pnas01544-0033.png",
+      "sources": [
+        {
+          "label": "Page 373, Chowla and Selberg",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6397/1063041/f44bf15b5744/pnas01544-0033.png"
+        }
+      ],
+      "locator": "Chowla--Selberg (1949), section 4, theorem and equation (7), p. 373.",
+      "status": "confirmed",
+      "basis": "The theorem in section 4, equation (7), concerns a real Legendre modulus with iK′/K imaginary quadratic. It evaluates the complete elliptic integral up to an algebraic factor. Transfer to a different CM model or integral normalization requires a separate argument."
+    },
+    "l078": {
+      "url": "https://dml.cz/bitstream/handle/10338.dmlcz/501780/Lerch_01-0000-96_1.pdf",
+      "sources": [
+        {
+          "label": "Lerch, original scan",
+          "url": "https://dml.cz/bitstream/handle/10338.dmlcz/501780/Lerch_01-0000-96_1.pdf"
+        }
+      ],
+      "locator": "Lerch (1894), printed p. 13, equations (22*) and (22a), PDF page 14.",
+      "status": "confirmed",
+      "basis": "The 1894 scan gives Lerch’s formulas (22*) and (22a) on printed page 13."
+    },
+    "l079": {
+      "url": "https://arxiv.org/abs/2005.04194v1",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/abs/2005.04194v1"
+        },
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.4310/ICCM.2020.v8.n2.a2"
+        }
+      ],
+      "locator": "Gross, On the periods of abelian varieties, version dated 11 May 2020, section 3, pp. 4--5, unnumbered class-number and Lerch displays.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l080": {
+      "url": "https://dlmf.nist.gov/25.11.E13",
+      "sources": [
+        {
+          "label": "DLMF 25.11.13",
+          "url": "https://dlmf.nist.gov/25.11.E13"
+        },
+        {
+          "label": "DLMF 25.11.14",
+          "url": "https://dlmf.nist.gov/25.11.E14"
+        },
+        {
+          "label": "DLMF 25.11.18",
+          "url": "https://dlmf.nist.gov/25.11.E18"
+        },
+        {
+          "label": "DLMF 25.15.3",
+          "url": "https://dlmf.nist.gov/25.15.E3"
+        }
+      ],
+      "locator": "NIST DLMF, digital edition consulted 1 December 2026, equations 25.11.14 (n=0), 25.11.18 and 25.15.3; equation locators replace pagination.",
+      "status": "confirmed",
+      "basis": "The value and derivative at zero of Hurwitz zeta combine with the finite Dirichlet decomposition. Equation 25.11.13 is the direct value; 25.11.14 gives it by specialization."
+    },
+    "l081": {
+      "url": "https://dlmf.nist.gov/5.4.E12",
+      "sources": [
+        {
+          "label": "DLMF 5.4.12",
+          "url": "https://dlmf.nist.gov/5.4.E12"
+        },
+        {
+          "label": "DLMF 5.4.13",
+          "url": "https://dlmf.nist.gov/5.4.E13"
+        },
+        {
+          "label": "DLMF 25.15.5",
+          "url": "https://dlmf.nist.gov/25.15.E5"
+        },
+        {
+          "label": "DLMF 25.15.6",
+          "url": "https://dlmf.nist.gov/25.15.E6"
+        }
+      ],
+      "locator": "NIST DLMF, digital edition consulted 1 December 2026, equations 5.4.12--5.4.13 and 25.15.5--25.15.6.",
+      "status": "confirmed",
+      "basis": "The digamma values and primitive Dirichlet functional equation give the asserted logarithmic-derivative inputs."
+    },
+    "l082": {
+      "url": "https://dlmf.nist.gov/5.12.E1",
+      "sources": [
+        {
+          "label": "DLMF 5.12.1",
+          "url": "https://dlmf.nist.gov/5.12.E1"
+        },
+        {
+          "label": "DLMF 5.5.3",
+          "url": "https://dlmf.nist.gov/5.5.E3"
+        }
+      ],
+      "locator": "NIST DLMF, digital edition consulted 1 December 2026, equations 5.12.1 and 5.5.3.",
+      "status": "confirmed",
+      "basis": "The Euler beta integral and Gamma reflection identity apply at the positive arguments in the passage."
+    },
+    "l083": {
+      "url": "https://dlmf.nist.gov/5.11.E1",
+      "sources": [
+        {
+          "label": "DLMF 5.11.1",
+          "url": "https://dlmf.nist.gov/5.11.E1"
+        }
+      ],
+      "locator": "NIST DLMF, digital edition consulted 1 December 2026, equation 5.11.1.",
+      "status": "confirmed",
+      "basis": "The sectorial Stirling expansion applies on the positive real axis."
+    },
+    "l084": {
+      "url": "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf"
+        }
+      ],
+      "locator": "Siegel, On Advanced Analytic Number Theory, TIFR 23 (1961), Chapter I, section 1, Theorem 1, p. 13, and discriminant identity, p. 14 (PDF pages 17--18).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l085": {
+      "url": "https://www.jmilne.org/math/CourseNotes/ANT.pdf",
+      "sources": [
+        {
+          "label": "Milne’s course notes",
+          "url": "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+        }
+      ],
+      "locator": "Milne, Algebraic Number Theory, version 3.08 (19 July 2020), Lemma 6.5, p. 100, and Remark 6.6(c), equation (19) and following cyclotomic discriminant formula, p. 101.",
+      "status": "partial",
+      "basis": "Lemma 6.5 on page 100 was checked. The discriminant computation attributed to Remark 6.6(c) on page 101 still requires checking."
+    },
+    "l086": {
+      "url": "https://doi.org/10.1017/CBO9780511542879",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9780511542879"
+        }
+      ],
+      "locator": "2006 edition, Proposition 1.2.7 p.3; Lemma 1.3.7 pp.6–7; Proposition 1.4.4 p.10.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l087": {
+      "url": "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf"
+        }
+      ],
+      "locator": "Author-hosted version, §4 (4.2)–(4.3), Propositions 4.4–4.5, pp.109–110 (PDF pp.9–10).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l088": {
+      "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf",
+      "sources": [
+        {
+          "label": "Yamana, journal article",
+          "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf"
+        }
+      ],
+      "locator": "Pacific J. Math.264 (2013), Theorem 2 p. 237; setup pp.235–236.",
+      "status": "confirmed",
+      "basis": "The convergence criterion and Theorem 2 use the stated measure and character conventions."
+    },
+    "l089": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv1207.4709v3, §11.4 p. 53; §1.3 equation (1.1), p.2; §2.5 p. 11.",
+      "status": "confirmed",
+      "basis": "The cited pages specify the doubled seesaw and the convergence range; the determinant and measure comparison require the additional argument in the edition."
+    },
+    "l090": {
+      "url": "https://dlmf.nist.gov/5.17.E2",
+      "sources": [
+        {
+          "label": "DLMF 5.17.2",
+          "url": "https://dlmf.nist.gov/5.17.E2"
+        },
+        {
+          "label": "DLMF 5.17.5",
+          "url": "https://dlmf.nist.gov/5.17.E5"
+        },
+        {
+          "label": "DLMF 5.17.7",
+          "url": "https://dlmf.nist.gov/5.17.E7"
+        }
+      ],
+      "locator": "NIST DLMF §5.17, equations(5.17.2), (5.17.5), (5.17.7); online edition accessed 1 December 2026.",
+      "status": "confirmed",
+      "basis": "The integer Barnes G product, its positive-real expansion and the Glaisher constant identity are present. The remainder order refers to the expansion after truncating on that ray."
+    },
+    "l091": {
+      "url": "https://arxiv.org/abs/1904.04518v1",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/abs/1904.04518v1"
+        },
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/s00013-019-01348-z"
+        }
+      ],
+      "locator": "Author version arXiv:1904.04518v1 (9 April 2019), Definition 2.2, p. 3, and Definition 4.1, p. 6.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l092": {
+      "url": "https://doi.org/10.1007/BF02684289",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/BF02684289"
+        }
+      ],
+      "locator": "Some finiteness properties of adele groups over number fields, Theorem 5.1, printed p. 19 (NUMDAM PDF p. 16, including its cover).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l093": {
+      "url": "https://jvoight.github.io/articles/orthohecke-240123.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://jvoight.github.io/articles/orthohecke-240123.pdf"
+        },
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-3-319-03847-6_6"
+        }
+      ],
+      "locator": "Lattice methods for algebraic modular forms on classical groups, author version orthohecke-240123.pdf, section 2, equation (1), Proposition 2.3 and Lemma 2.4, pp. 4-5.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l094": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png",
+      "sources": [
+        {
+          "label": "Page 199, Bargmann",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/715b/220756/ad81e451d7b7/pnas00225-0089.png"
+        }
+      ],
+      "locator": "Remarks on a Hilbert space of analytic functions, PNAS 48 (1962), p. 199, equations (1), (2), (7) and (7a).",
+      "status": "confirmed",
+      "basis": "Equations (1)–(3) state the Gaussian measure, the orthonormal monomial basis with factorial normalization, and its norm expansion. Equations (7)–(7a) on the same page identify the derivative/multiplication operators, adjointness and commutator."
+    },
+    "l095": {
+      "url": "https://doi.org/10.1007/BF02545742",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/BF02545742"
+        }
+      ],
+      "locator": "On certain reciprocity-laws for theta functions and modular forms, Acta Math. 141 (1978), Theorem 3.10 and (3.38), p. 54; Proposition 3.13 and (3.43)-(3.44), pp. 57-58.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l096": {
+      "url": "https://doi.org/10.1007/BF02391774",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/BF02391774"
+        }
+      ],
+      "locator": "Sur la formule de Siegel dans la theorie des groupes classiques, sections 51-52: quotient normalisation and Proposition 8, pp. 75-76; Theorem 5, pp. 76-77.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l097": {
+      "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf"
+        }
+      ],
+      "locator": "Seesaw dual reductive pairs (1984), section 1, Definition 1.3 and equation (1.14), printed p. 249; EPFL PDF spread 3.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l098": {
+      "url": "https://doi.org/10.1017/CBO9780511542879",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9780511542879"
+        }
+      ],
+      "locator": "Heights in Diophantine Geometry, Cambridge University Press, 2006, Example 1.2.5, pp. 2–3; §1.4.1, pp. 9–10; Propositions 1.4.2 and 1.4.4, p. 10.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l099": {
+      "url": "https://doi.org/10.1017/CBO9780511542879",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9780511542879"
+        }
+      ],
+      "locator": "Heights in Diophantine Geometry, Cambridge University Press, 2006, §1.3.6 and Lemma 1.3.7, p. 6, proof p. 7.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l100": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=2",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 359",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=2"
+        }
+      ],
+      "locator": "Multiplicative Number Theory I (Cambridge, 2006), proof of Lemma 11.1, p. 359, referring to (4.22)",
+      "status": "confirmed",
+      "basis": "The proof of Lemma 11.1 takes the logarithmic derivative of the principal-character Euler factors."
+    },
+    "l101": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=21",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 378",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=21"
+        }
+      ],
+      "locator": "Multiplicative Number Theory I (Cambridge, 2006), Theorem 11.16, pp. 378–379",
+      "status": "confirmed",
+      "basis": "Theorem 11.16 gives the prime-sum estimate over the specified modulus range; equation (11.24) retains the term from a possible exceptional real zero. At fixed modulus the term enters the error eventually."
+    },
+    "l102": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=23",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 380",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=23"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 381",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=24"
+        }
+      ],
+      "locator": "Multiplicative Number Theory I (Cambridge, 2006), Corollaries 11.18 and 11.19, pp. 380–381",
+      "status": "confirmed",
+      "basis": "Corollaries 11.18 and 11.19 give Siegel–Walfisz-type error bounds for logarithmically bounded modulus."
+    },
+    "l103": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=12",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 46",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=12"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 47",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=13"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 48",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=14"
+        }
+      ],
+      "locator": "Multiplicative Number Theory I (Cambridge, 2006), Theorem 2.4, pp. 46–48",
+      "status": "confirmed",
+      "basis": "Theorem 2.4 gives comparability of the Chebyshev function with x; the proof uses dyadic increments. It does not assign the numerical constant six."
+    },
+    "l104": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/"
+        }
+      ],
+      "locator": "Proceedings of the National Academy of Sciences 32 (1946), pp. 331–332, sphere construction.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l105": {
+      "url": "https://www.impan.pl/shop/publication/transaction/download/product/82460",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://www.impan.pl/shop/publication/transaction/download/product/82460"
+        }
+      ],
+      "locator": "Acta Arithmetica 122 (2006), Theorem 1, p. 18; Fact 3.4 and digit argument, p. 27.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l106": {
+      "url": "https://doi.org/10.1090/S0002-9947-1955-0072878-2",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1090/S0002-9947-1955-0072878-2"
+        }
+      ],
+      "locator": "Transactions of the American Mathematical Society 80 (1955), §8, Theorem 14, p. 443.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l107": {
+      "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf"
+        }
+      ],
+      "locator": "Seesaw dual reductive pairs (1984), §1, Definition 1.3 and equation (1.14), p. 249; EPFL PDF spread 3.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l108": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, §1.3, equation (1.1), p. 2.",
+      "status": "confirmed",
+      "basis": "Equation (1.1) displays the doubled seesaw exchange."
+    },
+    "l109": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, §1.7, p. 3; §11.4, p. 53.",
+      "status": "confirmed",
+      "basis": "The convergence criterion distinguishes an anisotropic target from the strict dimension inequality for positive Witt index."
+    },
+    "l110": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, Theorem 1.3, pp. 6–7; range restated before Proposition 11.1, p. 53.",
+      "status": "confirmed",
+      "basis": "Theorem 1.3 assumes the stated first-occurrence and dimension conditions; these exclude the indicated rank-6r target."
+    },
+    "l111": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, §2.5, p. 11.",
+      "status": "confirmed",
+      "basis": "Section 2.5 specifies the measures used in the comparison."
+    },
+    "l112": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Gan, Qiu and Takeda, version 3",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "arXiv:1207.4709v3, §11.2, pp. 51–52.",
+      "status": "confirmed",
+      "basis": "Section 11.2 (pp. 51–52) lists the two splitting-character restrictions for a unitary pair. Checking a chosen character and transporting the Weil models are additional applications."
+    },
+    "l113": {
+      "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf",
+      "sources": [
+        {
+          "label": "Yamana, journal article",
+          "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf"
+        }
+      ],
+      "locator": "Pacific Journal of Mathematics 264 (2013), setup pp. 235–236 and Theorem 2, p. 237.",
+      "status": "confirmed",
+      "basis": "The cited pages state the convergence hypotheses, the splitting-character condition and Theorem 2."
+    },
+    "l114": {
+      "url": "https://doi.org/10.1007/BF01393877",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/BF01393877"
+        }
+      ],
+      "locator": "Theorems A and B, pp. 226–227; §4, (4.3), Proposition 4.3 and (4.6), pp. 244–245, Inventiones 63 (1981)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l115": {
+      "url": "https://wstein.org/people/rubin/book/hEulerSystems.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://wstein.org/people/rubin/book/hEulerSystems.pdf"
+        }
+      ],
+      "locator": "§9.3, Definition 9.3.1 and Theorem 9.3.3, p. 179, Euler Systems, Annals of Mathematics Studies 147 (2000)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l116": {
+      "url": "https://virtualmath1.stanford.edu/~rltaylor/hecke.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://virtualmath1.stanford.edu/~rltaylor/hecke.pdf"
+        }
+      ],
+      "locator": "§4, Lemmas 5–6 and the final auxiliary-prime construction, pp. 13–16 of the 7 October 1994 author manuscript, hecke.pdf",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l117": {
+      "url": "https://annals.math.princeton.edu/2011/173-3/p09",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://annals.math.princeton.edu/2011/173-3/p09"
+        }
+      ],
+      "locator": "Theorem 1.2, pp. 1647–1648, Annals of Mathematics 173 (2011)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l118": {
+      "url": "https://doi.org/10.4310/CJM.2013.v1.n1.a2",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.4310/CJM.2013.v1.n1.a2"
+        }
+      ],
+      "locator": "General Hypotheses 1.1, p. 57, and Theorem 3.2.3, pp. 66–67, Cambridge Journal of Mathematics 1 (2013), 53–73",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l119": {
+      "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://wiki.epfl.ch/waldspurger/documents/1984%20kudla.pdf"
+        }
+      ],
+      "locator": "§1, Definition 1.3 and equation (1.14), p. 249; discussion on p. 250, Seesaw dual reductive pairs (1984)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l120": {
+      "url": "https://www.numdam.org/item/CM_1984__52_2_139_0/",
+      "sources": [
+        {
+          "label": "Publication record",
+          "url": "https://www.numdam.org/item/CM_1984__52_2_139_0/"
+        }
+      ],
+      "locator": "Proposition 1.1, pp. 149–150, Compositio Mathematica 52 (1984)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l121": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "Theorem 1.3, pp. 6–7; §11.4, p. 53, arXiv:1207.4709v3",
+      "status": "confirmed",
+      "basis": "Theorem 1.3(i) evaluates a product. Part (ii) adds local nonvanishing hypotheses."
+    },
+    "l122": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Gan, Qiu and Takeda, version 3",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "Theorem 1.4, p. 7; Proposition 11.6 and Theorem 11.7, pp. 55–57, arXiv:1207.4709v3",
+      "status": "confirmed",
+      "basis": "Theorem 1.4, Proposition 11.6 and Theorem 11.7 give the nonvanishing criterion in the specified dimension/first occurrence range with local conditions. The real place and the allowed choice of target remain relevant to the converse."
+    },
+    "l123": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sources": [
+        {
+          "label": "Cited preprint",
+          "url": "https://arxiv.org/pdf/1207.4709v3"
+        }
+      ],
+      "locator": "§2.5, p. 11, arXiv:1207.4709v3",
+      "status": "confirmed",
+      "basis": "The cited range and hypotheses for the global theta lift and its inner product were checked in the authors’ version."
+    },
+    "l124": {
+      "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf",
+      "sources": [
+        {
+          "label": "Yamana, journal article",
+          "url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf"
+        }
+      ],
+      "locator": "Splitting-character convention p. 236; Theorem 2, p. 237, Pacific Journal of Mathematics 264 (2013)",
+      "status": "confirmed",
+      "basis": "The hypotheses for the splitting character and the coefficient are stated in the setup and Theorem 2."
+    },
+    "l125": {
+      "url": "https://doi.org/10.1007/BF01404303",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/BF01404303"
+        }
+      ],
+      "locator": "Theorem 2.1, p. 157, with notation fixed on pp. 156–157, Inventiones Mathematicae 24 (1974)",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l126": {
+      "url": "https://doi.org/10.1017/CBO9780511542879",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9780511542879"
+        }
+      ],
+      "locator": "§1.3.6 and Lemma 1.3.7, pp. 6–7; Propositions 1.4.2 and 1.4.4, p. 10, Cambridge (2006).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l127": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 122",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15"
+        }
+      ],
+      "locator": "Theorem 4.9, pp. 122–123, Multiplicative Number Theory I, Cambridge (2006).",
+      "status": "confirmed",
+      "basis": "Theorem 4.9 states nonvanishing at 1 for a nonprincipal Dirichlet character."
+    },
+    "l128": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 328",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 333",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=8"
+        }
+      ],
+      "locator": "Corollaries 10.3 and 10.8, pp. 328 and 333, Cambridge (2006).",
+      "status": "confirmed",
+      "basis": "Corollaries 10.3 and 10.8 give the respective completed zeta and primitive nonprincipal Dirichlet functional equations."
+    },
+    "l129": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 463",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1"
+        }
+      ],
+      "locator": "Lemma 15.1, p. 463, Cambridge (2006).",
+      "status": "confirmed",
+      "basis": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    "l130": {
+      "url": "https://jvoight.github.io/articles/orthohecke-240123.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://jvoight.github.io/articles/orthohecke-240123.pdf"
+        },
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1007/978-3-319-03847-6_6"
+        }
+      ],
+      "locator": "Proposition 2.3 and Lemma 2.4, p. 5, author version orthohecke-240123.pdf (32 pages).",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l150": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=18",
+      "sources": [
+        {
+          "label": "Montgomery and Vaughan, page 125",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=18"
+        },
+        {
+          "label": "Montgomery and Vaughan, page 126",
+          "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=19"
+        },
+        {
+          "label": "Authors’ errata, page 1",
+          "url": "https://websites.umich.edu/hlm/mnt1err.pdf"
+        }
+      ],
+      "locator": "Montgomery and Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Corollary 4.12(b), p. 126.",
+      "status": "confirmed",
+      "basis": "Corollary 4.12(b) gives the weighted prime sum. The authors’ errata replace n by p in the printed congruence under the prime sum on p. 126."
+    },
+    "l131": {
+      "url": "https://doi.org/10.1090/S0025-5718-1975-0384673-1",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1090/S0025-5718-1975-0384673-1"
+        }
+      ],
+      "locator": "Theorem 1, p. 622, Mathematics of Computation 29 (1975), 620–647.",
+      "status": "confirmed",
+      "basis": "The cited primality criterion was located in the published text. Its use requires separate verification of the arithmetic witnesses."
+    },
+    "l132": {
+      "url": "https://www.mat.univie.ac.at/~slc/wpapers/s42kratt.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://www.mat.univie.ac.at/~slc/wpapers/s42kratt.pdf"
+        }
+      ],
+      "locator": "Section 2.7, Theorem 11 and (2.30), p. 20, Sém. Lothar. Combin. 42 (1999), B42q, 67-page author text.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l133": {
+      "url": "https://doi.org/10.1017/CBO9781139020411",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9781139020411"
+        }
+      ],
+      "locator": "Section 0.8.7, p. 28, Matrix Analysis, second edition, Cambridge University Press, 2013.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l134": {
+      "url": "https://doi.org/10.1017/CBO9781139020411",
+      "sources": [
+        {
+          "label": "Publisher record",
+          "url": "https://doi.org/10.1017/CBO9781139020411"
+        }
+      ],
+      "locator": "Problem 2.1.P23, p. 93, Matrix Analysis, second edition, Cambridge University Press, 2013.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l135": {
+      "url": "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf",
+      "sources": [
+        {
+          "label": "Cited text",
+          "url": "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf"
+        }
+      ],
+      "locator": "Chapter I, Section 1, Theorem 1, p. 13 (PDF p. 17), Tata Lectures 23, online edition with the later appendix.",
+      "status": "pending",
+      "basis": "The cited work is identified. Its stated locator and application in this passage await source verification."
+    },
+    "l136": {
+      "url": "https://dlmf.nist.gov/19.20.E2",
+      "sources": [
+        {
+          "label": "DLMF 19.20.2",
+          "url": "https://dlmf.nist.gov/19.20.E2"
+        },
+        {
+          "label": "DLMF 22.4 table 1",
+          "url": "https://dlmf.nist.gov/22.4.T1"
+        }
+      ],
+      "locator": "Equation 19.20.2 and Table 22.4.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "status": "confirmed",
+      "basis": "The displayed lemniscate value and the tabulated poles were located in DLMF."
+    },
+    "l137": {
+      "url": "https://dlmf.nist.gov/5.11.ii",
+      "sources": [
+        {
+          "label": "DLMF 5.11.ii",
+          "url": "https://dlmf.nist.gov/5.11.ii"
+        }
+      ],
+      "locator": "Section 5.11(ii), error bound for equation 5.11.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "status": "confirmed",
+      "basis": "DLMF gives the sign and first-omitted-term bound for the positive real argument."
+    },
+    "l138": {
+      "url": "https://dlmf.nist.gov/5.15.E1",
+      "sources": [
+        {
+          "label": "DLMF 5.15.1",
+          "url": "https://dlmf.nist.gov/5.15.E1"
+        }
+      ],
+      "locator": "Equation 5.15.1, online release 1.2.8 (2026-09-15), unpaginated.",
+      "status": "confirmed",
+      "basis": "DLMF gives the trigamma series used for the integral comparison."
+    },
+    "r8-erdos-printed": {
+      "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf",
+      "sources": [
+        {
+          "label": "Erdős, original scan",
+          "url": "https://users.renyi.hu/~p_erdos/1932-01.pdf"
+        }
+      ],
+      "locator": "Sections 1 and 3, printed pp. 194-196 (author scan).",
+      "status": "confirmed",
+      "basis": "Erdős gives the prime-product argument and factorial valuations. The numerical bound used here is derived from them."
+    },
+    "r8-zeta-boundary": {
+      "url": "https://dlmf.nist.gov/25.10.i",
+      "sources": [
+        {
+          "label": "DLMF 25.10.i",
+          "url": "https://dlmf.nist.gov/25.10.i"
+        },
+        {
+          "label": "DLMF 25.4.3",
+          "url": "https://dlmf.nist.gov/25.4.E3"
+        }
+      ],
+      "locator": "Sections 25.10(i) and equation 25.4.3 (online).",
+      "status": "confirmed",
+      "basis": "DLMF states nonvanishing on the line of real part one and gives reflection for the completed zeta function."
+    }
+  }
+}

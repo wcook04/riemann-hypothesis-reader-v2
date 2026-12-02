@@ -1,0 +1,157 @@
+{
+  "discriminant": -9239,
+  "cutoff": 480,
+  "inert_primes": [
+    19,
+    23,
+    29,
+    31,
+    41,
+    47,
+    59,
+    61,
+    67,
+    71
+  ],
+  "pair_count": 124,
+  "unit_pairs": 118,
+  "strict_shortfalls": 124,
+  "summaries": [
+    {
+      "p": 19,
+      "pairs": 24,
+      "units": 18,
+      "nonunits": 6,
+      "minimum_valuation": 0,
+      "maximum_valuation": 1
+    },
+    {
+      "p": 23,
+      "pairs": 20,
+      "units": 20,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 29,
+      "pairs": 16,
+      "units": 16,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 31,
+      "pairs": 15,
+      "units": 15,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 41,
+      "pairs": 11,
+      "units": 11,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 47,
+      "pairs": 10,
+      "units": 10,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 59,
+      "pairs": 8,
+      "units": 8,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 61,
+      "pairs": 7,
+      "units": 7,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 67,
+      "pairs": 7,
+      "units": 7,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    },
+    {
+      "p": 71,
+      "pairs": 6,
+      "units": 6,
+      "nonunits": 0,
+      "minimum_valuation": 0,
+      "maximum_valuation": 0
+    }
+  ],
+  "nonunits": [
+    {
+      "p": 19,
+      "m": 19,
+      "n": 380,
+      "theta_valuation": 1,
+      "elliptic_floor": 20,
+      "floor_shortfall": 19
+    },
+    {
+      "p": 19,
+      "m": 20,
+      "n": 400,
+      "theta_valuation": 1,
+      "elliptic_floor": 21,
+      "floor_shortfall": 20
+    },
+    {
+      "p": 19,
+      "m": 21,
+      "n": 420,
+      "theta_valuation": 1,
+      "elliptic_floor": 22,
+      "floor_shortfall": 21
+    },
+    {
+      "p": 19,
+      "m": 22,
+      "n": 440,
+      "theta_valuation": 1,
+      "elliptic_floor": 23,
+      "floor_shortfall": 22
+    },
+    {
+      "p": 19,
+      "m": 23,
+      "n": 460,
+      "theta_valuation": 1,
+      "elliptic_floor": 24,
+      "floor_shortfall": 23
+    },
+    {
+      "p": 19,
+      "m": 24,
+      "n": 480,
+      "theta_valuation": 1,
+      "elliptic_floor": 25,
+      "floor_shortfall": 24
+    }
+  ],
+  "theorem_scope": "Every p-adic embedding of the normalised CM theta coefficients; one value per (p,n), not a census over prime ideals of an unidentified coefficient field.",
+  "proof_basis": "Proposition prop:theta-multiples and the canonical normal form in the returned sec-cm.tex.",
+  "full_requested_even_pair_count": 2400,
+  "pairs_not_settled_by_multiples": 2276,
+  "residue_formula_checks": 2400,
+  "exclusions": "The residue formula requires the separately checked unit initial derivative. No such assumption is silently imposed on the 2276 other pairs."
+}

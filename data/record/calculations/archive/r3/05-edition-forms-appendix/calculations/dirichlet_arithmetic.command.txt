@@ -1,0 +1,1 @@
+python3 calculations/dirichlet_arithmetic.py

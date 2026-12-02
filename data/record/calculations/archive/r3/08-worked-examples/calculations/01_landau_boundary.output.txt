@@ -1,0 +1,13 @@
+Density g(v) = (1+v)^(-2), abscissa = 0, F(0) = 1 exactly.
+T=2^k-1: integral_0^T g = 1-2^(-k), tail = 2^(-k).
+Derivative moment: -integral_0^T v*g(v) dv = 1-2^(-k)-k*log(2).
+k | T | mass (exact) | missing mass (exact) | negative first moment
+1 | 1 | 1/2 | 1/2 | -0.193147180559945
+4 | 15 | 15/16 | 1/16 | -1.835088722239781
+8 | 255 | 255/256 | 1/256 | -4.549083694479562
+16 | 65535 | 65535/65536 | 1/65536 | -10.090370147748187
+32 | 4294967295 | 4294967295/4294967296 | 1/4294967296 | -21.180709778151081
+Checked conclusion: the value tends to 1, while the first derivative tends to -infinity.
+Analytic justification: for s>0, -F'(s)=integral v*g(v)*exp(-s*v) dv;
+monotone convergence as s decreases to 0 gives +infinity.
+The boundary is singular although its value is finite; no prime remainder is asserted.

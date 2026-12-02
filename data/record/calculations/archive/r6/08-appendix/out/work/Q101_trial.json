@@ -1,0 +1,8 @@
+{
+  "limit": 100000000,
+  "factors": [{"prime":12253,"valuation":1,"mod4":1}],
+  "primes_checked": 5761455,
+  "remaining_mod4": 3,
+  "cpu_seconds": 1.045124,
+  "conclusion": "Every prime at most limit was tested by exact division."
+}

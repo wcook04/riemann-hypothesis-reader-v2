@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "scope": "Original mathematical statements and printed locators inspected in Robert Vaughan’s posted first-edition chapters. Checks concern the cited input, not an independent proof of its application in every surrounding passage.",
+  "edition_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI.html",
+  "errata_url": "https://websites.umich.edu/hlm/mnt1err.pdf",
+  "sources": {
+    "mv-463": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=1",
+      "printed_page": 463,
+      "chapter_sha256": "6dc2a2d94ad005b02dac2b673de79e8fcefb14071b6be88388f3c93ba2e41d3e"
+    },
+    "mv-464": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=2",
+      "printed_page": 464,
+      "chapter_sha256": "6dc2a2d94ad005b02dac2b673de79e8fcefb14071b6be88388f3c93ba2e41d3e"
+    },
+    "mv-16": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=16",
+      "printed_page": 16,
+      "chapter_sha256": "ae84a72855d6ab2a98abcab81a0bfbc0240d1d10fdd7c49562e9d164f966abbe"
+    },
+    "mv-23": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=23",
+      "printed_page": 23,
+      "chapter_sha256": "ae84a72855d6ab2a98abcab81a0bfbc0240d1d10fdd7c49562e9d164f966abbe"
+    },
+    "mv-137": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/09.0_pp_137_167_Dirichlet_series_II.pdf#page=1",
+      "printed_page": 137,
+      "chapter_sha256": "4e331de32d878c647f6f13219bbbb78dd6354af25030c5d294d5266a9e47a723"
+    },
+    "mv-22": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=22",
+      "printed_page": 22,
+      "chapter_sha256": "ae84a72855d6ab2a98abcab81a0bfbc0240d1d10fdd7c49562e9d164f966abbe"
+    },
+    "mv-25": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=25",
+      "printed_page": 25,
+      "chapter_sha256": "ae84a72855d6ab2a98abcab81a0bfbc0240d1d10fdd7c49562e9d164f966abbe"
+    },
+    "mv-26": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/05.0_pp_1_34_Dirichlet_series_I.pdf#page=26",
+      "printed_page": 26,
+      "chapter_sha256": "ae84a72855d6ab2a98abcab81a0bfbc0240d1d10fdd7c49562e9d164f966abbe"
+    },
+    "mv-328": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=3",
+      "printed_page": 328,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-122": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=15",
+      "printed_page": 122,
+      "chapter_sha256": "fef0262de4b39b72f431cbdd165e501843e7ac578f4eb39457421eeec7976bc0"
+    },
+    "mv-378": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=21",
+      "printed_page": 378,
+      "chapter_sha256": "7675e6bc45e7f03a292ecef13832f652a6acb395d10d4ac43c119f384953ef03"
+    },
+    "mv-282": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=1",
+      "printed_page": 282,
+      "chapter_sha256": "cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8"
+    },
+    "mv-283": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=2",
+      "printed_page": 283,
+      "chapter_sha256": "cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8"
+    },
+    "mv-331": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=6",
+      "printed_page": 331,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-332": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=7",
+      "printed_page": 332,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-117": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=10",
+      "printed_page": 117,
+      "chapter_sha256": "fef0262de4b39b72f431cbdd165e501843e7ac578f4eb39457421eeec7976bc0"
+    },
+    "mv-121": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=14",
+      "printed_page": 121,
+      "chapter_sha256": "fef0262de4b39b72f431cbdd165e501843e7ac578f4eb39457421eeec7976bc0"
+    },
+    "mv-466": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=4",
+      "printed_page": 466,
+      "chapter_sha256": "6dc2a2d94ad005b02dac2b673de79e8fcefb14071b6be88388f3c93ba2e41d3e"
+    },
+    "mv-425": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=7",
+      "printed_page": 425,
+      "chapter_sha256": "8b1f8c653ef3dbb4cb195000e9887bcbb06b2961c48b394b655470b2cac898e9"
+    },
+    "mv-334": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=9",
+      "printed_page": 334,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-333": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=8",
+      "printed_page": 333,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-454": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=3",
+      "printed_page": 454,
+      "chapter_sha256": "f44acc37b5fcc90a0fd2a882d5440d51eba40c56011d877c0ddb0a974d1e865e"
+    },
+    "mv-456": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=5",
+      "printed_page": 456,
+      "chapter_sha256": "f44acc37b5fcc90a0fd2a882d5440d51eba40c56011d877c0ddb0a974d1e865e"
+    },
+    "mv-351": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf#page=26",
+      "printed_page": 351,
+      "chapter_sha256": "af2079b9fd00699189523e799684251f6579b8922619385939d9296b82d5943a"
+    },
+    "mv-360": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=3",
+      "printed_page": 360,
+      "chapter_sha256": "7675e6bc45e7f03a292ecef13832f652a6acb395d10d4ac43c119f384953ef03"
+    },
+    "mv-307": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=26",
+      "printed_page": 307,
+      "chapter_sha256": "cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8"
+    },
+    "mv-308": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf#page=27",
+      "printed_page": 308,
+      "chapter_sha256": "cb355e7c390893dd6ffc8bd9fd57216863b74f65688b0a3d0fd522bea86416e8"
+    },
+    "mv-125": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=18",
+      "printed_page": 125,
+      "chapter_sha256": "fef0262de4b39b72f431cbdd165e501843e7ac578f4eb39457421eeec7976bc0"
+    },
+    "mv-126": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf#page=19",
+      "printed_page": 126,
+      "chapter_sha256": "fef0262de4b39b72f431cbdd165e501843e7ac578f4eb39457421eeec7976bc0"
+    },
+    "mv-359": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=2",
+      "printed_page": 359,
+      "chapter_sha256": "7675e6bc45e7f03a292ecef13832f652a6acb395d10d4ac43c119f384953ef03"
+    },
+    "mv-380": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=23",
+      "printed_page": 380,
+      "chapter_sha256": "7675e6bc45e7f03a292ecef13832f652a6acb395d10d4ac43c119f384953ef03"
+    },
+    "mv-381": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=24",
+      "printed_page": 381,
+      "chapter_sha256": "7675e6bc45e7f03a292ecef13832f652a6acb395d10d4ac43c119f384953ef03"
+    },
+    "mv-46": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=12",
+      "printed_page": 46,
+      "chapter_sha256": "ec81208f706a0508ed33fc20280dd934152400964c3a4234f28701781eb3b3a4"
+    },
+    "mv-47": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=13",
+      "printed_page": 47,
+      "chapter_sha256": "ec81208f706a0508ed33fc20280dd934152400964c3a4234f28701781eb3b3a4"
+    },
+    "mv-48": {
+      "url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=14",
+      "printed_page": 48,
+      "chapter_sha256": "ec81208f706a0508ed33fc20280dd934152400964c3a4234f28701781eb3b3a4"
+    }
+  },
+  "rows": [
+    {
+      "row": "l002",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-463",
+        "mv-464"
+      ],
+      "supported": "Lemma 15.1 is the Mellin singularity lemma under finite-interval boundedness and Riemann integrability with eventual positivity. Theorem 15.2 applies it to the two-sided oscillation of the prime-counting error. The first edition’s erratum affects the separate prime-counting-function statement (15.2), not (15.1)."
+    },
+    {
+      "row": "l021",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-463"
+      ],
+      "supported": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    {
+      "row": "l040",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-463"
+      ],
+      "supported": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    {
+      "row": "l129",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-463"
+      ],
+      "supported": "Lemma 15.1 uses the weight x^(−s) and eventual nonnegativity. Its stated integrability assumptions are narrower than mere measurability."
+    },
+    {
+      "row": "l022",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-16"
+      ],
+      "supported": "Theorem 1.7 establishes a singularity at a finite real abscissa for a Dirichlet series with nonnegative coefficients."
+    },
+    {
+      "row": "l023",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-23",
+        "mv-137"
+      ],
+      "supported": "Corollary 1.11 is the Mangoldt logarithmic-derivative identity. Equation (5.1) supplies the Mellin relation to the summatory function."
+    },
+    {
+      "row": "l024",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-22",
+        "mv-25"
+      ],
+      "supported": "Corollary 1.10 gives the Euler product and reciprocal series; Corollary 1.14 yields the negative sign on the real interval (0,1)."
+    },
+    {
+      "row": "l025",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-26"
+      ],
+      "supported": "Corollary 1.16 identifies Euler’s constant in the Laurent expansion."
+    },
+    {
+      "row": "l033",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-26"
+      ],
+      "supported": "Corollary 1.16 identifies Euler’s constant in the Laurent expansion."
+    },
+    {
+      "row": "l026",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-328"
+      ],
+      "supported": "Corollary 10.3 gives the entire completed zeta function and reflection. The following paragraph recalls the classical zero-free boundary as a separate input."
+    },
+    {
+      "row": "l044",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-328"
+      ],
+      "supported": "Corollary 10.3 gives the entire completed zeta function and reflection. The following paragraph recalls the classical zero-free boundary as a separate input."
+    },
+    {
+      "row": "l027",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-464"
+      ],
+      "supported": "Theorem 15.2, equation (15.1), gives the two-sided oscillation of the Chebyshev error."
+    },
+    {
+      "row": "l029",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-122"
+      ],
+      "supported": "Theorem 4.9 states nonvanishing at 1 for a nonprincipal Dirichlet character."
+    },
+    {
+      "row": "l127",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-122"
+      ],
+      "supported": "Theorem 4.9 states nonvanishing at 1 for a nonprincipal Dirichlet character."
+    },
+    {
+      "row": "l030",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-122"
+      ],
+      "supported": "Equation (4.27) is character orthogonality in an invertible class."
+    },
+    {
+      "row": "l039",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-122"
+      ],
+      "supported": "Equation (4.27) is character orthogonality in an invertible class."
+    },
+    {
+      "row": "l031",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-378"
+      ],
+      "supported": "Theorem 11.16 gives the prime-sum estimate over the specified modulus range; equation (11.24) retains the term from a possible exceptional real zero. At fixed modulus the term enters the error eventually."
+    },
+    {
+      "row": "l101",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-378"
+      ],
+      "supported": "Theorem 11.16 gives the prime-sum estimate over the specified modulus range; equation (11.24) retains the term from a possible exceptional real zero. At fixed modulus the term enters the error eventually."
+    },
+    {
+      "row": "l032",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-137"
+      ],
+      "supported": "Equation (5.1) gives partial summation as a Mellin integral for real part greater than the maximum of zero and the abscissa."
+    },
+    {
+      "row": "l034",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-282",
+        "mv-283"
+      ],
+      "supported": "Theorem 9.2 identifies the unique primitive inducing character; equation (9.2) supplies the finite Euler product."
+    },
+    {
+      "row": "l035",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-283"
+      ],
+      "supported": "Lemma 9.3 states primitivity of a product for coprime moduli exactly when both factors are primitive."
+    },
+    {
+      "row": "l054",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-283"
+      ],
+      "supported": "Lemma 9.3 states primitivity of a product for coprime moduli exactly when both factors are primitive."
+    },
+    {
+      "row": "l036",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-331",
+        "mv-332"
+      ],
+      "supported": "Theorems 10.6–10.7 give parity and the primitive-character incomplete-Gamma expansion with the normalized Gauss factor."
+    },
+    {
+      "row": "l037",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-117"
+      ],
+      "supported": "Corollary 4.5 gives character orthogonality on the group of units."
+    },
+    {
+      "row": "l038",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-121"
+      ],
+      "supported": "Equation (4.25) gives the twisted Mangoldt logarithmic derivative for real part greater than one."
+    },
+    {
+      "row": "l041",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-466"
+      ],
+      "supported": "Theorem 15.3 states both signed lower bounds when a zero attains the supremum."
+    },
+    {
+      "row": "l042",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-425"
+      ],
+      "supported": "Theorem 13.7, equation (13.19), gives the conditional square-root estimate with two logarithmic factors."
+    },
+    {
+      "row": "l043",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-334"
+      ],
+      "supported": "Equation (10.20) and the following discussion identify the missing Euler factors and the zeros of those factors on the imaginary axis."
+    },
+    {
+      "row": "l045",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-333",
+        "mv-334"
+      ],
+      "supported": "Corollary 10.8 gives the primitive completed L-function and conjugate-character reflection; equation (10.20) records the imprimitive adjustment."
+    },
+    {
+      "row": "l046",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-454",
+        "mv-456"
+      ],
+      "supported": "Theorem 14.5 defines the endpoint half-weight and zero count; Corollary 14.7 gives the asymptotic for primitive characters, q>1 and T at least 4."
+    },
+    {
+      "row": "l051",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-351"
+      ],
+      "supported": "Theorem 10.17 counts zeros in a unit-height rectangle. The stated bound includes primitive characters."
+    },
+    {
+      "row": "l052",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-360"
+      ],
+      "supported": "Theorem 11.3 gives a region containing the line Re(s)=1, except possibly for a real zero strictly to its left. It supports the Dirichlet zero-free boundary as used."
+    },
+    {
+      "row": "l053",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-331",
+        "mv-332"
+      ],
+      "supported": "Theorem 10.6 gives the parity-specific theta transformation of a primitive character with its normalized Gauss factor."
+    },
+    {
+      "row": "l055",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-282"
+      ],
+      "supported": "Equation (9.2) gives the finite product relating a character to its primitive inducing character."
+    },
+    {
+      "row": "l056",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-307",
+        "mv-308"
+      ],
+      "supported": "Theorem 9.18 gives the Pólya–Vinogradov bound for nonprincipal characters; (9.16) on p. 307 gives constant one for primitive characters."
+    },
+    {
+      "row": "l057",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-125",
+        "mv-126"
+      ],
+      "supported": "Corollary 4.12(b) gives the weighted prime sum. The authors’ errata replace n by p in the printed congruence under the prime sum on p. 126."
+    },
+    {
+      "row": "l150",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-125",
+        "mv-126"
+      ],
+      "supported": "Corollary 4.12(b) gives the weighted prime sum. The authors’ errata replace n by p in the printed congruence under the prime sum on p. 126."
+    },
+    {
+      "row": "l100",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-359"
+      ],
+      "supported": "The proof of Lemma 11.1 takes the logarithmic derivative of the principal-character Euler factors."
+    },
+    {
+      "row": "l102",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-380",
+        "mv-381"
+      ],
+      "supported": "Corollaries 11.18 and 11.19 give Siegel–Walfisz-type error bounds for logarithmically bounded modulus."
+    },
+    {
+      "row": "l103",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-46",
+        "mv-47",
+        "mv-48"
+      ],
+      "supported": "Theorem 2.4 gives comparability of the Chebyshev function with x; the proof uses dyadic increments. It does not assign the numerical constant six."
+    },
+    {
+      "row": "l128",
+      "source_page_check": "checked",
+      "sources": [
+        "mv-328",
+        "mv-333"
+      ],
+      "supported": "Corollaries 10.3 and 10.8 give the respective completed zeta and primitive nonprincipal Dirichlet functional equations."
+    }
+  ]
+}

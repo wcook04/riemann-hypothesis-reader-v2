@@ -1,0 +1,5275 @@
+{
+  "schema": "rh-argument-graph/1",
+  "goal": "goal:rh",
+  "direction": "from supplies what to uses; inference relations: bounds, chooses, proves, uses",
+  "nodes": [
+    {
+      "id": "eq:Abudget",
+      "main_order": 87,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Ad",
+      "main_order": 38,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:CS",
+      "main_order": 16,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:CSdet",
+      "main_order": 57,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Dbounds",
+      "main_order": 22,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Fp",
+      "main_order": 55,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Ggroup",
+      "main_order": 10,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Hlarge",
+      "main_order": 97,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Hn",
+      "main_order": 93,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Hsigma",
+      "main_order": 45,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Hsmall",
+      "main_order": 96,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:LeanOmega",
+      "main_order": 62,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:M",
+      "main_order": 100,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:PhiA",
+      "main_order": 54,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Rp",
+      "main_order": 42,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Rrank",
+      "main_order": 25,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Rtail",
+      "main_order": 56,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Sdef",
+      "main_order": 26,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Ychain",
+      "main_order": 5,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:Zxi",
+      "main_order": 88,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:alpha",
+      "main_order": 27,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:blocklift",
+      "main_order": 59,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:c1",
+      "main_order": 43,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:cd",
+      "main_order": 28,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:classicalseesaw",
+      "main_order": 12,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:coupling",
+      "main_order": 80,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:exE",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exH",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exH23",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exHm",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exKron",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exL4",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exM",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exQ",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exS23",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:excof",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:excurve",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exguar",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exlift1",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exliftm",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exmatch",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exmatch23",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:explicitR",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exramp",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exsize",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exsizeasym",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:extau",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:exvec",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:fischer",
+      "main_order": 9,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:formip",
+      "main_order": 29,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:goal",
+      "main_order": 105,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:hmain",
+      "main_order": 85,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:lemncong",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:lerch",
+      "main_order": 17,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:logN",
+      "main_order": 75,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:mixed",
+      "main_order": 46,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:normHtilde",
+      "main_order": 67,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:normalform",
+      "main_order": 48,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:normalizedP",
+      "main_order": 63,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:normpreview",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:nsize",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:onelift",
+      "main_order": 7,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:onesided",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:paramsizes",
+      "main_order": 3,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:partnerE",
+      "main_order": 71,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:period",
+      "main_order": 52,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:pipeline",
+      "main_order": 68,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:qsplit",
+      "main_order": 30,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:ramp",
+      "main_order": 39,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:rampmin",
+      "main_order": 82,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:rem",
+      "main_order": 86,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:secondmoment",
+      "main_order": 77,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:seesaw",
+      "main_order": 53,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:sfin",
+      "main_order": 84,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:sinfty",
+      "main_order": 70,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:sl3",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:square",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "eq:thetadef",
+      "main_order": 32,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:thetaprod",
+      "main_order": 49,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:twoscale",
+      "main_order": 92,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:vcomposite",
+      "main_order": 72,
+      "reaches_goal": true
+    },
+    {
+      "id": "eq:vdim",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "goal:rh",
+      "main_order": 111,
+      "reaches_goal": true
+    },
+    {
+      "id": "lem:divide",
+      "main_order": 101,
+      "reaches_goal": true
+    },
+    {
+      "id": "lem:landau",
+      "main_order": 21,
+      "reaches_goal": true
+    },
+    {
+      "id": "lem:partner",
+      "main_order": 76,
+      "reaches_goal": true
+    },
+    {
+      "id": "lem:pnt",
+      "main_order": 66,
+      "reaches_goal": true
+    },
+    {
+      "id": "lem:posPart",
+      "main_order": 40,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:analytic-order-of-choices",
+      "main_order": 106,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:average-cm-periods",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:box-two-jobs",
+      "main_order": 69,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:cancel-main-term",
+      "main_order": 99,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:choose-twist",
+      "main_order": 60,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:cofactor-at-2001",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:complete-to-a-basis",
+      "main_order": 24,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:covolume",
+      "main_order": 4,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:cutoffs",
+      "main_order": 95,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:density-counting",
+      "main_order": 33,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:density-detection",
+      "main_order": 14,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:density-mean",
+      "main_order": 15,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:dimension-orientation",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:divide-by-chain",
+      "main_order": 102,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:enough-translates",
+      "main_order": 81,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:example-cofactor",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:exchange-scalar",
+      "main_order": 8,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:family-index",
+      "main_order": 18,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:fixed-position-zeros",
+      "main_order": 73,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:frobenius-partner",
+      "main_order": 65,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:galois-attachment",
+      "main_order": 20,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:gamma-to-period",
+      "main_order": 34,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:gram-volume",
+      "main_order": 19,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:induced-character",
+      "main_order": 61,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:integral-forms-long",
+      "main_order": 94,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:lemniscate-triplication",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:local-derivatives",
+      "main_order": 78,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:local-twists",
+      "main_order": 35,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:lower-bound",
+      "main_order": 91,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:lower-family-bound",
+      "main_order": 98,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:modulus-splits",
+      "main_order": 11,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:normalized-theta",
+      "main_order": 13,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:one-sided",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:one-vector",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:opposite-residues",
+      "main_order": 74,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:period-scale",
+      "main_order": 50,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:prime-N-colength",
+      "main_order": 0,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:prime-powers",
+      "main_order": 41,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:projection-denominators",
+      "main_order": 36,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:quadratic-chain-cost",
+      "main_order": 23,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:ramified-prime-d",
+      "main_order": 1,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:real-cutoff",
+      "main_order": 103,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:second-moment",
+      "main_order": 79,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:seesaw-comparison",
+      "main_order": 31,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:seesaw-definite-endpoint",
+      "main_order": 37,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:short-forms",
+      "main_order": 2,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:size-divisibility",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:tau-five",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:theta-normal-form",
+      "main_order": 58,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:weighted-class-pairing",
+      "main_order": 47,
+      "reaches_goal": true
+    },
+    {
+      "id": "passage:worked-gram",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:worked-lifts",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "passage:zeta-right-half",
+      "main_order": 108,
+      "reaches_goal": true
+    },
+    {
+      "id": "prop:expected",
+      "main_order": 44,
+      "reaches_goal": true
+    },
+    {
+      "id": "prop:lemncong",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "prop:res",
+      "main_order": 64,
+      "reaches_goal": true
+    },
+    {
+      "id": "prop:twoscale",
+      "main_order": 89,
+      "reaches_goal": true
+    },
+    {
+      "id": "sec:box:corollary:1",
+      "main_order": 110,
+      "reaches_goal": true
+    },
+    {
+      "id": "sec:cm:theorem:1",
+      "main_order": null,
+      "reaches_goal": false
+    },
+    {
+      "id": "sec:dirichlet:theorem:1",
+      "main_order": 109,
+      "reaches_goal": false
+    },
+    {
+      "id": "sec:sum:definition:1",
+      "main_order": 6,
+      "reaches_goal": true
+    },
+    {
+      "id": "thm:A",
+      "main_order": 90,
+      "reaches_goal": true
+    },
+    {
+      "id": "thm:B",
+      "main_order": 83,
+      "reaches_goal": true
+    },
+    {
+      "id": "thm:choice",
+      "main_order": 51,
+      "reaches_goal": true
+    },
+    {
+      "id": "thm:criterion",
+      "main_order": 107,
+      "reaches_goal": true
+    },
+    {
+      "id": "thm:onesided",
+      "main_order": 104,
+      "reaches_goal": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "a001",
+      "from": "sec:sum:definition:1",
+      "to": "eq:Sdef",
+      "relation": "uses",
+      "label": "Fixes the weighted remainder",
+      "reads_as": "The definition fixes the modulus, the eligible prime and the character used in $S_d$ and $R$.",
+      "why": "The same $Q,d,\\chi_d$ and centring constant are retained in every occurrence of the remainder.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          216,
+          238
+        ]
+      ]
+    },
+    {
+      "id": "a002",
+      "from": "eq:Sdef",
+      "to": "passage:prime-powers",
+      "relation": "proves",
+      "label": "Identifies each prime-power weight",
+      "reads_as": "Evaluating the character weight at $p^h$ identifies the inert, split and ramified contributions.",
+      "why": "Odd inert powers have weight $2\\log p$, ramified powers have weight $\\log d$, and the congruence is imposed on $p^h$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          241,
+          252
+        ]
+      ]
+    },
+    {
+      "id": "a003",
+      "from": "passage:modulus-splits",
+      "to": "eq:qsplit",
+      "relation": "proves",
+      "label": "Makes primes dividing $Q$ split",
+      "reads_as": "The congruence class of $d$ and the prime support of $q$ make every prime dividing $q$ split in $K$.",
+      "why": "This supplies $\\chi_d(p)=1$ at primes dividing the modulus and excludes them from the inert-prime calculations.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          510,
+          524
+        ]
+      ]
+    },
+    {
+      "id": "a195",
+      "from": "eq:qsplit",
+      "to": "eq:cd",
+      "relation": "checks",
+      "label": "Agrees at the primes dividing $Q$",
+      "reads_as": "Splitting at every prime dividing the auxiliary modulus agrees with the earlier splitting statement at primes dividing $Q$.",
+      "why": "The analytic centring is already justified from the fixed congruence class of $d$; the growing auxiliary field is used later in the arithmetic construction.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          260,
+          271
+        ],
+        [
+          514,
+          518
+        ]
+      ]
+    },
+    {
+      "id": "a005",
+      "from": "eq:Sdef",
+      "to": "eq:Ad",
+      "relation": "uses",
+      "label": "Preserves the prime-power coefficients",
+      "reads_as": "Character orthogonality expresses the coefficients of the smoothed sum as the logarithmic-derivative average $A_d$.",
+      "why": "The residue class $1$ gives each character coefficient $1$, and the factor $1-\\chi_d$ subtracts the twisted family.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          294,
+          298
+        ],
+        [
+          314,
+          317
+        ]
+      ]
+    },
+    {
+      "id": "a006",
+      "from": "eq:Sdef",
+      "to": "eq:PhiA",
+      "relation": "uses",
+      "label": "Gives initial Mellin convergence",
+      "reads_as": "The elementary bound $0\\le S_d(y)\\le4\\log y$ gives $R(y)=O(\\log y)$ and initial Mellin convergence for $\\operatorname{Re}s>1$.",
+      "why": "Nonnegative weights are bounded by $2\\Lambda(n)$; this initial domain is available before using the prime number theorem.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a007",
+      "from": "eq:Ad",
+      "to": "eq:PhiA",
+      "relation": "uses",
+      "label": "Transforms the smoothing kernel",
+      "reads_as": "Integrating each ramp divides its Dirichlet-series term by $s(s-1)$ in the formula for $\\Phi_d$.",
+      "why": "The identity $\\int_n^\\infty(1/n-1/y)y^{-s}\\,dy=n^{-s}/(s(s-1))$ carries the prime coefficients to the transform.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          315,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "a008",
+      "from": "eq:cd",
+      "to": "eq:PhiA",
+      "relation": "uses",
+      "label": "Removes the pole at one",
+      "reads_as": "The exact centring constant cancels the remaining simple pole after the principal double pole is subtracted.",
+      "why": "The Laurent coefficient is $c_d+1/\\varphi(Q)$; changing $c_d$ would change the analytic behaviour at $1$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          318,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "a009",
+      "from": "eq:PhiA",
+      "to": "prop:res",
+      "relation": "proves",
+      "label": "Computes the polar residues",
+      "reads_as": "The transform identity gives meromorphic continuation, the removable value at $1$, and the difference-of-multiplicities residue.",
+      "why": "Logarithmic derivatives have simple poles with residues equal to zero orders, giving $(N(z)-N_d(z))/(\\varphi(Q)z(1-z))$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          305,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "a010",
+      "from": "prop:res",
+      "to": "passage:opposite-residues",
+      "relation": "uses",
+      "label": "Fixes the real residue sign",
+      "reads_as": "On the real interval $(\\beta,1)$, the positive denominator makes the residue sign depend on the multiplicity difference.",
+      "why": "Once the twists are nonzero there, the residue is $N(u)/(\\varphi(Q)u(1-u))\\ge0$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          330,
+          330
+        ],
+        [
+          347,
+          355
+        ]
+      ]
+    },
+    {
+      "id": "a011",
+      "from": "prop:res",
+      "to": "passage:fixed-position-zeros",
+      "relation": "uses",
+      "label": "Adds untwisted zero orders",
+      "reads_as": "The class-$1$ character average makes all untwisted zero orders add at a fixed point.",
+      "why": "Every coefficient is $1$, so a zero total multiplicity forces each nonnegative individual order to vanish.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          332,
+          336
+        ],
+        [
+          351,
+          352
+        ]
+      ]
+    },
+    {
+      "id": "a012",
+      "from": "passage:density-detection",
+      "to": "passage:density-counting",
+      "relation": "bounds",
+      "label": "Charges each bad twist",
+      "reads_as": "For a fixed character, each bad twisting prime contributes more than $T^{2\\delta}$ to the theta-integral total.",
+      "why": "The conductor bound $q_\\xi d\\le T^2$ lets the zero detector apply to every prime being counted.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          401,
+          413
+        ],
+        [
+          419,
+          419
+        ]
+      ]
+    },
+    {
+      "id": "a013",
+      "from": "passage:density-mean",
+      "to": "passage:density-counting",
+      "relation": "bounds",
+      "label": "Bounds the sum of theta integrals",
+      "reads_as": "The mean bound $\\sum_{v\\le T^2}J(\\alpha_v,T)\\ll T^{2+\\delta}$ limits the number of bad twisting parameters.",
+      "why": "Division by the detector threshold gives $O(T^{2-\\delta})$; setting $T^2=QX$ gives $O(X^{1-\\delta/2})$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          414,
+          419
+        ]
+      ]
+    },
+    {
+      "id": "a014",
+      "from": "passage:density-counting",
+      "to": "thm:choice",
+      "relation": "proves",
+      "label": "Leaves a good prime",
+      "reads_as": "The finite union of bad-prime sets has a convergent weighted prime sum, while the admissible progression has a divergent one.",
+      "why": "An admissible prime remains outside every exceptional set and serves all characters in the fixed box.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          369,
+          375
+        ],
+        [
+          419,
+          419
+        ]
+      ]
+    },
+    {
+      "id": "a015",
+      "from": "thm:choice",
+      "to": "passage:choose-twist",
+      "relation": "chooses",
+      "label": "Chooses one common prime",
+      "reads_as": "The choice theorem selects one admissible $d$ for all characters and every point of the already fixed box.",
+      "why": "The quantifier is one prime followed by all characters, with $\\beta$ and $H$ fixed first.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          294,
+          298
+        ],
+        [
+          369,
+          375
+        ]
+      ]
+    },
+    {
+      "id": "a016",
+      "from": "passage:choose-twist",
+      "to": "passage:box-two-jobs",
+      "relation": "uses",
+      "label": "Supplies both nonvanishing inputs",
+      "reads_as": "The common zero-free box contains both the real segment required by Landau and the candidate zero.",
+      "why": "Nonvanishing on $(\\beta,1)$ controls real residues, and nonvanishing at $\\rho$ removes $N_d(\\rho)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          338,
+          355
+        ]
+      ]
+    },
+    {
+      "id": "a017",
+      "from": "passage:box-two-jobs",
+      "to": "passage:opposite-residues",
+      "relation": "uses",
+      "label": "Clears the real segment",
+      "reads_as": "Twist nonvanishing on the real segment removes the negative contribution to the real residue.",
+      "why": "For $\\beta<u<1$, the selected prime gives $N_d(u)=0$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          351,
+          355
+        ]
+      ]
+    },
+    {
+      "id": "a018",
+      "from": "passage:box-two-jobs",
+      "to": "passage:fixed-position-zeros",
+      "relation": "uses",
+      "label": "Clears the candidate point",
+      "reads_as": "Twist nonvanishing at the candidate leaves only untwisted zero orders in its residue.",
+      "why": "The selected prime gives $N_d(\\rho)=0$, so analyticity can force $N(\\rho)=0$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          351,
+          355
+        ]
+      ]
+    },
+    {
+      "id": "a019",
+      "from": "sec:sum:definition:1",
+      "to": "eq:alpha",
+      "relation": "uses",
+      "label": "Fixes the quadratic field",
+      "reads_as": "The same eligible prime defining the remainder fixes $K=\\mathbb Q(\\sqrt{-d})$ in the arithmetic construction.",
+      "why": "The construction is available for every eligible $d$ and uses no zero-free hypothesis.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          218,
+          226
+        ],
+        [
+          460,
+          474
+        ],
+        [
+          364,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a020",
+      "from": "eq:paramsizes",
+      "to": "eq:alpha",
+      "relation": "chooses",
+      "label": "Chooses the cyclotomic coordinates",
+      "reads_as": "The admissible scales choose $q$ and hence the coordinate field $E$ and its $f$ residue labels.",
+      "why": "The growing auxiliary modulus is $Q$ times powers of $2$ and $3$; the analytic modulus $Q$ remains fixed.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          460,
+          474
+        ],
+        [
+          1073,
+          1084
+        ]
+      ]
+    },
+    {
+      "id": "a021",
+      "from": "eq:alpha",
+      "to": "eq:Rp",
+      "relation": "uses",
+      "label": "Supplies the local coefficient field",
+      "reads_as": "The coordinate field supplies the elements whose denominators are cleared in $R_p$.",
+      "why": "Simultaneous integrality above $p$ lets the same Frobenius congruence be read at all coordinate embeddings.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          468,
+          492
+        ]
+      ]
+    },
+    {
+      "id": "a022",
+      "from": "eq:Rp",
+      "to": "eq:Fp",
+      "relation": "uses",
+      "label": "Makes Frobenius act locally",
+      "reads_as": "The ring $R_p$ supports the Frobenius map on the cyclotomic and quadratic generators.",
+      "why": "At inert $p$, the cyclotomic generator is raised to $p$ and the quadratic generator changes sign.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          477,
+          492
+        ]
+      ]
+    },
+    {
+      "id": "a023",
+      "from": "eq:Fp",
+      "to": "passage:frobenius-partner",
+      "relation": "uses",
+      "label": "Identifies the generator action",
+      "reads_as": "The generator formula identifies the Frobenius action used in the coordinate congruence.",
+      "why": "The cyclotomic power and quadratic conjugation are retained together.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          483,
+          506
+        ]
+      ]
+    },
+    {
+      "id": "a024",
+      "from": "passage:frobenius-partner",
+      "to": "eq:partnerE",
+      "relation": "uses",
+      "label": "Iterates Frobenius modulo $p$",
+      "reads_as": "Iterating the Frobenius congruence gives $\\alpha^{p^h}\\equiv F_p^h\\alpha\\pmod p$.",
+      "why": "The exponent changes to $p^h$ while the modulus remains $p$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          487,
+          506
+        ]
+      ]
+    },
+    {
+      "id": "a025",
+      "from": "eq:qsplit",
+      "to": "lem:partner",
+      "relation": "uses",
+      "label": "Keeps inert partners invertible",
+      "reads_as": "Splitting at every prime dividing $q$ ensures that an inert prime permutes the residue coordinates.",
+      "why": "The label $-p^h\\tau$ remains a unit modulo $q$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          477,
+          506
+        ],
+        [
+          510,
+          524
+        ]
+      ]
+    },
+    {
+      "id": "a026",
+      "from": "eq:partnerE",
+      "to": "lem:partner",
+      "relation": "proves",
+      "label": "Identifies the partner coordinate",
+      "reads_as": "For odd $h$, evaluating the iterated field congruence gives the partner label $-p^h\\tau$.",
+      "why": "The identity $F_p^h=g_{-p^h}c$ carries conjugated coefficient powers to the partner coordinate.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          477,
+          509
+        ]
+      ]
+    },
+    {
+      "id": "a027",
+      "from": "passage:normalized-theta",
+      "to": "eq:thetadef",
+      "relation": "chooses",
+      "label": "Fixes the theta normalisation",
+      "reads_as": "The half-period and scale fix the translated sigma function with $\\theta(0)=1$.",
+      "why": "The derivative and integral normal-form statements refer to this chosen function.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          597,
+          610
+        ]
+      ]
+    },
+    {
+      "id": "a028",
+      "from": "eq:thetadef",
+      "to": "eq:normalform",
+      "relation": "uses",
+      "label": "Supplies the normalised CM function",
+      "reads_as": "The local normal-form theorem applies to the specified normalised CM theta function.",
+      "why": "It supplies an integral factor and a sparse exponential factor at an inert prime.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          602,
+          616
+        ]
+      ]
+    },
+    {
+      "id": "a029",
+      "from": "eq:normalform",
+      "to": "passage:theta-normal-form",
+      "relation": "uses",
+      "label": "Separates the two local factors",
+      "reads_as": "The integral factor and sparse exponential isolate the terms that can affect derivative valuations.",
+      "why": "The exponential degrees selected by odd Frobenius powers produce the coupled variables.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          612,
+          619
+        ],
+        [
+          1184,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a030",
+      "from": "lem:partner",
+      "to": "passage:local-derivatives",
+      "relation": "uses",
+      "label": "Pairs derivative coordinates",
+      "reads_as": "The partner congruence identifies which two derivative coordinates interact at an inert prime.",
+      "why": "The coordinate $\\tau$ is paired with $-p^h\\tau$ for odd $h$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          617,
+          619
+        ],
+        [
+          1186,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a031",
+      "from": "passage:theta-normal-form",
+      "to": "passage:local-derivatives",
+      "relation": "uses",
+      "label": "Supplies the sparse exponent",
+      "reads_as": "The sparse local exponent supplies the Frobenius powers used in the derivative pairing.",
+      "why": "The integral factor contributes no new denominator at these terms.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          612,
+          619
+        ],
+        [
+          1186,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a032",
+      "from": "eq:thetadef",
+      "to": "eq:thetaprod",
+      "relation": "uses",
+      "label": "Builds the many-variable kernel",
+      "reads_as": "The normalised one-variable theta function is evaluated on linear forms to build the theta product.",
+      "why": "The resolving vectors and multiplicities turn a collection of one-variable CM functions into the lift kernel.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          774,
+          775
+        ],
+        [
+          1186,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a033",
+      "from": "eq:thetaprod",
+      "to": "eq:coupling",
+      "relation": "uses",
+      "label": "Contracts the coefficient frame",
+      "reads_as": "The weighted resolution of the identity contracts the Frobenius-transformed coefficients to partner monomials.",
+      "why": "The frame identity removes the coefficient sum and leaves $z_{\\tau,i}^{p^h}z_{-p^h\\tau,i}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1188,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a034",
+      "from": "passage:local-derivatives",
+      "to": "eq:coupling",
+      "relation": "uses",
+      "label": "Transfers the local congruence",
+      "reads_as": "The local derivative pairing supplies the partner congruence in the product exponent.",
+      "why": "Coefficient Frobenius and the sparse exponent are used together with the frame identity.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1184,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a035",
+      "from": "eq:coupling",
+      "to": "eq:rampmin",
+      "relation": "uses",
+      "label": "Chooses the cheaper direction change",
+      "reads_as": "Removing a coupling at either coordinate gives the minimum of its two determinant costs.",
+      "why": "The surviving gain is $a/p^h-\\min(a/p^h,\\kappa(-p^h\\tau))$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1196,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "a036",
+      "from": "eq:Sdef",
+      "to": "eq:ramp",
+      "relation": "uses",
+      "label": "Matches smoothing to a ramp",
+      "reads_as": "Multiplying the smoothed prime-power term by the derivative order gives the positive-part ramp.",
+      "why": "With cutoff $x=a/w$, the term is $(a/p^h-w)_+$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          441,
+          454
+        ]
+      ]
+    },
+    {
+      "id": "a037",
+      "from": "eq:ramp",
+      "to": "eq:sfin",
+      "relation": "uses",
+      "label": "Defines the finite-place charge",
+      "reads_as": "Summing the ramps with the character weights gives the finite-place charge $s_{\\mathrm{fin}}$.",
+      "why": "The partner weight fixes the cutoff separately at each residue.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          905,
+          914
+        ]
+      ]
+    },
+    {
+      "id": "a038",
+      "from": "eq:rampmin",
+      "to": "eq:sfin",
+      "relation": "bounds",
+      "label": "Supplies the local valuation gain",
+      "reads_as": "The minimum-cost calculation supplies the inert-prime gain represented by each term of $s_{\\mathrm{fin}}$.",
+      "why": "The leading ramp is realised by the simultaneous local estimates, with their rank and rounding corrections charged separately.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1196,
+          1209
+        ]
+      ]
+    },
+    {
+      "id": "a039",
+      "from": "passage:prime-powers",
+      "to": "eq:sfin",
+      "relation": "uses",
+      "label": "Keeps the full character weight",
+      "reads_as": "The finite-place sum retains the ramified powers as well as the odd inert powers.",
+      "why": "Its coefficient is $\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))$, including weight $\\log d$ at powers of $d$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          905,
+          914
+        ]
+      ]
+    },
+    {
+      "id": "a040",
+      "from": "eq:qsplit",
+      "to": "eq:sfin",
+      "relation": "uses",
+      "label": "Justifies omitting nonunits",
+      "reads_as": "Splitting at modulus primes makes every omitted term with $(n,q)>1$ have zero character weight.",
+      "why": "This allows the partner label in the finite sum to be restricted to invertible residues without changing the sum.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          905,
+          914
+        ]
+      ]
+    },
+    {
+      "id": "a041",
+      "from": "eq:CS",
+      "to": "passage:gamma-to-period",
+      "relation": "uses",
+      "label": "Supplies the CM Gamma product",
+      "reads_as": "The Chowla-Selberg product supplies the character-weighted logarithms of Gamma values for the period calculation.",
+      "why": "The exponent of that product must be kept with the class-number normalisation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          660,
+          685
+        ]
+      ]
+    },
+    {
+      "id": "a042",
+      "from": "eq:lerch",
+      "to": "passage:gamma-to-period",
+      "relation": "uses",
+      "label": "Evaluates the weighted Gamma sum",
+      "reads_as": "Lerch's identity converts the Gamma sum into values of $L$ and $L^\\prime$ at zero.",
+      "why": "The differentiated functional equation and class-number formula then move the logarithmic derivative to $1$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          676,
+          685
+        ]
+      ]
+    },
+    {
+      "id": "a043",
+      "from": "passage:gamma-to-period",
+      "to": "eq:period",
+      "relation": "proves",
+      "label": "Identifies the period constant",
+      "reads_as": "The Gamma calculation and functional equation give $|\\omega_{\\mathrm{CS}}|^2=2\\pi^2e^{\\gamma-L^\\prime/L(1,\\chi_d)}$.",
+      "why": "The conductor logarithm cancels in the resulting formula.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          676,
+          685
+        ]
+      ]
+    },
+    {
+      "id": "a044",
+      "from": "eq:period",
+      "to": "eq:LeanOmega",
+      "relation": "uses",
+      "label": "Normalises the squared period",
+      "reads_as": "Dividing the squared CM period by $\\pi\\,\\mathrm{rd}_E$ gives the scale $\\Omega$.",
+      "why": "This is the archimedean scale used in derivative-size estimates; the Gamma identification is supplied on paper.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          681,
+          694
+        ]
+      ]
+    },
+    {
+      "id": "a045",
+      "from": "eq:qsplit",
+      "to": "eq:LeanOmega",
+      "relation": "uses",
+      "label": "Preserves the inert valuations",
+      "reads_as": "Splitting at the primes dividing $q$ makes the period correction for the different a unit at every inert prime.",
+      "why": "The correction is a unit away from $q$, so rescaling does not spend the inert-prime gains used in A.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          510,
+          524
+        ],
+        [
+          663,
+          663
+        ]
+      ]
+    },
+    {
+      "id": "a046",
+      "from": "eq:thetadef",
+      "to": "passage:period-scale",
+      "relation": "uses",
+      "label": "Tracks derivative rescaling",
+      "reads_as": "The chosen theta normalisation makes an order-$j$ derivative scale by the inverse $j$th power of the period.",
+      "why": "The effect on a squared norm is the inverse squared period to the power $j$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          652,
+          694
+        ]
+      ]
+    },
+    {
+      "id": "a047",
+      "from": "passage:period-scale",
+      "to": "eq:sinfty",
+      "relation": "uses",
+      "label": "Supplies the degree-dependent scale",
+      "reads_as": "Period rescaling supplies the linear-in-$j$ contribution to the logarithmic derivative-size charge.",
+      "why": "The charge is $\\log j!+j\\log(M/\\Omega)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          687,
+          694
+        ],
+        [
+          1120,
+          1129
+        ]
+      ]
+    },
+    {
+      "id": "a048",
+      "from": "eq:LeanOmega",
+      "to": "eq:sinfty",
+      "relation": "uses",
+      "label": "Fixes the archimedean normalisation",
+      "reads_as": "The scale $\\Omega$ fixes the period factor in the size of each derivative.",
+      "why": "The term $L^\\prime/L(1,\\chi_d)$ in $\\log\\Omega$ supplies the unrestricted prime-sum constant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          687,
+          694
+        ],
+        [
+          1122,
+          1129
+        ],
+        [
+          1173,
+          1178
+        ]
+      ]
+    },
+    {
+      "id": "a049",
+      "from": "eq:fischer",
+      "to": "eq:sinfty",
+      "relation": "uses",
+      "label": "Supplies the factorial metric",
+      "reads_as": "The Gaussian pairing gives the factorial contribution to the derivative-size charge.",
+      "why": "A monomial $z^j$ has squared norm $j!$, with the coefficient metric normalised as described for the forms.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          848,
+          855
+        ],
+        [
+          1122,
+          1124
+        ]
+      ]
+    },
+    {
+      "id": "a050",
+      "from": "eq:cd",
+      "to": "eq:c1",
+      "relation": "proves",
+      "label": "Specialises the centring to one",
+      "reads_as": "At modulus $1$, the character sum in the centring constant reduces to $c_1=L^\\prime/L(1,\\chi_d)-\\gamma-1$.",
+      "why": "The same quadratic prime $d$ is retained.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          236,
+          238
+        ],
+        [
+          911,
+          914
+        ]
+      ]
+    },
+    {
+      "id": "a051",
+      "from": "eq:c1",
+      "to": "eq:sfin",
+      "relation": "uses",
+      "label": "Fixes the common main charge",
+      "reads_as": "The unrestricted centring constant enters the average main charge paired with $s_{\\mathrm{fin}}$.",
+      "why": "The term $s_{\\mathrm{main}}=a(\\log a-f^{-1}\\sum\\log\\kappa+c_1)$ fixes the subtraction used at every $a$-place.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          906,
+          917
+        ]
+      ]
+    },
+    {
+      "id": "a052",
+      "from": "eq:sfin",
+      "to": "eq:rem",
+      "relation": "uses",
+      "label": "Sums the arithmetic surplus",
+      "reads_as": "Summing $s_{\\mathrm{fin}}(a,\\tau)-s_{\\mathrm{main}}$ over the $a$-places defines the total remainder.",
+      "why": "The surplus is signed, and the proof will bound it only from above.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          905,
+          918
+        ]
+      ]
+    },
+    {
+      "id": "a053",
+      "from": "eq:Sdef",
+      "to": "lem:posPart",
+      "relation": "proves",
+      "label": "Evaluates a scaled ramp sum",
+      "reads_as": "The smoothing definition evaluates the positive-part sums at any allowed cutoff.",
+      "why": "For $n\\le z$, $(A/n-A/z)_+=A(1/n-1/z)$, and all later terms vanish.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          923,
+          932
+        ]
+      ]
+    },
+    {
+      "id": "a054",
+      "from": "lem:posPart",
+      "to": "prop:twoscale",
+      "relation": "uses",
+      "label": "Evaluates both cutoff sums",
+      "reads_as": "The scaled-ramp identities evaluate the long and short parts of the residue-counting formula.",
+      "why": "The cutoffs are $x$ and $x_1$, with the unrestricted sum at modulus $1$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          938,
+          956
+        ]
+      ]
+    },
+    {
+      "id": "a055",
+      "from": "eq:rem",
+      "to": "prop:twoscale",
+      "relation": "uses",
+      "label": "Identifies what is subtracted",
+      "reads_as": "The definition of the total remainder prescribes the main amount to subtract after summing the ramps.",
+      "why": "This subtraction removes the logarithmic terms and $c_1$ from the long contribution.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          934,
+          958
+        ]
+      ]
+    },
+    {
+      "id": "a056",
+      "from": "eq:paramsizes",
+      "to": "prop:twoscale",
+      "relation": "chooses",
+      "label": "Fixes the residue populations",
+      "reads_as": "The admissible construction fixes $\\Phi_a,\\Phi_b,A_0,B_0$ and the two values of the weight.",
+      "why": "Exactly $B_0$ partners have the short cutoff when $n\\equiv1\\pmod Q$, and none otherwise.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          899,
+          904
+        ],
+        [
+          938,
+          956
+        ]
+      ]
+    },
+    {
+      "id": "a057",
+      "from": "eq:c1",
+      "to": "prop:twoscale",
+      "relation": "uses",
+      "label": "Cancels the unrestricted constant",
+      "reads_as": "The same $c_1$ appears in the unrestricted ramp and in the average main charge.",
+      "why": "After subtraction only $A_0R_1(x_1)$ remains from the unrestricted centring.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          948,
+          958
+        ]
+      ]
+    },
+    {
+      "id": "a058",
+      "from": "prop:twoscale",
+      "to": "eq:twoscale",
+      "relation": "proves",
+      "label": "Proves the two-scale identity",
+      "reads_as": "The residue bijection and main-term subtraction establish the displayed two-scale equality.",
+      "why": "The result is $\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)]$; the entire $c_d$ cancels.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          934,
+          959
+        ]
+      ]
+    },
+    {
+      "id": "a059",
+      "from": "eq:sfin",
+      "to": "eq:hmain",
+      "relation": "uses",
+      "label": "Subtracts idle-direction divisibility",
+      "reads_as": "The finite-place charges of the idle directions are subtracted in the common main amount $h$.",
+      "why": "The same charges occur in the upper size comparison and the lower determinant comparison.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1125,
+          1129
+        ]
+      ]
+    },
+    {
+      "id": "a060",
+      "from": "eq:sinfty",
+      "to": "eq:hmain",
+      "relation": "uses",
+      "label": "Adds idle-direction size",
+      "reads_as": "The archimedean charges of the idle directions supply the size part of $h$.",
+      "why": "The main amount is $mk\\sum_\\sigma(s_\\infty(\\kappa(\\sigma))-s_{\\mathrm{fin}}(\\kappa(\\sigma),\\sigma))\\ge0$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1122,
+          1129
+        ]
+      ]
+    },
+    {
+      "id": "a061",
+      "from": "eq:thetaprod",
+      "to": "eq:blocklift",
+      "relation": "uses",
+      "label": "Supplies the theta derivative kernel",
+      "reads_as": "The theta product supplies the differentiated entries of the class-sum lift matrix.",
+      "why": "The source coefficients are contracted with the normalised CM derivative kernel.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          765,
+          775
+        ],
+        [
+          1186,
+          1195
+        ]
+      ]
+    },
+    {
+      "id": "a062",
+      "from": "eq:fischer",
+      "to": "eq:blocklift",
+      "relation": "uses",
+      "label": "Contracts polynomials by differentiation",
+      "reads_as": "The Fischer pairing turns polynomial contraction against the theta kernel into differentiation at zero.",
+      "why": "The factorial metric fixes the derivative normalisation in the lift entries.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          765,
+          775
+        ],
+        [
+          848,
+          855
+        ]
+      ]
+    },
+    {
+      "id": "a063",
+      "from": "eq:blocklift",
+      "to": "eq:pipeline",
+      "relation": "uses",
+      "label": "Defines the definite lift",
+      "reads_as": "The finite block matrices describe the definite lifts used to compute the final image of a source form.",
+      "why": "A source form $\\varphi$ gives $y=g\\mathcal P\\varphi$ and then $v=\\Theta_1y$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          749,
+          775
+        ]
+      ]
+    },
+    {
+      "id": "a064",
+      "from": "eq:Ggroup",
+      "to": "eq:normalizedP",
+      "relation": "uses",
+      "label": "Supplies translates and projector denominators",
+      "reads_as": "The finite group supplies the translates and the factor clearing denominators of the good-label projector.",
+      "why": "The normalised map is $\\mathfrak p=c_Bc_{\\mathrm{ss}}^{-1}|G|e_0\\mathcal P$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          781,
+          785
+        ],
+        [
+          1101,
+          1106
+        ]
+      ]
+    },
+    {
+      "id": "a065",
+      "from": "eq:Ychain",
+      "to": "eq:Rrank",
+      "relation": "proves",
+      "label": "Computes the endpoint rank",
+      "reads_as": "The rank increase along the chain gives the endpoint rank $R=r+mt$.",
+      "why": "The exact rank, rather than a dimension asymptotic, identifies the common target of the two lift routes.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          787,
+          790
+        ],
+        [
+          814,
+          818
+        ]
+      ]
+    },
+    {
+      "id": "a066",
+      "from": "eq:Rrank",
+      "to": "passage:seesaw-definite-endpoint",
+      "relation": "uses",
+      "label": "Identifies the common finite target",
+      "reads_as": "The endpoint rank matches the rank of the restricted definite-side space.",
+      "why": "The relation $k+m(t+1)-1=r+mt$ places both routes in forms on the same definite space.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          791,
+          800
+        ],
+        [
+          1092,
+          1100
+        ]
+      ]
+    },
+    {
+      "id": "a067",
+      "from": "passage:seesaw-definite-endpoint",
+      "to": "eq:seesaw",
+      "relation": "uses",
+      "label": "Makes the two routes comparable",
+      "reads_as": "The common definite endpoint lets the iterated identity compare the two resulting forms.",
+      "why": "The indefinite chain and the restricted definite composite have the same final weight and target.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          791,
+          811
+        ],
+        [
+          1108,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "a068",
+      "from": "eq:classicalseesaw",
+      "to": "eq:seesaw",
+      "relation": "uses",
+      "label": "Exchanges the theta integrals",
+      "reads_as": "Repeated seesaw identities exchange the integration order along the chain.",
+      "why": "The specialised construction also supplies the ramified-source condition and a nonzero common normalising scalar.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          801,
+          807
+        ],
+        [
+          1108,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "a069",
+      "from": "eq:seesaw",
+      "to": "eq:vcomposite",
+      "relation": "uses",
+      "label": "Cancels the common seesaw scalar",
+      "reads_as": "The seesaw identity rewrites the normalised lifted image as a definite composite lift.",
+      "why": "The scalar $c_{\\mathrm{ss}}$ cancels against its inverse in $\\mathfrak p$, uniformly in the permitted twist.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          807,
+          811
+        ],
+        [
+          1103,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "a070",
+      "from": "eq:normalizedP",
+      "to": "eq:vcomposite",
+      "relation": "uses",
+      "label": "Fixes the normalised target image",
+      "reads_as": "The definition of $\\mathfrak p$ supplies the projector and scalar factors in the composite-lift expression.",
+      "why": "The image is $c_B|G|ge_0\\mathcal L_1\\varphi$ after the seesaw substitution.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          807,
+          811
+        ],
+        [
+          1103,
+          1106
+        ]
+      ]
+    },
+    {
+      "id": "a071",
+      "from": "eq:pipeline",
+      "to": "eq:vcomposite",
+      "relation": "uses",
+      "label": "Identifies the selected lifted vector",
+      "reads_as": "The maps $g\\mathcal P$ and $\\Theta_1$ identify the vector to which the seesaw formula applies.",
+      "why": "The selected target form is $y=g\\mathfrak p\\varphi$ and its lift is $v=\\Theta_1y$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          749,
+          758
+        ],
+        [
+          807,
+          811
+        ]
+      ]
+    },
+    {
+      "id": "a072",
+      "from": "eq:vcomposite",
+      "to": "eq:Abudget",
+      "relation": "uses",
+      "label": "Makes size and gains computable",
+      "reads_as": "The definite composite expression lets the Gaussian size and local divisibility estimates be applied to each selected lift.",
+      "why": "The scalar $c_B$ enters the squared norm twice; the group and projector costs are charged separately.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1143,
+          1172
+        ]
+      ]
+    },
+    {
+      "id": "a073",
+      "from": "passage:short-forms",
+      "to": "eq:Abudget",
+      "relation": "uses",
+      "label": "Selects a fixed short spanning set",
+      "reads_as": "A fixed collection of short integral source forms supplies the inputs on which the lift estimate is proved.",
+      "why": "These forms span $S$ and their source values satisfy $\\|\\varphi(L)\\|^2\\le e^{\\mathcal E_0}$ at every conjugate, before the lifted bounds are proved.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1142,
+          1145
+        ]
+      ]
+    },
+    {
+      "id": "a074",
+      "from": "eq:sinfty",
+      "to": "eq:Abudget",
+      "relation": "bounds",
+      "label": "Bounds every conjugate derivative size",
+      "reads_as": "The derivative charges bound the archimedean contribution of each stage of the composite lift.",
+      "why": "There are $m$ active derivative contributions and $mk$ idle-direction contributions, with the final level saving.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1144,
+          1151
+        ]
+      ]
+    },
+    {
+      "id": "a075",
+      "from": "eq:rampmin",
+      "to": "eq:Abudget",
+      "relation": "bounds",
+      "label": "Subtracts the guaranteed prime gains",
+      "reads_as": "The local gain estimates subtract the prime charges when the composite lift is normalised.",
+      "why": "The global gain sum contributes $-m\\,\\mathrm{rem}$ together with the idle part already included in $h$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1152,
+          1172
+        ],
+        [
+          1196,
+          1209
+        ]
+      ]
+    },
+    {
+      "id": "a076",
+      "from": "passage:ramified-prime-d",
+      "to": "eq:Abudget",
+      "relation": "bounds",
+      "label": "Charges the ramified-prime correction",
+      "reads_as": "The residue separation at the ramified prime bounds its correction in the normalised size estimate.",
+      "why": "A residue and its ramified partner cannot both lie in the active class or both in the sparse class.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1202,
+          1209
+        ]
+      ]
+    },
+    {
+      "id": "a077",
+      "from": "passage:prime-N-colength",
+      "to": "eq:Abudget",
+      "relation": "bounds",
+      "label": "Charges the final level loss",
+      "reads_as": "The local restriction at $N$ controls the denominator introduced by the final division.",
+      "why": "The allowed loss of $2mfb$ is included when normalisation turns divisibility into shortness.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1108,
+          1112
+        ],
+        [
+          1206,
+          1207
+        ]
+      ]
+    },
+    {
+      "id": "a078",
+      "from": "eq:c1",
+      "to": "eq:Abudget",
+      "relation": "uses",
+      "label": "Matches the prime-sum linear term",
+      "reads_as": "The modulus-one constant matches the period and Stirling terms in $s_\\infty(a)-s_{\\mathrm{main}}$.",
+      "why": "Only $c_1$ requires this match, because $c_d$ has already cancelled in the two-scale difference.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          958,
+          958
+        ],
+        [
+          1173,
+          1178
+        ]
+      ]
+    },
+    {
+      "id": "a079",
+      "from": "eq:hmain",
+      "to": "eq:Abudget",
+      "relation": "uses",
+      "label": "Retains the common main term",
+      "reads_as": "The idle-direction terms are collected as the same main amount used in the lower bound.",
+      "why": "The remaining active contribution is $-m\\,\\mathrm{rem}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1125,
+          1129
+        ],
+        [
+          1163,
+          1172
+        ]
+      ]
+    },
+    {
+      "id": "a080",
+      "from": "eq:sinfty",
+      "to": "eq:logN",
+      "relation": "chooses",
+      "label": "Determines the level-window centre",
+      "reads_as": "The unmatched period-normalised linear charge determines the centre of the auxiliary-prime window.",
+      "why": "The level saving must cancel $m(s_\\infty(a)-s_{\\mathrm{main}})$ up to the stated allowance.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1173,
+          1182
+        ]
+      ]
+    },
+    {
+      "id": "a081",
+      "from": "eq:paramsizes",
+      "to": "eq:logN",
+      "relation": "chooses",
+      "label": "Supplies an admissible auxiliary prime",
+      "reads_as": "The scale construction supplies a split auxiliary prime in the required logarithmic window.",
+      "why": "Existence is part of the admissible-data input and holds at every sufficiently large integer cutoff.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1065,
+          1089
+        ],
+        [
+          1179,
+          1182
+        ]
+      ]
+    },
+    {
+      "id": "a082",
+      "from": "eq:logN",
+      "to": "eq:Abudget",
+      "relation": "bounds",
+      "label": "Absorbs the residual linear charge",
+      "reads_as": "The lower end of the level window bounds the uncancelled active size contribution.",
+      "why": "The remaining bracket is at most $32a\\log b$ per active residue, within the error unit after summation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1168,
+          1182
+        ]
+      ]
+    },
+    {
+      "id": "a083",
+      "from": "eq:Abudget",
+      "to": "thm:A",
+      "relation": "bounds",
+      "label": "Gives uniform short lifted forms",
+      "reads_as": "The combined budget proves the length clause of Theorem A for the chosen integral spanning collection.",
+      "why": "The bound is uniform in $g$ and $\\sigma$, so the same collection can be used after the translate set is chosen.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1131,
+          1137
+        ],
+        [
+          1170,
+          1172
+        ]
+      ]
+    },
+    {
+      "id": "a084",
+      "from": "passage:family-index",
+      "to": "thm:A",
+      "relation": "uses",
+      "label": "Fixes the uniform denominator requirement",
+      "reads_as": "The family-index definition specifies the integrality statement supplied by Theorem A's second clause.",
+      "why": "For each local embedding, one carrying matrix works for every permitted twist, with a common index bound.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          970,
+          974
+        ],
+        [
+          1131,
+          1137
+        ]
+      ]
+    },
+    {
+      "id": "a085",
+      "from": "passage:prime-N-colength",
+      "to": "thm:A",
+      "relation": "bounds",
+      "label": "Pays the local index charge",
+      "reads_as": "The colength and valuation estimates at $N$ supply its part of the index allowance in Theorem A.",
+      "why": "The logarithmic contribution per source dimension is $O(mfb\\log N)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1206,
+          1207
+        ],
+        [
+          1136,
+          1137
+        ]
+      ]
+    },
+    {
+      "id": "a086",
+      "from": "eq:normalizedP",
+      "to": "eq:secondmoment",
+      "relation": "uses",
+      "label": "Identifies the scaled Poincaré maps",
+      "reads_as": "The construction identifies the scalar-rescaled unprojected Poincaré map used in the correlation moment and its projection used in the subspace lower bound.",
+      "why": "The two estimates concern $P$ on $S_{\\mathrm{full}}$ and $e_0P$ respectively; scalar normalisation is fixed before either estimate.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1101,
+          1106
+        ],
+        [
+          1221,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "a087",
+      "from": "eq:logN",
+      "to": "eq:secondmoment",
+      "relation": "bounds",
+      "label": "Controls source growth in the moment",
+      "reads_as": "The upper end of the level window keeps source growth within the second-moment allowance.",
+      "why": "The same prime must satisfy the lower size constraint of A and the upper dimension constraint of B.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1179,
+          1182
+        ],
+        [
+          1223,
+          1227
+        ]
+      ]
+    },
+    {
+      "id": "a088",
+      "from": "eq:Dbounds",
+      "to": "passage:second-moment",
+      "relation": "bounds",
+      "label": "Cancels the mass denominator",
+      "reads_as": "The upper target-dimension bound cancels the degree and mass denominator in the correlation estimate.",
+      "why": "The moment calculation uses only the inequality $D\\le|G|\\deg\\,\\mathrm{mass}$; the heuristic estimate for $\\log D$ supplies no premise.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1228,
+          1233
+        ]
+      ]
+    },
+    {
+      "id": "a089",
+      "from": "eq:secondmoment",
+      "to": "passage:second-moment",
+      "relation": "bounds",
+      "label": "Bounds averaged correlations",
+      "reads_as": "The upper second moment controls how much the translated image can concentrate in a subspace.",
+      "why": "This supplies the average correlation bound in the spreading argument.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1223,
+          1234
+        ]
+      ]
+    },
+    {
+      "id": "a091",
+      "from": "passage:second-moment",
+      "to": "passage:enough-translates",
+      "relation": "uses",
+      "label": "Produces a greedy rank gain",
+      "reads_as": "The spreading estimate supplies a translate that reduces the missing proportion at each greedy step.",
+      "why": "The gain uses near-isometry and the averaged correlation bound together.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1230,
+          1235
+        ]
+      ]
+    },
+    {
+      "id": "a092",
+      "from": "passage:enough-translates",
+      "to": "thm:B",
+      "relation": "proves",
+      "label": "Fills most of the target",
+      "reads_as": "Greedy selection followed by the controlled ramified-source restriction gives Theorem B's rank and translate bounds.",
+      "why": "The result includes $D>0$, missing proportion at most $4/b^2$, and $|T|\\dim S\\le5D\\log(1+2b^2)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1213,
+          1219
+        ],
+        [
+          1234,
+          1236
+        ]
+      ]
+    },
+    {
+      "id": "a093",
+      "from": "thm:A",
+      "to": "eq:Hn",
+      "relation": "uses",
+      "label": "Retains shortness during family selection",
+      "reads_as": "The short integral spanning set from A can be used in the translated span supplied by B.",
+      "why": "Linear independence is selected from images of those same short forms, preserving the uniform length and index bounds.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          988,
+          994
+        ]
+      ]
+    },
+    {
+      "id": "a094",
+      "from": "thm:B",
+      "to": "eq:Hn",
+      "relation": "bounds",
+      "label": "Supplies the near-full rank",
+      "reads_as": "Theorem B supplies a common translate set whose images contain at least $(1-4/b^2)D$ independent target forms.",
+      "why": "The selected family has $n\\le D$ and uses the same translate set in the index allowance.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1213,
+          1219
+        ],
+        [
+          988,
+          994
+        ]
+      ]
+    },
+    {
+      "id": "a095",
+      "from": "eq:fischer",
+      "to": "eq:formip",
+      "relation": "uses",
+      "label": "Normalises the coefficient pairing",
+      "reads_as": "The Gaussian coefficient pairing is related to the integral coefficient metric used in the class-weighted form pairing.",
+      "why": "The hook normalisation and reciprocal automorphism weights are retained when passing from polynomials to forms.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          820,
+          825
+        ],
+        [
+          848,
+          855
+        ]
+      ]
+    },
+    {
+      "id": "a096",
+      "from": "eq:formip",
+      "to": "eq:Hsigma",
+      "relation": "uses",
+      "label": "Defines the conjugated Gram matrices",
+      "reads_as": "The positive hermitian form supplies the Gram matrices after the vector coordinates are conjugated.",
+      "why": "The matrices have the same rational coefficient metric at every automorphism.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          822,
+          825
+        ],
+        [
+          862,
+          866
+        ]
+      ]
+    },
+    {
+      "id": "a097",
+      "from": "eq:formip",
+      "to": "eq:mixed",
+      "relation": "uses",
+      "label": "Keeps the rational metric fixed",
+      "reads_as": "Rational coefficients in the pairing give the mixed-conjugation formula.",
+      "why": "Applying $\\sigma$ to the scalar pairing produces the two vector embeddings $\\sigma^c$ and $\\sigma$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          867,
+          870
+        ]
+      ]
+    },
+    {
+      "id": "a098",
+      "from": "eq:mixed",
+      "to": "eq:CSdet",
+      "relation": "uses",
+      "label": "Identifies the mixed determinant",
+      "reads_as": "The mixed-pairing identity identifies $\\sigma(H)$ as a determinant pairing two conjugated families.",
+      "why": "Determinant Cauchy-Schwarz can therefore compare it with two positive Gram determinants.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          867,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "a099",
+      "from": "eq:Hsigma",
+      "to": "eq:CSdet",
+      "relation": "uses",
+      "label": "Supplies both positive Gram determinants",
+      "reads_as": "The positive Gram determinants of the two conjugated families bound the mixed determinant.",
+      "why": "The result is $|\\sigma(H)|^2\\le H_{\\sigma^c}H_\\sigma$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          862,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "a100",
+      "from": "passage:covolume",
+      "to": "eq:Hsmall",
+      "relation": "uses",
+      "label": "Requires bounds at every conjugate",
+      "reads_as": "The covolume definition requires a bound on $H_\\sigma$ for every automorphism.",
+      "why": "This is the parameter $c$ later supplied to C, measured on the same selected family.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          970,
+          972
+        ],
+        [
+          706,
+          709
+        ]
+      ]
+    },
+    {
+      "id": "a101",
+      "from": "thm:A",
+      "to": "eq:Hsmall",
+      "relation": "bounds",
+      "label": "Bounds the selected squared lengths",
+      "reads_as": "Theorem A bounds every selected lifted squared length at every conjugate.",
+      "why": "Hadamard multiplies the $n$ individual bounds and yields $c=n(h-m\\,\\mathrm{rem}+\\mathcal E)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          706,
+          709
+        ],
+        [
+          988,
+          994
+        ]
+      ]
+    },
+    {
+      "id": "a102",
+      "from": "eq:Hn",
+      "to": "eq:Hsmall",
+      "relation": "uses",
+      "label": "Charges the selected family size",
+      "reads_as": "The selected family size fixes the number of length bounds used in Hadamard's inequality.",
+      "why": "The multiplier is the actual rank $n$ of the short independent family.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          702,
+          709
+        ],
+        [
+          988,
+          994
+        ]
+      ]
+    },
+    {
+      "id": "a103",
+      "from": "eq:Hsigma",
+      "to": "eq:Hsmall",
+      "relation": "uses",
+      "label": "Identifies Hadamard's Gram matrix",
+      "reads_as": "The conjugated Gram matrix is the positive matrix to which Hadamard's inequality applies.",
+      "why": "The upper bound concerns $H_\\sigma$ and is then transferred to scalar conjugates by Cauchy-Schwarz.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          862,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "a104",
+      "from": "passage:covolume",
+      "to": "passage:complete-to-a-basis",
+      "relation": "uses",
+      "label": "Carries the supplied covolume allowance",
+      "reads_as": "The covolume allowance of an arbitrary eligible independent family is retained while auxiliary forms complete the target basis.",
+      "why": "The generic lower-bound theorem assumes the rank deficit and covolume hypotheses; its completion proof does not use A or B.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          734,
+          738
+        ],
+        [
+          879,
+          883
+        ],
+        [
+          982,
+          985
+        ]
+      ]
+    },
+    {
+      "id": "a105",
+      "from": "passage:complete-to-a-basis",
+      "to": "eq:normHtilde",
+      "relation": "bounds",
+      "label": "Bounds the completed determinant",
+      "reads_as": "Fischer's inequality combines the selected covolume and the auxiliary squared lengths.",
+      "why": "The completed determinant has all-conjugate allowance $c+n^\\prime B_{\\mathrm{aux}}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          734,
+          738
+        ]
+      ]
+    },
+    {
+      "id": "a106",
+      "from": "eq:CSdet",
+      "to": "eq:normHtilde",
+      "relation": "uses",
+      "label": "Controls scalar conjugates after completion",
+      "reads_as": "The mixed determinant inequality applies again to the completed lifted family.",
+      "why": "It converts its positive Gram bounds into bounds for every scalar conjugate of the fixed completed determinant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          734,
+          738
+        ],
+        [
+          867,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "a107",
+      "from": "passage:complete-to-a-basis",
+      "to": "eq:Zxi",
+      "relation": "uses",
+      "label": "Cancels the common basis determinant",
+      "reads_as": "Completion to a full target basis makes the twisted Gram ratio equal to the ratio of whole-chain determinants.",
+      "why": "The factor from the basis cancels in $Z(1)/Z(\\xi)$; a selected proper subfamily would not suffice.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          879,
+          883
+        ]
+      ]
+    },
+    {
+      "id": "a108",
+      "from": "eq:Ychain",
+      "to": "eq:Zxi",
+      "relation": "uses",
+      "label": "Fixes the whole chain operator",
+      "reads_as": "The chain defines the twisted operator whose full Gram determinant is $Z(\\xi)$.",
+      "why": "The chain starts on the $D$-dimensional space of good target forms on $Y_0$ and ends in a definite space with a positive pairing.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          777,
+          789
+        ],
+        [
+          879,
+          883
+        ]
+      ]
+    },
+    {
+      "id": "a109",
+      "from": "passage:galois-attachment",
+      "to": "passage:projection-denominators",
+      "relation": "uses",
+      "label": "Transfers congruences to Galois cocycles",
+      "reads_as": "The Galois compatibility input connects congruences of lifts and false lifts to Selmer-group bounds.",
+      "why": "The denominator estimate also uses the finite-level Euler-system and auxiliary-prime arguments stated for those classes.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1256,
+          1261
+        ]
+      ]
+    },
+    {
+      "id": "a110",
+      "from": "passage:projection-denominators",
+      "to": "eq:Zxi",
+      "relation": "bounds",
+      "label": "Bounds the projected comparison denominators",
+      "reads_as": "The projection-denominator bounds control the arithmetic cost of the comparison determinant in the single-lift identity.",
+      "why": "The determinant of the projected comparison operator requires size and denominator estimates together.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          888,
+          891
+        ],
+        [
+          1255,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "a111",
+      "from": "eq:hmain",
+      "to": "eq:Zxi",
+      "relation": "uses",
+      "label": "Identifies each lift's main term",
+      "reads_as": "The idle-direction main amount identifies the signed gain recovered from each single-lift comparison.",
+      "why": "Each one-step inverse determinant ratio costs at most $D(\\mathcal E/m-ku)$; summing over the $m$ lifts gives $D(\\mathcal E-h)$, since $h=mku$, and the exchange scalar adds $Db$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          888,
+          891
+        ],
+        [
+          1125,
+          1129
+        ],
+        [
+          1255,
+          1255
+        ]
+      ]
+    },
+    {
+      "id": "a112",
+      "from": "passage:local-twists",
+      "to": "eq:Zxi",
+      "relation": "chooses",
+      "label": "Selects each local comparison family",
+      "reads_as": "A twist is chosen separately at each finite-place embedding to estimate the same untwisted determinant.",
+      "why": "The chosen family controls its character powers, Hecke-value ratios and local denominators with conductor prime to that place.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          883,
+          883
+        ],
+        [
+          1245,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "a113",
+      "from": "eq:onelift",
+      "to": "eq:Zxi",
+      "relation": "bounds",
+      "label": "Carries single-lift ratios to the chain",
+      "reads_as": "The single-lift determinant comparisons contribute their signed height bounds to the whole-chain ratio.",
+      "why": "This transfer also uses the exchange factors and the selected twist family; the comparison lifts are auxiliary maps.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          884,
+          891
+        ],
+        [
+          1250,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "a114",
+      "from": "passage:exchange-scalar",
+      "to": "eq:Zxi",
+      "relation": "bounds",
+      "label": "Charges the grid exchange factors",
+      "reads_as": "The exchange-scalar estimate bounds the extra factor in comparing the chain with its auxiliary single lifts.",
+      "why": "The quadratic exchange cost has a separate allowance; the comparison also retains the compressed determinants from the one-step identities.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1250,
+          1255
+        ]
+      ]
+    },
+    {
+      "id": "a115",
+      "from": "eq:paramsizes",
+      "to": "passage:quadratic-chain-cost",
+      "relation": "chooses",
+      "label": "Fixes the square-root chain scale",
+      "reads_as": "The choice $a=xb$ and $m\\le2\\sqrt x$ makes the quadratic chain costs fit the error allowances.",
+      "why": "The two cost-to-allowance ratios are at most fixed constants times $(\\log b)^{-2}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          899,
+          904
+        ],
+        [
+          1016,
+          1020
+        ],
+        [
+          1259,
+          1259
+        ]
+      ]
+    },
+    {
+      "id": "a116",
+      "from": "passage:quadratic-chain-cost",
+      "to": "thm:A",
+      "relation": "bounds",
+      "label": "Absorbs the quadratic level cost",
+      "reads_as": "The square-root scale absorbs A's local cost $O(mfb\\log N)$ into its size and index allowances.",
+      "why": "Since $\\log N\\asymp m\\log b$, this is one of the quadratic costs accounted for before division by $m$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1016,
+          1020
+        ],
+        [
+          1206,
+          1207
+        ]
+      ]
+    },
+    {
+      "id": "a117",
+      "from": "eq:normHtilde",
+      "to": "passage:lower-bound",
+      "relation": "bounds",
+      "label": "Supplies the infinite-place allowance",
+      "reads_as": "The completed all-conjugate bound supplies the archimedean side of the product formula.",
+      "why": "The product formula is applied to the fixed untwisted completed determinant, with allowance $c+n^\\prime B_{\\mathrm{aux}}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          734,
+          738
+        ],
+        [
+          1244,
+          1250
+        ]
+      ]
+    },
+    {
+      "id": "a118",
+      "from": "eq:Zxi",
+      "to": "passage:lower-bound",
+      "relation": "bounds",
+      "label": "Supplies the signed chain-ratio bound",
+      "reads_as": "The local chain-ratio family supplies the signed bound that recovers $Dh$ in the product-formula comparison.",
+      "why": "The formal allowance is $D(b+\\mathcal E-h)$ for the family of ratios; its signed nature is needed for the lower bound.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a119",
+      "from": "passage:family-index",
+      "to": "passage:lower-bound",
+      "relation": "bounds",
+      "label": "Controls the two carrying determinants",
+      "reads_as": "The uniform family index bounds the denominators on both sides of the Gram pairing.",
+      "why": "The carrying matrices at $\\iota$ and its conjugate embedding may differ; one determinant allowance from each side gives $2\\delta$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          972,
+          974
+        ],
+        [
+          1245,
+          1250
+        ]
+      ]
+    },
+    {
+      "id": "a120",
+      "from": "passage:gram-volume",
+      "to": "passage:lower-bound",
+      "relation": "uses",
+      "label": "Supplies determinant nonvanishing",
+      "reads_as": "Chain injectivity and positive definiteness make the relevant Gram determinants nonzero.",
+      "why": "The product formula and the twisted determinant ratios require this arithmetic nonvanishing input.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          717,
+          722
+        ],
+        [
+          879,
+          883
+        ]
+      ]
+    },
+    {
+      "id": "a121",
+      "from": "passage:local-twists",
+      "to": "passage:lower-bound",
+      "relation": "chooses",
+      "label": "Chooses comparisons place by place",
+      "reads_as": "The place-dependent twist estimates each local valuation of the one fixed untwisted determinant.",
+      "why": "Only the auxiliary comparison varies with the embedding; the global number in the product formula stays fixed.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1245,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "a122",
+      "from": "passage:quadratic-chain-cost",
+      "to": "passage:integral-forms-long",
+      "relation": "bounds",
+      "label": "Absorbs the lower-bound losses",
+      "reads_as": "The quadratic-cost estimate places the accumulated comparison and denominator losses inside C's error budget.",
+      "why": "The bounds are $O(fm^2b(\\log b)^2)$ and $O(fm^2b\\log b)$ against the stated allowances.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1259,
+          1259
+        ]
+      ]
+    },
+    {
+      "id": "a123",
+      "from": "passage:lower-bound",
+      "to": "passage:integral-forms-long",
+      "relation": "uses",
+      "label": "Assembles the lower covolume inequality",
+      "reads_as": "The completed product-formula comparison, with the ratio and denominator estimates, yields C's lower bound.",
+      "why": "The conclusion for a near-full independent family is $D(h-3\\mathcal E)\\le c+2\\delta$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          982,
+          985
+        ],
+        [
+          1239,
+          1261
+        ]
+      ]
+    },
+    {
+      "id": "a124",
+      "from": "passage:integral-forms-long",
+      "to": "eq:Hlarge",
+      "relation": "proves",
+      "label": "Restates the lower covolume bound",
+      "reads_as": "Theorem C supplies the earlier lower covolume inequality for the same family.",
+      "why": "The rank, index and covolume hypotheses are retained when the theorem is used as property H3.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          710,
+          713
+        ],
+        [
+          982,
+          985
+        ]
+      ]
+    },
+    {
+      "id": "a125",
+      "from": "eq:Hsmall",
+      "to": "passage:lower-family-bound",
+      "relation": "bounds",
+      "label": "Substitutes the same upper covolume",
+      "reads_as": "The upper bound supplies $c=n(h-m\\,\\mathrm{rem}+\\mathcal E)$ for the family used in C.",
+      "why": "The comparison retains the same $d$, data, source forms, translate set, index and lifted family.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          988,
+          999
+        ]
+      ]
+    },
+    {
+      "id": "a126",
+      "from": "eq:Hlarge",
+      "to": "passage:lower-family-bound",
+      "relation": "uses",
+      "label": "Supplies the same-family lower inequality",
+      "reads_as": "The lower bound applies to the upper covolume parameter of the selected near-full family.",
+      "why": "The conclusion is conditional on that family satisfying C's index and rank hypotheses.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          710,
+          713
+        ],
+        [
+          988,
+          999
+        ]
+      ]
+    },
+    {
+      "id": "a127",
+      "from": "eq:Hn",
+      "to": "passage:lower-family-bound",
+      "relation": "uses",
+      "label": "Discharges the retained-rank hypothesis",
+      "reads_as": "The selected rank discharges C's near-full-family hypothesis.",
+      "why": "The ratio $n/D$ is proved directly and does not depend on an asymptotic estimate for either dimension.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          702,
+          704
+        ],
+        [
+          988,
+          1009
+        ]
+      ]
+    },
+    {
+      "id": "a128",
+      "from": "thm:A",
+      "to": "passage:cancel-main-term",
+      "relation": "bounds",
+      "label": "Supplies the selected-family index rate",
+      "reads_as": "A's index allowance is applied to the translated short integral family selected using B.",
+      "why": "The bound is $2|T|\\dim S\\,fa(\\log b)^3$ for the same family whose lengths were bounded.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          988,
+          994
+        ]
+      ]
+    },
+    {
+      "id": "a129",
+      "from": "thm:B",
+      "to": "passage:cancel-main-term",
+      "relation": "bounds",
+      "label": "Bounds the translate contribution",
+      "reads_as": "B's translate budget bounds the index contribution after the family has been selected.",
+      "why": "The product $|T|\\dim S$ is at most $5D\\log(1+2b^2)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          988,
+          999
+        ]
+      ]
+    },
+    {
+      "id": "a130",
+      "from": "passage:lower-family-bound",
+      "to": "passage:cancel-main-term",
+      "relation": "uses",
+      "label": "Compares the two covolume bounds",
+      "reads_as": "Combining the same-family bounds gives $nm\\,\\mathrm{rem}\\le(n-D)h+(n+3D)\\mathcal E+2\\delta$.",
+      "why": "The two estimates contain the same main amount $h$ with coefficients $n$ and $D$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          988,
+          1000
+        ]
+      ]
+    },
+    {
+      "id": "a131",
+      "from": "eq:hmain",
+      "to": "passage:cancel-main-term",
+      "relation": "uses",
+      "label": "Supplies the sign of $h$",
+      "reads_as": "The nonnegative main amount makes $(n-D)h\\le0$ because the selected rank is at most $D$.",
+      "why": "The proof needs this sign and equality of the two main amounts, without evaluating their size.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1125,
+          1129
+        ],
+        [
+          999,
+          1002
+        ]
+      ]
+    },
+    {
+      "id": "a132",
+      "from": "passage:cancel-main-term",
+      "to": "eq:M",
+      "relation": "proves",
+      "label": "Absorbs the remaining allowances",
+      "reads_as": "The rank and index bounds reduce the comparison to $m\\,\\mathrm{rem}\\le fa(\\log b)^5$ for large $b$.",
+      "why": "The paper uses $7\\mathcal E+4\\delta/D\\le127fa(\\log b)^4$; the formal route uses $128$ before the same final absorption.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          999,
+          1009
+        ]
+      ]
+    },
+    {
+      "id": "a133",
+      "from": "eq:twoscale",
+      "to": "lem:divide",
+      "relation": "uses",
+      "label": "Solves for the short-cutoff remainder",
+      "reads_as": "The exact two-scale equality expresses $R(x)$ in terms of $\\mathrm{rem}$ and the two distant remainders.",
+      "why": "Division uses $aB_0>0$ and keeps the sign of $\\mathrm{rem}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1024,
+          1035
+        ]
+      ]
+    },
+    {
+      "id": "a134",
+      "from": "eq:M",
+      "to": "lem:divide",
+      "relation": "bounds",
+      "label": "Divides accumulated gain by $m$",
+      "reads_as": "The main inequality bounds the total remainder after division by the number of lifts.",
+      "why": "Together with $f=A_0\\varphi(Q)$ and $A_0/B_0\\le\\log b$, it gives the coefficient $\\varphi(Q)(\\log b)^6/m$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1024,
+          1035
+        ]
+      ]
+    },
+    {
+      "id": "a135",
+      "from": "eq:paramsizes",
+      "to": "lem:divide",
+      "relation": "chooses",
+      "label": "Supplies data at every large cutoff",
+      "reads_as": "Admissible-data existence turns the inequality for one constructed object into an eventual inequality over integer cutoffs.",
+      "why": "The construction fixes $a=xb$, the distant cutoff and $A_0/B_0\\le\\log b$ for every sufficiently large $x$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          899,
+          904
+        ],
+        [
+          1024,
+          1035
+        ],
+        [
+          1065,
+          1090
+        ]
+      ]
+    },
+    {
+      "id": "a136",
+      "from": "eq:Sdef",
+      "to": "prop:expected",
+      "relation": "uses",
+      "label": "Identifies the classical centred sum",
+      "reads_as": "The character decomposition of the smoothed sum lets fixed-character prime number theorems identify its asymptotic constant.",
+      "why": "The result is $R(y)\\to0$ for fixed $Q,d$, used to determine the tail integration constant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          254,
+          271
+        ]
+      ]
+    },
+    {
+      "id": "a137",
+      "from": "eq:cd",
+      "to": "prop:expected",
+      "relation": "uses",
+      "label": "Identifies the limiting constant",
+      "reads_as": "The character logarithmic derivatives and cancelled principal Euler factors give the displayed $c_d$.",
+      "why": "This exact constant is what remains after subtracting the principal logarithmic growth.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          260,
+          271
+        ]
+      ]
+    },
+    {
+      "id": "a138",
+      "from": "eq:Sdef",
+      "to": "eq:Rtail",
+      "relation": "uses",
+      "label": "Integrates the finite smoothing kernel",
+      "reads_as": "Integrating $1/n-1/y$ expresses the smoothed sum as the finite integral of the weighted prime count.",
+      "why": "The count is $\\Psi_d(t)$ with the same modulus and character weight.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          273,
+          278
+        ]
+      ]
+    },
+    {
+      "id": "a139",
+      "from": "prop:expected",
+      "to": "eq:Rtail",
+      "relation": "uses",
+      "label": "Fixes the tail integration constant",
+      "reads_as": "The limit $R(y)\\to0$ converts the finite integral into the negative tail of the centred counting error.",
+      "why": "The endpoint at infinity fixes the otherwise undetermined additive constant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          273,
+          278
+        ]
+      ]
+    },
+    {
+      "id": "a140",
+      "from": "eq:Rtail",
+      "to": "lem:pnt",
+      "relation": "uses",
+      "label": "Integrates fixed-character PNT errors",
+      "reads_as": "The tail representation converts the quantitative fixed-character prime number theorem into inverse-logarithm bounds for $R$ and $R_1$.",
+      "why": "The analytic moduli $Q$ and $d$ stay fixed while the auxiliary construction grows.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1038,
+          1041
+        ]
+      ]
+    },
+    {
+      "id": "a141",
+      "from": "lem:divide",
+      "to": "passage:divide-by-chain",
+      "relation": "bounds",
+      "label": "Supplies the divided integer estimate",
+      "reads_as": "The divided inequality separates the chain saving from the two distant remainder terms.",
+      "why": "The first term is $\\varphi(Q)(\\log b)^6/m$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1024,
+          1035
+        ],
+        [
+          1046,
+          1049
+        ]
+      ]
+    },
+    {
+      "id": "a142",
+      "from": "lem:pnt",
+      "to": "passage:divide-by-chain",
+      "relation": "bounds",
+      "label": "Makes the distant tails negligible",
+      "reads_as": "At $x_1=\\lfloor e^{x^{\\varepsilon/6}}\\rfloor$, a sufficiently strong inverse-logarithm bound makes both tails at most $x^{-2}$.",
+      "why": "The threshold may depend on the fixed $d$; no uniform prime number theorem in the growing cyclotomic modulus is used.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1038,
+          1049
+        ]
+      ]
+    },
+    {
+      "id": "a143",
+      "from": "eq:paramsizes",
+      "to": "passage:divide-by-chain",
+      "relation": "chooses",
+      "label": "Uses the square-root scale for $m$",
+      "reads_as": "The inequalities $m\\ge\\sqrt x$ and $\\log b\\le2x^\\varepsilon$ turn the first divided term into a power bound.",
+      "why": "The resulting integer estimate is $R(x)\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          899,
+          904
+        ],
+        [
+          1046,
+          1049
+        ]
+      ]
+    },
+    {
+      "id": "a144",
+      "from": "passage:divide-by-chain",
+      "to": "passage:real-cutoff",
+      "relation": "bounds",
+      "label": "Supplies the integer-cutoff bound",
+      "reads_as": "The eventual integer estimate is the input interpolated to real cutoffs.",
+      "why": "The original floor argument adds the local variation bound $12/y$ and uses $\\lfloor y\\rfloor\\ge y/2$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1046,
+          1055
+        ]
+      ]
+    },
+    {
+      "id": "a145",
+      "from": "passage:real-cutoff",
+      "to": "thm:onesided",
+      "relation": "proves",
+      "label": "Reaches every large real cutoff",
+      "reads_as": "Interpolation and the remaining exponent allowance give $R(y)\\le y^{-1/2+\\eta}$ for all sufficiently large real $y$.",
+      "why": "Taking $\\varepsilon=\\min(\\eta/7,1/200)$ absorbs the fixed coefficient; the formal interpolation uses a different harmless constant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1043,
+          1057
+        ]
+      ]
+    },
+    {
+      "id": "a146",
+      "from": "thm:onesided",
+      "to": "eq:goal",
+      "relation": "proves",
+      "label": "Establishes the universal remainder bound",
+      "reads_as": "The one-sided theorem proves the desired bound for each eligible prime and every positive exponent allowance.",
+      "why": "The eventual cutoff may depend on the chosen prime and the allowance.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          282,
+          287
+        ],
+        [
+          1043,
+          1057
+        ]
+      ]
+    },
+    {
+      "id": "a147",
+      "from": "lem:landau",
+      "to": "thm:criterion",
+      "relation": "uses",
+      "label": "Controls the real convergence boundary",
+      "reads_as": "Landau's lemma forces a real singularity at any finite convergence boundary of the nonnegative deficit transform.",
+      "why": "Combined with the real residue sign, this excludes a boundary strictly to the right of $\\beta$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          187,
+          193
+        ],
+        [
+          347,
+          352
+        ]
+      ]
+    },
+    {
+      "id": "a148",
+      "from": "eq:goal",
+      "to": "thm:criterion",
+      "relation": "bounds",
+      "label": "Makes the deficit nonnegative",
+      "reads_as": "The bound with exponent allowance $\\beta-1/2$ makes $y^{\\beta-1}-R(y)$ eventually nonnegative.",
+      "why": "The bound is applied to the fixed prime supplied by the box choice.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          338,
+          352
+        ],
+        [
+          361,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a149",
+      "from": "passage:opposite-residues",
+      "to": "thm:criterion",
+      "relation": "uses",
+      "label": "Excludes the obstructing real pole",
+      "reads_as": "Nonnegative real residues of $\\Phi_d$ exclude the sign required by a positive deficit transform at a boundary right of $\\beta$.",
+      "why": "The transform is analytic at $1$ and for larger real arguments; the real segment supplies the remaining sign check.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          347,
+          355
+        ]
+      ]
+    },
+    {
+      "id": "a150",
+      "from": "passage:fixed-position-zeros",
+      "to": "thm:criterion",
+      "relation": "uses",
+      "label": "Converts analyticity to nonvanishing",
+      "reads_as": "At the candidate, a zero residue and a zero twisted multiplicity force each untwisted order to vanish.",
+      "why": "The conclusion is strict $\\operatorname{Re}\\rho>\\beta$; it makes no boundary-line assertion.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          338,
+          352
+        ]
+      ]
+    },
+    {
+      "id": "a151",
+      "from": "eq:goal",
+      "to": "passage:analytic-order-of-choices",
+      "relation": "uses",
+      "label": "Allows the selected prime's threshold",
+      "reads_as": "The bound for every eligible prime can be applied after the candidate zero has determined one suitable prime.",
+      "why": "The selected $d$ is then held fixed while the cutoff tends to infinity.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          361,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a152",
+      "from": "thm:choice",
+      "to": "passage:analytic-order-of-choices",
+      "relation": "chooses",
+      "label": "Places the prime after the box",
+      "reads_as": "The prime is chosen after the candidate has fixed $\\beta$ and $H$.",
+      "why": "No choice depending on the later cutoff is required.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          361,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a153",
+      "from": "thm:criterion",
+      "to": "sec:box:corollary:1",
+      "relation": "uses",
+      "label": "Excludes the principal-character zero",
+      "reads_as": "The criterion excludes a zero of the principal character at the proposed right-half-plane zero of zeta.",
+      "why": "The one-sided estimate and the zero-free box are both supplied for the same prime.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          357,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a154",
+      "from": "passage:analytic-order-of-choices",
+      "to": "sec:box:corollary:1",
+      "relation": "uses",
+      "label": "Matches the two independent inputs",
+      "reads_as": "The order of choices lets the universal arithmetic estimate meet the independently selected zero-free box.",
+      "why": "The proof uses one fixed prime at the chosen candidate, with its own eventual cutoff.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          361,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a155",
+      "from": "passage:zeta-right-half",
+      "to": "sec:box:corollary:1",
+      "relation": "uses",
+      "label": "Transfers the principal-character conclusion",
+      "reads_as": "The principal-character Euler product transfers its nonvanishing to zeta.",
+      "why": "A nonzero product has a nonzero zeta factor; the functional equation handles the reflected side of the strip.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          199,
+          209
+        ],
+        [
+          357,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a156",
+      "from": "eq:qsplit",
+      "to": "passage:induced-character",
+      "relation": "uses",
+      "label": "Preserves splitting after enlarging $Q$",
+      "reads_as": "The same residue-class construction preserves splitting at primes dividing the enlarged modulus.",
+      "why": "For a character of modulus $q_\\chi$, take $Q^\\prime=18480q_\\chi$ and the eligible class $Q^\\prime/2-1$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1271,
+          1273
+        ]
+      ]
+    },
+    {
+      "id": "a157",
+      "from": "thm:onesided",
+      "to": "sec:dirichlet:theorem:1",
+      "relation": "bounds",
+      "label": "Supplies the enlarged-modulus remainder estimate",
+      "reads_as": "The remainder bound at every positive multiple of $18480$ supplies the arithmetic input for a general Dirichlet character.",
+      "why": "Apply the construction separately at $Q^\\prime=18480q_\\chi$, with constants and thresholds allowed to change.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1264,
+          1277
+        ]
+      ]
+    },
+    {
+      "id": "a158",
+      "from": "thm:criterion",
+      "to": "sec:dirichlet:theorem:1",
+      "relation": "uses",
+      "label": "Applies the criterion at each level",
+      "reads_as": "The same fixed-box argument at the enlarged modulus excludes zeros of the induced character in $\\operatorname{Re}s>1/2$.",
+      "why": "The choice theorem is applied with that modulus, and the point $1$ for nonprincipal characters uses Dirichlet nonvanishing.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1264,
+          1277
+        ]
+      ]
+    },
+    {
+      "id": "a159",
+      "from": "passage:induced-character",
+      "to": "sec:dirichlet:theorem:1",
+      "relation": "uses",
+      "label": "Transfers nonvanishing from the induced product",
+      "reads_as": "The change-of-level identity transfers nonvanishing from the induced character to the original character.",
+      "why": "Only the implication from a nonzero product to a nonzero first factor is required in this direction.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1272,
+          1277
+        ]
+      ]
+    },
+    {
+      "id": "a196",
+      "from": "sec:dirichlet:theorem:1",
+      "to": "passage:zeta-right-half",
+      "relation": "illustrates",
+      "label": "Includes the zeta endpoint",
+      "reads_as": "The general Dirichlet nonvanishing theorem contains the zeta endpoint as a special case.",
+      "why": "The paper reaches RH directly through the principal character at $Q=18480$; the pinned formal source organises its endpoint through the general Dirichlet theorem.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a161",
+      "from": "sec:box:corollary:1",
+      "to": "goal:rh",
+      "relation": "proves",
+      "label": "Concludes the Riemann hypothesis",
+      "reads_as": "Excluding right-half-plane nontrivial zeros and applying the functional equation puts every nontrivial zero on the critical line.",
+      "why": "The terminal conclusion is the Riemann hypothesis, with the pole and trivial zeros outside its asserted zero set.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          199,
+          209
+        ],
+        [
+          357,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a162",
+      "from": "eq:onesided",
+      "to": "thm:criterion",
+      "relation": "illustrates",
+      "label": "Models the nonnegative deficit",
+      "reads_as": "The classical upper bound for $\\psi(x)-x$ illustrates the nonnegative-deficit argument used by the smoothed one-sided criterion.",
+      "why": "Both arguments subtract the prime error from a comparison term, express its Mellin transform through logarithmic derivatives, and use the real axis to exclude a convergence obstruction; the arithmetic construction supplies its own bound for $R$.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a163",
+      "from": "passage:one-sided",
+      "to": "lem:landau",
+      "relation": "illustrates",
+      "label": "Applies the real-axis obstruction",
+      "reads_as": "The proof for $\\psi(x)-x$ illustrates Landau's lemma by turning a putative zero with $\\operatorname{Re}\\rho>\\theta$ into a forbidden pole.",
+      "why": "The deficit $Cx^\\theta-\\psi(x)+x$ is eventually nonnegative, its transform is analytic on the real interval $(\\theta,\\infty)$, and Landau therefore extends convergence to the corresponding half-plane.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          195,
+          208
+        ]
+      ]
+    },
+    {
+      "id": "a164",
+      "from": "eq:explicitR",
+      "to": "passage:opposite-residues",
+      "relation": "illustrates",
+      "label": "Displays the two residue signs",
+      "reads_as": "The formal zero sum illustrates why twisted and untwisted zeros enter the remainder with opposite signs.",
+      "why": "Its coefficient is proportional to $N(z)-N_d(z)$, and $z(1-z)>0$ on the real interval $(0,1)$. The paper proves that the sum converges absolutely and uniformly for $y\\ge1$; the criterion still uses only the local residue computation, so this edge illustrates and is not a dependency.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          324,
+          336
+        ]
+      ]
+    },
+    {
+      "id": "a165",
+      "from": "passage:lemniscate-triplication",
+      "to": "eq:sl3",
+      "relation": "checks",
+      "label": "Checks the triplication identity",
+      "reads_as": "Substituting the doubling formula and its derivative into Euler's addition formula checks the displayed triplication identity.",
+      "why": "With $x=\\operatorname{sl}(z)$ and $y=\\operatorname{sl}'(z)$, differentiating $\\operatorname{sl}(2z)$ introduces a factor $2$; division by it and substitution of $y^2=1-x^4$ give the stated rational function.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a166",
+      "from": "eq:sl3",
+      "to": "sec:cm:theorem:1",
+      "relation": "illustrates",
+      "label": "Exhibits local height two",
+      "reads_as": "The triplication formula illustrates the height-two behaviour behind inert-prime derivative divisibility by reducing to $-T^9$ modulo $3$ in the coordinate $T=\\operatorname{sl}(z)$.",
+      "why": "The first nonzero term of multiplication by $3$ has degree $3^2$ after reduction, displaying the local pattern that accompanies the sharp exponent $\\lfloor 3a/8\\rfloor$; the full valuation estimate requires the higher-order local argument.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a167",
+      "from": "sec:cm:theorem:1",
+      "to": "eq:ramp",
+      "relation": "illustrates",
+      "label": "Displays the inert odd powers",
+      "reads_as": "The lemniscate valuation theorem illustrates the odd-prime-power weights that enter the general inert-prime ramps.",
+      "why": "Its unrounded exponent $ap/(p^2-1)=a\\sum_{j\\ge0}p^{-(2j+1)}$ contains the same odd powers selected by $1-\\chi_d(p^h)$; the general ramps also subtract the partner weight before truncation and rounding.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          540,
+          552
+        ],
+        [
+          446,
+          453
+        ]
+      ]
+    },
+    {
+      "id": "a168",
+      "from": "prop:lemncong",
+      "to": "eq:lemncong",
+      "relation": "checks",
+      "label": "Computes the congruence coefficient",
+      "reads_as": "The characteristic-$p$ derivation checks the recurrence $A_{a+p-1}\\equiv A_pA_a\\pmod p$ and its displayed coefficient.",
+      "why": "The proof obtains $D^p=cD$ on the coordinate ring, identifies $c=A_p$, and computes it from the coefficient of $x^{p-1}$ in $(1-x^4)^{-1/2}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          558,
+          574
+        ]
+      ]
+    },
+    {
+      "id": "a169",
+      "from": "eq:lemncong",
+      "to": "sec:cm:theorem:1",
+      "relation": "illustrates",
+      "label": "Detects the first inert factor",
+      "reads_as": "The vanishing coefficient $A_p\\equiv0\\pmod p$ at inert primes illustrates the first divisibility visible in the sharp valuation theorem.",
+      "why": "For $p\\equiv3\\pmod4$ the recurrence forces $p\\mid A_a$ for every $a\\ge p$, whereas the sharp law also specifies the higher powers governed by $ap/(p^2-1)$.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a170",
+      "from": "eq:square",
+      "to": "eq:seesaw",
+      "relation": "illustrates",
+      "label": "Draws the comparison of chains",
+      "reads_as": "The commutative square illustrates the seesaw identity by comparing the definite class-sum chain with the chain starting at the target space.",
+      "why": "Restriction to the orthogonal complement of a vector of length $N$ and division by powers of $\\bar\\pi_N$ put both routes in the definite terminal space, where their values differ by the fixed scalar $c_{\\mathrm{ss}}$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          792,
+          800
+        ],
+        [
+          1109,
+          1113
+        ]
+      ]
+    },
+    {
+      "id": "a171",
+      "from": "passage:one-vector",
+      "to": "eq:fischer",
+      "relation": "illustrates",
+      "label": "Specialises the Gaussian pairing",
+      "reads_as": "The one-term lemniscate vector illustrates the Gaussian pairing through $\\|A_nz^n/n!\\|^2=A_n^2/n!$.",
+      "why": "One factorial comes from the squared norm of $z^n$ and two from the squared Taylor coefficient, leaving a rational squared length whose denominator must still be accounted for.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          627,
+          639
+        ],
+        [
+          1293,
+          1297
+        ]
+      ]
+    },
+    {
+      "id": "a172",
+      "from": "eq:exsize",
+      "to": "eq:ramp",
+      "relation": "illustrates",
+      "label": "Specialises the ramp weight",
+      "reads_as": "The lemniscate ramp illustrates the general ramp with partner weight $1$ and character $\\chi_4$.",
+      "why": "Odd powers of primes $p\\equiv3\\pmod4$ carry $2\\log p$, every power of the ramified prime $2$ carries $\\log2$, and the resulting sum compares guaranteed numerator divisibility with Gaussian size.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1293,
+          1297
+        ]
+      ]
+    },
+    {
+      "id": "a173",
+      "from": "eq:exramp",
+      "to": "eq:exmatch",
+      "relation": "checks",
+      "label": "Checks the shared prime constant",
+      "reads_as": "Together with the size asymptotic, the ramp expansion checks the cancellation of $L'/L(1,\\chi_4)-\\gamma-1$ in the one-vector comparison.",
+      "why": "Both expansions have the term $n\\log n+n(L'/L(1,\\chi_4)-\\gamma-1)$, so subtraction leaves $2n\\log(2/\\pi)+o(n)$; retaining the ramified prime is necessary for this linear constant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1297,
+          1310
+        ]
+      ]
+    },
+    {
+      "id": "a174",
+      "from": "eq:exsizeasym",
+      "to": "eq:exmatch",
+      "relation": "checks",
+      "label": "Checks the shared size constant",
+      "reads_as": "Together with the ramp asymptotic, the Gaussian size expansion checks the remaining linear factor $2\\log(2/\\pi)$.",
+      "why": "The pole distance of the lemniscate function supplies the period term, and Stirling's formula supplies the factorial term; subtracting the ramp removes their common arithmetic constant while preserving the model's geometric scale.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1299,
+          1310
+        ]
+      ]
+    },
+    {
+      "id": "a175",
+      "from": "eq:exL4",
+      "to": "eq:period",
+      "relation": "illustrates",
+      "label": "Evaluates a concrete CM period",
+      "reads_as": "The $\\chi_4$ identity illustrates how a CM period reproduces the logarithmic derivative that occurs in the prime sum.",
+      "why": "For the lemniscate pole distance $R$, it gives $-2\\log R=L'/L(1,\\chi_4)-\\gamma+2\\log(2/\\pi)$, with the final elementary term recording the chosen model's scale.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a176",
+      "from": "eq:exmatch",
+      "to": "eq:normpreview",
+      "relation": "checks",
+      "label": "Recovers the previewed comparison",
+      "reads_as": "The appendix calculation checks the earlier preview $\\mathrm{size}(n)-\\mathrm{ramp}(n)=2n\\log(2/\\pi)+o(n)$.",
+      "why": "It supplies the pole-distance calculation, the full character-weighted ramp and the period identity behind the preview, with the same nonzero derivative orders and the same rational Gaussian norm.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          639,
+          648
+        ],
+        [
+          1293,
+          1310
+        ]
+      ]
+    },
+    {
+      "id": "a177",
+      "from": "passage:cofactor-at-2001",
+      "to": "passage:example-cofactor",
+      "relation": "illustrates",
+      "label": "Exhibits the uncontrolled cofactor",
+      "reads_as": "The factorisation at order $2001$ illustrates why the proof needs a family lower bound that balances the Gaussian factorial cost.",
+      "why": "Writing $A_n^2=P_nC_n^2$ separates the forced prime contribution from the remaining integer factor, and $C_n\\ge1$ alone leaves the subtraction of $\\log n!$ uncontrolled.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1326,
+          1332
+        ],
+        [
+          1471,
+          1477
+        ]
+      ]
+    },
+    {
+      "id": "a178",
+      "from": "eq:excof",
+      "to": "passage:cofactor-at-2001",
+      "relation": "checks",
+      "label": "Accounts for the factorial cost",
+      "reads_as": "The four logarithms at order $2001$ check how the integer factorisation interacts with the Gaussian denominator.",
+      "why": "The identity $\\log(A_n^2/n!)=(\\log P_n)+(\\log C_n^2-\\log n!)$ separates the prime contribution from the term that the elementary lower bound $C_n\\ge1$ leaves unresolved.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1328,
+          1332
+        ]
+      ]
+    },
+    {
+      "id": "a179",
+      "from": "eq:exvec",
+      "to": "eq:fischer",
+      "relation": "illustrates",
+      "label": "Displays reciprocal factorial entries",
+      "reads_as": "The eight Taylor-polynomial vectors illustrate the Fischer pairing as a sum of derivative products divided by the degree factorials.",
+      "why": "Orthogonality of the monomials gives $\\langle v_i,v_j\\rangle=\\sum_k A_{a+4i+4k}A_{a+4j+4k}/(a+4k)!$, retaining the same factorial normalisation used in the general size calculation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1335,
+          1342
+        ],
+        [
+          851,
+          855
+        ]
+      ]
+    },
+    {
+      "id": "a180",
+      "from": "eq:exH",
+      "to": "eq:Hn",
+      "relation": "illustrates",
+      "label": "Makes the Gram volume explicit",
+      "reads_as": "The determinant $H=(\\det X)^2/\\prod_j n_j!$ illustrates how the general Gram volume combines algebraic coefficients with Gaussian denominators.",
+      "why": "Taking the determinant of $X\\,\\mathrm{diag}(1/n_j!)X^t$ leaves a squared algebraic determinant and one factorial per column, so the numerator's prime valuations and the Gram determinant's valuations require separate accounts.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a181",
+      "from": "eq:exguar",
+      "to": "eq:exH",
+      "relation": "checks",
+      "label": "Tracks the numerator valuation",
+      "reads_as": "The permutation minimum checks a guaranteed numerator valuation for the worked Gram determinant.",
+      "why": "Every determinant monomial has valuation at least $g_p$, and cancellation can only raise the valuation; passage to $H$ then doubles the numerator valuation and subtracts $\\sum_jv_p(n_j!)$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1339,
+          1347
+        ]
+      ]
+    },
+    {
+      "id": "a182",
+      "from": "passage:worked-gram",
+      "to": "eq:exguar",
+      "relation": "checks",
+      "label": "Tests the strict valuation floor",
+      "reads_as": "The determinant at $a=5$ checks that the permutation lower bound can be strict at $p=3$.",
+      "why": "The displayed guaranteed exponent is $g_3=92$, while the exact factorisation has $v_3(\\det X)=109$, exhibiting extra divisibility from the determinant sum before the Gaussian denominator is subtracted.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1348,
+          1352
+        ]
+      ]
+    },
+    {
+      "id": "a183",
+      "from": "eq:excurve",
+      "to": "eq:exH23",
+      "relation": "checks",
+      "label": "Checks the cubic invariant relation",
+      "reads_as": "The curve's $j$-invariant satisfies the displayed cubic, checking the algebraic relation between the model and the three class invariants.",
+      "why": "Reduction modulo $\\alpha^3-\\alpha-1$ gives $j=-820750\\alpha^2-1084125\\alpha-616750$ and makes the cubic vanish; the analytic identification of its roots with the CM lattice classes is the separate classical input.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a184",
+      "from": "passage:tau-five",
+      "to": "eq:extau",
+      "relation": "checks",
+      "label": "Checks the first nontrivial derivative",
+      "reads_as": "The displayed value and norm of $\\tau_5$ check the local parameter $t=-2\\wp/\\wp'$ in the chosen curve normalisation.",
+      "why": "With $x=\\wp$ and $y=\\wp'/2$, expansion at the origin gives $\\tau_5=-48A$; substitution of the curve coefficient reproduces the three algebraic coefficients and the stated field norm.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a185",
+      "from": "eq:exS23",
+      "to": "eq:exsize",
+      "relation": "illustrates",
+      "label": "Extends size to three classes",
+      "reads_as": "The average over the three embeddings illustrates the one-vector size comparison when the CM field has several ideal classes.",
+      "why": "The mean logarithmic squared derivative is $\\frac23\\log|\\mathrm N\\tau_n|$, and the ramp now uses $1-\\chi_{23}$, including the ramified prime $23$, before subtraction of $\\log n!$.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a186",
+      "from": "eq:exKron",
+      "to": "eq:period",
+      "relation": "illustrates",
+      "label": "Recovers the averaged period constant",
+      "reads_as": "The sum of Kronecker limit formulas illustrates the period identity by recovering $L'/L(1,\\chi_d)$ from all ideal classes.",
+      "why": "Comparing the Laurent constant of the class sum with that of $\\zeta_K=\\zeta L(\\cdot,\\chi_d)$ gives the average of $\\log(\\sqrt{y_c}|\\eta(\\tau_c)|^2)$, which supplies the same logarithmic derivative in the size comparison.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1400,
+          1404
+        ]
+      ]
+    },
+    {
+      "id": "a187",
+      "from": "eq:exmatch23",
+      "to": "eq:exmatch",
+      "relation": "illustrates",
+      "label": "Repeats cancellation across three classes",
+      "reads_as": "The three-class comparison illustrates the same cancellation of the prime-sum logarithmic derivative as the lemniscate comparison.",
+      "why": "Averaging the periods removes $L'/L(1,\\chi_{23})-\\gamma-1$ and leaves $nE+o(n)$, where $E$ records the chosen algebraic model's scale.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1396,
+          1409
+        ],
+        [
+          1423,
+          1423
+        ]
+      ]
+    },
+    {
+      "id": "a188",
+      "from": "eq:exE",
+      "to": "eq:exmatch23",
+      "relation": "checks",
+      "label": "Computes the remaining model scale",
+      "reads_as": "Substitution of the three lattice shapes and the model discriminant checks the linear coefficient left after period cancellation.",
+      "why": "The expression reduces to $E=\\frac{10}{3}\\log2+2\\log3-2\\log\\pi+\\frac76\\log23$, retaining the discriminant of the curve used to define the derivatives.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a189",
+      "from": "eq:exlift1",
+      "to": "eq:exM",
+      "relation": "illustrates",
+      "label": "Applies the convolution class sums",
+      "reads_as": "The first lifted vectors illustrate the convolution matrices acting on class-supported source monomials.",
+      "why": "The source degree $2i$ shifts the derivative order to $n_1+2i$, while the factor $1/2$ is the reciprocal stabiliser order and the output coefficient is divided by $n_1!$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1425,
+          1433
+        ]
+      ]
+    },
+    {
+      "id": "a190",
+      "from": "eq:exliftm",
+      "to": "eq:blocklift",
+      "relation": "illustrates",
+      "label": "Expands a finite lift chain",
+      "reads_as": "The iterated model lift illustrates the definite-chain construction as a finite sum of products of CM derivatives.",
+      "why": "Each coordinate sums over the intermediate lattice classes and retained monomial degrees, multiplying one derivative factor for each lift before the inner product is taken.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          771,
+          776
+        ],
+        [
+          1434,
+          1438
+        ]
+      ]
+    },
+    {
+      "id": "a191",
+      "from": "eq:exQ",
+      "to": "eq:fischer",
+      "relation": "illustrates",
+      "label": "Collects the new-variable norm",
+      "reads_as": "The matrix $\\Pi$ illustrates how monomial orthogonality turns the norm of one additional lift into a sum of two positive operators.",
+      "why": "The new variable contributes $M_{25}^*M_{25}/25!+M_{27}^*M_{27}/27!$, while the outer class weight $1/2$ stays unchanged; positivity is semidefinite until the common kernel is excluded.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a192",
+      "from": "eq:exHm",
+      "to": "eq:Ychain",
+      "relation": "illustrates",
+      "label": "Exhibits gain at every lift",
+      "reads_as": "The exact identity $H_m=H_1(\\det\\Pi)^{3(m-1)}$ illustrates how a chain can add the same divisibility contribution at each lift.",
+      "why": "The three retained first-stage degree blocks give the exponent $3(m-1)$, so each later step adds $3v_p(\\det\\Pi)$ to a local valuation while the Gram matrix remains $9\\times9$.",
+      "basis": "inferred",
+      "stated_in": []
+    },
+    {
+      "id": "a193",
+      "from": "passage:worked-lifts",
+      "to": "eq:exHm",
+      "relation": "checks",
+      "label": "Checks the local valuation increments",
+      "reads_as": "The valuation table checks the constant increments predicted by the model's determinant identity.",
+      "why": "For example, the listed $7$-adic valuations $38,71,104$ increase by $33$ at each lift, agreeing with $3v_7(\\det\\Pi)$; the number of vectors stays $9$ while their ambient space grows.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1442,
+          1446
+        ],
+        [
+          1452,
+          1466
+        ]
+      ]
+    },
+    {
+      "id": "a194",
+      "from": "passage:example-cofactor",
+      "to": "passage:cancel-main-term",
+      "relation": "illustrates",
+      "label": "Explains the common-height cancellation",
+      "reads_as": "The final cofactor discussion illustrates the cancellation of the common height in the main family inequalities.",
+      "why": "The upper bound contributes $n(h-m\\,\\mathrm{rem}+\\mathcal E)$ and the lower bound contributes $D(h-3\\mathcal E)$, so $n\\le D$ and $h\\ge0$ remove $(n-D)h$ after the denominator index is included.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1471,
+          1477
+        ],
+        [
+          995,
+          1009
+        ]
+      ]
+    },
+    {
+      "id": "a197",
+      "from": "sec:sum:definition:1",
+      "to": "eq:cd",
+      "relation": "uses",
+      "label": "Cancels the fixed-modulus Euler factors",
+      "reads_as": "The fixed congruence class of $d$ makes every prime dividing $Q$ split in the quadratic field.",
+      "why": "The principal character and its quadratic twist then have identical omitted Euler factors, giving the displayed centring constant without choosing any growing auxiliary field.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          218,
+          226
+        ],
+        [
+          260,
+          271
+        ]
+      ]
+    },
+    {
+      "id": "a198",
+      "from": "prop:res",
+      "to": "thm:criterion",
+      "relation": "uses",
+      "label": "Supplies simple poles",
+      "reads_as": "The continuation and simple-pole structure turn a Landau boundary singularity into a pole with a nonzero residue.",
+      "why": "The residue-sign contradiction needs this analytic information in addition to the numerical sign formula.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          305,
+          321
+        ],
+        [
+          347,
+          352
+        ]
+      ]
+    },
+    {
+      "id": "a199",
+      "from": "thm:criterion",
+      "to": "passage:zeta-right-half",
+      "relation": "uses",
+      "label": "Applies to the principal character",
+      "reads_as": "The criterion applied to the principal character excludes a proposed zero of $\\zeta$ through its Euler-factor identity.",
+      "why": "This is the direct endpoint of the paper before the optional change of modulus.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          357,
+          364
+        ]
+      ]
+    },
+    {
+      "id": "a200",
+      "from": "thm:choice",
+      "to": "passage:induced-character",
+      "relation": "chooses",
+      "label": "Chooses the prime at modulus $Q'$",
+      "reads_as": "At $Q'=18480q_\\chi$, the twisting prime is chosen after the new modulus and the candidate box have been fixed.",
+      "why": "The character-induction step requires the same independent choice theorem at the enlarged modulus.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1270,
+          1276
+        ]
+      ]
+    },
+    {
+      "id": "a201",
+      "from": "passage:cutoffs",
+      "to": "lem:divide",
+      "relation": "uses",
+      "label": "Solves at the two cutoffs",
+      "reads_as": "The two-scale identity gives $R(x)=\\mathrm{rem}/(aB_0)+R(x_1)-(A_0/B_0)R_1(x_1)$.",
+      "why": "The positive divisor and both tail terms must survive the transition from the exact identity to the inequality.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          934,
+          958
+        ],
+        [
+          1031,
+          1035
+        ]
+      ]
+    },
+    {
+      "id": "a202",
+      "from": "eq:twoscale",
+      "to": "passage:cutoffs",
+      "relation": "uses",
+      "label": "Retains both remote tails",
+      "reads_as": "The exact identity identifies the short cutoff $x$, the remote cutoff $x_1$ and the two remote remainders.",
+      "why": "Solving for $R(x)$ retains both $R(x_1)$ and the unrestricted remainder $R_1(x_1)$ with their stated coefficients.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          934,
+          958
+        ]
+      ]
+    },
+    {
+      "id": "a203",
+      "from": "passage:family-index",
+      "to": "passage:local-twists",
+      "relation": "uses",
+      "label": "Allows the local twist choice",
+      "reads_as": "At each finite embedding one carrying matrix makes the whole permitted twist family integral.",
+      "why": "The twist may then be chosen for that embedding while the same index bound remains available; the matrix was required to work for all those twists.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          972,
+          972
+        ],
+        [
+          1244,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "a204",
+      "from": "eq:formip",
+      "to": "passage:weighted-class-pairing",
+      "relation": "uses",
+      "label": "Fixes the stabiliser weights",
+      "reads_as": "The form pairing sums the coefficient pairing over classes with reciprocal automorphism-group weights.",
+      "why": "These same weights must be used in the definite theta lift and in its adjoint.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          820,
+          825
+        ]
+      ]
+    },
+    {
+      "id": "a205",
+      "from": "passage:weighted-class-pairing",
+      "to": "eq:blocklift",
+      "relation": "uses",
+      "label": "Supplies the class-sum measure",
+      "reads_as": "The definite lift integrates over lattice classes with the stabiliser weights fixed by the pairing.",
+      "why": "The weight belongs to the operator normalisation; changing it changes the lift and its adjoint.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          771,
+          776
+        ],
+        [
+          820,
+          825
+        ]
+      ]
+    },
+    {
+      "id": "a206",
+      "from": "eq:classicalseesaw",
+      "to": "passage:seesaw-comparison",
+      "relation": "uses",
+      "label": "Exchanges the two pairings",
+      "reads_as": "The classical seesaw identity exchanges the theta kernels in the pairings for the two lift routes.",
+      "why": "The iterated comparison also requires the specified ramified forms, normalisations and common definite endpoint.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          794,
+          804
+        ],
+        [
+          1093,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "a207",
+      "from": "passage:seesaw-comparison",
+      "to": "eq:seesaw",
+      "relation": "uses",
+      "label": "Compares the two lift routes",
+      "reads_as": "Both routes send the ramified source form to the same definite space and weight.",
+      "why": "Their equality is up to the common scalar that is subsequently cancelled in the normalised source map.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1093,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "a208",
+      "from": "eq:ramp",
+      "to": "eq:rampmin",
+      "relation": "uses",
+      "label": "Identifies the surviving positive part",
+      "reads_as": "The identity $u-\\min(u,v)=(u-v)_+$ turns gain minus the cheaper direction cost into a positive-part ramp.",
+      "why": "The partner weight gives the cutoff used in the finite-place prime sum.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1184,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "a209",
+      "from": "eq:Ggroup",
+      "to": "eq:secondmoment",
+      "relation": "uses",
+      "label": "Supplies the averaged translations",
+      "reads_as": "The second moment averages correlations over the same finite group used to translate the Poincaré image.",
+      "why": "The chosen translating set in Theorem B is drawn from this group.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          777,
+          789
+        ],
+        [
+          1221,
+          1234
+        ]
+      ]
+    },
+    {
+      "id": "a210",
+      "from": "eq:paramsizes",
+      "to": "eq:Dbounds",
+      "relation": "uses",
+      "label": "Fixes the dimension parameters",
+      "reads_as": "The admissible data fix the ranks, levels and residue labels entering the exact target-dimension estimates.",
+      "why": "The spreading proof uses the exact upper bound $D\\le|G|\\deg\\cdot\\mathrm{mass}(E,r)$; the asymptotics for the moving field are recorded separately as orientation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          827,
+          847
+        ],
+        [
+          1073,
+          1090
+        ]
+      ]
+    },
+    {
+      "id": "a211",
+      "from": "eq:normalizedP",
+      "to": "eq:Abudget",
+      "relation": "uses",
+      "label": "Fixes the normalising scalar",
+      "reads_as": "The source scalar contributes twice its logarithm to the squared length budget.",
+      "why": "Its local gain factors and rounding errors are part of the same size and index calculation used in Theorem A.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1101,
+          1106
+        ],
+        [
+          1139,
+          1172
+        ]
+      ]
+    },
+    {
+      "id": "a212",
+      "from": "eq:seesaw",
+      "to": "eq:normalizedP",
+      "relation": "uses",
+      "label": "Cancels the common seesaw scalar",
+      "reads_as": "The twist-independent scalar $c_{\\mathrm{ss}}\\ne0$ supplied by the seesaw identity can be inverted once in the Poincaré normalisation.",
+      "why": "The same scalar cancels for every source form and twist, so no individual lift needs a separate nonvanishing argument.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1103,
+          1113
+        ]
+      ]
+    },
+    {
+      "id": "a213",
+      "from": "eq:Ggroup",
+      "to": "eq:pipeline",
+      "relation": "uses",
+      "label": "Supplies the allowed translations",
+      "reads_as": "The finite group acts on the projected Poincaré images from which the target vectors are selected.",
+      "why": "The translating set used for rank and index lies in this same group.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          780,
+          784
+        ],
+        [
+          1101,
+          1106
+        ]
+      ]
+    },
+    {
+      "id": "a214",
+      "from": "eq:Ychain",
+      "to": "eq:pipeline",
+      "relation": "uses",
+      "label": "Supplies the untwisted chain",
+      "reads_as": "The last stage of the target-vector construction is the untwisted lift along the specified chain of hermitian spaces.",
+      "why": "Its domain is the target form space on $Y_0$ and its endpoint is the definite space $Y_m$.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          784,
+          792
+        ]
+      ]
+    },
+    {
+      "id": "a215",
+      "from": "eq:paramsizes",
+      "to": "eq:Rrank",
+      "relation": "uses",
+      "label": "Fixes the endpoint rank",
+      "reads_as": "The chosen integers $r,m,t$ determine the endpoint rank $R=r+mt$.",
+      "why": "The exact rank is used to identify the common definite endpoint; its asymptotic magnitude supplies orientation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          787,
+          792
+        ],
+        [
+          808,
+          819
+        ],
+        [
+          1073,
+          1084
+        ]
+      ]
+    },
+    {
+      "id": "a216",
+      "from": "passage:size-divisibility",
+      "to": "passage:lower-bound",
+      "relation": "illustrates",
+      "label": "Shows the product-formula principle",
+      "reads_as": "The all-embeddings size-versus-divisibility comparison explains the product-formula step in the completed determinant argument.",
+      "why": "The term $Dh$ comes from the signed chain-ratio theorem; the size-versus-divisibility comparison supplies the inequality in which it is used.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          425,
+          439
+        ],
+        [
+          1011,
+          1011
+        ]
+      ]
+    },
+    {
+      "id": "a217",
+      "from": "eq:normpreview",
+      "to": "passage:period-scale",
+      "relation": "illustrates",
+      "label": "Previews the period cancellation",
+      "reads_as": "The lemniscate size-minus-ramp calculation displays the period constant that motivates the general size comparison.",
+      "why": "This one-vector calculation displays the scale; the family lower bound comes from Theorem C.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          639,
+          648
+        ]
+      ]
+    },
+    {
+      "id": "a218",
+      "from": "passage:dimension-orientation",
+      "to": "eq:Dbounds",
+      "relation": "illustrates",
+      "label": "Explains the dimension scales",
+      "reads_as": "The dimension discussion places the exact target-dimension bounds beside their asymptotic sizes.",
+      "why": "The rank and translate budgets use the finite inequalities of the dimension bound; the asymptotic sizes give orientation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          827,
+          847
+        ]
+      ]
+    },
+    {
+      "id": "a219",
+      "from": "eq:nsize",
+      "to": "eq:Hn",
+      "relation": "illustrates",
+      "label": "Locates the family size",
+      "reads_as": "The asymptotic size of the family places the finite rank selection in perspective.",
+      "why": "Theorem B bounds the selected rank directly; the asymptotic places that rank in scale.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          838,
+          847
+        ]
+      ]
+    },
+    {
+      "id": "a220",
+      "from": "eq:vdim",
+      "to": "eq:Ychain",
+      "relation": "illustrates",
+      "label": "Locates the ambient size",
+      "reads_as": "The ambient-dimension asymptotic describes how large the final definite space becomes along the chain.",
+      "why": "It is distinct from the dimension $D$ of the good target forms used in the lower covolume theorem.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          827,
+          847
+        ]
+      ]
+    },
+    {
+      "id": "a221",
+      "from": "eq:exH23",
+      "to": "eq:extau",
+      "relation": "illustrates",
+      "label": "Labels the three CM classes",
+      "reads_as": "The cubic class polynomial identifies the three class invariants used in the three-embedding derivative example.",
+      "why": "This labels the example; the general proof uses the CM field and its full family of embeddings.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1360,
+          1390
+        ]
+      ]
+    },
+    {
+      "id": "a222",
+      "from": "eq:extau",
+      "to": "eq:exS23",
+      "relation": "illustrates",
+      "label": "Feeds the three-class example",
+      "reads_as": "The derivatives at the three embeddings are the entries whose field norm supplies the mean logarithmic size.",
+      "why": "The equality between the norm and the sum of embedding logarithms remains within the worked example.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1380,
+          1399
+        ]
+      ]
+    },
+    {
+      "id": "a223",
+      "from": "eq:exKron",
+      "to": "passage:average-cm-periods",
+      "relation": "illustrates",
+      "label": "Explains the class average",
+      "reads_as": "The summed Kronecker identity exhibits the average over all three CM classes.",
+      "why": "In the model calculation the average over the three classes removes the logarithmic derivative; the determinant lower bound comes from Theorem C.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1396,
+          1409
+        ]
+      ]
+    },
+    {
+      "id": "a224",
+      "from": "passage:average-cm-periods",
+      "to": "eq:period",
+      "relation": "illustrates",
+      "label": "Illustrates the general period constant",
+      "reads_as": "The three-class average displays the same period cancellation as the general quadratic-field identity.",
+      "why": "The example retains its model-specific scale and discriminant.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1396,
+          1409
+        ]
+      ]
+    },
+    {
+      "id": "a225",
+      "from": "eq:exM",
+      "to": "eq:blocklift",
+      "relation": "illustrates",
+      "label": "Displays a definite class sum",
+      "reads_as": "The example matrices write the class-sum kernel of one definite lift in coordinates.",
+      "why": "The finite model lift shows the operation with small parameters chosen for computation.",
+      "basis": "stated",
+      "stated_in": [
+        [
+          1425,
+          1433
+        ]
+      ]
+    }
+  ],
+  "route": [
+    {
+      "n": 1,
+      "anchor_id": "eq:goal",
+      "statement": "For every prime $d\\equiv9239\\pmod Q$ and every $\\varepsilon>0$, $R(y)\\le y^{-1/2+\\varepsilon}$ for all sufficiently large $y$.",
+      "explanation": "Here $Q=18480$ and $R$ is the signed remainder of a smoothed prime sum, defined at the next stop. The threshold may depend on $d$ and $\\varepsilon$. The arithmetic construction proves this bound for every prime in the class without information about zeros. A proposed zero then fixes a box, the choice theorem supplies one $d$ for it, and the criterion uses the bound for that $d$ with $\\varepsilon=\\beta-\\frac12$. The four-part strategy in the introduction follows this order.",
+      "why_needed": "This fixes the quantity, the direction of the inequality and the order of quantifiers that every later construction must serve.",
+      "lean": [
+        {
+          "key": "Reduction.oneSided",
+          "name": "New.eventually_primeRemainder_le_rpow"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 2,
+      "anchor_id": "eq:Sdef",
+      "statement": "The smoothed sum $S_d(y)$ defines the signed remainder $R(y)=S_d(y)-\\log y/\\varphi(Q)-c_d$.",
+      "explanation": "Fix $Q=18480$ and an eligible prime $d\\equiv9239\\pmod Q$, with quadratic character $\\chi_d$. The weight $\\Lambda(n)(1-\\chi_d(n))$ selects odd inert prime powers and ramified powers, while the congruence is imposed on the whole prime power and the factor $1/n-1/y$ vanishes at the cutoff. The formal definition uses the regularised character average for $c_d$; its explicit general-modulus expansion is a separate calculation.",
+      "why_needed": "The arithmetic construction must bound this same centred remainder, with the chosen $d$ held fixed.",
+      "lean": [
+        {
+          "key": "PrimeError.remainder",
+          "name": "New.primeRemainder"
+        },
+        {
+          "key": "PrimeError.posPart",
+          "name": "New.primeRemainder_eq_sum_posPart"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 3,
+      "anchor_id": "prop:res",
+      "statement": "The transform $\\Phi_d(s)=\\int_1^\\infty R(y)y^{-s}\\,dy$ has residue $(N(z)-N_d(z))/(\\varphi(Q)z(1-z))$ at $z\\ne1$ in $\\operatorname{Re}z>0$.",
+      "explanation": "Character orthogonality expresses the weighted Dirichlet series as a difference of logarithmic derivatives, and integrating the smoothing kernel introduces the factor $1/(s(s-1))$. Exact centring removes the apparent singularity at $1$, while the class $1$ makes the multiplicities add within each zero family. The formal continuation gives these residues; identifying the integral throughout the paper's initial domain $\\operatorname{Re}s>1$ also uses its elementary growth bound.",
+      "why_needed": "The residue sign on the real axis and the multiplicity at a candidate zero drive the final exclusion.",
+      "lean": [
+        {
+          "key": "PrimeError.isPolar_primeRemainder",
+          "name": "New.isPolar_primeRemainder"
+        },
+        {
+          "key": "PrimeError.residue",
+          "name": "New.tendsto_logDerivMean_residue"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 4,
+      "anchor_id": "lem:landau",
+      "statement": "A nonnegative Laplace transform has a singularity at its finite real abscissa of convergence.",
+      "explanation": "If the transform continued analytically across that point, its Taylor series about a nearby real point would converge farther left. Positivity permits the Taylor sum to pass through the integral, giving convergence beyond the defining boundary. The formal measure theorem expresses this boundary assertion contrapositively; the signed-residue application additionally uses the transform's meromorphic continuation.",
+      "why_needed": "Applied to the eventual deficit $y^{\\beta-1}-R(y)$, this principle forces any obstruction to appear first on the real axis, where the residue signs can exclude it.",
+      "lean": [
+        {
+          "key": "Landau.exists_Ioi_subset_integrableExpSet_of_analyticAt",
+          "name": "New.exists_Ioi_subset_integrableExpSet_of_analyticAt"
+        },
+        {
+          "key": "Landau.landau",
+          "name": "New.IsPolar.landau"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 5,
+      "anchor_id": "thm:criterion",
+      "statement": "The eventual remainder bound and the selected zero-free twists exclude every untwisted zero strictly to the right of $\\beta$ inside the box.",
+      "explanation": "The deficit $y^{\\beta-1}-R(y)$ is eventually nonnegative, so Landau forces any convergence obstruction to lie on the real axis. Twist nonvanishing there gives the opposite residue sign, hence analyticity; at the candidate point, removing the twisted orders makes the remaining nonnegative integer multiplicities vanish. The linked formal theorem assumes the bound for every eligible prime and chooses the twist internally, while the paper fixes one prime and supplies its box.",
+      "why_needed": "This joins the arithmetic upper bound to the independently chosen analytic twist and excludes the proposed zero.",
+      "lean": [
+        {
+          "key": "Criterion.nonvanishing",
+          "name": "New.LFunction_ne_zero_of_primeRemainder_le"
+        }
+      ],
+      "verdict": "different"
+    },
+    {
+      "n": 6,
+      "anchor_id": "passage:density-counting",
+      "statement": "At fixed height, the theta detector bounds the number of bad twisting primes by $O(X^{1-\\delta/2})$ when $\\beta=1/2+9\\delta$.",
+      "explanation": "A zero of a primitive twist forces detector mass greater than $T^{2\\delta}$, while the summed mass is $O(T^{2+\\delta})$. Division gives $O(T^{2-\\delta})$ bad parameters, and $T^2=QX$ covers every relevant primitive conductor. Taking the finite union over characters changes only the constant; each bad prime is counted once even if several twists or zeros witness it.",
+      "why_needed": "This sublinear exceptional set can be compared with the supply of primes in the prescribed progression to choose a common twist.",
+      "lean": [
+        {
+          "key": "QuadraticTwist.eventually_rpow_lt_thetaTailIntegral",
+          "name": "New.eventually_rpow_lt_thetaTailIntegral"
+        },
+        {
+          "key": "QuadraticTwist.sum_thetaTailIntegral_le",
+          "name": "New.sum_thetaTailIntegral_le"
+        },
+        {
+          "key": "Twist.density",
+          "name": "New.zero_density_quadTwist"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 7,
+      "anchor_id": "thm:choice",
+      "statement": "For every fixed $\\beta>1/2$ and height $H$, one admissible prime makes all twists nonzero throughout $\\operatorname{Re}s\\ge\\beta$, $|\\operatorname{Im}s|\\le H$.",
+      "explanation": "The bad-prime count makes their weighted sum $\\sum(\\log d)/d$ converge, while that sum diverges over the admissible progression. A prime outside the finite union of exceptional sets therefore serves every character in the same box. The formal existence theorem also permits general eligible invertible residue classes; after a candidate zero fixes the box, its chosen prime remains fixed as the cutoff grows. For $Q=18480$, $\\beta=3/4$ and $H=1$, the interval certificate checks all 3,840 twists at $d=9239$. This is the first prime in the required progression, so it is the least good prime for this box.",
+      "why_needed": "The box supplies both the real interval needed by Landau and the candidate point at which twisted multiplicities must vanish.",
+      "lean": [
+        {
+          "key": "Twist.choice",
+          "name": "New.exists_entireL_quadTwist_ne_zero"
+        }
+      ],
+      "verdict": "stronger"
+    },
+    {
+      "n": 8,
+      "anchor_id": "eq:sfin",
+      "statement": "The finite-place sum $s_{\\mathrm{fin}}(y,\\tau)=\\sum_{\\substack{n\\ge1\\\\(n,q)=1}}\\lambda(n)(y/n-\\kappa(-n\\tau))_+$ collects the divisibility ramps, with $\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))$.",
+      "explanation": "The weight $\\kappa$ equals $a/x$ on a sparse set $\\Phi_b$ of labels congruent to $-1$ modulo $Q$, and $a/x_1$ elsewhere. Odd inert powers contribute $2\\log p$ and every ramified power contributes $\\log d$, while nonunits modulo $q$ have zero weight because the primes dividing $q$ split. The formal finite sum agrees with the displayed sum on $0<y\\le a$, the range used in the construction.",
+      "why_needed": "The sum translates local valuation gains into the same weighted prime coefficients used by $R$.",
+      "lean": [
+        {
+          "key": "Reduction.primeSum",
+          "name": "New.Data.primeSum"
+        },
+        {
+          "key": "PrimeSums.mainPrimeSum",
+          "name": "New.Data.mainPrimeSum"
+        },
+        {
+          "key": "Estimates.primeSum_eq_sum_localPrimeSum",
+          "name": "New.Data.primeSum_eq_sum_localPrimeSum"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 9,
+      "anchor_id": "prop:twoscale",
+      "statement": "The summed excess of divisibility over its main term satisfies $\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)]$.",
+      "explanation": "The active set is $\\Phi_a=\\{\\tau:\\tau\\equiv1\\pmod Q\\}$, with $A_0=|\\Phi_a|=f/\\varphi(Q)$ and $B_0=|\\Phi_b|$, while $R_1$ drops only the congruence condition from $R$. The partner map places exactly $B_0$ short weights above a prime power congruent to $1$ modulo $Q$, and none otherwise. Evaluating these ramps and subtracting their main term cancels the whole restricted constant $c_d$ between the two cutoffs.",
+      "why_needed": "This equality converts the arithmetic surplus into $R(x)$ plus two distant remainders, before any estimate or limiting argument is applied.",
+      "lean": [
+        {
+          "key": "Reduction.twoScales",
+          "name": "New.Data.totalRemainder_eq"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 10,
+      "anchor_id": "eq:paramsizes",
+      "statement": "For fixed $0<\\varepsilon<1/100$, admissible data exist at every sufficiently large integer $x$, with $a=xb$, $\\sqrt x\\le m\\le2\\sqrt x$ and $x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1$.",
+      "explanation": "The remote cutoff is $x_1=\\lfloor e^{x^{\\varepsilon/6}}\\rfloor$, and the cyclotomic modulus supplies $f=\\varphi(q)$ coordinate labels. Source rank $k$, target rank $r$ and level $M$ satisfy the displayed ranges, which make the local and global losses fit the later allowances. The formal existence theorem constructs the data, while separate magnitude lemmas establish the displayed derived bounds.",
+      "why_needed": "The construction must be available for every large cutoff, and $m\\asymp\\sqrt x$ later converts the repeated divisibility gain into the required exponent.",
+      "lean": [
+        {
+          "key": "Existence.eventually_exists_data",
+          "name": "New.eventually_exists_data"
+        },
+        {
+          "key": "Magnitudes.hasLogBound_f",
+          "name": "New.Data.hasLogBound_f"
+        },
+        {
+          "key": "Magnitudes.M_mem_Icc",
+          "name": "New.Data.M_mem_Icc"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 11,
+      "anchor_id": "lem:partner",
+      "statement": "At an inert prime $p$, odd Frobenius powers pair the coordinate $\\tau$ with $-p^h\\tau$ and complex conjugation.",
+      "explanation": "The cyclotomic CM field $E=\\mathbb Q(\\sqrt{-d},\\zeta_q)$ is chosen so every prime dividing $q$ splits, ensuring $p\\nmid q$. Frobenius agrees with the $p$th-power map modulo $p$, so the difference of the two coordinate values has one common quotient integral at every prime above $p$. The linked formal statement proves the odd-exponent congruence on the ring of integers; the paper extends it to denominators prime to $p$.",
+      "why_needed": "The partner determines which derivative order must be spent to obtain a local divisibility gain.",
+      "lean": [
+        {
+          "key": "CM.frobenius",
+          "name": "New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 12,
+      "anchor_id": "eq:normalform",
+      "statement": "At each inert prime $p$, the normalised CM theta function factors as $\\theta(\\varpi z)=W(z)\\exp((\\varpi^{p+1}/p)\\Xi(z))$ with $p$-integral series $W,\\Xi$.",
+      "explanation": "The exponential contains the interactions between a derivative coordinate and its Frobenius partner. In several variables, an order $a$ at $\\tau$ gains divisibility from $p^h$ after paying the partner order, leaving the ramp $(a/p^h-\\kappa(-p^h\\tau))_+$. The formal factorisation also specifies the exponent's sparse reduction; the simultaneous ramp estimate for combinations of derivatives uses further local arguments.",
+      "why_needed": "This connects complex multiplication to the positive-part weights that will reproduce the prime sum, while keeping the actual theta derivatives in view.",
+      "lean": [
+        {
+          "key": "Exponent.exists_exponent_tsum",
+          "name": "New.CMLattice.exists_exponent_tsum"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 13,
+      "anchor_id": "eq:LeanOmega",
+      "statement": "The period scale $\\Omega=e^{\\gamma-L'/L(1,\\chi_d)}\\,2\\pi/\\operatorname{rd}_E$ supplies the logarithmic-derivative constant in the size estimate.",
+      "explanation": "Here $\\operatorname{rd}_E$ is the root discriminant, and a derivative of order $j$ contributes $j\\log(M/\\Omega)$ to its squared size at level $M$. Writing $c_1=L'/L(1,\\chi_d)-\\gamma-1$ gives $\\log(M/\\Omega)=1+c_1+\\log(M\\operatorname{rd}_E/(2\\pi))$, ready for Stirling and the level adjustment. The formal area theorem and scale definition support this normalisation; the classical Gamma-product identification is a paper calculation.",
+      "why_needed": "Only the unrestricted constant $c_1$ must match the arithmetic main term, because the remaining centring terms cancel between cutoffs.",
+      "lean": [
+        {
+          "key": "CM.omega",
+          "name": "New.Parameters.bigOmega"
+        },
+        {
+          "key": "Scale.norm_jetScale_sq",
+          "name": "New.Parameters.norm_jetScale_sq"
+        },
+        {
+          "key": "CM.period",
+          "name": "New.CMLattice.chowla_selberg"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 14,
+      "anchor_id": "eq:seesaw",
+      "statement": "For ramified source forms $\\varphi$, meaning zero mean under the prescribed scalings at the auxiliary prime $N$, the Poincaré image satisfies $\\Theta_\\xi(\\mathcal P\\varphi)=c_{\\mathrm{ss}}\\mathcal L_\\xi\\varphi$.",
+      "explanation": "The composite map $\\mathcal L_\\xi$ is a finite combination of theta derivatives on definite lattices, so its size and divisibility can be estimated. The nonzero scalar is fixed before the twist and the source form; the finite translation datum may depend on the twist. The formal theorem fixes the Poincaré functional and point first, and supplies one such datum serving the whole ramified source space.",
+      "why_needed": "This identity carries the local theta estimates to the target forms whose translated, normalised Poincaré images enter the determinant.",
+      "lean": [
+        {
+          "key": "Seesaw.identity",
+          "name": "New.Data.seesaw_identity"
+        },
+        {
+          "key": "Columns.IsChainDatum",
+          "name": "New.Data.IsChainDatum"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 15,
+      "anchor_id": "thm:A",
+      "statement": "Theorem A supplies a common integral spanning set whose translated lifts have squared length at most $e^{h-m\\mathrm{rem}+\\mathcal E}$ at every conjugate.",
+      "explanation": "Here $h\\ge0$ is the shared idle-direction main amount and $\\mathcal E=fa(\\log b)^4$ is the error allowance. The shortness bound holds for every element of the finite translation group $G$ before a set of translates is chosen. Its second conclusion bounds the index of any family of integral-source images under $T\\subset G$ by $2|T|\\dim S\\,fa(\\log b)^3$, where $S$ is the ramified source space.",
+      "why_needed": "Both the length and denominator bounds must survive the later selection of independent target forms.",
+      "lean": [
+        {
+          "key": "Forms.short",
+          "name": "New.Data.span_short_integralRamified_eq_top"
+        },
+        {
+          "key": "Forms.index",
+          "name": "New.Data.indexLe_normalizedPoincare"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 16,
+      "anchor_id": "eq:secondmoment",
+      "statement": "The unprojected Poincaré map has bounded total squared correlations, and its projection to the good target forms satisfies a separate subspace lower bound.",
+      "explanation": "For the scaled map $P$ on the full source $S_{\\mathrm{full}}$, unfolding bounds $\\sum_{g\\in G}\\|P^*gP\\|_{\\mathrm{HS}}^2$ by the displayed mass quotient. Separately, $\\|e_0P\\operatorname{pr}_U\\|_{\\mathrm{HS}}^2\\ge\\dim U-5b^{-4}\\dim S_{\\mathrm{full}}$ controls the kernel on every source subspace $U$. Multiplying the correlation estimate by the target dimension bound cancels the unknown degree and mass.",
+      "why_needed": "The lower estimate prevents collapse, while the upper moment controls overlap, so translates can add new dimensions.",
+      "lean": [
+        {
+          "key": "SpanningTheorem.sum_hilbertSchmidtNorm_scaledPoincare_sq_le",
+          "name": "New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le"
+        },
+        {
+          "key": "SpanningTheorem.isNearIsometry_e₀_comp_scaledPoincare",
+          "name": "New.Data.isNearIsometry_e₀_comp_scaledPoincare"
+        },
+        {
+          "key": "SpanningTheorem.targetDim_mul_sum_hilbertSchmidtNorm_sq_le",
+          "name": "New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 17,
+      "anchor_id": "thm:B",
+      "statement": "Theorem B chooses one finite set $T$ whose images span at least $(1-4/b^2)D$ target dimensions and satisfy $|T|\\dim S\\le5D\\log(1+2b^2)$.",
+      "explanation": "Here $D>0$ is the dimension of the good target space before lifting. The moment and subspace estimates find a translate meeting any sufficiently large missing subspace, and greedy repetition controls the number of translates. Passing from the full source to ramified forms uses the remaining dimension allowance; the theorem chooses translates independently of the short spanning set in [Theorem A](#mark:thm:A).",
+      "why_needed": "The coverage and translate budget refer to the same $T$, so both can be used when selecting the determinant family.",
+      "lean": [
+        {
+          "key": "Forms.enough",
+          "name": "New.Data.enough_forms"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 18,
+      "anchor_id": "eq:Hn",
+      "statement": "The common short spanning set and the chosen translates yield one independent family $y_1,\\ldots,y_n$ with $(1-4/b^2)D\\le n\\le D$.",
+      "explanation": "Choose a basis from the translated images of the short integral forms themselves, so every selected vector retains its individual length bound and integral-source origin. Their untwisted lifts $v_i=\\Theta_1y_i$ define the Gram determinant $H$, with injectivity of the lift giving independence after lifting. The same family therefore has the rank, covolume and index estimates required in the subsequent comparison.",
+      "why_needed": "This is the joint use of A and B: separate existence of a short family and a large family would not suffice.",
+      "lean": [
+        {
+          "key": "Reduction.main",
+          "name": "New.star_inequality"
+        },
+        {
+          "key": "Forms.enough",
+          "name": "New.Data.enough_forms"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 19,
+      "anchor_id": "eq:CSdet",
+      "statement": "Determinant Cauchy-Schwarz gives $|\\sigma(H)|^2\\le H_{\\sigma^c}H_\\sigma$, where $H_\\sigma$ is the Gram determinant of the coordinate-conjugated vectors.",
+      "explanation": "The algebraic conjugate $\\sigma(H)$ is a mixed pairing of the families conjugated by $\\sigma^c$ and $\\sigma$, with $\\sigma^c(z)=\\overline{\\sigma(\\bar z)}$. Hadamard's inequality bounds each ordinary conjugated Gram determinant from the individual lengths supplied by A. Combining the two estimates gives $|\\sigma(H)|\\le e^c$ uniformly in $\\sigma$, with $c=n(h-m\\mathrm{rem}+\\mathcal E)$.",
+      "why_needed": "The product formula uses the absolute values of algebraic conjugates, so this transfer is needed before the length estimates can enter it.",
+      "lean": [
+        {
+          "key": "GramDeterminant.norm_det_pairing_sq_le",
+          "name": "New.norm_det_pairing_sq_le"
+        },
+        {
+          "key": "Lattice.gram",
+          "name": "New.TwistedLattice.CovolumeLe.norm_map_det_gram_le"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 20,
+      "anchor_id": "passage:complete-to-a-basis",
+      "statement": "Complete the selected family to a basis $w=(y,z)$ of the target, so the lifted Gram determinant factors as $\\widetilde H(\\xi)=Z(\\xi)\\det\\operatorname{Gram}(w)$.",
+      "explanation": "Only $n'=D-n\\le4D/b^2$ auxiliary forms are needed, and their lengths and clearing denominators are controlled. Full dimension permits cancellation of the basis Gram factor in $\\widetilde H(1)/\\widetilde H(\\xi)=Z(1)/Z(\\xi)$, where $Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)$. The auxiliary spanning theorem and the basis-extension lemma supply this completion separately from the determinant identity.",
+      "why_needed": "The comparison must concern the whole lift map, and the small rank deficit keeps the cost of passing to that map within the allowance.",
+      "lean": [
+        {
+          "key": "Forms.aux",
+          "name": "New.Data.exists_span_isAuxiliaryForm_eq_top"
+        },
+        {
+          "key": "GramDeterminant.exists_extend_basis_of_span_eq_top",
+          "name": "New.exists_extend_basis_of_span_eq_top"
+        },
+        {
+          "key": "GramDeterminant.det_gram_comp",
+          "name": "New.det_gram_comp"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 21,
+      "anchor_id": "eq:onelift",
+      "statement": "Each auxiliary one-step lift satisfies $Z_j(\\eta)\\Delta_j(\\eta)=C_j(\\Gamma_j(\\eta)/\\Gamma_j(1))^D$, with $C_j\\ne0$ independent of $\\eta$.",
+      "explanation": "The comparison operator contributes the compressed determinant $\\Delta_j$, while $\\Gamma_j$ contains the specified partial Hecke values and residue-norm factors. Equal multiplicities identify the auxiliary source dimension with the same target dimension $D$. Dividing by the untwisted identity removes $C_j$; size estimates and denominator control for the composed projected operator then bound the ratio, while exchange identities carry these bounds along the chain.",
+      "why_needed": "These arithmetic ratios supply the main amount $Dh$ in the lower bound, beyond the elementary product formula itself.",
+      "lean": [
+        {
+          "key": "LiftVolumeHeight.exists_normDet_sq_mul_det_eq",
+          "name": "New.Data.IsComparisonOperator.exists_normDet_sq_mul_det_eq"
+        },
+        {
+          "key": "EqualMultiplicities.targetDim_eq_finrank_goodForms_spaceW",
+          "name": "New.Data.targetDim_eq_finrank_goodForms_spaceW"
+        },
+        {
+          "key": "LiftVolumeHeight.heightLe_liftDeterminant_ratio",
+          "name": "New.Data.heightLe_liftDeterminant_ratio"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 22,
+      "anchor_id": "passage:local-twists",
+      "statement": "Choose a twist $\\xi_\\iota$ separately at each finite embedding, while every local estimate returns to the fixed determinant $\\widetilde H(1)$.",
+      "explanation": "The selected twist has conductor prime to the underlying rational prime and serves every power $\\xi_\\iota^j$ for $1\\le j\\le m$. Uniform index matrices clear the two pairing slots, and the identity $\\widetilde H(1)=\\widetilde H(\\xi_\\iota)Z(1)/Z(\\xi_\\iota)$ transfers the resulting valuation back to the untwisted determinant. The ratio uses the formal signed height of a place-indexed family with one common multiplier.",
+      "why_needed": "The negative contribution $-Dh$ must survive this local variation, so the product formula can compare it with the fixed archimedean bound.",
+      "lean": [
+        {
+          "key": "LongForms.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+          "name": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div"
+        },
+        {
+          "key": "Forms.heightRatio",
+          "name": "New.Data.heightLe_chainDeterminant_one_div"
+        },
+        {
+          "key": "Heights.HeightLe",
+          "name": "New.HeightLe"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 23,
+      "anchor_id": "passage:integral-forms-long",
+      "statement": "Theorem C gives $D(h-3\\mathcal E)\\le c+2\\delta$ for any eligible nearly spanning independent family of index at most $\\delta$ and covolume at most $c$.",
+      "explanation": "The product formula combines the fixed completed determinant's conjugate bound with its locally twisted comparisons. The auxiliary completion cost is small because $D-n\\le4D/b^2$, and the signed chain-ratio estimate contributes the same main amount $h$ used in A. The two index-carrying matrices act in the two slots of the Gram pairing, producing the factor $2\\delta$.",
+      "why_needed": "This lower bound applies to the family already selected from A and B, so its covolume parameter can be compared with that family's upper bound.",
+      "lean": [
+        {
+          "key": "Forms.long",
+          "name": "New.Data.integral_forms_long"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 24,
+      "anchor_id": "passage:cancel-main-term",
+      "statement": "Combining the upper and lower covolume bounds gives $nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)\\mathcal E+2\\delta$.",
+      "explanation": "Since $n\\le D$ and $h\\ge0$, the main-amount term is nonpositive and can be discarded without evaluating $h$. Division by $n\\ge D/2$ gives $m\\,\\mathrm{rem}\\le7\\mathcal E+4\\delta/D$ in the paper. The formal main-inequality proof takes a coarser intermediate step with $8\\mathcal E$, while using the same selected family and the same lower covolume theorem.",
+      "why_needed": "The enormous main term disappears with a controlled sign, leaving an upper bound for the signed arithmetic surplus.",
+      "lean": [
+        {
+          "key": "Reduction.main",
+          "name": "New.star_inequality"
+        },
+        {
+          "key": "PrimeSums.mainAmount_nonneg",
+          "name": "New.Data.mainAmount_nonneg"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 25,
+      "anchor_id": "eq:M",
+      "statement": "The remaining allowances give the main inequality $m\\,\\mathrm{rem}\\le fa(\\log b)^5$.",
+      "explanation": "The translate budget bounds the index by $10D\\log(1+2b^2)\\,fa(\\log b)^3$, so the dimension $D$ also cancels after division. With $L=\\log b$, the paper's estimate is at most $127faL^4$ for large $b$, and one further factor of $L$ absorbs it. The formal theorem reaches the same conclusion through $128faL^4$ for each admissible construction. Retaining the errors with the threshold $\\tau=(bx_1^2)^{-1}$ sharpens the allowance to $m\\,\\mathrm{rem}\\le\\frac{26626949}{4562500}\\mathcal E<6\\mathcal E\\le faL^5$ for $L\\ge10$.",
+      "why_needed": "This is the arithmetic output needed by the two-scale identity, with the upper-bound direction preserved and no absolute value placed on $\\mathrm{rem}$.",
+      "lean": [
+        {
+          "key": "Reduction.main",
+          "name": "New.star_inequality"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 26,
+      "anchor_id": "lem:divide",
+      "statement": "The two-scale identity and the main inequality imply $R(x)\\le\\varphi(Q)(\\log b)^6/m+|R(x_1)|+(\\log b)|R_1(x_1)|$.",
+      "explanation": "Solve for $R(x)$ and divide the arithmetic bound by the positive quantity $maB_0$. The relations $f=A_0\\varphi(Q)$ and $A_0/B_0\\le\\log b$ control both the main coefficient and the unrestricted tail. The formal inequality applies to each admissible construction, and the separate existence theorem makes it available at every sufficiently large integer cutoff.",
+      "why_needed": "The gain accumulated over the chain becomes $1/m$, while all remaining analytic errors are moved to the remote cutoff.",
+      "lean": [
+        {
+          "key": "Reduction.divide",
+          "name": "New.Data.primeRemainder_le"
+        },
+        {
+          "key": "Existence.eventually_exists_data",
+          "name": "New.eventually_exists_data"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 27,
+      "anchor_id": "lem:pnt",
+      "statement": "For fixed $Q,d$, the remainders $R_Q(y)$ and $R_1(y)$ are eventually smaller in absolute value than every inverse power of $\\log y$.",
+      "explanation": "Integrating the fixed-character prime number theorem error against $t^{-2}$ gives the estimate for the smoothed tails. At $x_1=\\lfloor e^{x^{\\varepsilon/6}}\\rfloor$, a sufficiently large logarithmic exponent yields $|R_Q(x_1)|,|R_1(x_1)|\\le x^{-2}$. A possible exceptional real zero changes the constants and threshold; the auxiliary field may grow while the analytic moduli $Q,d$ stay fixed.",
+      "why_needed": "This removes both remote terms using classical fixed-modulus decay, leaving the chain-length saving to control the remainder at $x$.",
+      "lean": [
+        {
+          "key": "PrimeError.pnt",
+          "name": "New.eventually_abs_primeRemainder_le"
+        },
+        {
+          "key": "OneSidedBound.eventually_abs_primeRemainder_exp_le",
+          "name": "New.eventually_abs_primeRemainder_exp_le"
+        }
+      ],
+      "verdict": "same"
+    },
+    {
+      "n": 28,
+      "anchor_id": "passage:real-cutoff",
+      "statement": "Interpolation transfers the integer-cutoff estimate to every sufficiently large real $y$.",
+      "explanation": "Between $\\lfloor y\\rfloor$ and $y$, the smoothing sum increases by at most $12/y$, using the nonnegative weight bound and Chebyshev's estimate for $\\sum_{n\\le y}\\Lambda(n)$. The subtracted logarithm can only reduce that increase, and a negative power of the floor is at most twice the corresponding power of $y$. The formal variation theorem uses $26/y$, which changes the intermediate coefficient and preserves the final exponent.",
+      "why_needed": "The analytic criterion needs an eventual bound for the integral over all real cutoffs, so an estimate only at integers must be extended.",
+      "lean": [
+        {
+          "key": "OneSidedBound.primeRemainder_sub_primeRemainder_floor_le",
+          "name": "New.primeRemainder_sub_primeRemainder_floor_le"
+        },
+        {
+          "key": "OneSidedBound.natFloor_rpow_le_two_mul_rpow",
+          "name": "New.natFloor_rpow_le_two_mul_rpow"
+        }
+      ],
+      "verdict": "part"
+    },
+    {
+      "n": 29,
+      "anchor_id": "thm:onesided",
+      "statement": "Every eligible prime $d$ satisfies $R(y)\\le y^{-1/2+\\eta}$ for every $\\eta>0$ and all sufficiently large real $y$.",
+      "explanation": "The choices $m\\ge\\sqrt x$ and $\\log b\\le2x^\\varepsilon$ give an integer bound with exponent $-1/2+6\\varepsilon$, and the remote tails are negligible. Take $7\\varepsilon\\le\\eta$ and absorb the fixed interpolation coefficient into the remaining exponent allowance. The formal theorem permits every positive multiple of $18480$ as the fixed modulus, which also supplies the later Dirichlet extension.",
+      "why_needed": "The arithmetic bound is available for every eligible $d$ before any candidate zero is considered, although its threshold may depend on that prime.",
+      "lean": [
+        {
+          "key": "Reduction.oneSided",
+          "name": "New.eventually_primeRemainder_le_rpow"
+        }
+      ],
+      "verdict": "stronger"
+    },
+    {
+      "n": 30,
+      "anchor_id": "sec:box:corollary:1",
+      "statement": "The assembled argument places every nontrivial zero of $\\zeta$ on $\\operatorname{Re}s=1/2$.",
+      "explanation": "A candidate zero to the right fixes $\\beta$ and $H$; the selected prime and its eventual remainder bound then give nonvanishing of the principal-character function at that point. Its Euler-factor identity forces $\\zeta$ to be nonzero there, and the functional equation excludes the reflected left half of the critical strip. The exported formal statement has no hypotheses: it composes the proved general half-plane theorem with the reflection lemma.",
+      "why_needed": "This is the endpoint reached by the arithmetic and density branches together, rather than by either input alone.",
+      "lean": [
+        {
+          "key": "Main.rh",
+          "name": "riemannHypothesis"
+        }
+      ],
+      "verdict": "stronger"
+    }
+  ],
+  "theses": [
+    {
+      "text": "The arithmetic estimate is proved for each eligible prime with no information about zeros. A proposed zero then fixes a box, the density argument chooses one prime for that box, and the eventual estimate is applied with that prime held fixed.",
+      "anchors": [
+        "eq:goal",
+        "thm:choice",
+        "passage:analytic-order-of-choices",
+        "thm:criterion"
+      ]
+    },
+    {
+      "text": "The arithmetic bound and the twist choice meet after a candidate zero fixes a box: the class $1\\bmod Q$ gives nonnegative untwisted multiplicities, one prime $d$ removes twisted zeros both on the real interval and at that point, and Landau converts the eventual upper bound for $R$ into nonvanishing.",
+      "anchors": [
+        "eq:Sdef",
+        "prop:res",
+        "passage:box-two-jobs",
+        "passage:analytic-order-of-choices",
+        "thm:choice",
+        "thm:criterion"
+      ]
+    },
+    {
+      "text": "CM partners put odd inert prime powers into the same ramps as the smoothed sum, while the Gaussian norm and the period match the principal constant $c_1$; the two-scale identity cancels the whole constant $c_d$ without requiring separate size formulas for the other characters.",
+      "anchors": [
+        "eq:partnerE",
+        "eq:ramp",
+        "eq:sfin",
+        "eq:fischer",
+        "eq:LeanOmega",
+        "eq:c1",
+        "eq:twoscale"
+      ]
+    },
+    {
+      "text": "Theorem A supplies a common short integral spanning set and its index bound. Spreading in Theorem B needs two independent estimates: the second moment bounds the correlations of the unprojected Poincaré map with its translates, and the near-isometry bounds the projected map below on every source subspace. Together they let the selection argument produce one independent family filling all but a proportion $4/b^2$ of the target.",
+      "anchors": [
+        "thm:A",
+        "passage:short-forms",
+        "eq:secondmoment",
+        "passage:second-moment",
+        "thm:B",
+        "eq:Hn",
+        "passage:family-index"
+      ]
+    },
+    {
+      "text": "Theorem C applies the product formula to one completed untwisted Gram determinant, changing the auxiliary twist at each finite place; comparison determinants, Hecke values and denominator bounds provide the term $Dh$ with the signed height contribution needed to compare it with the same family's archimedean upper bound.",
+      "anchors": [
+        "eq:CSdet",
+        "passage:complete-to-a-basis",
+        "passage:local-twists",
+        "eq:onelift",
+        "passage:integral-forms-long",
+        "passage:cancel-main-term"
+      ]
+    },
+    {
+      "text": "The same nonnegative $h$ appears in both family bounds, so $n\\le D$ removes it and leaves $m\\,\\mathrm{rem}$; linear gain from $m$ lifts is balanced against quadratic costs by $m\\asymp\\sqrt x$, after which fixed-parameter prime estimates at the distant cutoff and real interpolation yield the required one-sided remainder bound.",
+      "anchors": [
+        "passage:cancel-main-term",
+        "eq:M",
+        "passage:quadratic-chain-cost",
+        "lem:divide",
+        "lem:pnt",
+        "passage:real-cutoff",
+        "thm:onesided"
+      ]
+    }
+  ],
+  "counts": {
+    "nodes": 154,
+    "edges": 222,
+    "inference_edges": 177,
+    "reach_goal": 109,
+    "route": 30,
+    "relations": {
+      "bounds": 33,
+      "checks": 13,
+      "chooses": 13,
+      "illustrates": 32,
+      "proves": 16,
+      "uses": 115
+    }
+  },
+  "adapted_edition_sha256": "c44b8ee51197ee5c0982982f5d1cd4e34f83273a0e7954df4812f96f8e5a7320"
+}

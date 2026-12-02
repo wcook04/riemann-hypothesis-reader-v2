@@ -1,0 +1,3 @@
+mpmath>=1.3.0
+# Used only for the printed embedding diagnostics in appendix_a3.py.
+# Exact derivatives, norms, valuations and every interval proof use the Python standard library.

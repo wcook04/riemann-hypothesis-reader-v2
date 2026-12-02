@@ -1,0 +1,19 @@
+EXACT GRAM EXAMPLE
+det G = 1 + sqrt(2)
+sigma(det G) = 1 - sqrt(2) = -b^2
+det G_sigma = det G_sigma^c = sqrt(2) - 1 = b^2
+|sigma(det G)|^2 = H_sigma^c H_sigma = 3 - 2 sqrt(2)
+Distinct conjugated determinant; determinant Cauchy-Schwarz is attained: PASS
+Two determinant costs of valuation 1 give total valuation 2: PASS
+
+EXACT ROUNDING EXAMPLE
+a=101, w=1, p=3; active odd powers: [3, 27]
+Ramps: 98/3, 74/27 ; sum: 956/27
+Termwise floors: 34 ; aggregate floor: 35
+Full unpenalised odd-power sum: 303/8 ; floor: 37
+Exact recurrence gives v_3(A_101) = 37
+Loss from termwise floors: 38/27
+Loss from one aggregate floor: 11/27
+Illustrative squared-ramp contribution: (1912/27) log(3) = 77.79802577531207
+A_17 = 2^8 * 3^6 * 7^2 * 11 * 211 = 21224560896
+All arithmetic checks: PASS

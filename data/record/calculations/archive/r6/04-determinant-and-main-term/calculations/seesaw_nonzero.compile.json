@@ -1,0 +1,26 @@
+{
+  "source": "seesaw_nonzero.lean",
+  "source_sha256": "2408fd51a72eeec8a8d6f8066a5d10454bb790e84a5ee39c7b04c1079cfc961f",
+  "command": [
+    "/workspace/scratch/5848ee842400/work/agent_a/runtime/bin/lean",
+    "-j1",
+    "-M2000",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DmaxHeartbeats=4000000",
+    "--root=/dev/shm/rubinstein-r6-04-work/rubinstein-r6-04-determinant-and-main-term/return/calculations",
+    "-o",
+    "/dev/shm/rubinstein-r6-04-work/rubinstein-r6-04-determinant-and-main-term/return/calculations/seesaw_nonzero.olean",
+    "/dev/shm/rubinstein-r6-04-work/rubinstein-r6-04-determinant-and-main-term/return/calculations/seesaw_nonzero.lean"
+  ],
+  "LEAN_PATH": "/dev/shm/rubinstein-r6-04-work/lean-overlay:/dev/shm/rubinstein-r6-04-work/rubinstein-r6-04-determinant-and-main-term/return/calculations:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "exit_code": 0,
+  "seconds": 2.098,
+  "scope": "Independent linear algebra over pinned Mathlib; no grh module imported.",
+  "output": "seesaw_nonzero.output.txt",
+  "output_sha256": "655841e392abd7f46be06450c0b1980850b252e4f613d2cbdaad9530082cee0a",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "project_revision_context": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "sorryAx_present": false
+}

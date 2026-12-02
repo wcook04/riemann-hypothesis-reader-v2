@@ -1,0 +1,11 @@
+RH v2 — an independent reader by Will Cook.
+
+The reader's code and verification tools are distributed under the Apache
+License, Version 2.0. The mathematical reading editions adapt Michael O.
+Rubinstein's work under the Creative Commons Attribution 4.0 International
+licence. See THIRD_PARTY.md for the original work, the editorial changes,
+the formal proof authors, and the interface and typeface credits.
+
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet
+L-functions (readable edition). Copyright 2026 Anthropic, PBC. Reproduced
+under Apache 2.0. See lean/NOTICE, lean/LICENSE and lean/ATTRIBUTION.md.

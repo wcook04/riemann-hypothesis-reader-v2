@@ -1,0 +1,30 @@
+THEOREM A: EXACT ARITHMETIC CHECKS
+Scope: local examples and algebra; no global admissibility or Lean replay.
+Local ramp: d=7, p=3, h=3, a=1600, tau=1, partner=5.
+  kappa(partner)=20; costs=1600/27 and 20; ramp=1060/27.
+  Whole-block congruence: Uv=(3, 3), det(U)=3, determinant valuation=1.
+Ramified partner multipliers modulo Q=16:
+  h=0: -d^h=15 mod Q; no a/a or b/b collision.
+  h=1: -d^h=9 mod Q; no a/a or b/b collision.
+  h=2: -d^h=15 mod Q; no a/a or b/b collision.
+  h=3: -d^h=9 mod Q; no a/a or b/b collision.
+  h=4: -d^h=15 mod Q; no a/a or b/b collision.
+  h=5: -d^h=9 mod Q; no a/a or b/b collision.
+  h=6: -d^h=15 mod Q; no a/a or b/b collision.
+  chi_7(2)=1: 2 has no nonsplit ramp.
+Squared-gain weights, as coefficients of log(p):
+  chi(p)=-1: checked positive exponents 1..8.
+  chi(p)=0: checked positive exponents 1..8.
+  chi(p)=1: checked positive exponents 1..8.
+Rounding the normalising factor (independent local model):
+  p=3: floor(gain-error)=1; residual valuation=5/12.
+  p=7: floor(gain-error)=3; residual valuation=1/6.
+  p=11: floor(gain-error)=-2; residual valuation=3/5.
+  c_B=121/1029; its squared-norm factor is 14641/1058841.
+Squared-size ledger:
+  raw size=247, doubled gain=98, difference=149.
+  h_main=162, rem=3, level bracket=-7; h_main-m*rem+bracket=149.
+Level-bracket example (abstract algebraic inputs):
+  direct=4704024; regrouped=4704024; upper bound 32*a*L=5120000.
+Exponential coefficient bound: n/(p-1)-v_p(n!) >= 0 for p=3,5,7 and n=0..200.
+ALL CHECKS PASSED

@@ -1,0 +1,124 @@
+/* LocalGraph's grouped neighbours and measured connectors; all labels keep reading size. */
+.nb {
+  container-type: inline-size;
+  margin: 1.2rem 0 1.4rem;
+  border-block: 1px solid var(--rule);
+  background: var(--panel);
+}
+.nb figcaption {
+  padding: 0.7rem 0.75rem 0;
+  color: var(--muted);
+  font: 600 0.81rem var(--sans);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.nb-world {
+  --direction: row;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0.75rem 1rem;
+}
+.nb-world:has(.nb-before):not(:has(.nb-after)),
+.nb-world:not(:has(.nb-before)):has(.nb-after) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nb-side,
+.nb-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.nb-group {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.35rem;
+  background: var(--surround);
+}
+.nb-card,
+.nb-center {
+  position: relative;
+  z-index: 1;
+  display: block;
+  border: 1px solid var(--strong-rule);
+  border-radius: 3px;
+  padding: 0.38rem 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 0.99rem/1.25 var(--serif);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.nb-card:hover,
+.nb-card:focus-visible {
+  background: var(--tint);
+  border-color: var(--link);
+  text-decoration: underline;
+}
+.nb-center {
+  background: var(--wash);
+  border-color: var(--amber);
+  font-weight: 600;
+  padding: 0.55rem;
+}
+.nb-label {
+  display: block;
+  color: var(--muted);
+  font: 600 0.8rem/1.2 var(--sans);
+  margin-bottom: 0.3rem;
+}
+.nb-wires {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1.5;
+}
+.nb-wires .nb-head {
+  fill: var(--link);
+  stroke: none;
+}
+@container (max-width:530px) {
+  .nb-world,
+  .nb-world:has(.nb-before):not(:has(.nb-after)),
+  .nb-world:not(:has(.nb-before)):has(.nb-after) {
+    --direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .nb-side {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .nb-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  }
+  .nb-center {
+    max-width: 78%;
+    text-align: center;
+  }
+}
+
+.nb figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.nb figcaption a {
+  font: normal 0.9rem var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}

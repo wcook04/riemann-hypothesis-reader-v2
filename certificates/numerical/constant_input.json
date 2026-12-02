@@ -1,0 +1,24 @@
+{
+  "schema": "rubinstein-centring-certificate/1",
+  "complete": true,
+  "Q": 18480,
+  "d": 9239,
+  "phi_Q": 3840,
+  "characters_checked": 3840,
+  "primitive_conductors": 64,
+  "all_denominators_certified_nonzero": true,
+  "all_conjugate_pairs_overlap": true,
+  "native_Hurwitz_jet_crosschecks": 15,
+  "precision_bits": 192,
+  "complex_step_h": "2^-40",
+  "gaussian_cutoff": 80,
+  "c_ball": {
+    "real": "[-0.003721789078745664261991638434490283664648843776265857868 +/- 3.90e-22]",
+    "imag": "[5.7926548775515571259593e-59 +/- 1.25e-22]"
+  },
+  "elapsed_seconds": 2.6331115840002894,
+  "python_version": "3.12.14",
+  "python_flint_version": "0.9.0",
+  "FLINT_version": "3.6.0",
+  "script_sha256": "f4f48b11dec68a58957de54764c4149dfa1e3f2ce7c55e98364eecdbd56a8aea"
+}

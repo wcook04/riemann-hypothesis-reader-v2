@@ -1,0 +1,114 @@
+{
+  "scope": "Exact derivative and valuation checks; interval logarithms; residual factorisation incomplete",
+  "precision_bits": 256,
+  "A2001_digits": 5203,
+  "A2001_decimal_sha256": "359d0b2aaf65d3d27c6e7114f0100fe7e442de382d6cacf11eca8d8ad30972a8",
+  "v2_A2001": 1000,
+  "C2001_digits": 2215,
+  "known_split_factors": [
+    {
+      "prime": 8101,
+      "valuation": 1,
+      "primality": "exact trial division"
+    },
+    {
+      "prime": "491594075114633",
+      "valuation": 1,
+      "primality_certificate": {
+        "prime": "491594075114633",
+        "base": "3",
+        "factors": [
+          {
+            "prime": "2",
+            "exponent": 3,
+            "certificate": {
+              "prime": "2",
+              "trial_bound": 1
+            }
+          },
+          {
+            "prime": "7",
+            "exponent": 1,
+            "certificate": {
+              "prime": "7",
+              "trial_bound": 2
+            }
+          },
+          {
+            "prime": "83",
+            "exponent": 1,
+            "certificate": {
+              "prime": "83",
+              "trial_bound": 9
+            }
+          },
+          {
+            "prime": "49613",
+            "exponent": 1,
+            "certificate": {
+              "prime": "49613",
+              "trial_bound": 222
+            }
+          },
+          {
+            "prime": "2131793",
+            "exponent": 1,
+            "certificate": {
+              "prime": "2131793",
+              "trial_bound": 1460
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "residual_digits": 2196,
+  "residual_mod4": 1,
+  "residual_decimal_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+  "fermat_compositeness": {
+    "base": 2,
+    "residue_file": "C2001_after_split15_fermat_witness.txt",
+    "residue_is_one": false
+  },
+  "new_factors": [],
+  "remaining_digits": 2196,
+  "remaining_mod4": 1,
+  "full_inert_share_percent": {
+    "lower": {
+      "lower_numerator": "516573363827705",
+      "upper_numerator": "516573363827709",
+      "denominator": "10000000000000",
+      "lower": "51.6573363827705",
+      "upper": "51.6573363827709",
+      "arb_interval": "[51.657336382770717641377409515408842547689520138367728439196788877604249815 +/- 3.12e-73]"
+    },
+    "upper": {
+      "lower_numerator": "938563776252633",
+      "upper_numerator": "938563776252637",
+      "denominator": "10000000000000",
+      "lower": "93.8563776252633",
+      "upper": "93.8563776252637",
+      "arb_interval": "[93.85637762526351296907618356270284407962674690944263308018026038154508563979 +/- 7.60e-75]"
+    }
+  },
+  "parity_gap_percent": {
+    "lower_numerator": "3844207155962",
+    "upper_numerator": "3844207155966",
+    "denominator": "10000000000000",
+    "lower": "0.3844207155962",
+    "upper": "0.3844207155966",
+    "arb_interval": "[0.3844207155964960451824626049594528978081658669958376419532189878198145817905 +/- 6.09e-77]"
+  },
+  "parity_gap_hypothesis": "For the 2196-digit original N: N \u2261 1 (mod 4), all primes \u2264 10^10 excluded by exact trial division. If N has any inert prime factor, its total inert multiplicity is positive and even.",
+  "least_possible_inert_prime": 10000000019,
+  "next_inert_share_lower_percent": {
+    "lower_numerator": "520417570983670",
+    "upper_numerator": "520417570983674",
+    "denominator": "10000000000000",
+    "lower": "52.0417570983670",
+    "upper": "52.0417570983674",
+    "arb_interval": "[52.041757098367213686559872120368295445497686005363566081150007865424064397 +/- 1.03e-73]"
+  },
+  "exact_full_inert_share": "Unresolved unless every prime factor of the residual is classified.",
+  "wall_seconds": 1.1439906070008874
+}

@@ -1,0 +1,55 @@
+{
+  "input_verified": true,
+  "certificate_routes_verified": true,
+  "moderate_bound_runs": [
+    {
+      "file": "fresh_ecm_25d_1.json",
+      "completed": 6
+    },
+    {
+      "file": "fresh_ecm_25d_2.json",
+      "completed": 6
+    },
+    {
+      "file": "fresh_ecm_25d_3.json",
+      "completed": 6
+    }
+  ],
+  "requested_bound_runs": [
+    {
+      "file": "ecm40_pilot.json",
+      "completed": 0,
+      "requested": 2400,
+      "statuses": [
+        "transport_interrupted_incomplete"
+      ]
+    }
+  ],
+  "total_completed_moderate_bound_curves": 18,
+  "total_completed_requested_bound_curves": 0,
+  "factors": [],
+  "completed_arithmetic_group_searches": [
+    {
+      "method": "p_minus_1",
+      "B1": 3000000,
+      "stage": 1,
+      "completed_to_B1": true,
+      "status": "no_factor_found",
+      "factor": null,
+      "elapsed_seconds": 153.94400133599993
+    }
+  ],
+  "unfinished_arithmetic_group_searches": [
+    {
+      "method": "gaussian_p_plus_1",
+      "B1": 3000000,
+      "stage": 1,
+      "trace": "6/5",
+      "status": "transport_interrupted_incomplete",
+      "completion_observed": false,
+      "interruption_receipt": "interruption_receipt.json"
+    }
+  ],
+  "gaussian_p_plus_one_inert_positive_control_verified": true,
+  "scope": "Exact input and witness validation plus receipt audit. No failure is promoted to a splitting theorem."
+}

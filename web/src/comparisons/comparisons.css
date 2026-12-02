@@ -1,0 +1,28 @@
+.comparison-links {
+  margin-block: 1rem;
+  font: 0.94rem/1.45 var(--sans);
+}
+.comparison-links summary {
+  color: var(--link);
+  cursor: pointer;
+  width: fit-content;
+}
+.comparison-links p {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+.comparison-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comparison-links li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-block: 0.25rem;
+}
+.comparison-links li span {
+  color: var(--muted);
+  font-size: 0.85em;
+}

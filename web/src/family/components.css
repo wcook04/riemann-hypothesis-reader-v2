@@ -1,0 +1,273 @@
+/* Reading-family source rules. Retained components are the Frontier masthead,
+   its view/edition switches, and the Library paper split and selection switch. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--topbar-h);
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+}
+
+.sitemark {
+  flex: none;
+  display: block;
+}
+
+.topbar__mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The two essays as one segmented pair, after the VP–VNP reader's paper switch
+   (vp-vnp-reader/web/paper-switch.css): the essay being read is a quiet tint with an ink rule,
+   the other is a link. */
+.essay-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-ui);
+  line-height: 1;
+}
+
+.essay-switch__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-m) - 3px);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-press) var(--ease-out),
+    color var(--t-press) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+}
+
+a.essay-switch__option:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+a.essay-switch__option:active {
+  transform: scale(0.97);
+}
+
+/* Each essay's name is in its publisher's colour, read or not. The one being read also has the
+   tint, the weight and a rule of that colour. */
+.essay-switch__option[data-essay="amodei"] {
+  --essay: var(--essay-amodei);
+}
+
+.essay-switch__option[data-essay="openai"] {
+  --essay: var(--essay-openai);
+}
+
+.essay-switch__option[data-essay],
+a.essay-switch__option[data-essay]:hover {
+  color: var(--essay);
+}
+
+.essay-switch__option[aria-current="page"] {
+  border-color: color-mix(in oklab, var(--ink) 16%, transparent);
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  box-shadow: inset 0 -2px 0 var(--essay, var(--ink));
+  font-weight: 600;
+}
+
+.topbar__views {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  height: 100%;
+  margin-left: var(--space-3);
+}
+
+.topbar__view {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.7rem;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color var(--t-press) var(--ease-out);
+}
+
+.topbar__view:hover {
+  color: var(--ink);
+}
+
+.topbar__view[aria-current="page"],
+.topbar__more[data-here] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+/* "More": the last of the views is a menu. Closed, it reads as a view with a chevron. */
+.topbar__owner {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.1rem;
+  margin-left: var(--space-2);
+  padding: 0 0.35rem 0 0.25rem;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.topbar__owner:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+}
+
+.topbar__owner img {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* The site's mark without its name once the bar is full. */
+.mode-switch {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  background: var(--sunk);
+  font-family: var(--font-sans);
+}
+
+.mode-switch__side {
+  position: relative;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-ui);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+}
+
+.mode-switch__side:hover:not(.is-on):not(:disabled) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mode-switch__side:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.mode-switch__side.is-on {
+  border-color: color-mix(in srgb, var(--sel-ink) 55%, transparent);
+  background: var(--sel-wash);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sel-ink) 20%, transparent), 0 0 10px color-mix(in srgb, var(--sel-ink) 35%, transparent);
+  cursor: default;
+}
+
+.mode-switch__side:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mode-switch__pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: mode-pulse 300ms var(--ease-out) 1 both;
+}
+
+@keyframes mode-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sel-ink) 55%, transparent); }
+  100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--sel-ink) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-switch__pulse {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .mode-switch__side {
+    min-height: 40px;
+  }
+}
+
+
+/* The divider lives in the reader gutter and leaves both panes' grid tracks intact. */
+.reader__split {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 -8px;
+  width: 16px;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+
+.reader__split > span {
+  width: 4px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--rule-control);
+}
+
+
+.reader__split:focus-visible {
+  outline: none;
+}
+
+
+.reader__split:focus-visible > span {
+  outline: 2px solid var(--ink-2);
+  outline-offset: 2px;
+}
+
+
+.reader__split:hover > span,
+.reader__split:focus-visible > span,
+.reader--resizing .reader__split > span {
+  background: var(--ink-2);
+}

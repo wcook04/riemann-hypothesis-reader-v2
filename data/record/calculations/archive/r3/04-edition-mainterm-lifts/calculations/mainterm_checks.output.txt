@@ -1,0 +1,62 @@
+Exact and numerical checks for Steps 9–10
+Command: python3 calculations/mainterm_checks.py
+Toy scope: true lambda(n)=Lambda(n)(1-(n/d)); algebraic residue conditions only, not the full proof data.
+base: PASS; d=7, Q=16, q=32, a=1600, x=20, x1=80, A=[1, 17], B=[15]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 8694.337629646425098557241961366375576663225656422996785216444293
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+all-special-residues: PASS; d=7, Q=16, q=32, a=1600, x=20, x1=80, A=[1, 17], B=[15, 31]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 8329.730308106326225066781099039258118262539406497589983458228379
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+equal-cutoffs: PASS; d=7, Q=16, q=32, a=1600, x=80, x1=80, A=[1, 17], B=[15]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 9058.944951186523972047702823693493035063911906348403586974660208
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+larger-residue-fibre: PASS; d=7, Q=16, q=64, a=1600, x=20, x1=80, A=[1, 17, 33, 49], B=[15]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 17753.282580832949070604944785059868611727137562771400372191104501
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+second-character: PASS; d=23, Q=16, q=32, a=1600, x=20, x1=80, A=[1, 17], B=[15]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 7253.698550000795208135668203530518786528193959767724742439041985
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+empty-special-set-identity-only: PASS; d=7, Q=16, q=32, a=1600, x=20, x1=80, A=[1, 17], B=[]
+  80 exact pointwise ramp identities; uncentred and centred log-coefficient vectors agree.
+  Uncentred ramp sum (60 decimals): 9058.944951186523972047702823693493035063911906348403586974660208
+  The centring constants remain symbolic; no L-value has been numerically substituted.
+Total exact pointwise checks: 480.
+Base case nonzero prime-power contributions:
+  n | p | h | lambda/log(p) | sum of unweighted ramps | coefficient of log(p)
+  3 | 3 | 1 | 2 | 3080/3 | 6160/3
+  5 | 5 | 1 | 2 | 600 | 1200
+  7 | 7 | 1 | 1 | 2920/7 | 2920/7
+  13 | 13 | 1 | 2 | 2680/13 | 5360/13
+  17 | 17 | 1 | 2 | 1500/17 | 3000/17
+  19 | 19 | 1 | 2 | 2440/19 | 4880/19
+  27 | 3 | 3 | 2 | 2120/27 | 4240/27
+  31 | 31 | 1 | 2 | 1960/31 | 3920/31
+  41 | 41 | 1 | 2 | 1560/41 | 3120/41
+  47 | 47 | 1 | 2 | 1320/47 | 2640/47
+  49 | 7 | 2 | 1 | 620/49 | 620/49
+  59 | 59 | 1 | 2 | 840/59 | 1680/59
+  61 | 61 | 1 | 2 | 760/61 | 1520/61
+  73 | 73 | 1 | 2 | 280/73 | 560/73
+Ramified contribution: (2920/7+620/49)log 7=(21060/49)log 7; both 7 and 49 remain.
+For n=17, partners are 15 and 31; weighted contribution is (3000/17) log 17.
+The empty special set checks the identity only; division by B0 is unavailable in that boundary case.
+Ceiling interpolation: PASS at 108 rational cutoffs, including integers and points below prime-power boundaries.
+  Exact reason: S(y) <= S(ceil y), so R(y)-R(ceil y) <= log(ceil y/y)/phi(Q) <= 1/(phi(Q)y).
+  If -1 <= t <= 0 and R(n) <= C n^t eventually, then R(y) <= (C+1/phi(Q)) y^t eventually.
+Cancellation ledger:
+  n/D=1/2: coefficient of E is 7; coefficient of delta/D is 4.
+  n/D=9/10: coefficient of E is 13/3; coefficient of delta/D is 20/9.
+  n/D=99/100: coefficient of E is 133/33; coefficient of delta/D is 200/99.
+  n/D=1: coefficient of E is 4; coefficient of delta/D is 2.
+  Paper: 7+40*3=127; formal coarse comparison: 8+40*3=128.
+  Retaining n/D -> 1 and log(1+2b^2)/log b -> 2 gives sufficient limiting coefficient 4+40=44.
+  These constants concern the final absorption only, not the full admissibility threshold.
+Distant-tail exponents: epsilon=1/200, B=4800 gives B*epsilon/6=4 and B*epsilon/12=2.
+  For general B>=24/epsilon, 2^B*x^(-4)<=x^(-2) once x>=2^(B/2).
+  Paper ceiling coefficient is C+1/phi(Q), C=64phi(Q)+3; floor gives 2C+12; pinned Lean gives 2C+26.
+All checks passed.

@@ -1,0 +1,120 @@
+{
+  "arb_precision_bits": 160,
+  "verified_points": [
+    {
+      "n": 1,
+      "delta_interval": "[0.90316541057890972945239045978976428714358935711 +/- 6.21e-48]",
+      "ratio_interval": "[0.90316541057890972945239045978976428714358935711 +/- 6.21e-48]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 5,
+      "delta_interval": "[2.020324658817786060133187128988159468586556811 +/- 3.27e-46]",
+      "ratio_interval": "[0.9035166547471279069958649522285465182631858342 +/- 3.61e-47]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 101,
+      "delta_interval": "[3.13788932175500854007016498265046677556842134 +/- 8.91e-45]",
+      "ratio_interval": "[0.31223165739090322326260457003200019519727351 +/- 3.29e-45]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 165,
+      "delta_interval": "[4.4967988252476549543861261376388921539559969 +/- 6.44e-44]",
+      "ratio_interval": "[0.35007531375620762263323372356636316129592018 +/- 2.84e-45]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 201,
+      "delta_interval": "[4.5744074998480638330750820814339852418609531 +/- 4.43e-44]",
+      "ratio_interval": "[0.32265382751685233510720944361885079776601939 +/- 4.29e-45]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 501,
+      "delta_interval": "[6.261801526175341906182898220208373519242907 +/- 1.78e-43]",
+      "ratio_interval": "[0.2797566605608655522361521248331077181548194 +/- 4.99e-44]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 1001,
+      "delta_interval": "[3.856426746065214094539484809383990227073105 +/- 6.83e-43]",
+      "ratio_interval": "[0.1218899917043620354802056127544838046812146 +/- 2.42e-44]",
+      "threshold_comparison": "below",
+      "method": "exact derivative"
+    },
+    {
+      "n": 1485,
+      "delta_interval": "[9.48977756203122708123068553079378632617558 +/- 5.50e-42]",
+      "ratio_interval": "[0.2462593937456340614305079069525355722907508 +/- 3.15e-44]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 1645,
+      "delta_interval": "[6.92626943262051249130363833775266356768219 +/- 1.78e-42]",
+      "ratio_interval": "[0.1707719079089211772656334553062549607548816 +/- 4.30e-44]",
+      "threshold_comparison": "above",
+      "method": "exact derivative"
+    },
+    {
+      "n": 1649,
+      "delta_interval": "[6.83153896073264980865905800758099470778358 +/- 2.97e-42]",
+      "ratio_interval": "[0.1682318503470718993065829755878815254376166 +/- 6.77e-44]",
+      "threshold_comparison": "below",
+      "method": "exact derivative"
+    },
+    {
+      "n": 2001,
+      "delta_interval": "[4.40533917237214023028148602640802025222984 +/- 6.41e-42]",
+      "ratio_interval": "[0.0984817611701610381329756850531307613687525 +/- 7.79e-44]",
+      "threshold_comparison": "below",
+      "method": "exact derivative"
+    },
+    {
+      "n": 10101,
+      "delta_interval": "[12.615394635547272863831228952508531423651 +/- 1.16e-40]",
+      "ratio_interval": "[0.125521654525960782436279414422178634452565 +/- 7.53e-43]",
+      "threshold_comparison": "below",
+      "method": "pole lattice bound plus exact lgamma"
+    },
+    {
+      "n": 753961,
+      "delta_interval": "[94.191573245111955599190971198261832007 +/- 5.20e-37]",
+      "ratio_interval": "[0.108476985992008188222467993597628814994 +/- 5.66e-40]",
+      "threshold_comparison": "below",
+      "method": "pole lattice bound plus exact lgamma"
+    },
+    {
+      "n": 11389433,
+      "delta_interval": "[-278.5167422712231407418083971892609117 +/- 6.57e-35]",
+      "ratio_interval": "[0.0825277974667367217845759812306072682 +/- 2.13e-38]",
+      "threshold_comparison": "below",
+      "method": "pole lattice bound plus exact lgamma"
+    },
+    {
+      "n": 99999997,
+      "delta_interval": "[167.02941336287683566864302200887884 +/- 8.64e-33]",
+      "ratio_interval": "[0.01670294158683180924842239763201685 +/- 5.15e-36]",
+      "threshold_comparison": "below",
+      "method": "pole lattice bound plus exact lgamma"
+    }
+  ],
+  "trial_division": {
+    "all_primes_at_most": 100000000,
+    "number_of_primes_checked": 5761455,
+    "factors_found_after_8101": [],
+    "remaining_digits": 2211,
+    "remaining_mod4": 1,
+    "remaining_decimal_sha256": "3c131fececb0803f759aa94aeebaad0c58792522832210e6049bd12b3f03cedb",
+    "scope": "Exact trial division. No ECM curves and no assertion about factors above the trial limit."
+  },
+  "elapsed_seconds": 48.137379810999846
+}

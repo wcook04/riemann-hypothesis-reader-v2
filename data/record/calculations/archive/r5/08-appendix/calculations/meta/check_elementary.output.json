@@ -1,0 +1,13 @@
+{
+  "shell_three": "3/125",
+  "remaining_shell_bound": "13/3125",
+  "sharp_pole_constant": "88/25",
+  "certificate_majorant_constant": 6,
+  "log_series_tail_less_than_2_power_minus_160": true,
+  "first_scalar_gram_determinant": "6/5",
+  "rectangular_counterexample": {
+    "det_XtBX": 2,
+    "det_XtX_times_det_B": 6
+  },
+  "all_assertions_passed": true
+}

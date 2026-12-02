@@ -1,0 +1,824 @@
+{
+  "schema_version": 1,
+  "purpose": "Check the exact numerical costs accompanying the Step 8 determinant proof.",
+  "arithmetic": "Python standard-library Fraction and integer arithmetic for all decisive checks.",
+  "assumptions": [
+    "All preceding admissibility and comparison estimates of Step 8 hold.",
+    "D > 0, h >= 0, 1 - 4/b^2 <= n/D <= 1.",
+    "a = x*b, L = log b, E = f*a*L^4, f >= 1, x >= 1.",
+    "The unabsorbed bound is D*(h-E-2*b) <= c+2*delta.",
+    "c = n*(h-m*rem+E).",
+    "delta <= 10*D*log(1+2*b^2)*f*a*L^3.",
+    "L >= 40 for the sufficient coefficient below 43.",
+    "L >= 43 for the final absorption into f*a*L^5."
+  ],
+  "threshold_checks": {
+    "status": "passed",
+    "log_b_cutoff_for_coefficient": 40,
+    "exponential_series_lower_bound_for_e_to_40": {
+      "numerator": 841,
+      "denominator": 1,
+      "fraction": "841"
+    },
+    "rho_at_b_equal_to_64": {
+      "numerator": 1023,
+      "denominator": 1024,
+      "fraction": "1023/1024"
+    },
+    "rho_lower_bound_used": {
+      "numerator": 999,
+      "denominator": 1000,
+      "fraction": "999/1000"
+    },
+    "upper_bound_for_logarithm_argument": {
+      "numerator": 8193,
+      "denominator": 4096,
+      "fraction": "8193/4096"
+    },
+    "strict_lower_bound_for_e": {
+      "numerator": 5,
+      "denominator": 2,
+      "fraction": "5/2"
+    },
+    "logarithmic_term_upper_bound": {
+      "numerator": 1,
+      "denominator": 2,
+      "fraction": "1/2"
+    },
+    "auxiliary_term_upper_bound_at_log_b_40": {
+      "numerator": 1,
+      "denominator": 1280000,
+      "fraction": "1/1280000"
+    },
+    "auxiliary_term_allowance_used": {
+      "numerator": 1,
+      "denominator": 1000,
+      "fraction": "1/1000"
+    },
+    "sufficient_upper_coefficient": {
+      "numerator": 42500,
+      "denominator": 999,
+      "fraction": "42500/999"
+    },
+    "gap_to_43": {
+      "numerator": 457,
+      "denominator": 999,
+      "fraction": "457/999"
+    },
+    "limiting_coefficient": 42,
+    "log_b_cutoff_for_final_absorption": 43
+  },
+  "schur_complement_example": {
+    "status": "passed",
+    "arithmetic": "Exact pairs a + b*sqrt(2), with rational a and b.",
+    "selected_gram_determinant": {
+      "rational_part": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      "sqrt_two_coefficient": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      }
+    },
+    "cross_term_squared": {
+      "rational_part": {
+        "numerator": -1,
+        "denominator": 1,
+        "fraction": "-1"
+      },
+      "sqrt_two_coefficient": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      }
+    },
+    "auxiliary_squared_length": {
+      "rational_part": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      "sqrt_two_coefficient": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": "0"
+      }
+    },
+    "schur_complement": {
+      "rational_part": {
+        "numerator": -2,
+        "denominator": 1,
+        "fraction": "-2"
+      },
+      "sqrt_two_coefficient": {
+        "numerator": 2,
+        "denominator": 1,
+        "fraction": "2"
+      }
+    },
+    "completed_gram_determinant": {
+      "rational_part": {
+        "numerator": 2,
+        "denominator": 1,
+        "fraction": "2"
+      },
+      "sqrt_two_coefficient": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": "0"
+      }
+    },
+    "selected_field_norm": {
+      "numerator": -1,
+      "denominator": 1,
+      "fraction": "-1"
+    },
+    "completed_field_norm": {
+      "numerator": 4,
+      "denominator": 1,
+      "fraction": "4"
+    },
+    "identity": "(1+sqrt(2)) * (2/(1+sqrt(2))) = 2"
+  },
+  "terminal_rank_identities": {
+    "status": "passed",
+    "substitution": "k = r + 1 - m",
+    "identity": "r + m*t = k + m*(t+1) - 1",
+    "lower_route_coefficients": {
+      "m*t": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      "r": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      }
+    },
+    "upper_route_coefficients_after_substitution": {
+      "m*t": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      "r": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      }
+    },
+    "coefficients_with_t_equal_five_r": {
+      "m*r": {
+        "numerator": 5,
+        "denominator": 1,
+        "fraction": "5"
+      },
+      "r": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      }
+    },
+    "factored_identity": "r + m*(5*r) = r*(1+5*m)",
+    "rank_bound_examples_scope": "Representative exact cases; the general inequalities are proved in notes/sharper-bound.md.",
+    "rank_bound_examples": [
+      {
+        "x": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "r": {
+          "numerator": 1024,
+          "denominator": 1,
+          "fraction": "1024"
+        },
+        "m": {
+          "numerator": 2,
+          "denominator": 1,
+          "fraction": "2"
+        },
+        "k": {
+          "numerator": 1023,
+          "denominator": 1,
+          "fraction": "1023"
+        },
+        "t": {
+          "numerator": 5120,
+          "denominator": 1,
+          "fraction": "5120"
+        },
+        "R": {
+          "numerator": 11264,
+          "denominator": 1,
+          "fraction": "11264"
+        },
+        "lower_bound": {
+          "numerator": 10240,
+          "denominator": 1,
+          "fraction": "10240"
+        },
+        "upper_bound": {
+          "numerator": 64512,
+          "denominator": 1,
+          "fraction": "64512"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "r": {
+          "numerator": 1024,
+          "denominator": 1,
+          "fraction": "1024"
+        },
+        "m": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "k": {
+          "numerator": 1021,
+          "denominator": 1,
+          "fraction": "1021"
+        },
+        "t": {
+          "numerator": 5120,
+          "denominator": 1,
+          "fraction": "5120"
+        },
+        "R": {
+          "numerator": 21504,
+          "denominator": 1,
+          "fraction": "21504"
+        },
+        "lower_bound": {
+          "numerator": 10240,
+          "denominator": 1,
+          "fraction": "10240"
+        },
+        "upper_bound": {
+          "numerator": 64512,
+          "denominator": 1,
+          "fraction": "64512"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "r": {
+          "numerator": 3072,
+          "denominator": 1,
+          "fraction": "3072"
+        },
+        "m": {
+          "numerator": 2,
+          "denominator": 1,
+          "fraction": "2"
+        },
+        "k": {
+          "numerator": 3071,
+          "denominator": 1,
+          "fraction": "3071"
+        },
+        "t": {
+          "numerator": 15360,
+          "denominator": 1,
+          "fraction": "15360"
+        },
+        "R": {
+          "numerator": 33792,
+          "denominator": 1,
+          "fraction": "33792"
+        },
+        "lower_bound": {
+          "numerator": 10240,
+          "denominator": 1,
+          "fraction": "10240"
+        },
+        "upper_bound": {
+          "numerator": 64512,
+          "denominator": 1,
+          "fraction": "64512"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "r": {
+          "numerator": 3072,
+          "denominator": 1,
+          "fraction": "3072"
+        },
+        "m": {
+          "numerator": 4,
+          "denominator": 1,
+          "fraction": "4"
+        },
+        "k": {
+          "numerator": 3069,
+          "denominator": 1,
+          "fraction": "3069"
+        },
+        "t": {
+          "numerator": 15360,
+          "denominator": 1,
+          "fraction": "15360"
+        },
+        "R": {
+          "numerator": 64512,
+          "denominator": 1,
+          "fraction": "64512"
+        },
+        "lower_bound": {
+          "numerator": 10240,
+          "denominator": 1,
+          "fraction": "10240"
+        },
+        "upper_bound": {
+          "numerator": 64512,
+          "denominator": 1,
+          "fraction": "64512"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 9,
+          "denominator": 1,
+          "fraction": "9"
+        },
+        "r": {
+          "numerator": 59049,
+          "denominator": 1,
+          "fraction": "59049"
+        },
+        "m": {
+          "numerator": 3,
+          "denominator": 1,
+          "fraction": "3"
+        },
+        "k": {
+          "numerator": 59047,
+          "denominator": 1,
+          "fraction": "59047"
+        },
+        "t": {
+          "numerator": 295245,
+          "denominator": 1,
+          "fraction": "295245"
+        },
+        "R": {
+          "numerator": 944784,
+          "denominator": 1,
+          "fraction": "944784"
+        },
+        "lower_bound": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "upper_bound": {
+          "numerator": 5491557,
+          "denominator": 1,
+          "fraction": "5491557"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 9,
+          "denominator": 1,
+          "fraction": "9"
+        },
+        "r": {
+          "numerator": 59049,
+          "denominator": 1,
+          "fraction": "59049"
+        },
+        "m": {
+          "numerator": 6,
+          "denominator": 1,
+          "fraction": "6"
+        },
+        "k": {
+          "numerator": 59044,
+          "denominator": 1,
+          "fraction": "59044"
+        },
+        "t": {
+          "numerator": 295245,
+          "denominator": 1,
+          "fraction": "295245"
+        },
+        "R": {
+          "numerator": 1830519,
+          "denominator": 1,
+          "fraction": "1830519"
+        },
+        "lower_bound": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "upper_bound": {
+          "numerator": 5491557,
+          "denominator": 1,
+          "fraction": "5491557"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 9,
+          "denominator": 1,
+          "fraction": "9"
+        },
+        "r": {
+          "numerator": 177147,
+          "denominator": 1,
+          "fraction": "177147"
+        },
+        "m": {
+          "numerator": 3,
+          "denominator": 1,
+          "fraction": "3"
+        },
+        "k": {
+          "numerator": 177145,
+          "denominator": 1,
+          "fraction": "177145"
+        },
+        "t": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "R": {
+          "numerator": 2834352,
+          "denominator": 1,
+          "fraction": "2834352"
+        },
+        "lower_bound": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "upper_bound": {
+          "numerator": 5491557,
+          "denominator": 1,
+          "fraction": "5491557"
+        },
+        "passed": true
+      },
+      {
+        "x": {
+          "numerator": 9,
+          "denominator": 1,
+          "fraction": "9"
+        },
+        "r": {
+          "numerator": 177147,
+          "denominator": 1,
+          "fraction": "177147"
+        },
+        "m": {
+          "numerator": 6,
+          "denominator": 1,
+          "fraction": "6"
+        },
+        "k": {
+          "numerator": 177142,
+          "denominator": 1,
+          "fraction": "177142"
+        },
+        "t": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "R": {
+          "numerator": 5491557,
+          "denominator": 1,
+          "fraction": "5491557"
+        },
+        "lower_bound": {
+          "numerator": 885735,
+          "denominator": 1,
+          "fraction": "885735"
+        },
+        "upper_bound": {
+          "numerator": 5491557,
+          "denominator": 1,
+          "fraction": "5491557"
+        },
+        "passed": true
+      }
+    ]
+  },
+  "rational_two_prime_example": {
+    "status": "passed",
+    "gram_determinants": [
+      {
+        "numerator": 36,
+        "denominator": 25,
+        "fraction": "36/25"
+      },
+      {
+        "numerator": 9,
+        "denominator": 25,
+        "fraction": "9/25"
+      },
+      {
+        "numerator": 4,
+        "denominator": 25,
+        "fraction": "4/25"
+      }
+    ],
+    "operator_determinants": [
+      {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      {
+        "numerator": 1,
+        "denominator": 4,
+        "fraction": "1/4"
+      },
+      {
+        "numerator": 1,
+        "denominator": 9,
+        "fraction": "1/9"
+      }
+    ],
+    "comparison_ratios": [
+      {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": "1"
+      },
+      {
+        "numerator": 4,
+        "denominator": 1,
+        "fraction": "4"
+      },
+      {
+        "numerator": 9,
+        "denominator": 1,
+        "fraction": "9"
+      }
+    ],
+    "finite_factors_for_fixed_determinant": {
+      "2": {
+        "valuation": 2,
+        "absolute_value": {
+          "numerator": 1,
+          "denominator": 4,
+          "fraction": "1/4"
+        }
+      },
+      "3": {
+        "valuation": 2,
+        "absolute_value": {
+          "numerator": 1,
+          "denominator": 9,
+          "fraction": "1/9"
+        }
+      },
+      "5": {
+        "valuation": -2,
+        "absolute_value": {
+          "numerator": 25,
+          "denominator": 1,
+          "fraction": "25"
+        }
+      }
+    },
+    "archimedean_times_finite_factors": {
+      "numerator": 1,
+      "denominator": 1,
+      "fraction": "1"
+    },
+    "product_of_the_five_cost_factors": {
+      "numerator": 1,
+      "denominator": 1,
+      "fraction": "1"
+    },
+    "ratio_common_multiplier": {
+      "numerator": 1,
+      "denominator": 36,
+      "fraction": "1/36"
+    },
+    "corrected_ratios_at_designated_primes": {
+      "2": {
+        "numerator": 1,
+        "denominator": 9,
+        "fraction": "1/9"
+      },
+      "3": {
+        "numerator": 1,
+        "denominator": 4,
+        "fraction": "1/4"
+      },
+      "5": {
+        "numerator": 1,
+        "denominator": 36,
+        "fraction": "1/36"
+      }
+    },
+    "combined_multiplier": {
+      "numerator": 25,
+      "denominator": 36,
+      "fraction": "25/36"
+    },
+    "combined_multiplier_times_fixed_determinant": {
+      "numerator": 1,
+      "denominator": 1,
+      "fraction": "1"
+    }
+  },
+  "field_degree_floor_checks": {
+    "status": "passed",
+    "scope": "Representative exact boundary checks; the uniform proof is in notes/sharper-bound.md.",
+    "case_count": 16,
+    "cases": [
+      {
+        "s": 1,
+        "floor_log_three_s": 0,
+        "factor": 243,
+        "strict_lower_bound": 81,
+        "upper_bound": 243,
+        "passed": true
+      },
+      {
+        "s": 2,
+        "floor_log_three_s": 0,
+        "factor": 243,
+        "strict_lower_bound": 162,
+        "upper_bound": 486,
+        "passed": true
+      },
+      {
+        "s": 3,
+        "floor_log_three_s": 1,
+        "factor": 729,
+        "strict_lower_bound": 243,
+        "upper_bound": 729,
+        "passed": true
+      },
+      {
+        "s": 8,
+        "floor_log_three_s": 1,
+        "factor": 729,
+        "strict_lower_bound": 648,
+        "upper_bound": 1944,
+        "passed": true
+      },
+      {
+        "s": 9,
+        "floor_log_three_s": 2,
+        "factor": 2187,
+        "strict_lower_bound": 729,
+        "upper_bound": 2187,
+        "passed": true
+      },
+      {
+        "s": 22,
+        "floor_log_three_s": 2,
+        "factor": 2187,
+        "strict_lower_bound": 1782,
+        "upper_bound": 5346,
+        "passed": true
+      },
+      {
+        "s": 26,
+        "floor_log_three_s": 2,
+        "factor": 2187,
+        "strict_lower_bound": 2106,
+        "upper_bound": 6318,
+        "passed": true
+      },
+      {
+        "s": 27,
+        "floor_log_three_s": 3,
+        "factor": 6561,
+        "strict_lower_bound": 2187,
+        "upper_bound": 6561,
+        "passed": true
+      },
+      {
+        "s": 44,
+        "floor_log_three_s": 3,
+        "factor": 6561,
+        "strict_lower_bound": 3564,
+        "upper_bound": 10692,
+        "passed": true
+      },
+      {
+        "s": 66,
+        "floor_log_three_s": 3,
+        "factor": 6561,
+        "strict_lower_bound": 5346,
+        "upper_bound": 16038,
+        "passed": true
+      },
+      {
+        "s": 80,
+        "floor_log_three_s": 3,
+        "factor": 6561,
+        "strict_lower_bound": 6480,
+        "upper_bound": 19440,
+        "passed": true
+      },
+      {
+        "s": 128,
+        "floor_log_three_s": 4,
+        "factor": 19683,
+        "strict_lower_bound": 10368,
+        "upper_bound": 31104,
+        "passed": true
+      },
+      {
+        "s": 243,
+        "floor_log_three_s": 5,
+        "factor": 59049,
+        "strict_lower_bound": 19683,
+        "upper_bound": 59049,
+        "passed": true
+      },
+      {
+        "s": 728,
+        "floor_log_three_s": 5,
+        "factor": 59049,
+        "strict_lower_bound": 58968,
+        "upper_bound": 176904,
+        "passed": true
+      },
+      {
+        "s": 59049,
+        "floor_log_three_s": 10,
+        "factor": 14348907,
+        "strict_lower_bound": 4782969,
+        "upper_bound": 14348907,
+        "passed": true
+      },
+      {
+        "s": 177146,
+        "floor_log_three_s": 10,
+        "factor": 14348907,
+        "strict_lower_bound": 14348826,
+        "upper_bound": 43046478,
+        "passed": true
+      }
+    ]
+  },
+  "illustrative_coefficients": {
+    "arithmetic": "floating point; illustrative only",
+    "note": "At L=1000, exp(-2L) underflows to zero; the exact proof does not use these rows.",
+    "values": [
+      {
+        "log_b": 14,
+        "coefficient_with_f_times_x_equal_to_one": 42.9902623197004
+      },
+      {
+        "log_b": 40,
+        "coefficient_with_f_times_x_equal_to_one": 42.346574371529975
+      },
+      {
+        "log_b": 43,
+        "coefficient_with_f_times_x_equal_to_one": 42.322394622470156
+      },
+      {
+        "log_b": 127,
+        "coefficient_with_f_times_x_equal_to_one": 42.10915704399668
+      },
+      {
+        "log_b": 128,
+        "coefficient_with_f_times_x_equal_to_one": 42.10830425441307
+      },
+      {
+        "log_b": 1000,
+        "coefficient_with_f_times_x_equal_to_one": 42.0138629436132
+      }
+    ]
+  },
+  "consequence": "m*rem <= 43*E; with log b >= 43, m*rem <= f*a*(log b)^5.",
+  "status": "All exact checks passed."
+}

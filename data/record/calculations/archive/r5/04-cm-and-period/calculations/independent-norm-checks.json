@@ -1,0 +1,2297 @@
+{
+  "g3_squared_norm_valuations": {
+    "19": 96,
+    "23": 78,
+    "29": 0,
+    "31": 54,
+    "41": 0,
+    "47": 34,
+    "59": 24,
+    "61": 0,
+    "67": 24,
+    "71": 28
+  },
+  "derivative_rows": [
+    {
+      "n": 1,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 1,
+      "resultant_sha256_decimal": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "verified_weighted_sums": {
+        "19": 0,
+        "23": 0,
+        "29": 0,
+        "31": 0,
+        "41": 0,
+        "47": 0,
+        "59": 0,
+        "61": 0,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 5,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 1440,
+      "resultant_sha256_decimal": "f8ee205b6c9113c2c8ff9c78974bfffbc0563a81f9fe1600c3da95188f4955e7",
+      "verified_weighted_sums": {
+        "19": 0,
+        "23": 24,
+        "29": 18,
+        "31": 0,
+        "41": 13,
+        "47": 12,
+        "59": 10,
+        "61": 0,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 7,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 1262,
+      "resultant_sha256_decimal": "0021afb5047d242596979c970b2eca22a21fd824937d34aa7db1e9db2e074e13",
+      "verified_weighted_sums": {
+        "19": 48,
+        "23": 39,
+        "29": 0,
+        "31": 27,
+        "41": 0,
+        "47": 17,
+        "59": 12,
+        "61": 0,
+        "67": 12,
+        "71": 14
+      }
+    },
+    {
+      "n": 9,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 3491,
+      "resultant_sha256_decimal": "7ecd15d83a5ba1aff28485e7212b3f7f005ad5484901711f39d7f8cf6dd6b416",
+      "verified_weighted_sums": {
+        "19": 0,
+        "23": 48,
+        "29": 36,
+        "31": 0,
+        "41": 26,
+        "47": 24,
+        "59": 20,
+        "61": 0,
+        "67": 0,
+        "71": 16
+      }
+    },
+    {
+      "n": 11,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 3609,
+      "resultant_sha256_decimal": "56020c4d41617ce1c558298bb7d0742e25ff948834856a3a9d023394a65ffb1b",
+      "verified_weighted_sums": {
+        "19": 48,
+        "23": 202,
+        "29": 18,
+        "31": 27,
+        "41": 13,
+        "47": 29,
+        "59": 22,
+        "61": 0,
+        "67": 12,
+        "71": 22
+      }
+    },
+    {
+      "n": 13,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 5973,
+      "resultant_sha256_decimal": "9d079ad5a0ba96517f9683195d450c6f7838f465dfb97b38272b53ad7f45feab",
+      "verified_weighted_sums": {
+        "19": 0,
+        "23": 0,
+        "29": 0,
+        "31": 0,
+        "41": 0,
+        "47": 0,
+        "59": 0,
+        "61": 0,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 15,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 6215,
+      "resultant_sha256_decimal": "694eb46db4b9d2f96eb8e48fa2de296439250bd14651833b1a5c1eaa9ba765a3",
+      "verified_weighted_sums": {
+        "19": 48,
+        "23": 87,
+        "29": 36,
+        "31": 27,
+        "41": 26,
+        "47": 41,
+        "59": 32,
+        "61": 0,
+        "67": 12,
+        "71": 30
+      }
+    },
+    {
+      "n": 17,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 8693,
+      "resultant_sha256_decimal": "0c3d7daac0386e5aa1c928b6b5e231c05c54b358bf710d9c0804e22429b768f9",
+      "verified_weighted_sums": {
+        "19": 0,
+        "23": 24,
+        "29": 18,
+        "31": 0,
+        "41": 13,
+        "47": 12,
+        "59": 10,
+        "61": 0,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 19,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 9032,
+      "resultant_sha256_decimal": "149afa4af1394ef1a5c16f93efd9bf1773d7c2515b02a953c630a059b3e6e27e",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 115,
+        "29": 0,
+        "31": 27,
+        "41": 0,
+        "47": 55,
+        "59": 42,
+        "61": 0,
+        "67": 12,
+        "71": 14
+      }
+    },
+    {
+      "n": 21,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 11597,
+      "resultant_sha256_decimal": "857e31fb42ffab6ee443cb85b4aced2aad3d7e331b324c2dbc7fe13769d99a57",
+      "verified_weighted_sums": {
+        "19": 230,
+        "23": 48,
+        "29": 36,
+        "31": 0,
+        "41": 26,
+        "47": 24,
+        "59": 20,
+        "61": 0,
+        "67": 0,
+        "71": 16
+      }
+    },
+    {
+      "n": 23,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 12018,
+      "resultant_sha256_decimal": "3e04f370552c86b5a0d5b61ca314eecd72f3f26923dc3b41c5f789ecebc9d42b",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 18,
+        "31": 27,
+        "41": 13,
+        "47": 29,
+        "59": 22,
+        "61": 0,
+        "67": 12,
+        "71": 22
+      }
+    },
+    {
+      "n": 25,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 14651,
+      "resultant_sha256_decimal": "2403915ad65ee0e94ec9c6244fc0eb58d5059e92eaf29b8639d29e30c5257475",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 0,
+        "31": 0,
+        "41": 0,
+        "47": 0,
+        "59": 0,
+        "61": 0,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 27,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 15142,
+      "resultant_sha256_decimal": "2b7bc63f0968773d3deb7035ab96400fa18256be8fca4b05a918d61fea7a2049",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 163,
+        "29": 36,
+        "31": 85,
+        "41": 26,
+        "47": 79,
+        "59": 32,
+        "61": 0,
+        "67": 12,
+        "71": 30
+      }
+    },
+    {
+      "n": 29,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 17834,
+      "resultant_sha256_decimal": "ecd91464b32a2cbc1f20872f5a6982a30122bd41a562053462fd5d6556ef471f",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 139,
+        "31": 0,
+        "41": 13,
+        "47": 12,
+        "59": 10,
+        "61": 0,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 31,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 18378,
+      "resultant_sha256_decimal": "056372197b235516275124c811a46cb953e6b209ae79b7e1a81c75ff26051ffa",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 139,
+        "31": 139,
+        "41": 0,
+        "47": 17,
+        "59": 12,
+        "61": 28,
+        "67": 12,
+        "71": 14
+      }
+    },
+    {
+      "n": 33,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 21127,
+      "resultant_sha256_decimal": "3a6f9b2f367f05612666a851dd692e517746d69ab90bd19da5e7918278a34892",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 187,
+        "29": 157,
+        "31": 197,
+        "41": 26,
+        "47": 24,
+        "59": 20,
+        "61": 0,
+        "67": 0,
+        "71": 16
+      }
+    },
+    {
+      "n": 35,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 21715,
+      "resultant_sha256_decimal": "b80d0535c68a362f84742bfec18f837a05fad3e275e141e6b901b85f21b6cf91",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 139,
+        "31": 139,
+        "41": 13,
+        "47": 29,
+        "59": 22,
+        "61": 0,
+        "67": 12,
+        "71": 22
+      }
+    },
+    {
+      "n": 37,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 24517,
+      "resultant_sha256_decimal": "f38522e8b82fc228e630c2e11b0fc85488a76e9decb897cc11ba70a074a39f56",
+      "verified_weighted_sums": {
+        "19": 139,
+        "23": 139,
+        "29": 139,
+        "31": 139,
+        "41": 0,
+        "47": 0,
+        "59": 0,
+        "61": 0,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 39,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 25147,
+      "resultant_sha256_decimal": "f99617af96e5e5220e0ab4dc0c7bfe9f97da386ec43b2ef243084a50b0394e99",
+      "verified_weighted_sums": {
+        "19": 278,
+        "23": 163,
+        "29": 157,
+        "31": 139,
+        "41": 26,
+        "47": 41,
+        "59": 62,
+        "61": 0,
+        "67": 12,
+        "71": 30
+      }
+    },
+    {
+      "n": 41,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 27991,
+      "resultant_sha256_decimal": "dec12aa39a24235618512ae7b44a074856f60f43f026ca7df7c527c5cd2fb665",
+      "verified_weighted_sums": {
+        "19": 278,
+        "23": 139,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 12,
+        "59": 10,
+        "61": 0,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 43,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 28656,
+      "resultant_sha256_decimal": "b0d294cac9d3cfedaa6eda1ff2ede46348ef9425e6ff5f059a64688b87a9f18d",
+      "verified_weighted_sums": {
+        "19": 280,
+        "23": 139,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 95,
+        "59": 12,
+        "61": 0,
+        "67": 12,
+        "71": 14
+      }
+    },
+    {
+      "n": 45,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 31538,
+      "resultant_sha256_decimal": "67ba9171c5393a5c6dd4006fec8d659329ab9d162fb20bc1f7fb60983fd4c92e",
+      "verified_weighted_sums": {
+        "19": 280,
+        "23": 163,
+        "29": 157,
+        "31": 139,
+        "41": 152,
+        "47": 24,
+        "59": 20,
+        "61": 0,
+        "67": 0,
+        "71": 16
+      }
+    },
+    {
+      "n": 47,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 32247,
+      "resultant_sha256_decimal": "7a4b6bfc9a45edc4c8af6572fea5c26e211a88fd4e25a6d46a21a9f3445dfd9f",
+      "verified_weighted_sums": {
+        "19": 282,
+        "23": 278,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 22,
+        "61": 28,
+        "67": 24,
+        "71": 22
+      }
+    },
+    {
+      "n": 49,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 35156,
+      "resultant_sha256_decimal": "7d320d33d6796363dceb1d344eb129d716a4d0f1a683bf91cf9e96b7bc2964d2",
+      "verified_weighted_sums": {
+        "19": 280,
+        "23": 278,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 0,
+        "61": 0,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 51,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 35900,
+      "resultant_sha256_decimal": "b3f1c7b47cb207728bdc05d007fd03163a271319f3744918f2089c0abccd273e",
+      "verified_weighted_sums": {
+        "19": 278,
+        "23": 278,
+        "29": 157,
+        "31": 139,
+        "41": 152,
+        "47": 151,
+        "59": 32,
+        "61": 0,
+        "67": 12,
+        "71": 30
+      }
+    },
+    {
+      "n": 53,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 38844,
+      "resultant_sha256_decimal": "e4f8469badf3b92ddfb48986eb8248b0b280056666f04d5408de5f34544eb061",
+      "verified_weighted_sums": {
+        "19": 280,
+        "23": 278,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 10,
+        "61": 0,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 55,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 39615,
+      "resultant_sha256_decimal": "a9ae24c9d1eb0f90326a3e4d9ef4820331c6b9bab83688ae7319a62b4b575c29",
+      "verified_weighted_sums": {
+        "19": 278,
+        "23": 278,
+        "29": 139,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 42,
+        "61": 0,
+        "67": 12,
+        "71": 14
+      }
+    },
+    {
+      "n": 57,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 42593,
+      "resultant_sha256_decimal": "071b44809caba601f88168da9245802778cf9fb6a184c8bd99523f50f152b860",
+      "verified_weighted_sums": {
+        "19": 417,
+        "23": 278,
+        "29": 157,
+        "31": 139,
+        "41": 152,
+        "47": 151,
+        "59": 20,
+        "61": 0,
+        "67": 0,
+        "71": 16
+      }
+    },
+    {
+      "n": 59,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 43391,
+      "resultant_sha256_decimal": "0d7c3fa3762c495aacdea2b9712abc5616a22100f67688e58cbdbbecc580562d",
+      "verified_weighted_sums": {
+        "19": 419,
+        "23": 278,
+        "29": 278,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 0,
+        "67": 12,
+        "71": 22
+      }
+    },
+    {
+      "n": 61,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 46391,
+      "resultant_sha256_decimal": "7cbc13dd923da86c7f9c210ec4573015dde0bd78029a3a1644d186bffb6eda57",
+      "verified_weighted_sums": {
+        "19": 417,
+        "23": 278,
+        "29": 278,
+        "31": 139,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 0,
+        "71": 0
+      }
+    },
+    {
+      "n": 63,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 2,
+      "resultant_bits": 47359,
+      "resultant_sha256_decimal": "7c23566de6103ce71b7502e2dd5fd00504ca6271ebff545796ced3b062ab5f87",
+      "verified_weighted_sums": {
+        "19": 417,
+        "23": 278,
+        "29": 278,
+        "31": 278,
+        "41": 152,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 12,
+        "71": 30
+      }
+    },
+    {
+      "n": 65,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 50246,
+      "resultant_sha256_decimal": "73d9067e6a194d424297dd0bdf366cdc3a84a0027cd038e3538fb0097876d9a2",
+      "verified_weighted_sums": {
+        "19": 419,
+        "23": 278,
+        "29": 278,
+        "31": 278,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 0,
+        "71": 8
+      }
+    },
+    {
+      "n": 67,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 51098,
+      "resultant_sha256_decimal": "3f50e08d93d2cc70d0b0b8834f1255aa4c328eff6b6f8430c3f68f0b7aa18f7c",
+      "verified_weighted_sums": {
+        "19": 417,
+        "23": 278,
+        "29": 278,
+        "31": 278,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 86
+      }
+    },
+    {
+      "n": 69,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 54149,
+      "resultant_sha256_decimal": "1346560b207677de54898527f643335b24ca23842fd12d23a064ca3eabc87ad0",
+      "verified_weighted_sums": {
+        "19": 417,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 152,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 16
+      }
+    },
+    {
+      "n": 71,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 55023,
+      "resultant_sha256_decimal": "9fccc78208275b926ee02ecec446cbb09dfa3ea06c66d031d9b1773dda319747",
+      "verified_weighted_sums": {
+        "19": 423,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 73,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 58096,
+      "resultant_sha256_decimal": "75bc508d4e9f75db677c8c240c86fc50299d32225b64500fd4ea3c9e487a4b9e",
+      "verified_weighted_sums": {
+        "19": 419,
+        "23": 419,
+        "29": 278,
+        "31": 278,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 75,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 58999,
+      "resultant_sha256_decimal": "2d1561ae6f47444904dd5e858a985796a78501ab78865ba29b7d67e995d0b2f4",
+      "verified_weighted_sums": {
+        "19": 465,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 152,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 77,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 62086,
+      "resultant_sha256_decimal": "e75ae956ccdbf0b5495174a29e8b6829b1ed2fa4758b62365a5ee0f94b252262",
+      "verified_weighted_sums": {
+        "19": 558,
+        "23": 417,
+        "29": 278,
+        "31": 279,
+        "41": 139,
+        "47": 139,
+        "59": 140,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 79,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 63012,
+      "resultant_sha256_decimal": "2a83d3475db48465cd0b4dbb4398c278a2652a59046ddc289fbfe3f28df585a0",
+      "verified_weighted_sums": {
+        "19": 558,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 139,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 81,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 66125,
+      "resultant_sha256_decimal": "00004ca8a1e4e6b99e3620ead1eab0da3ecfe0dbb7adf7278e82ec6338fbfb0c",
+      "verified_weighted_sums": {
+        "19": 562,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 152,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 83,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 67062,
+      "resultant_sha256_decimal": "30e59dcce255d99c116e49386f0b9d6ec3bb5834ccbaba5dec6e0cc1a266b3c7",
+      "verified_weighted_sums": {
+        "19": 558,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 278,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 85,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 70201,
+      "resultant_sha256_decimal": "25108eb26760f968387ec4058d210f336f36523e1bfc2fc2f623460afda1a9df",
+      "verified_weighted_sums": {
+        "19": 558,
+        "23": 417,
+        "29": 278,
+        "31": 278,
+        "41": 278,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 87,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 71155,
+      "resultant_sha256_decimal": "75bce958b09d551ed064b42bb0b3991f154cac5afddd11a618821b7d16ce19c1",
+      "verified_weighted_sums": {
+        "19": 558,
+        "23": 417,
+        "29": 417,
+        "31": 278,
+        "41": 280,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 89,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 74310,
+      "resultant_sha256_decimal": "70cbdc20968bff591eec99ffae0a16e23a98eb3eb35df8caaf7ddfce21f168d3",
+      "verified_weighted_sums": {
+        "19": 560,
+        "23": 417,
+        "29": 417,
+        "31": 278,
+        "41": 278,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 140
+      }
+    },
+    {
+      "n": 91,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 75286,
+      "resultant_sha256_decimal": "0eb50d74219f9e9d63c0618e83aa9375c2b160d66d54616ac53e850e0223af9e",
+      "verified_weighted_sums": {
+        "19": 562,
+        "23": 532,
+        "29": 417,
+        "31": 278,
+        "41": 278,
+        "47": 139,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 93,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 78455,
+      "resultant_sha256_decimal": "5114e98ec25fbf9ccc8c896a91af99e6a16d06c4e48b021d087246ecc2d69841",
+      "verified_weighted_sums": {
+        "19": 556,
+        "23": 558,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 151,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 95,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 79450,
+      "resultant_sha256_decimal": "3c8d33f2ffa8677fcb9ef609653df8e7ae4832e4c3e12ab218cc44dd227b0e89",
+      "verified_weighted_sums": {
+        "19": 699,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 97,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 82639,
+      "resultant_sha256_decimal": "4765c5d282f109351ba74a1e7569fcb1d37d256a8c85c88e56b646944fd28833",
+      "verified_weighted_sums": {
+        "19": 697,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 99,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 83645,
+      "resultant_sha256_decimal": "d14745dacf9707488774dd3d75923f1aff59453dd8e068998b93e72119e9fc3a",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 558,
+        "29": 418,
+        "31": 417,
+        "41": 278,
+        "47": 280,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 101,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 86855,
+      "resultant_sha256_decimal": "3e9af80def3c4b249d08a3c665a153b297d6bc81fd9ae0ad26f743a676503aee",
+      "verified_weighted_sums": {
+        "19": 697,
+        "23": 558,
+        "29": 417,
+        "31": 419,
+        "41": 278,
+        "47": 278,
+        "59": 151,
+        "61": 139,
+        "67": 140,
+        "71": 139
+      }
+    },
+    {
+      "n": 103,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 87875,
+      "resultant_sha256_decimal": "d462a31b542ff8fdb3bd7c5db6e77c87461657ef1e223a985935f360546a8bd4",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 105,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 91098,
+      "resultant_sha256_decimal": "f397ab654219cb1cdbbea0d7a32996fbe939babe83c81732cddd44257510eb60",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 279,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 107,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 92139,
+      "resultant_sha256_decimal": "7e27cccfede3cfda92094b8803627e17aa2fe9608f51703470f4dd9248a2ef0e",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 109,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 95374,
+      "resultant_sha256_decimal": "c93bbfde48f33c8e86840f6e2d45c502736a5665e8b08529ac17ddb311312c89",
+      "verified_weighted_sums": {
+        "19": 698,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 140,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 111,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 96431,
+      "resultant_sha256_decimal": "9cd95c951361fd26093bcf5c90e173abc1e2eb5be36304231b778c51ddb2c6a1",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 113,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 99677,
+      "resultant_sha256_decimal": "787982957e8f336f4178154451b57b77834093b406a79dd782560152f7439826",
+      "verified_weighted_sums": {
+        "19": 695,
+        "23": 556,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 115,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 100752,
+      "resultant_sha256_decimal": "baf223f0a5da9c99afa36ba3ca1054609d5e5a74c7a7640571af71919a4f5a48",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 417,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 139,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 117,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 104012,
+      "resultant_sha256_decimal": "76b176fc4a514eceb294165c4649f19903d255ae519980b14b96188820805b97",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 556,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 149,
+        "61": 139,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 119,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 105098,
+      "resultant_sha256_decimal": "daa847f6fbf040c0be55582c936546687725997b776c78786ec77256e796d1d0",
+      "verified_weighted_sums": {
+        "19": 836,
+        "23": 695,
+        "29": 556,
+        "31": 417,
+        "41": 280,
+        "47": 278,
+        "59": 278,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 121,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 108375,
+      "resultant_sha256_decimal": "860abb8dc34f6e96132fdbe8061af4384655a568e36546ee0dc38da9b10ce005",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 697,
+        "29": 556,
+        "31": 417,
+        "41": 278,
+        "47": 278,
+        "59": 278,
+        "61": 139,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 123,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 109470,
+      "resultant_sha256_decimal": "0463d028a14bd5006b9df6fadf56c25a307dc38e0dd10c2d4e844cf599b852d5",
+      "verified_weighted_sums": {
+        "19": 836,
+        "23": 697,
+        "29": 556,
+        "31": 502,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 125,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 112763,
+      "resultant_sha256_decimal": "cbfd6a54419579600ef4aac116ed36196a17cb274c7c364629c17fce15844615",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 127,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 4,
+      "resultant_bits": 114150,
+      "resultant_sha256_decimal": "9a41299cc79f041c0867cf9eafa53185d1cd3a5bb2ad3a7ec5102461bf992ebb",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 129,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 117174,
+      "resultant_sha256_decimal": "e2a9449559cb2e6f95286ee4295b791d800d88924c9c09a0a8b617982934136f",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 147
+      }
+    },
+    {
+      "n": 131,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 118300,
+      "resultant_sha256_decimal": "7d2a659f59bcc504b26c8963b57f04e054cd47e6cbcccd37fcd22fd607b9c25d",
+      "verified_weighted_sums": {
+        "19": 834,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 133,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 121612,
+      "resultant_sha256_decimal": "fb39e59a9af75db397e050a2869cbb3025b3ddbcbba470297fb166f1c353f2bb",
+      "verified_weighted_sums": {
+        "19": 973,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 139,
+        "71": 139
+      }
+    },
+    {
+      "n": 135,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 122748,
+      "resultant_sha256_decimal": "360ad3b780eab795ab30bb7cec04961b8c18d2d9ada02443524468f2a69e740e",
+      "verified_weighted_sums": {
+        "19": 977,
+        "23": 695,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 147
+      }
+    },
+    {
+      "n": 137,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 126077,
+      "resultant_sha256_decimal": "f9a4cd41c0f78ebe6021efb9e5930f94e38c7917b69532623f087a0583ec1fa1",
+      "verified_weighted_sums": {
+        "19": 978,
+        "23": 719,
+        "29": 556,
+        "31": 558,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 139
+      }
+    },
+    {
+      "n": 139,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 127219,
+      "resultant_sha256_decimal": "4718737ed2795fca6f75f33bf8d93d1351ff1262be4848e960af8c3e3a6cf436",
+      "verified_weighted_sums": {
+        "19": 973,
+        "23": 834,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 278,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 139
+      }
+    },
+    {
+      "n": 141,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 130562,
+      "resultant_sha256_decimal": "8514b2dca8af7c49cccb3dabb526c7a45e66411999faec67a4195ae2d7bc1318",
+      "verified_weighted_sums": {
+        "19": 973,
+        "23": 834,
+        "29": 556,
+        "31": 558,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 147
+      }
+    },
+    {
+      "n": 143,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 131717,
+      "resultant_sha256_decimal": "61c8f9a3033826e411e606be351183c3df519fccce77c6fbb7e1e4bacb1385d0",
+      "verified_weighted_sums": {
+        "19": 973,
+        "23": 834,
+        "29": 556,
+        "31": 556,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 145,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 135068,
+      "resultant_sha256_decimal": "34af3d2c9f4c4957f7b5071e894c3dfd4b65fb18bd2b19e479755eaf2db3d6c1",
+      "verified_weighted_sums": {
+        "19": 973,
+        "23": 834,
+        "29": 695,
+        "31": 556,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 147,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 136238,
+      "resultant_sha256_decimal": "ebc6c73aff73cb2a5fe81e9ef616ccd7e18a0ebc1d96d12254d0cccaaba09f86",
+      "verified_weighted_sums": {
+        "19": 975,
+        "23": 834,
+        "29": 696,
+        "31": 556,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 149,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 139598,
+      "resultant_sha256_decimal": "7065f070d553442ff89f471ac3463dec71083cda68f260edf4039e4921eac413",
+      "verified_weighted_sums": {
+        "19": 975,
+        "23": 834,
+        "29": 695,
+        "31": 558,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 151,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 140778,
+      "resultant_sha256_decimal": "cbd54398a8693e4e3fd49aeba0351c7f003f68c7d17ed6648edf66645979ce2f",
+      "verified_weighted_sums": {
+        "19": 1023,
+        "23": 834,
+        "29": 697,
+        "31": 556,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 153,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 144150,
+      "resultant_sha256_decimal": "c43336e67f035989f74769c59eb2e12ce484d5a09dba756c4dbd1a2380abecff",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 834,
+        "29": 695,
+        "31": 556,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 155,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 145340,
+      "resultant_sha256_decimal": "3442f9aeca63688aa908aaef7671e6ec4cde9d7f91ff3b4b1682bd3999942d1b",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 834,
+        "29": 695,
+        "31": 695,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 157,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 148722,
+      "resultant_sha256_decimal": "5feec0dbbd57150da5a946240fa6c3f5f21534d5d6fb8406d9d2ff06c8f7be37",
+      "verified_weighted_sums": {
+        "19": 1114,
+        "23": 834,
+        "29": 697,
+        "31": 695,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 159,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 149923,
+      "resultant_sha256_decimal": "68d7a87aee948478e6e6423dd9a3a1a0f66cb00e4879511c477c2395eb737340",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 858,
+        "29": 695,
+        "31": 695,
+        "41": 417,
+        "47": 417,
+        "59": 290,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 161,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 153314,
+      "resultant_sha256_decimal": "d1752bde9b77c1308e988119675bcf8851ea18fd75542bb199db51342110e148",
+      "verified_weighted_sums": {
+        "19": 1116,
+        "23": 973,
+        "29": 695,
+        "31": 695,
+        "41": 419,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 163,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 154526,
+      "resultant_sha256_decimal": "2d181431e67ad52267911c5668e959dd61dda7af23c49f02e054363f8f168365",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 973,
+        "29": 695,
+        "31": 695,
+        "41": 417,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 165,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 157927,
+      "resultant_sha256_decimal": "1a9a08c8dd6b084c2aa2eac41f48a5d3b1d81a5fffbbb7dc9466f7916dabf8fc",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 973,
+        "29": 695,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 167,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 159148,
+      "resultant_sha256_decimal": "9bd26d786914467b433fcd865e91cf14f10a1621f8cfa6eb33ca9978fab5a60d",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 975,
+        "29": 695,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 169,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 162560,
+      "resultant_sha256_decimal": "d0a6d831b7b9e784d4e4421bf0b992700a1875d9a8e7a83afe2e5b8c0654c8e9",
+      "verified_weighted_sums": {
+        "19": 1112,
+        "23": 973,
+        "29": 695,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 171,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 163790,
+      "resultant_sha256_decimal": "5c2fad4346eda9b08bac2231cfe2f82c7648a4aae4df8d7c7c1a22d1695e76e7",
+      "verified_weighted_sums": {
+        "19": 1253,
+        "23": 973,
+        "29": 695,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 173,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 167210,
+      "resultant_sha256_decimal": "77979208edf560a1df5bbac53ee832766223bc124197d47c239f7ad55322e25a",
+      "verified_weighted_sums": {
+        "19": 1251,
+        "23": 973,
+        "29": 713,
+        "31": 695,
+        "41": 556,
+        "47": 419,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 175,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 168451,
+      "resultant_sha256_decimal": "8958aa2beb46d9bc90fc86df69de10c656d3b12063bc855e32d30270d3f17b7b",
+      "verified_weighted_sums": {
+        "19": 1251,
+        "23": 975,
+        "29": 836,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 278,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 177,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 171880,
+      "resultant_sha256_decimal": "4fc7c64d045dee6251127197edc045900178e288facd531e0a838c257ba08780",
+      "verified_weighted_sums": {
+        "19": 1251,
+        "23": 973,
+        "29": 834,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 417,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 179,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 173128,
+      "resultant_sha256_decimal": "2d9bb07d274ec9be9fa12eeb86b97c2e0e699afc5ba9d78535832e6ecb005e90",
+      "verified_weighted_sums": {
+        "19": 1251,
+        "23": 973,
+        "29": 834,
+        "31": 695,
+        "41": 558,
+        "47": 419,
+        "59": 417,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 181,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 176568,
+      "resultant_sha256_decimal": "461e9b23d9dab2e78b3578612fe7a816d829efbe35b20e817720936bf1c27f18",
+      "verified_weighted_sums": {
+        "19": 1255,
+        "23": 973,
+        "29": 834,
+        "31": 697,
+        "41": 556,
+        "47": 417,
+        "59": 417,
+        "61": 278,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 183,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 177824,
+      "resultant_sha256_decimal": "b7962db6dc84db2eeb96fad827035d73c09d67e760ab63a133aafe745eb3ca03",
+      "verified_weighted_sums": {
+        "19": 1253,
+        "23": 1036,
+        "29": 834,
+        "31": 695,
+        "41": 556,
+        "47": 417,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 185,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 181273,
+      "resultant_sha256_decimal": "c06fdf44ef2d0621c2faeabbbad797055c69d5e0e4efd73b88277c940efae48f",
+      "verified_weighted_sums": {
+        "19": 1253,
+        "23": 1112,
+        "29": 834,
+        "31": 695,
+        "41": 558,
+        "47": 417,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 187,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 182538,
+      "resultant_sha256_decimal": "2a78b24b3c172bee59ac2639080f2143654732f824ccd5d91b270138d33a4732",
+      "verified_weighted_sums": {
+        "19": 1255,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 558,
+        "47": 512,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 189,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 185996,
+      "resultant_sha256_decimal": "3852bbc84feecd99216efa8786cee4c98dd2645fd2a889a19465e681871f903d",
+      "verified_weighted_sums": {
+        "19": 1251,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 191,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 2,
+      "resultant_bits": 187408,
+      "resultant_sha256_decimal": "94f623c44879c4e199e87a53f3a1a597ae25661278ff906c8329ff77f1719109",
+      "verified_weighted_sums": {
+        "19": 1392,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 193,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 190735,
+      "resultant_sha256_decimal": "b2dadb13ce3a0992692126d0cc036971ab6e9f6344f46041f2d0c69a9750b256",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 195,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 192017,
+      "resultant_sha256_decimal": "bad4c398a75211c6c2d016455d4e934b7a82ad6523d517ffdc0cb39be8155833",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 418,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 197,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 195491,
+      "resultant_sha256_decimal": "d7cc74e44d3f843878f2efae40b8ac11aae29188706a67ff66c481b8022b8c9c",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1112,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 199,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 196782,
+      "resultant_sha256_decimal": "a9edbbf8435c3dbc2c3f69df6492b1bfe3824ea3753d135d70d9d10f671cc00a",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1114,
+        "29": 834,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 278,
+        "71": 278
+      }
+    },
+    {
+      "n": 201,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 200263,
+      "resultant_sha256_decimal": "ecdecc8020bea244078fed7c9b332a7e3271b6ddd441d86e4067507a389bb3ac",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1112,
+        "29": 852,
+        "31": 836,
+        "41": 556,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 278
+      }
+    },
+    {
+      "n": 203,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 201562,
+      "resultant_sha256_decimal": "123dcf7a9cb8a605e6f48c887de9ee9d768117024552eb4579f58f9889cd8217",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1112,
+        "29": 973,
+        "31": 834,
+        "41": 556,
+        "47": 556,
+        "59": 418,
+        "61": 417,
+        "67": 417,
+        "71": 278
+      }
+    },
+    {
+      "n": 205,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 205052,
+      "resultant_sha256_decimal": "7e694636800fa270fe575132c17f48372ac687ed7b0330e24a744a64499e40e6",
+      "verified_weighted_sums": {
+        "19": 1392,
+        "23": 1112,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 418,
+        "71": 278
+      }
+    },
+    {
+      "n": 207,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 206357,
+      "resultant_sha256_decimal": "768a6d282c51fad93e409cda5d2c839029608d217b708b52f9a8c3b0c0545dba",
+      "verified_weighted_sums": {
+        "19": 1390,
+        "23": 1253,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 278
+      }
+    },
+    {
+      "n": 209,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 209855,
+      "resultant_sha256_decimal": "f26f98a49d1ae69cbdc49578cd984a8baca0dc0d3196d72cd7e7e977ed5814a2",
+      "verified_weighted_sums": {
+        "19": 1531,
+        "23": 1251,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 278
+      }
+    },
+    {
+      "n": 211,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 211170,
+      "resultant_sha256_decimal": "c5f68805738d70404a88bcaffb0e0ce482715051eab2a8bee6212506b5cf6082",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 278
+      }
+    },
+    {
+      "n": 213,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 214673,
+      "resultant_sha256_decimal": "3012fccc4b15b3a6eaf409ee4a0aec1d6d9ebae3cc45b502a41b76150b67be32",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 557,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 215,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 215997,
+      "resultant_sha256_decimal": "3eff36812c515b4beed0d2af3bb6080d75d01983a6c027c710c6b82681571754",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 973,
+        "31": 834,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 217,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 219507,
+      "resultant_sha256_decimal": "3774de5a90f90ad1d82072b95d7c3ef0bc990e58c1d914e3b878a40b04ae53a4",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 219,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 220838,
+      "resultant_sha256_decimal": "2c905d5d38a00342cf4533aa4d316ecd08a05e6b79081054ab632aa0f936b3d7",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 975,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 221,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 224358,
+      "resultant_sha256_decimal": "2543f9d8381ef6fc59158e04a8ba83594356a8fa3d3f62def2bac83d1483f51e",
+      "verified_weighted_sums": {
+        "19": 1529,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 223,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 225693,
+      "resultant_sha256_decimal": "a2964cde163cf88d7c2d7cddc2d92d06f229f7e43b92ba5ec79d2e49a59a04be",
+      "verified_weighted_sums": {
+        "19": 1531,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 419
+      }
+    },
+    {
+      "n": 225,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 229221,
+      "resultant_sha256_decimal": "2bcaabe5ad674943e3307e29eb02e4ec51b5cb32a9d5f5728f43d455c65bce63",
+      "verified_weighted_sums": {
+        "19": 1531,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 227,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 230564,
+      "resultant_sha256_decimal": "ad8ec4d9b2c9e372109fd42a9281fda66f198db03cd2611458736bdc4d7e7676",
+      "verified_weighted_sums": {
+        "19": 1577,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 697,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 229,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 234098,
+      "resultant_sha256_decimal": "9a9170d3f05bb61d9869485cb851618535b9dc790ede5ab22f538b12906d686a",
+      "verified_weighted_sums": {
+        "19": 1668,
+        "23": 1251,
+        "29": 973,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 418,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 231,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 235449,
+      "resultant_sha256_decimal": "511a20fd2082f72e2d2b38a8decafc30b39c1162e0131a88bec45e65e0b76001",
+      "verified_weighted_sums": {
+        "19": 1672,
+        "23": 1390,
+        "29": 991,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 233,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 238989,
+      "resultant_sha256_decimal": "b0a1114dd206a18443114524eab642dd1150720108f614b598780723fdd8ce32",
+      "verified_weighted_sums": {
+        "19": 1670,
+        "23": 1390,
+        "29": 1112,
+        "31": 973,
+        "41": 695,
+        "47": 556,
+        "59": 417,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 235,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 240347,
+      "resultant_sha256_decimal": "52935c291d0eb0da88a155fe868472dc2bbbc333c48854e7083171839f69585b",
+      "verified_weighted_sums": {
+        "19": 1668,
+        "23": 1390,
+        "29": 1112,
+        "31": 973,
+        "41": 695,
+        "47": 695,
+        "59": 459,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 237,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 243896,
+      "resultant_sha256_decimal": "f8a4af45f1598e1bda7ca8bc84908ff52f6b80657d2d6f7ec61f7acd762da7b9",
+      "verified_weighted_sums": {
+        "19": 1668,
+        "23": 1390,
+        "29": 1112,
+        "31": 973,
+        "41": 695,
+        "47": 695,
+        "59": 556,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 239,
+      "parity_of_g3": 1,
+      "polynomial_denominator": 1,
+      "resultant_bits": 245259,
+      "resultant_sha256_decimal": "0a71ee765a6e52f53fc4eab9cab7029adaa473713b8696c32ebb99892624d215",
+      "verified_weighted_sums": {
+        "19": 1668,
+        "23": 1390,
+        "29": 1112,
+        "31": 973,
+        "41": 695,
+        "47": 695,
+        "59": 556,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    },
+    {
+      "n": 241,
+      "parity_of_g3": 0,
+      "polynomial_denominator": 1,
+      "resultant_bits": 248814,
+      "resultant_sha256_decimal": "ff33ca125379dd3e0c109c7979b749d5eae7ab4c368ab188940c22e2f19adc8c",
+      "verified_weighted_sums": {
+        "19": 1670,
+        "23": 1392,
+        "29": 1114,
+        "31": 973,
+        "41": 695,
+        "47": 695,
+        "59": 556,
+        "61": 417,
+        "67": 417,
+        "71": 417
+      }
+    }
+  ],
+  "checked_weighted_sums": 1200
+}

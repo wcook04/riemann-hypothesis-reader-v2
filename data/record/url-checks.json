@@ -1,0 +1,730 @@
+{
+  "checked_on": "2026-12-02",
+  "scope": "Git blob and line bounds for linked Lean sources. HTTP availability for external works at the date of review.",
+  "links": {
+    "https://acta.bibl.u-szeged.hu/13396/1/math_005_194-198.pdf": {
+      "http_status": 206,
+      "final_url": "https://acta.bibl.u-szeged.hu/13396/1/math_005_194-198.pdf"
+    },
+    "https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p09-p.pdf": {
+      "http_status": 206,
+      "final_url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p09-p.pdf"
+    },
+    "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5988-11511_2006_Article_BF02391774.pdf": {
+      "http_status": 200,
+      "final_url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5988-11511_2006_Article_BF02391774.pdf"
+    },
+    "https://arxiv.org/pdf/1207.4709": {
+      "http_status": 206,
+      "final_url": "https://arxiv.org/pdf/1207.4709"
+    },
+    "https://arxiv.org/pdf/1207.4709v3": {
+      "http_status": 206,
+      "final_url": "https://arxiv.org/pdf/1207.4709v3"
+    },
+    "https://assets.cambridge.org/97805218/46158/excerpt/9780521846158_excerpt.pdf": {
+      "http_status": 200,
+      "final_url": "https://assets.cambridge.org/97805218/46158/excerpt/9780521846158_excerpt.pdf"
+    },
+    "https://dlmf.nist.gov/": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/"
+    },
+    "https://dlmf.nist.gov/23.6.E9": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/23.6#E9"
+    },
+    "https://dlmf.nist.gov/25.11.E18": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/25.11#E18"
+    },
+    "https://dlmf.nist.gov/25.15": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/25.15"
+    },
+    "https://dlmf.nist.gov/25.15#E4": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/25.15"
+    },
+    "https://dlmf.nist.gov/25.15.E3": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/25.15#E3"
+    },
+    "https://dlmf.nist.gov/25.15.E5": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/25.15#E5"
+    },
+    "https://dlmf.nist.gov/5.11#E9": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.11"
+    },
+    "https://dlmf.nist.gov/5.11#ii": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.11"
+    },
+    "https://dlmf.nist.gov/5.11.E9": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.11#E9"
+    },
+    "https://dlmf.nist.gov/5.15.E1": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.15#E1"
+    },
+    "https://dlmf.nist.gov/5.17": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.17"
+    },
+    "https://dlmf.nist.gov/5.5.E3": {
+      "http_status": 206,
+      "final_url": "https://dlmf.nist.gov/5.5#E3"
+    },
+    "https://dml.cz/bitstream/handle/10338.dmlcz/501780/Lerch_01-0000-96_1.pdf": {
+      "http_status": 200,
+      "final_url": "https://dml.cz/bitstream/handle/10338.dmlcz/501780/Lerch_01-0000-96_1.pdf"
+    },
+    "https://doi.org/10.4064/aa-72-3-235-275": {
+      "http_status": 200,
+      "final_url": "https://www.impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums"
+    },
+    "https://ems.press/content/book-chapter-files/33182?nt=1": {
+      "http_status": 200,
+      "final_url": "https://ems.press/content/book-chapter-files/33182?nt=1"
+    },
+    "https://eprints.whiterose.ac.uk/id/eprint/145797/1/Hecke8.pdf": {
+      "http_status": 206,
+      "final_url": "https://eprints.whiterose.ac.uk/id/eprint/145797/1/Hecke8.pdf"
+    },
+    "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0061/LOG_0053.pdf": {
+      "http_status": 200,
+      "final_url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0061/LOG_0053.pdf"
+    },
+    "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0061/LOG_0053.pdf#page=11": {
+      "http_status": 200,
+      "final_url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0061/LOG_0053.pdf"
+    },
+    "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0063/LOG_0018.pdf": {
+      "http_status": 200,
+      "final_url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0063/LOG_0018.pdf"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L145-L161": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L149-L161": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L173-L194": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L181-L194": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L337-L344": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L337-L354": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/DirichletContinuation.lean#L97-L99": {
+      "result": "verified pinned source",
+      "sha256": "1c69c37e826c6bd7918f03afbc02bde8da8dcd9852ae91d3829aec863e3f435d"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L56-L68": {
+      "result": "verified pinned source",
+      "sha256": "b5b25bafdf1e21b3e6160788e3a082528b5e45966761a419e35f594d5759397d"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/EntireLFunction.lean#L76-L85": {
+      "result": "verified pinned source",
+      "sha256": "b5b25bafdf1e21b3e6160788e3a082528b5e45966761a419e35f594d5759397d"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L104-L139": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L160-L176": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L182-L210": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L220": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L259": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L235-L254": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L47-L80": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L84-L99": {
+      "result": "verified pinned source",
+      "sha256": "7a009fb612b9e7b25d3730437363941f70718b3cf6aa2860429aefa7111454b6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L223-L268": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L270-L296": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L642-L664": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L668-L672": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L684-L703": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L724-L725": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L727-L787": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L732-L735": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L752-L764": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L765-L781": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L773-L781": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L800": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L835": {
+      "result": "verified pinned source",
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/ZeroSymmetry.lean#L21-L38": {
+      "result": "verified pinned source",
+      "sha256": "da1b6829fc6b28be5455466626c7d49e8628dbe49f7b5bb4adb74446fcb6aad8"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/ZeroSymmetry.lean#L24-L38": {
+      "result": "verified pinned source",
+      "sha256": "da1b6829fc6b28be5455466626c7d49e8628dbe49f7b5bb4adb74446fcb6aad8"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/ZeroSymmetry.lean#L61-L82": {
+      "result": "verified pinned source",
+      "sha256": "da1b6829fc6b28be5455466626c7d49e8628dbe49f7b5bb4adb74446fcb6aad8"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/ZeroSymmetry.lean#L65-L69": {
+      "result": "verified pinned source",
+      "sha256": "da1b6829fc6b28be5455466626c7d49e8628dbe49f7b5bb4adb74446fcb6aad8"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean#L192-L220": {
+      "result": "verified pinned source",
+      "sha256": "da778d590670ed1e09ed6d518337ed9d33f4d0e16718f968814399074838e8a4"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean#L349-L371": {
+      "result": "verified pinned source",
+      "sha256": "da778d590670ed1e09ed6d518337ed9d33f4d0e16718f968814399074838e8a4"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/TorsionValues.lean#L63-L71": {
+      "result": "verified pinned source",
+      "sha256": "8b6c5cb91d130bce58e546faa46c8269f72e190f7b768196b9f45f5f6fa7aed5"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean#L165-L178": {
+      "result": "verified pinned source",
+      "sha256": "e7d3280b83ea296d993732f2c35a47d441720ff0f64524b145ef07b253836ed5"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/Basic.lean#L332-L356": {
+      "result": "verified pinned source",
+      "sha256": "5fc80a4a8787b9ce9a0d657f56287386e9bca1239760d58ce38a86ac7b550463"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean#L67-L69": {
+      "result": "verified pinned source",
+      "sha256": "6adcf9fddd929a93b9e6330491e2a406b8ebde08a9e783abe205c4f7f4facb49"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean#L852-L888": {
+      "result": "verified pinned source",
+      "sha256": "62e8006756baf665dfe1c3050f3be085f32a9584b74a3092a01f1eb1aaa18201"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaJets.lean#L119-L126": {
+      "result": "verified pinned source",
+      "sha256": "a5286c9580c634e011585497ee619d9c11b800c70a622bdad283351d5506fc0b"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L10-L13": {
+      "result": "verified pinned source",
+      "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5-L8": {
+      "result": "verified pinned source",
+      "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/Count.lean#L707-L714": {
+      "result": "verified pinned source",
+      "sha256": "71a7ed662fcbe56b7fa6a24e88221c3a62804ca7cddf5890326d2ad5ce28429c"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean#L38-L63": {
+      "result": "verified pinned source",
+      "sha256": "6cd228ee96db624968df776dd51636a76a59e96085cdc87512453e7b631e8da4"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility/NullFrames.lean#L87-L99": {
+      "result": "verified pinned source",
+      "sha256": "6cd228ee96db624968df776dd51636a76a59e96085cdc87512453e7b631e8da4"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L230-L236": {
+      "result": "verified pinned source",
+      "sha256": "a9ffaa516ca38ae4d54c7cb542d0e43d36e2d950ba19164a4198045612464f66"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L755-L774": {
+      "result": "verified pinned source",
+      "sha256": "a9ffaa516ca38ae4d54c7cb542d0e43d36e2d950ba19164a4198045612464f66"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean#L413-L427": {
+      "result": "verified pinned source",
+      "sha256": "a08f787400e73b5ca7bde6d13a8eb68253e6619a575c62990fd26d178add939f"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L248": {
+      "result": "verified pinned source",
+      "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Main.lean#L28-L42": {
+      "result": "verified pinned source",
+      "sha256": "0a0108d5beb6d534c71d710c2dcd7c6756705bdac2335492da2657be756428ca"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Main.lean#L47-L65": {
+      "result": "verified pinned source",
+      "sha256": "0a0108d5beb6d534c71d710c2dcd7c6756705bdac2335492da2657be756428ca"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L351-L357": {
+      "result": "verified pinned source",
+      "sha256": "df940fe06c57a68e551593ce181988f07e97b7952dcbdafb8615359304c34dd3"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L108-L111": {
+      "result": "verified pinned source",
+      "sha256": "6c5fcddeda04dd9c57218097a8f5cff80b4e6ecd96bbb6d26d20498a0b7a1375"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L50-L53": {
+      "result": "verified pinned source",
+      "sha256": "df4afd4913fe1cd807a0fdab8bee5c82c5de61298534fec129567cea3f87d8fb"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L283-L286": {
+      "result": "verified pinned source",
+      "sha256": "e29e767efc94541aaba544515fd71cf85d0b95ce93f10242e91d74876e08416a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477-L508": {
+      "result": "verified pinned source",
+      "sha256": "e29e767efc94541aaba544515fd71cf85d0b95ce93f10242e91d74876e08416a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L197-L235": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L267": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L242-L245": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L242-L246": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L248-L254": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L263-L267": {
+      "result": "verified pinned source",
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L55": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L78": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L91": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L47-L55": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L57-L78": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L57-L84": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L65-L84": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L66-L78": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L66-L84": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L75-L78": {
+      "result": "verified pinned source",
+      "sha256": "0a140e16b7f7a778ffdd6d5ae2eaecb87b570d06abe809e5b64abb65d6f7b8f6"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L166-L168": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L172-L174": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L198-L201": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L263-L266": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L263-L289": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L293-L295": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L293-L329": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L335-L336": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L387-L391": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L387-L403": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L414-L441": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L432-L440": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L45-L45": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L45-L66": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L49-L50": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L56-L58": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L65-L66": {
+      "result": "verified pinned source",
+      "sha256": "4166476903b23fd0cdd099edc8f9b561e02952f21a9ad91fe930605ddf086f1a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L137-L147": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L178-L210": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L228": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L237": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L233-L237": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L80-L81": {
+      "result": "verified pinned source",
+      "sha256": "902e123991872b86ebadbb28a5bf95b4bf41981745da05ae13fd34d7581b6703"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/FewTranslates.lean#L320-L381": {
+      "result": "verified pinned source",
+      "sha256": "70a5d5f1f1468065ba1478e66544a12dde0e297b70d7e1cdaeffc8383c3b8785"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L257-L264": {
+      "result": "verified pinned source",
+      "sha256": "0ed60a6536e601adc8e3da222eba7a4c4fb1252a47430e2968db78ef931a3b70"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L272-L315": {
+      "result": "verified pinned source",
+      "sha256": "e72ab0eefa71529baffd712c362776ac3a3e8a35b8652b6615786487525b7831"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L380-L407": {
+      "result": "verified pinned source",
+      "sha256": "e72ab0eefa71529baffd712c362776ac3a3e8a35b8652b6615786487525b7831"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ColengthAtLevel.lean#L248-L288": {
+      "result": "verified pinned source",
+      "sha256": "ea1a09d38fe32adeb12bf03deffc48fbb8c0bbfc94c924ae47afe17305d0fdca"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L672-L695": {
+      "result": "verified pinned source",
+      "sha256": "a9df1584bb9cf5d7270d0bcdc318834a3c5acc7b21de0533885e1f8f426041c0"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L779-L784": {
+      "result": "verified pinned source",
+      "sha256": "a9df1584bb9cf5d7270d0bcdc318834a3c5acc7b21de0533885e1f8f426041c0"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LabelsAndIndexTypes.lean#L348-L399": {
+      "result": "verified pinned source",
+      "sha256": "a96b269751a9be3f1938c2434dc38c3a68e70d74ff436e1c6b66414dcc20ebd2"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/PoincareMap.lean#L145-L202": {
+      "result": "verified pinned source",
+      "sha256": "6e2d60f4e93e6d287ee5822927a02879d117ee86e028c4eba6453c43ae9ada38"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L187-L231": {
+      "result": "verified pinned source",
+      "sha256": "2f5f7b2ca1588e23c6d14c503259052e2bee928c45c914cca1d3c48dbbd15350"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L735-L759": {
+      "result": "verified pinned source",
+      "sha256": "8f01a2a4e44bc8ee398247a158f428b24cdb0d7bd2833f4302a41780f2d3ca0a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L942-L957": {
+      "result": "verified pinned source",
+      "sha256": "8f01a2a4e44bc8ee398247a158f428b24cdb0d7bd2833f4302a41780f2d3ca0a"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L10-L12": {
+      "result": "verified pinned source",
+      "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L6-L12": {
+      "result": "verified pinned source",
+      "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+    },
+    "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean#L6-L8": {
+      "result": "verified pinned source",
+      "sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+    },
+    "https://jvoight.github.io/articles/orthohecke-240123.pdf": {
+      "http_status": 206,
+      "final_url": "https://jvoight.github.io/articles/orthohecke-240123.pdf"
+    },
+    "https://math.mit.edu/classes/18.783/2023/LectureNotes15.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/classes/18.783/2023/LectureNotes15.pdf"
+    },
+    "https://math.mit.edu/classes/18.783/2023/LectureNotes16.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/classes/18.783/2023/LectureNotes16.pdf"
+    },
+    "https://math.mit.edu/classes/18.783/2023/LectureNotes17.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/classes/18.783/2023/LectureNotes17.pdf"
+    },
+    "https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/classes/18.783/2023/LectureNotes20.pdf"
+    },
+    "https://math.mit.edu/classes/18.783/2023/LectureNotes21.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/classes/18.783/2023/LectureNotes21.pdf"
+    },
+    "https://math.mit.edu/~etingof/replect.pdf": {
+      "http_status": 206,
+      "final_url": "https://math.mit.edu/~etingof/replect.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=10": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=11": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=6": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=7": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=8": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=9": {
+      "http_status": 206,
+      "final_url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+    },
+    "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf": {
+      "http_status": 206,
+      "final_url": "https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf"
+    },
+    "https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf": {
+      "http_status": 206,
+      "final_url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa72/aa7234.pdf"
+    },
+    "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf": {
+      "http_status": 200,
+      "final_url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf"
+    },
+    "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-s.pdf": {
+      "http_status": 200,
+      "final_url": "https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-s.pdf"
+    },
+    "https://page-one.springer.com/pdf/preview/10.1007/BFb0077898": {
+      "http_status": 206,
+      "final_url": "https://page-one.springer.com/pdf/preview/10.1007/BFb0077898"
+    },
+    "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf#page=12": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/06.0_pp_35_75_The_elementary_theory_of_arithmetic_functions.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/08.0_pp_108_136_Primes_in_arithmetic_progressions_I.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/13.0_pp_282_325_Primitive_characters_and_Gauss_sums.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/14.0_pp_326_357_Analytic_properties_of_the_zeta_function_and_L-functions.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf#page=23": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/15.0_pp_358_396_Primes_in_arithmetic_progressions_II.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=2": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf"
+    },
+    "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf#page=4": {
+      "http_status": 206,
+      "final_url": "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/19.0_pp_463_485_Oscillations_of_error_terms.pdf"
+    },
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1063041/": {
+      "http_status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1063041/"
+    },
+    "https://publikationen.badw.de/de/020287440/020287440.pdf#page=40": {
+      "http_status": 206,
+      "final_url": "https://publikationen.badw.de/de/020287440/020287440.pdf"
+    },
+    "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf": {
+      "http_status": 206,
+      "final_url": "https://web.math.princeton.edu/~jonhanke/Web-02/Mass-Formula-of-Shimura/shimura-mass.pdf"
+    },
+    "https://websites.umich.edu/hlm/mnt1err.pdf": {
+      "http_status": 206,
+      "final_url": "https://websites.umich.edu/hlm/mnt1err.pdf"
+    },
+    "https://webusers.imj-prg.fr/~michael.harris/ConstructionII.pdf": {
+      "http_status": 206,
+      "final_url": "https://webusers.imj-prg.fr/~michael.harris/ConstructionII.pdf"
+    },
+    "https://www.jmilne.org/math/CourseNotes/ANT.pdf": {
+      "http_status": 200,
+      "final_url": "https://www.jmilne.org/math/CourseNotes/ANT.pdf"
+    },
+    "https://www.mat.univie.ac.at/~slc/s/s42kratt.pdf": {
+      "http_status": 206,
+      "final_url": "https://www.mat.univie.ac.at/~slc/s/s42kratt.pdf"
+    },
+    "https://www.numdam.org/item/CM_1984__52_2_139_0.pdf": {
+      "http_status": 206,
+      "final_url": "https://www.numdam.org/item/CM_1984__52_2_139_0.pdf"
+    },
+    "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/silverman.pdf": {
+      "http_status": 206,
+      "final_url": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/silverman.pdf"
+    },
+    "https://www.wstein.org/people/rubin/book/hEulerSystems.pdf#page=27": {
+      "http_status": 200,
+      "final_url": "https://www.wstein.org/people/rubin/book/hEulerSystems.pdf"
+    }
+  }
+}

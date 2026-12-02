@@ -1,0 +1,994 @@
+[
+  {
+    "M": 1,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 3,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 4,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 5,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 5,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 7,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 7,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 8,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 8,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 11,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 4,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 11,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 12,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 15,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 15,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 16,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 16,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 20,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 20,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 21,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 21,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 24,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 24,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 28,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 28,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 33,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 33,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 4,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 35,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 8,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 35,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 7,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 40,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 40,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 44,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 44,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 4,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 48,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 48,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 55,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 14,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 55,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 13,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 56,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 56,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 60,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 1,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 60,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 77,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 23,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 12
+  },
+  {
+    "M": 77,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 22,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 11
+  },
+  {
+    "M": 80,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 6,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 80,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 6,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 84,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 2,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 1
+  },
+  {
+    "M": 84,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 88,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 9,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 88,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 9,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 105,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 7,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 105,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 8,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 112,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 10,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 112,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 10,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 120,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 120,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 3,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 132,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 4,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 2
+  },
+  {
+    "M": 132,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 140,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 7,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 140,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 8,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 165,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 13,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 165,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 14,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 168,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 168,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 5,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 176,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 18,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 9
+  },
+  {
+    "M": 176,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 18,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 9
+  },
+  {
+    "M": 220,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 13,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 220,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 14,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 231,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 22,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 11
+  },
+  {
+    "M": 231,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 23,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 12
+  },
+  {
+    "M": 240,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 6,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 240,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 6,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 3
+  },
+  {
+    "M": 264,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 9,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 264,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 9,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 280,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 15,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 8
+  },
+  {
+    "M": 280,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 15,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 8
+  },
+  {
+    "M": 308,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 22,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 11
+  },
+  {
+    "M": 308,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 23,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 12
+  },
+  {
+    "M": 336,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 10,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 336,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 10,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 5
+  },
+  {
+    "M": 385,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 67,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 385,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 68,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 420,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 8,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 420,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 7,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 4
+  },
+  {
+    "M": 440,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 27,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 14
+  },
+  {
+    "M": 440,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 27,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 14
+  },
+  {
+    "M": 528,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 18,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 9
+  },
+  {
+    "M": 528,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 18,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 9
+  },
+  {
+    "M": 560,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 30,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 15
+  },
+  {
+    "M": 560,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 30,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 15
+  },
+  {
+    "M": 616,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 45,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 23
+  },
+  {
+    "M": 616,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 45,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 23
+  },
+  {
+    "M": 660,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 14,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 660,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 13,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 7
+  },
+  {
+    "M": 840,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 15,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 8
+  },
+  {
+    "M": 840,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 15,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 8
+  },
+  {
+    "M": 880,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 54,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 27
+  },
+  {
+    "M": 880,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 54,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 27
+  },
+  {
+    "M": 924,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 23,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 12
+  },
+  {
+    "M": 924,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 22,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 11
+  },
+  {
+    "M": 1155,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 68,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 1155,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 67,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 1232,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 90,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 45
+  },
+  {
+    "M": 1232,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 90,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 45
+  },
+  {
+    "M": 1320,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 27,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 14
+  },
+  {
+    "M": 1320,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 27,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 14
+  },
+  {
+    "M": 1540,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 68,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 1540,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 67,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 1680,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 30,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 15
+  },
+  {
+    "M": 1680,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 30,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 15
+  },
+  {
+    "M": 1848,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 45,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 23
+  },
+  {
+    "M": 1848,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 45,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 23
+  },
+  {
+    "M": 2640,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 54,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 27
+  },
+  {
+    "M": 2640,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 54,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 27
+  },
+  {
+    "M": 3080,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 135,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 68
+  },
+  {
+    "M": 3080,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 135,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 68
+  },
+  {
+    "M": 3696,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 90,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 45
+  },
+  {
+    "M": 3696,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 90,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 45
+  },
+  {
+    "M": 4620,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 67,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 4620,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 68,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 34
+  },
+  {
+    "M": 6160,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 270,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 135
+  },
+  {
+    "M": 6160,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 270,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 135
+  },
+  {
+    "M": 9240,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 135,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 68
+  },
+  {
+    "M": 9240,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 135,
+    "real_primitive_characters": 1,
+    "conjugation_orbits": 68
+  },
+  {
+    "M": 18480,
+    "primitive_parity": 0,
+    "twist_parity": 1,
+    "primitive_characters": 270,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 135
+  },
+  {
+    "M": 18480,
+    "primitive_parity": 1,
+    "twist_parity": 0,
+    "primitive_characters": 270,
+    "real_primitive_characters": 0,
+    "conjugation_orbits": 135
+  }
+]

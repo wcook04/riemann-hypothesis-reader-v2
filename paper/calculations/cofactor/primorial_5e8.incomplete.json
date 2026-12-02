@@ -1,0 +1,8 @@
+{
+  "schema": "incomplete-computation/1",
+  "attempt": "FLINT exact primorial through500000000",
+  "exit_code": 137,
+  "result": "killed before any product or gcd output",
+  "completed": false,
+  "prime_exclusion_claim": false
+}

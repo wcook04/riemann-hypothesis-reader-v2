@@ -1,0 +1,4 @@
+'R6Seesaw.map_ne_zero_of_positive_projected_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Seesaw.exists_common_nonzero_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Seesaw.upper_output_ne_zero' depends on axioms: [propext, Quot.sound]
+'R6Seesaw.unfolding_scalar_ne_zero' depends on axioms: [propext, Quot.sound]

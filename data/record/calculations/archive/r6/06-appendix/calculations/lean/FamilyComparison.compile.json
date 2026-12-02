@@ -1,0 +1,62 @@
+{
+  "source": "FamilyComparison.lean",
+  "source_sha256": "f4519386fac9431490da7fd87431a95c591168e697c0343c62d3490d6cf66fc0",
+  "command": [
+    "/workspace/scratch/22e2a9331785/lean_runtime/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-M700",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DmaxSynthPendingDepth=3",
+    "-DmaxHeartbeats=4000000",
+    "--tstack=32768",
+    "/dev/shm/r6-appendix/lean/FamilyComparison.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 0.8035951300007582,
+  "LEAN_PATH": "/workspace/scratch/22e2a9331785/lean_project/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/22e2a9331785/lean_project/.lake/build/lib/lean",
+  "project_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_version": "4.35.0",
+  "sorryAx_present": false,
+  "output": "FamilyComparison.output.txt",
+  "declarations": [
+    "New.RoundSix.family_comparison_rearrangement",
+    "New.RoundSix.family_comparison_baseline_removed",
+    "New.RoundSix.toy_rearrangement",
+    "New.RoundSix.toy_baseline_removed",
+    "New.RoundSix.toy_equality",
+    "New.RoundSix.toy_gap"
+  ],
+  "axioms": {
+    "New.RoundSix.family_comparison_rearrangement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "New.RoundSix.family_comparison_baseline_removed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "New.RoundSix.toy_rearrangement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "New.RoundSix.toy_baseline_removed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "New.RoundSix.toy_equality": [],
+    "New.RoundSix.toy_gap": []
+  },
+  "missing_axiom_queries": [],
+  "accepted_without_sorryAx": true,
+  "scope": "Integer coefficients of a common positive real logarithmic unit; imports Lean core only. This does not formalise arbitrary real parameter data or construct the target family.",
+  "output_sha256": "bebaea1c2991afe81a76b3136937059ecc5d15482692a1ce0acca3b054f37ad2",
+  "logical_options_match_project": true,
+  "resource_options": {
+    "threads": 1,
+    "memory_mb": 700,
+    "thread_stack_kb": 32768
+  },
+  "mathlib_used": false
+}

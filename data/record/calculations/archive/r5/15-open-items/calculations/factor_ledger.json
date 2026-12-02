@@ -1,0 +1,112 @@
+{
+  "schema": "round5-shifted-determinant-factor-ledger/1",
+  "prime_certificates_verified": [
+    4091,
+    12253,
+    15503691064220753,
+    12554781093092723
+  ],
+  "recursive_nodes_verified": 32,
+  "log_interval_bits": 192,
+  "log_terms": 100,
+  "cases": [
+    {
+      "a": 101,
+      "residual_input_sha256": "5c9ac0f8868be95632803df077bac0bc5d964ae4f840186ca70bc16bde1ee540",
+      "certified_prime_factors": [
+        {
+          "prime": "12253",
+          "exponent": 1,
+          "mod4": 1,
+          "log_determinant_squared_contribution": [
+            "18.827052167898893061",
+            "18.827052167898893062"
+          ],
+          "percentage_of_log_determinant_squared": [
+            "0.280841555426709872",
+            "0.280841555426709873"
+          ]
+        },
+        {
+          "prime": "15503691064220753",
+          "exponent": 1,
+          "mod4": 1,
+          "log_determinant_squared_contribution": [
+            "74.559709047324429010",
+            "74.559709047324429011"
+          ],
+          "percentage_of_log_determinant_squared": [
+            "1.112200915697063063",
+            "1.112200915697063064"
+          ]
+        },
+        {
+          "prime": "12554781093092723",
+          "exponent": 1,
+          "mod4": 3,
+          "log_determinant_squared_contribution": [
+            "74.137755903066638191",
+            "74.137755903066638192"
+          ],
+          "percentage_of_log_determinant_squared": [
+            "1.105906676094721017",
+            "1.105906676094721018"
+          ]
+        }
+      ],
+      "remaining_digits": 450,
+      "remaining_mod4": 1,
+      "remaining_file": "calculations/A2_Q101_after_certified_factors.txt",
+      "remaining_decimal_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+      "log_determinant_squared": [
+        "6703.798566879863192398",
+        "6703.798566879863192399"
+      ],
+      "known_inert_log_determinant_squared": [
+        "3378.804364775401307150",
+        "3378.804364775401307151"
+      ],
+      "known_inert_percentage": [
+        "50.401340837840718328",
+        "50.401340837840718329"
+      ],
+      "scope": "These are certified known factors; the remaining cofactor has not been fully factored."
+    },
+    {
+      "a": 501,
+      "residual_input_sha256": "529a252b884f69ada0e1a49d66994d5dd6c74795a8ebb3ed1291b2d15c823dfe",
+      "certified_prime_factors": [
+        {
+          "prime": "4091",
+          "exponent": 1,
+          "mod4": 3,
+          "log_determinant_squared_contribution": [
+            "16.633089435858797130",
+            "16.633089435858797131"
+          ],
+          "percentage_of_log_determinant_squared": [
+            "0.042298520830411916",
+            "0.042298520830411917"
+          ]
+        }
+      ],
+      "remaining_digits": 3401,
+      "remaining_mod4": 1,
+      "remaining_file": "calculations/A2_Q501_after_certified_factors.txt",
+      "remaining_decimal_sha256": "7d820fd4768595f7c7de12e294e790a5099952a870586aae218789c60fe8d92d",
+      "log_determinant_squared": [
+        "39323.099506354106324388",
+        "39323.099506354106324389"
+      ],
+      "known_inert_log_determinant_squared": [
+        "20283.208770017149381041",
+        "20283.208770017149381042"
+      ],
+      "known_inert_percentage": [
+        "51.580900347745080801",
+        "51.580900347745080802"
+      ],
+      "scope": "These are certified known factors; the remaining cofactor has not been fully factored."
+    }
+  ]
+}

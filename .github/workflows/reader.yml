@@ -1,0 +1,89 @@
+name: Verify and publish the reader
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install Pandoc
+        run: |
+          curl --fail --location --retry 3 -o /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.9.0.2/pandoc-3.9.0.2-1-amd64.deb
+          echo 'ce4ac48f48aa7eadc1f5dbdf3449a1739f188ecb8c5421c5adc070fe7479e567  /tmp/pandoc.deb' | sha256sum --check
+          sudo dpkg -i /tmp/pandoc.deb
+      - name: Check the source and evidence
+        run: |
+          python tools/check_layout.py --index
+          python tools/build_topics.py --check
+          python tools/check_proof_source.py
+          python tools/check_original.py
+          python tools/check_record.py
+          python tools/check_backend.py
+          python -m unittest discover -s tools/tests
+          python -m unittest discover -s tools/review
+      - name: Replay the numerical certificates
+        run: |
+          python -m pip install -r certificates/requirements.txt -r paper/calculations/requirements.txt
+          python certificates/replay.py
+          python -m unittest discover -s certificates/tests
+          python certificates/check_examples.py
+          python paper/calculations/check.py
+          python paper/calculations/density/check.py
+      - name: Build the website
+        run: |
+          npm --prefix web ci
+          npm --prefix web test
+          python tools/site.py
+      - name: Exercise desktop and mobile reading
+        working-directory: web
+        run: |
+          npx playwright install --with-deps chromium
+          python -m http.server 8770 --bind 127.0.0.1 --directory ../build/site > /tmp/reader-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          npm run test:browser -- http://127.0.0.1:8770/
+          node scripts/certificates-journey.mjs http://127.0.0.1:8770/
+          node scripts/comparisons-journey.mjs http://127.0.0.1:8770/
+          node scripts/guide-journey.mjs http://127.0.0.1:8770/
+          node scripts/map-journey.mjs http://127.0.0.1:8770/
+          node scripts/questions-journey.mjs http://127.0.0.1:8770/
+          node scripts/lean-journey.mjs http://127.0.0.1:8770/
+          node scripts/tour-journey.mjs http://127.0.0.1:8770/
+      - name: Package the static site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: build/site
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -1,0 +1,35 @@
+{
+  "name": "rh-v2-reader",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Interactive short edition of Michael O. Rubinstein’s outline.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs scripts/archive.test.mjs src/search/rank.test.mjs",
+    "test:browser": "node scripts/reader-journey.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "5.3.1",
+    "@fontsource/stix-two-text": "5.3.0",
+    "katex": "^0.16.27",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "playwright": "1.65.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  }
+}

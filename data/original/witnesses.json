@@ -1,0 +1,283 @@
+{
+  "appendix": {
+    "file": "OutlineExamples.lean",
+    "source_sha256": "c5f52199450b9563be177e6e74861da453e2af4a0a311a3d51e5fe99ca374cea",
+    "historical_check": "passed",
+    "declarations": {
+      "RHOutline.lemniscateTriplicationAlgebra": {
+        "title": "Simplify the numerator and denominator of triplication",
+        "lines": [
+          14,
+          20
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:sl3"
+        ],
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.oneVectorSquaredNorm": {
+        "title": "The squared norm of one Taylor monomial",
+        "lines": [
+          23,
+          26
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exsize"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.gramDeterminant": {
+        "title": "The Gaussian-weighted Gram determinant identity",
+        "lines": [
+          30,
+          35
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exH"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.determinantDivisibility": {
+        "title": "A common prime power divides the determinant",
+        "lines": [
+          39,
+          48
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exguar"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.threeClassCurveJRelation": {
+        "title": "The curve’s j-invariant satisfies the displayed cubic",
+        "lines": [
+          86,
+          96
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exH23"
+        ],
+        "axioms": []
+      },
+      "RHOutline.threeClassCurveDiscriminantNorm": {
+        "title": "The exact discriminant norm of the displayed curve",
+        "lines": [
+          99,
+          103
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:excurve"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.tauFiveNorm": {
+        "title": "Exact norm of the displayed fifth derivative",
+        "lines": [
+          55,
+          58
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:extau"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.threeClassScaleConstant": {
+        "title": "Simplify the three-class scale constant E",
+        "lines": [
+          107,
+          126
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exE"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "RHOutline.chainGramDet": {
+        "title": "Three identical determinant factors per added lift",
+        "lines": [
+          130,
+          134
+        ],
+        "status": "passed",
+        "paper": [
+          "eq:exHm"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "main": {
+    "file": "OutlineChecks.lean",
+    "source_sha256": "335eb85f68e441e9e6dc36fc675b809ea3dba0fc2f92321dac2cb398ba591809",
+    "historical_check": "not_run"
+  },
+  "upstream_modules": {
+    "receipt": {
+      "title": "Independent module replay for the readable Lean edition",
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-replay-leanchecker.results.txt",
+      "role": "independent_verification",
+      "note": "Andrew Sutherland’s record names each readable Lean module replayed by leanchecker. Its scope is the module’s kernel check.",
+      "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "edition": "grh",
+      "sha256": "dd08f088afafd6a1dde6b34ac122eceed5890d1ee3f81ecdf4b9575bd2ed1573",
+      "module_count": 803
+    },
+    "modules": {
+      "Lib.Adelic.AutomorphicForms.HeckeEigenforms": 10,
+      "Lib.Adelic.AutomorphicForms.PAdicGauge": 14,
+      "Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms": 11,
+      "Lib.Adelic.Hecke.Basic": 16,
+      "Lib.Adelic.Hecke.ClassSums": 18,
+      "Lib.Analytic.DirichletTheta": 54,
+      "Lib.Analytic.EntireLFunction": 56,
+      "Lib.Analytic.Landau": 57,
+      "Lib.Analytic.QuadraticTwist": 63,
+      "Lib.Analytic.ZeroSymmetry": 64,
+      "Lib.CM.ChowlaSelberg": 108,
+      "Lib.CM.ConjugateCurve": 109,
+      "Lib.CM.FiniteLattices": 110,
+      "Lib.CM.FormalGroup.FormalParameter": 111,
+      "Lib.CM.FormalGroup.PrimeNotation": 113,
+      "Lib.CM.GoodReduction": 116,
+      "Lib.CM.Integrality.LogTheta": 123,
+      "Lib.CM.Integrality.TorsionValues": 119,
+      "Lib.CM.KroneckerLimit": 120,
+      "Lib.CM.Sigma.Basic": 122,
+      "Lib.CM.Sigma.ThetaSections": 121,
+      "Lib.ClassField.Avatar.HeckeBaseChange": 66,
+      "Lib.ClassField.HeckeCharacter.Basic": 88,
+      "Lib.Cyclotomic.OddSha": 153,
+      "Lib.GLn.SchurModule.Basic": 300,
+      "Lib.GLn.SchurModule.GramMatrix": 302,
+      "Lib.GaloisRep.Main.AllRanks": 215,
+      "Lib.GaloisRep.Main.AttachedRepresentations": 214,
+      "Lib.GaloisRep.Main.Defs": 217,
+      "Lib.General.LinearAlgebra.GramDeterminant": 267,
+      "Lib.General.NumberTheory.ImaginaryQuadraticField": 292,
+      "Lib.LocalGL.Green.TauFunctions": 313,
+      "Lib.SiegelWeil.Mass": 410,
+      "Lib.SiegelWeil.OneVector.SiegelClassSum": 419,
+      "Lib.SiegelWeil.RallisInner.Doubling": 418,
+      "Lib.SiegelWeil.Tower.FiniteTateIntegral": 426,
+      "Lib.Weil.CompactLift.ThetaKernelDefs": 438,
+      "Lib.Weil.Construction.ThetaJets": 447,
+      "Lib.Weil.DualPair.ThetaLiftConvergence": 460,
+      "Lib.Weil.Fock.PolynomialVectors": 470,
+      "Main": 496,
+      "New.Congruences.FirstOrder.TateTwistCocycles": 516,
+      "New.Congruences.FirstOrder.TrianglePrimes": 520,
+      "New.Congruences.FitTwistsExist": 527,
+      "New.Congruences.GaloisRepresentations.SelmerHypotheses": 525,
+      "New.Derivatives.Divisibility.Count": 559,
+      "New.Derivatives.Divisibility.NormalForm": 560,
+      "New.Derivatives.Divisibility.NullFrames": 561,
+      "New.Derivatives.Field.ChosenPlaces": 562,
+      "New.Derivatives.Field.PrimeDecomposition": 563,
+      "New.Derivatives.Field.WeilData": 564,
+      "New.Derivatives.FormalGroup.Exponent": 565,
+      "New.Derivatives.FormalGroup.FrobeniusCongruence": 567,
+      "New.Derivatives.FormalGroup.Resolution": 566,
+      "New.Derivatives.FormalGroup.ThetaProducts": 568,
+      "New.Derivatives.Vacuum.Divisibility": 575,
+      "New.Derivatives.Vacuum.IntegralVacuum": 577,
+      "New.Derivatives.Vacuum.Scale": 578,
+      "New.Derivatives.Vacuum.StandardDataProducts": 580,
+      "New.Derivatives.Vacuum.TightFrames": 581,
+      "New.Determinant.Chain.ChainNorms": 592,
+      "New.Determinant.Chain.Moduli": 593,
+      "New.Determinant.Chain.NormOfChain": 594,
+      "New.Determinant.Norms.AdjointThetaLift": 612,
+      "New.Determinant.Twist.FitTwists": 614,
+      "New.Determinant.Twist.LongForms": 615,
+      "New.Main": 613,
+      "New.OneLift.ComparisonOperator.ThreeExchanges": 627,
+      "New.OneLift.HeckeValues.TwistedValueHeights": 640,
+      "New.OneLift.LiftVolumeHeight": 638,
+      "New.OneLift.TestedForms": 637,
+      "New.Reduction.Data.AdmissibleData": 639,
+      "New.Reduction.Data.Existence": 641,
+      "New.Reduction.Data.FieldsAndPlaces": 642,
+      "New.Reduction.Data.LevelAndTwists": 643,
+      "New.Reduction.Data.Magnitudes": 644,
+      "New.Reduction.Data.Sizes": 646,
+      "New.Reduction.IntegralTargetForms": 647,
+      "New.Reduction.Lattices.Heights": 650,
+      "New.Reduction.Lattices.TwistedLattice": 648,
+      "New.Reduction.MainInequality": 649,
+      "New.Reduction.OneSidedBound": 651,
+      "New.Reduction.PrimeSums": 653,
+      "New.Reduction.ShortAndEnough": 656,
+      "New.Reduction.Zeros.Criterion": 652,
+      "New.Reduction.Zeros.PrimeError": 655,
+      "New.Reduction.Zeros.PrimeNumberTheorem": 654,
+      "New.Spanning.Multiplicities.EqualMultiplicities": 710,
+      "New.Spanning.SecondMoment.FewTranslates": 727,
+      "New.Spanning.SecondMoment.SpanningTheorem": 728,
+      "New.Spanning.Unfolding.FillingAdmissible": 735,
+      "New.Spanning.Unfolding.Moments": 738,
+      "New.UpperBound.Divisibility.ChainValuation": 749,
+      "New.UpperBound.Divisibility.ColengthAtLevel": 750,
+      "New.UpperBound.Divisibility.JetExponent": 751,
+      "New.UpperBound.Divisibility.LocalDivisibility": 754,
+      "New.UpperBound.Divisibility.MarkOperator": 753,
+      "New.UpperBound.Divisibility.MarkedPrimes": 755,
+      "New.UpperBound.Divisibility.SetupAtLevel": 756,
+      "New.UpperBound.Divisibility.ValuationAtLevel": 761,
+      "New.UpperBound.Kernels.JetConjugatesAndBounds": 770,
+      "New.UpperBound.Objects.AuxiliaryPair": 774,
+      "New.UpperBound.Objects.CharactersAtLevel": 772,
+      "New.UpperBound.Objects.Columns": 781,
+      "New.UpperBound.Objects.LabelsAndIndexTypes": 775,
+      "New.UpperBound.Objects.LiftChains": 776,
+      "New.UpperBound.Objects.Parameters": 782,
+      "New.UpperBound.Objects.PoincareMap": 777,
+      "New.UpperBound.Objects.RowChain": 778,
+      "New.UpperBound.Objects.Rows": 780,
+      "New.UpperBound.Objects.Weights": 779,
+      "New.UpperBound.Seesaw.SeesawIdentity": 797,
+      "New.UpperBound.Size.ArchimedeanSize": 799,
+      "New.UpperBound.Size.Estimates": 801,
+      "New.UpperBound.Size.ShortColumns": 803,
+      "Statements": 800
+    }
+  }
+}

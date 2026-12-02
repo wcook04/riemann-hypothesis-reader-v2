@@ -1,0 +1,4 @@
+Working directory: unpacked return root
+Command: python3 calculations/seesaw_fock.py
+Exit code: 0
+Actual stdout: calculations/seesaw_fock.out.txt

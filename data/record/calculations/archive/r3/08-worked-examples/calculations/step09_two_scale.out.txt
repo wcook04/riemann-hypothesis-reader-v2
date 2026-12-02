@@ -1,0 +1,24 @@
+STEP 9: exact two-scale identity, genuine lambda(n)=Lambda(n)(1-chi_23(n))
+Q=3; q=12; d=23; x=100; x1=600; b=7200; a=720000
+units=[1, 5, 7, 11]; Phi_a=[1, 7]; Phi_b=[5]; (A0,B0,f,phi(Q))=(2, 1, 4, 2)
+chi(2)=1, chi(3)=1: omitted nonunits have zero weight
+Columns: n,p,h,chi(n),lambda/log(p),partners,hits,total ramp/a,weighted coefficient of log(p)
+(5, 5, 1, -1, 2, [7, 1], 0, '119/300', '119/150')
+(7, 7, 1, -1, 2, [5, 11], 1, '1151/4200', '1151/2100')
+(23, 23, 1, 0, 1, [1, 7], 0, '577/6900', '577/6900')
+(25, 5, 2, 1, 0, [11, 5], 1, '41/600', '0')
+(49, 7, 2, 1, 0, [11, 5], 1, '857/29400', '0')
+(125, 5, 3, -1, 2, [7, 1], 0, '19/1500', '19/750')
+(529, 23, 2, 0, 1, [11, 5], 1, '71/317400', '71/317400')
+Nonzero prime-power contributions: 59
+Every coprime prime-power partner count and ramp identity: EXACT PASS
+Direct and decomposed coefficients of every log(p): EXACT PASS
+Centred left and right coefficients: EXACT PASS; coefficient of c1 = -2 on both sides
+The constant c_Q cancels symbolically in R_Q(x)-R_Q(x1).
+L(0,chi23)=3 exactly
+c1 = -1.999336612939980186118225483274489822081813362580813516
+sum_tau s_fin(a,tau)/a = 7.8477116232194580123778268198104942259673927
+A0*s_main/a = 7.89930634993830486505423088975953059532526527
+rem/a = B0*(R_Q(100)-R_Q(600))+A0*R_1(600) = -0.0515947267188468526764040699490363693578725652
+At n=23: weight=log(23), two long ramps; at n=529: weight=log(23), one long ramp.
+Scope: exact arithmetic identity with small residue data; no full-data existence or one-sided bound asserted.

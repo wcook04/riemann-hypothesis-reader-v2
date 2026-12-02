@@ -1,0 +1,82 @@
+{
+  "rational_coefficients": {
+    "coarse_127": "127",
+    "retained_65": "65",
+    "retained_39991_891": "39991/891",
+    "sharp_42500_999": "42500/999",
+    "new_34400_999": "34400/999",
+    "stopped_18200_999": "18200/999",
+    "rank_budget_1350002_124875": "1350002/124875"
+  },
+  "rational_margins": {
+    "45_minus_retained": "104/891",
+    "43_minus_sharp": "457/999",
+    "35_minus_new": "565/999",
+    "19_minus_stopped": "781/999",
+    "11_minus_rank_budget": "23623/124875",
+    "sharp_minus_new": "300/37"
+  },
+  "integer_cutoff_factors": {
+    "retained_exact": "1279712/891",
+    "retained_rounded": 1440,
+    "new_exact": "1100800/999",
+    "new_rounded": 1120,
+    "stopped_exact": "582400/999",
+    "stopped_rounded": 608,
+    "rank_budget_exact": "43200064/124875",
+    "rank_budget_rounded": 352
+  },
+  "small_cost_checks": {
+    "four_over_64_squared": "1/1024",
+    "twenty_over_64_fourth": "5/4194304",
+    "two_over_40_fourth": "1/1280000",
+    "three_over_40_fourth": "3/2560000",
+    "completion_rank_loss_at_u_1_b_841": "1/1682",
+    "quadratic_exp_lower_at_40": "841"
+  },
+  "sharp_lower_identity": {
+    "right_minus_left": "(c+2delta+U+D*(b+E-h)) + (D*b-U)",
+    "equals": "c+2delta-D*(h-E-2*b)"
+  },
+  "worked_comparison": {
+    "full_rank_t": "22",
+    "near_full_rank_t": "1195/99",
+    "common_value": 98500
+  },
+  "illustrative_decimal_formula_values": [
+    {
+      "L": 40,
+      "normalised_three_E_old_budget": "44.3465735902799726547086160607290914179148186472028393634331888812948268981483222892943055",
+      "normalised_E_plus_2b_old_budget_fx_1": "42.3465743715299726547086160607290912735267640211754957476870550473037899688577548556850373",
+      "normalised_E_plus_2b_new_budget_fx_1": "34.3386302173619890618834464242916353136151000268720510508241360018988946869595218319056748",
+      "normalised_E_plus_2b_stopped_budget_fx_1": "18.2000007812500000000000000000000012417378112392515087199684446108301226001643211223555487",
+      "normalised_E_plus_3b_rank_budget_fx_1_u_exp_L_over_1e6": "10.6159054802109672060745917499853727952148208269109803309705292904539796840158590377355869"
+    },
+    {
+      "L": 45,
+      "normalised_three_E_old_budget": "44.3080654135821979152965476095369673637312399938840019453634387103450179226201465381938387",
+      "normalised_E_plus_2b_old_budget_fx_1": "42.3080659013127267980888048873909530366403988533608400403667888652104072487382798474013370",
+      "normalised_E_plus_2b_new_budget_fx_1": "34.3010044309411858266886540994465503961291363140859322859939584153441692304021293968135027",
+      "normalised_E_plus_2b_stopped_budget_fx_1": "18.1777782655083066605700350556317634507497938185390942267046980338711548118600159101575940",
+      "normalised_E_plus_3b_rank_budget_fx_1_u_exp_L_over_1e6": "10.5474730056722086004586576225181874569904907124118625301807276157690899610628868439361657"
+    },
+    {
+      "L": 100,
+      "normalised_three_E_old_budget": "44.1386294361119890618834464242916353136151000268720510508241360018986787243939389431214116",
+      "normalised_E_plus_2b_old_budget_fx_1": "42.1386294561119890618834464242916353136151000268720510508241360018986787243939389431214005",
+      "normalised_E_plus_2b_new_budget_fx_1": "34.135451794444795624753378569716654125446040010748820420329654400759471489757575577248469",
+      "normalised_E_plus_2b_stopped_budget_fx_1": "18.0800000200000000000000000000000000000000000000000000000000000000000000000000000000000946",
+      "normalised_E_plus_3b_rank_budget_fx_1_u_exp_L_over_1e6": "10.2463713533343868742601357091499623763381202041980871810757329314094533913099779491519967"
+    },
+    {
+      "L": 1000,
+      "normalised_three_E_old_budget": "44.0138629436111989061883446424291635313615100026872051050824136001898678724393938943121173",
+      "normalised_E_plus_2b_old_budget_fx_1": "42.0138629436131989061883446424291635313615100026872051050824136001898678724393938943121173",
+      "normalised_E_plus_2b_new_budget_fx_1": "34.0135451774464795624753378569716654125446040010748820420329654400759471489757575577248469",
+      "normalised_E_plus_2b_stopped_budget_fx_1": "18.008000000002",
+      "normalised_E_plus_3b_rank_budget_fx_1_u_exp_L_over_1e6": "10.0246515323364386874260135709149962376338120032246461260988963202278414469272726731745407"
+    }
+  ],
+  "decimal_scope": "90-digit Decimal evaluations of scalar bounds, without a claim of interval certification or realisation by admissible forms.",
+  "status": "all exact rational assertions passed"
+}

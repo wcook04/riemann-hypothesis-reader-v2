@@ -1,0 +1,12 @@
+Cyclic scaling model: N=5, T^4=I.
+rank(I+T+T^2+T^3)=1; dim kernel=3; rank(I-T)=3.
+(I+T+T^2+T^3)(I-T)=0 exactly.
+Two independent scalings on dimension 16: ramified dimension 9; lower bound (1-2/4)*16=8.
+Branching model: P(u,v)=2u^3v^2+3uv^4, B=[v^2], z=2-i, |z|^2=5.
+B(P(3u,zv))=(162-216i)u^3; z^(-2) B(P(3u,zv))=54u^3.
+Squared normalising factor: |z^(-2)|^2=1/25=5^(-2).
+Rank/signature illustration: m=2, r=3, k=2, t=15.
+X ranks [2, 18, 34]; Y ranks [3, 18, 33]; Y negative counts [1, 0, 0].
+Branching-exponent illustration: a=1000000, f=4, A0=1, m=2, r=3.
+n_tau=[986878, -13122, -13122, -13122]; sum=947512=A0*a-f*m*r^8.
+All checks passed. These are exact finite examples; no Lean build was run.

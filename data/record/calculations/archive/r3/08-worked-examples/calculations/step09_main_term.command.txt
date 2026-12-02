@@ -1,0 +1,4 @@
+Working directory: unpacked return root
+Command: python3 calculations/step09_main_term.py
+Exit code: 0
+Actual stdout: calculations/step09_main_term.out.txt

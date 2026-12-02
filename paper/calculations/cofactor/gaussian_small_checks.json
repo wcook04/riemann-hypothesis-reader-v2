@@ -1,0 +1,245 @@
+{
+  "positive_control_factor": "1000000007",
+  "checks": [
+    {
+      "n": 13,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 13,
+      "exponent": 999,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 17,
+      "exponent": 999,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 21,
+      "exponent": 999,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 77,
+      "exponent": 999,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 91,
+      "exponent": 999,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 1,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 2,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 3,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 7,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 12,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 31,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 100,
+      "agrees": true
+    },
+    {
+      "n": 1009,
+      "exponent": 999,
+      "agrees": true
+    }
+  ]
+}

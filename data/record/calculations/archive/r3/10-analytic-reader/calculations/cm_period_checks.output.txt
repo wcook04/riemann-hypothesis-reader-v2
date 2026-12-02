@@ -1,0 +1,21 @@
+CM READER CHECKS
+Command: python3 calculations/cm_period_checks.py
+Exact arithmetic except the reported decimal logarithms and eta values.
+Cauchy circle: r^2 = j*A/pi; minimised exponential/radius factor = (e*pi/(j*A))^(j/2).
+Theta translation: Re(conj(ell)*t - ell*conj(t)) = 0; Gaussian weight cancels exactly.
+Period scale: ((rd/sqrt(d))*pi)/(2*pi^2*exp(c)/sqrt(d)) = rd/(2*pi*exp(c)) = Omega^(-1).
+Two-row charge (3,1): product of row factorials = 6 ; total-degree factorial = 24 ; row factor after squaring = 6*t^4*exp(4/L).
+Height-two p=3 example: 1+lambda=9*lambda gives lambda=1/8; factorial rate minus rescaling = 3/8.
+Inert p=19, d=9239: a=95, h=1, partner order=2; nominal gain=5, cheaper cost=2, ramp=3.
+Reduced forms of discriminant -23: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+Cubic identities: j ratio and Hilbert polynomial both exact; N(Delta) = -2^72*3^36*23^3.
+tau_5 = (Fraction(63452160, 1), Fraction(111144960, 1), Fraction(83877120, 1)) ; norm = 4793518503493632000
+A.3 exact-norm table, decimal logarithms at 80 digits:
+25 173.82 33.79 146.91 -6.87
+49 377.43 95.15 287.94 -5.65
+73 593.18 167.36 428.97 -3.15
+97 816.91 248.34 570.00 -1.43
+121 1046.62 339.48 711.04 -3.90
+L'/L(1,chi_23), Gamma and three-class eta routes: -0.422120948038447325511713393192
+E = 5.87633199275457803850228781311
+All checks passed. The decimal checks are not interval certificates; no Lean build was run.

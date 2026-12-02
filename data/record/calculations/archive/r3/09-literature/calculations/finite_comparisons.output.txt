@@ -1,0 +1,9 @@
+Adjoint convention: kernel=i, f=h=1
+  <Tf,h>=-1j; <f,Th>=1j; <f,T*h>=-1j
+Equal traces do not determine a determinant:
+  diag(1, 3): trace=4, trace(A^2)=10, determinant=3
+  diag(2, 2): trace=4, trace(A^2)=8, determinant=4
+Mass under level refinement: a group of order 2 acts on three points
+  Orbits have sizes 1 and 2, with stabiliser orders 2 and 1.
+  Coarse class count=1, mass=1/2; refined class count=2, mass=3/2.
+  Refined mass = index(3) * coarse mass; class counts do not obey this rule.

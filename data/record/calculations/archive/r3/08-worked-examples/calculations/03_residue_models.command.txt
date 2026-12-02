@@ -1,0 +1,4 @@
+Working directory: unpacked return root
+Command: python3 calculations/03_residue_models.py
+Exit code: 0
+Actual stdout: calculations/03_residue_models.output.txt

@@ -1,0 +1,288 @@
+.tour-ring {
+  --tour-dim: rgb(36 26 12 / 0.16);
+  position: fixed;
+  z-index: 40;
+  border: 2px solid var(--amber);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--amber) 22%, transparent),
+    0 0 26px var(--wash),
+    0 0 0 200vmax var(--tour-dim);
+  pointer-events: none;
+  animation: tour-ring-in 320ms var(--tour-ease-out) both;
+}
+
+:root[data-theme="dark"] .tour-ring {
+  --tour-dim: rgb(8 6 14 / 0.34);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tour-ring {
+    --tour-dim: rgb(8 6 14 / 0.34);
+  }
+}
+
+/* Going to the next subject the ring travels there. Once it has landed it keeps to its subject
+   as the page scrolls, with no transition to lag behind. */
+.tour-ring[data-travel] {
+  transition:
+    left 460ms var(--tour-ease-move),
+    top 460ms var(--tour-ease-move),
+    width 460ms var(--tour-ease-move),
+    height 460ms var(--tour-ease-move);
+}
+
+.tour-ring__pulse {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--amber);
+  border-radius: inherit;
+  opacity: 0;
+  animation: tour-pulse 900ms 380ms var(--tour-ease-out) both;
+}
+
+@keyframes tour-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tour-pulse {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.035, 1.22);
+  }
+}
+
+/* Where the tour clicked for you. */
+.tour-tap {
+  position: fixed;
+  z-index: 42;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--amber) 30%, transparent);
+  pointer-events: none;
+  animation: tour-tap 620ms var(--tour-ease-out) both;
+}
+
+@keyframes tour-tap {
+  from {
+    opacity: 1;
+    transform: scale(0.25);
+  }
+  60% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.tour {
+  position: fixed;
+  inset: auto;
+  z-index: 41;
+  width: min(19.5rem, calc(100vw - 24px));
+  margin: 0;
+  padding: 0.8rem 0.95rem 0.8rem;
+  border: 1px solid var(--amber);
+  border-radius: var(--tour-radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--tour-shadow);
+  transition:
+    opacity 200ms var(--tour-ease-out),
+    transform 260ms var(--tour-ease-out);
+}
+
+/* Between steps the card is out of sight. It comes back beside the ring, rising a little. */
+.tour[data-waiting] {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition-duration: 110ms;
+}
+
+/* The steps as dots: done, the one in hand, and to come. */
+.tour__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.tour__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--quiet) 45%, transparent);
+  transition:
+    width 260ms var(--tour-ease-move),
+    background-color 260ms var(--tour-ease-out);
+}
+
+.tour__dots span[data-done] {
+  background: color-mix(in oklab, var(--amber) 60%, transparent);
+}
+
+.tour__dots span[data-on] {
+  width: 16px;
+  background: var(--amber);
+}
+
+.tour__title {
+  margin-top: 0.55rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.tour__body {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: var(--tour-ui);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* What to do yourself: one line, set apart from the description by a rule. */
+.tour__yours {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--tour-ui);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tour__keys {
+  white-space: nowrap;
+}
+
+.tour__try {
+  margin-right: 0.3rem;
+  color: var(--amber);
+  font-weight: 650;
+}
+
+.tour__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--tour-gap);
+  margin-top: 0.7rem;
+}
+
+.tour__skip {
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--tour-small);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.tour__skip:hover {
+  color: var(--ink);
+}
+
+.tour__next {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.tour__next:hover {
+  background: color-mix(in oklab, var(--ink) 88%, var(--paper));
+}
+
+.tour,
+.tour-ring,
+.tour-tap {
+  --tour-ui: 1rem;
+  --tour-small: 0.91rem;
+  --tour-gap: 0.45rem;
+  --tour-radius: 8px;
+  --tour-shadow: 0 8px 30px rgb(35 27 14 / 0.2);
+  --tour-ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --tour-ease-move: cubic-bezier(0.22, 0.67, 0.1, 1);
+}
+.tour {
+  font-family: var(--sans);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  z-index: 95;
+}
+.tour-ring {
+  z-index: 93;
+}
+.tour-tap {
+  z-index: 94;
+}
+.tour p,
+.tour h2 {
+  margin-bottom: 0;
+}
+.tour__body p,
+.tour__dots {
+  margin: 0;
+}
+.tour__title {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+}
+.tour__foot .control {
+  border: 1px solid var(--strong-rule);
+  border-radius: 4px;
+  padding: 0.25rem 0.7rem;
+  min-height: 36px;
+}
+.tour__foot .tour__next {
+  border-color: var(--ink);
+}
+.tour__foot .control:hover {
+  text-decoration: none;
+  outline: 1px solid currentColor;
+}
+.tour .kbd {
+  font: inherit;
+  font-size: 0.86em;
+  border: 1px solid var(--strong-rule);
+  border-radius: 3px;
+  padding: 0 0.25em;
+}
+.tour-progress .tour-ring,
+.tour-progress .tour__dots {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour,
+  .tour-ring,
+  .tour-ring[data-travel],
+  .tour-ring__pulse,
+  .tour-tap,
+  .tour__dots span {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tour-tap,
+  .tour-ring__pulse {
+    display: none;
+  }
+}

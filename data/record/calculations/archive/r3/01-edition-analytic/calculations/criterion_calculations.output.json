@@ -1,0 +1,32 @@
+{
+  "mellin_smoothing_kernel": "1/(n**s*s*(s - 1))",
+  "kernel_identity_difference": "0",
+  "normalisation_identity_difference": "0",
+  "cutoff_correction_value_at_beta": "-log(Y)",
+  "model_residues": {
+    "real_pole_u": "-2",
+    "nonreal_pole_a_plus_it": "1/2",
+    "nonreal_pole_a_minus_it": "1/2"
+  },
+  "model_quadrature_parameters": {
+    "beta": "0.6",
+    "a": "0.7",
+    "u": "0.8",
+    "t": "1.3",
+    "s": "(2.3 + 0.4j)"
+  },
+  "model_quadrature": "(-0.860635563147002373186885332566406929086681699 + 0.309518061986615763658645606012118627037567156j)",
+  "model_rational_transform": "(-0.860635563147002373186885332566406929086681699 + 0.309518061986615763658645606012118627037567156j)",
+  "quadrature_absolute_difference": "7.7787691e-62",
+  "finite_boundary_value_example_integral": "1",
+  "nonprincipal_twist_example": {
+    "Q": 18480,
+    "d": 9239,
+    "n": 166321,
+    "n_mod_Q": 1,
+    "n_mod_d": 19,
+    "nineteen_to_4619_mod_d": 9238,
+    "d_is_prime": true
+  },
+  "verification_scope": "Exact symbolic identities and integer congruences; numerical quadrature is a consistency check, not an interval-certified bound or a Lean replay."
+}

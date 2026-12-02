@@ -1,0 +1,121 @@
+"""Walk the exported paper and check that each annotation and expansion opens from the HTML."""
+
+import argparse
+from collections import Counter
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+class Markup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.marks = Counter()
+        self.math = 0
+        self.errors = []
+        self.targets = set()
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if tag == "button" and "data-anchor" in attr:
+            self.marks[attr["data-anchor"]] += 1
+            if not attr.get("aria-label"):
+                self.errors.append("unlabelled evidence control")
+        if tag == "math":
+            self.math += 1
+        if tag == "merror" or "katex-error" in attr.get("class", "").split():
+            self.errors.append("formula failed to render")
+        if attr.get("data-target-id") and attr.get("data-target-kind") in ("section", "expansion"):
+            self.targets.add((attr["data-target-kind"], attr["data-target-id"]))
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_source_views(site, index):
+    data = site / "data"
+    library = read(data / "lean/index.json")
+    declarations = library["declarations"]
+    assert set(read(data / "declarations.json")) <= declarations.keys()
+    assert all(name in declarations for name in library["aliases"].values())
+    counted_notes = set()
+    for module in set(declarations.values()):
+        bundle = read(data / "lean/modules" / (module + ".json"))
+        assert bundle["name"] == module
+        for name, decl in bundle["declarations"].items():
+            assert declarations[name] == module
+            counted_notes.update(note["id"] for note in decl["notes"])
+            assert all(link["name"] in declarations for link in decl["uses"] + decl["usedBy"])
+    assert counted_notes == read(data / "record/outline.json")["lean_notes"].keys()
+
+    questions = read(data / "questions.json")
+    ids = {q["key"] for q in questions["questions"]}
+    assert len(ids) == len(questions["questions"])
+    for group, keys in questions["by"].items():
+        valid = index["rowLocations"].keys() if group == "record" else {
+            doc["id"] for doc in index[group + "s"]
+        }
+        assert keys.keys() <= valid
+        assert all(set(qids) <= ids for qids in keys.values())
+    for q in questions["questions"]:
+        answer = read(data / q["file"])
+        assert answer["key"] == q["key"] and answer["source"].startswith("#")
+        assert answer.get("answer") or answer.get("answerHtml")
+    comparisons = read(data / "comparison-links.json")
+    result_ids = {r["result_id"] for r in read(data / "record/result-comparisons.json")["results"]}
+    for label, target in comparisons.items():
+        assert target["owner"] == index["labels"][label]["id"], label
+        assert all(item["id"] in result_ids for item in target["results"])
+    certificates = read(data / "certificates.json")
+    files = [certificates["receipt"], *(card["evidence"] for card in certificates["cards"].values() if card.get("evidence"))]
+    assert all((site / file).is_file() for file in files)
+    print(f"Checked {len(ids)} question destinations and {len(counted_notes)} annotated Lean line ranges.")
+
+
+def check(site):
+    index = read(site / "data/reader.json")
+    owners = {(kind, row["id"]) for kind, group in (("section", "sections"), ("expansion", "expansions"))
+              for row in index[group]}
+    locations = {}
+    opened = Counter()
+    formulas = 0
+    for group, kind in (("sections", "section"), ("expansions", "expansion")):
+        for item in index[group]:
+            doc = read(site / item["file"])
+            owner = doc["id"]
+            assert owner == item["id"], item["file"]
+            markup = Markup()
+            markup.feed(doc["html"])
+            assert markup.marks == Counter(doc["anchors"].keys()), f"{owner}: controls differ from the data"
+            for anchor, entry in doc["anchors"].items():
+                opened.update(entry["expansions"])
+                for rid in entry["records"]:
+                    assert rid in doc["records"] and rid not in locations, f"{owner}: misplaced record {rid}"
+                    locations[rid] = {"kind": kind, "id": owner, "anchor": anchor}
+            for rid, row in doc["records"].items():
+                assert locations.get(rid, {}).get("id") == owner, f"{rid}: inaccessible"
+                markup.feed(row["html"])
+                for qa in row.get("questionsHtml", []):
+                    markup.feed(qa["question"])
+                    markup.feed(qa["answer"])
+            assert not markup.errors, (owner, markup.errors)
+            assert not markup.targets - owners, (owner, markup.targets - owners)
+            formulas += markup.math
+    assert locations == index["rowLocations"], "published deep links differ from the rendered anchors"
+    assert opened == Counter(row["id"] for row in index["expansions"]), "each expansion needs a source control"
+    for url in index["documents"].values():
+        if not urlsplit(url).scheme:
+            assert (site / url).read_bytes().startswith(b"%PDF-"), url
+    for path in ("index.html", "data/search.json", "data/topics.json", "data/guide.json", "data/declarations.json", "data/original/anchors.json",
+                 "data/record/annotations.json", "data/record/argument-graph.json", "data/record/result-comparisons.json"):
+        assert (site / path).stat().st_size, path
+    check_source_views(site, index)
+    print(f"Checked {len(owners)} documents, {len(locations)} openable records and {formulas} rendered formulas.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site", nargs="?", type=Path, default=Path(__file__).resolve().parents[1] / "build/site")
+    check(parser.parse_args().site)

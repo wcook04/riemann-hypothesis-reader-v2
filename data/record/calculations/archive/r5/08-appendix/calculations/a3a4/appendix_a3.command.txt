@@ -1,0 +1,2 @@
+Working directory: extracted return ZIP root
+python3 calculations/a3a4/appendix_a3.py > calculations/a3a4/appendix_a3.output.txt

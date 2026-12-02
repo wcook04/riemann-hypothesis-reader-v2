@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "scope": "Locators checked in the cited primary editions. Evidence covers the specified input and does not replay calculations, certify the project theorem, or establish the full applications.",
+  "sources": {
+    "5.8.3": {
+      "url": "https://dlmf.nist.gov/5.8.E3"
+    },
+    "5.7.6": {
+      "url": "https://dlmf.nist.gov/5.7.E6"
+    },
+    "5.4.3": {
+      "url": "https://dlmf.nist.gov/5.4.E3"
+    },
+    "5.4.4": {
+      "url": "https://dlmf.nist.gov/5.4.E4"
+    },
+    "5.11.9": {
+      "url": "https://dlmf.nist.gov/5.11.E9"
+    },
+    "25.11.13": {
+      "url": "https://dlmf.nist.gov/25.11.E13"
+    },
+    "25.11.14": {
+      "url": "https://dlmf.nist.gov/25.11.E14"
+    },
+    "25.11.18": {
+      "url": "https://dlmf.nist.gov/25.11.E18"
+    },
+    "25.15.3": {
+      "url": "https://dlmf.nist.gov/25.15.E3"
+    },
+    "5.4.12": {
+      "url": "https://dlmf.nist.gov/5.4.E12"
+    },
+    "5.4.13": {
+      "url": "https://dlmf.nist.gov/5.4.E13"
+    },
+    "25.15.5": {
+      "url": "https://dlmf.nist.gov/25.15.E5"
+    },
+    "25.15.6": {
+      "url": "https://dlmf.nist.gov/25.15.E6"
+    },
+    "5.12.1": {
+      "url": "https://dlmf.nist.gov/5.12.E1"
+    },
+    "5.5.3": {
+      "url": "https://dlmf.nist.gov/5.5.E3"
+    },
+    "5.11.1": {
+      "url": "https://dlmf.nist.gov/5.11.E1"
+    },
+    "5.17.2": {
+      "url": "https://dlmf.nist.gov/5.17.E2"
+    },
+    "5.17.5": {
+      "url": "https://dlmf.nist.gov/5.17.E5"
+    },
+    "5.17.7": {
+      "url": "https://dlmf.nist.gov/5.17.E7"
+    },
+    "HB": {
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/108575",
+      "sha256": "50e42d8ec3a7a57f60e6d2d68f4a9af2e4576d25a4bf22bab281f9ca88d2e590"
+    },
+    "BMOR": {
+      "url": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5",
+      "sha256": "958b0390475236b68afdec28ce006b1a1d6ac59484eea9443e0b287e9f61a541"
+    },
+    "Platt": {
+      "url": "https://arxiv.org/pdf/1305.3087v1#page=14",
+      "sha256": "8fd109aa21345bc3feac4fde2faa7dfb51b4ef1fc9a430f643323612a39ef417"
+    },
+    "GQT": {
+      "url": "https://arxiv.org/pdf/1207.4709v3",
+      "sha256": "cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5"
+    }
+  },
+  "rows": [
+    {
+      "row": "l060",
+      "source_page_check": "checked",
+      "sources": [
+        "5.8.3",
+        "5.7.6",
+        "5.4.3",
+        "5.4.4"
+      ],
+      "supported": "The product and digamma expansion give the modulus and its logarithmic derivative. The formula at 1+iy follows from that at iy by the Gamma recurrence; the half-integer identity is printed directly."
+    },
+    {
+      "row": "l061",
+      "source_page_check": "checked",
+      "sources": [
+        "5.11.9"
+      ],
+      "supported": "DLMF gives vertical Gamma asymptotics uniformly for the real part in a bounded interval."
+    },
+    {
+      "row": "l080",
+      "source_page_check": "checked",
+      "sources": [
+        "25.11.13",
+        "25.11.14",
+        "25.11.18",
+        "25.15.3"
+      ],
+      "supported": "The value and derivative at zero of Hurwitz zeta combine with the finite Dirichlet decomposition. Equation 25.11.13 is the direct value; 25.11.14 gives it by specialization."
+    },
+    {
+      "row": "l081",
+      "source_page_check": "checked",
+      "sources": [
+        "5.4.12",
+        "5.4.13",
+        "25.15.5",
+        "25.15.6"
+      ],
+      "supported": "The digamma values and primitive Dirichlet functional equation give the asserted logarithmic-derivative inputs."
+    },
+    {
+      "row": "l082",
+      "source_page_check": "checked",
+      "sources": [
+        "5.12.1",
+        "5.5.3"
+      ],
+      "supported": "The Euler beta integral and Gamma reflection identity apply at the positive arguments in the passage."
+    },
+    {
+      "row": "l083",
+      "source_page_check": "checked",
+      "sources": [
+        "5.11.1"
+      ],
+      "supported": "The sectorial Stirling expansion applies on the positive real axis."
+    },
+    {
+      "row": "l090",
+      "source_page_check": "checked",
+      "sources": [
+        "5.17.2",
+        "5.17.5",
+        "5.17.7"
+      ],
+      "supported": "The integer Barnes G product, its positive-real expansion and the Glaisher constant identity are present. The remainder order refers to the expansion after truncating on that ray."
+    },
+    {
+      "row": "l004",
+      "source_page_check": "checked",
+      "sources": [
+        "HB"
+      ],
+      "supported": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    {
+      "row": "l047",
+      "source_page_check": "checked",
+      "sources": [
+        "HB"
+      ],
+      "supported": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    {
+      "row": "l049",
+      "source_page_check": "checked",
+      "sources": [
+        "HB"
+      ],
+      "supported": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    {
+      "row": "l050",
+      "source_page_check": "checked",
+      "sources": [
+        "HB"
+      ],
+      "supported": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    {
+      "row": "l062",
+      "source_page_check": "checked",
+      "sources": [
+        "HB"
+      ],
+      "supported": "Heath-Brown pp. 236–240 separates the square-product terms and bounds the other terms using Pólya–Vinogradov. Corollary 1 is a squarefree-supported mean bound over real primitive characters; Corollary 2 allows general support with a different right side. Theorem 3 bounds the density of zeros of the real primitive family. Complex twists in the reader require further arguments."
+    },
+    {
+      "row": "l058",
+      "source_page_check": "checked",
+      "sources": [
+        "BMOR"
+      ],
+      "supported": "Theorem 1.2 and equations (1.10)–(1.12) give the coefficient 1/160 and threshold 8×10^9 throughout the stated modulus range; the reduced class modulo 18480 meets those hypotheses."
+    },
+    {
+      "row": "l059",
+      "source_page_check": "checked",
+      "sources": [
+        "Platt"
+      ],
+      "supported": "Theorem 7.1 certifies all primitive moduli through 400000 to the specified parity-dependent height, exceeding 200. The later whole-box computation in this edition is separate."
+    },
+    {
+      "row": "l112",
+      "source_page_check": "checked",
+      "sources": [
+        "GQT"
+      ],
+      "supported": "Section 11.2 (pp. 51–52) lists the two splitting-character restrictions for a unitary pair. Checking a chosen character and transporting the Weil models are additional applications."
+    },
+    {
+      "row": "l122",
+      "source_page_check": "checked",
+      "sources": [
+        "GQT"
+      ],
+      "supported": "Theorem 1.4, Proposition 11.6 and Theorem 11.7 give the nonvanishing criterion in the specified dimension/first occurrence range with local conditions. The real place and the allowed choice of target remain relevant to the converse."
+    }
+  ]
+}

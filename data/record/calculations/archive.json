@@ -1,0 +1,1482 @@
+{
+  "data/record/calculations/archive/r3/01-edition-analytic/calculations/criterion_calculations.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-01-edition-analytic-return/calculations/criterion_calculations.output.json",
+    "sha256": "6bdf7c61e6d0ecba991b2a2c980149eae4150391b0254558c39fb696074a7404"
+  },
+  "data/record/calculations/archive/r3/01-edition-analytic/calculations/criterion_calculations.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-01-edition-analytic-return/calculations/criterion_calculations.py",
+    "sha256": "396aa5321854975821a1c381e96276285b1055c42bc066144d693c6db7ded535"
+  },
+  "data/record/calculations/archive/r3/01-edition-analytic/calculations/prime_sum_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-01-edition-analytic-return/calculations/prime_sum_checks.py",
+    "sha256": "485110b33ecca9ac6060ab021545af312a7d2e7e967f4fe1ec68094df0ecd40b"
+  },
+  "data/record/calculations/archive/r3/01-edition-analytic/calculations/prime_sum_checks.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-01-edition-analytic-return/calculations/prime_sum_checks.txt",
+    "sha256": "beadc3dccd5b6e5bc506d8b7a70a84ba4a36dc4d6d35ca37bf9b113d2dc8963e"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cheb_exact_examples.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cheb_exact_examples.out.txt",
+    "sha256": "d013305a06060a883ae5a44f388e1fd8136774fd9cfec4db944cca5c6c310840"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cheb_exact_examples.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cheb_exact_examples.py",
+    "sha256": "ac1c05af47acdadadfca33b6d849c6c84cfc8109a6ce23ddaffdb303597d7b91"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cm_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cm_checks.py",
+    "sha256": "edf0b1ed4d0ed36d36e3132d173aa236ddf7f4adca343299ecacca2a88c4fb3a"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cm_checks.stdout.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cm_checks.stdout.txt",
+    "sha256": "01de206f3f223febf72d6f05983297ef87a9f3f8d04f8bab15d346b33832ec6a"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cm_excess_valuations.csv": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cm_excess_valuations.csv",
+    "sha256": "6a5baa53cc5b335d2ff4b9309ceed3dd2b4c67517a35045b0224c1e39d9528b8"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/cm_results.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/cm_results.json",
+    "sha256": "b749abb938a5f5bf0d9fbe711c8500d234fa9d42a6a5656ea11386fa211a8268"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/period_checks.out.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/period_checks.out.json",
+    "sha256": "91b2a981caf93d8fe5f71428e9307dd3ee571615b41f58daf84e177220a26e85"
+  },
+  "data/record/calculations/archive/r3/02-edition-twist-cm/calculations/period_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-02-edition-twist-cm-return/calculations/period_checks.py",
+    "sha256": "f7b483c6ac3620d10184dc9e0766f7c757815dfbb8d5179225a78653a1ec9036"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/mainterm_checks.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/mainterm_checks.output.txt",
+    "sha256": "7f9830f9c20800199702935fd4531a802fb9e13694f3c9baa816f916fb48fbc5"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/mainterm_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/mainterm_checks.py",
+    "sha256": "df6d5a59503f599460e2acc8a3191ce6436f77d63ccadbe3797d7bdfac8b7ae1"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/seesaw_checks.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/seesaw_checks.out.txt",
+    "sha256": "9d7a62f4ab1e9bca7d305f5a54fac52adb91947a798827e31ddfb7e86efa8d62"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/seesaw_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/seesaw_checks.py",
+    "sha256": "ccf761c89733d952c73826b12fbfeee0022a00e18e2f503ff18f534f26753b16"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/theorem_a_checks.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/theorem_a_checks.out.txt",
+    "sha256": "bd1ec76c5ed03c46d63cc8e47baa4e20de6fbd7c3ec4299f809bd465239658ad"
+  },
+  "data/record/calculations/archive/r3/04-edition-mainterm-lifts/calculations/theorem_a_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-04-edition-mainterm-lifts-return/calculations/theorem_a_checks.py",
+    "sha256": "ab3a134fac01b2bf1aed7be8eb7725dca7f08338390141cf835ca570e73cf81f"
+  },
+  "data/record/calculations/archive/r3/05-edition-forms-appendix/calculations/dirichlet_arithmetic.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-05-edition-forms-appendix-return/calculations/dirichlet_arithmetic.command.txt",
+    "sha256": "be1071c7170f7e2068331caa004ff00e5e5a43d8fd211b7747dd5b4fcb4b6fd7"
+  },
+  "data/record/calculations/archive/r3/05-edition-forms-appendix/calculations/dirichlet_arithmetic.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-05-edition-forms-appendix-return/calculations/dirichlet_arithmetic.output.json",
+    "sha256": "5d7c42a468e51fb175c851250efd9e568a93336d701cd56d4f7994e231d2ff0e"
+  },
+  "data/record/calculations/archive/r3/05-edition-forms-appendix/calculations/dirichlet_arithmetic.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-05-edition-forms-appendix-return/calculations/dirichlet_arithmetic.py",
+    "sha256": "d58881b80045c11fbb9bfc8b883594725641006b769fad3dae45401fbb21c18d"
+  },
+  "data/record/calculations/archive/r3/05-edition-forms-appendix/calculations/forms_budget_checks.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-05-edition-forms-appendix-return/calculations/forms_budget_checks.output.json",
+    "sha256": "b165f299ae9efa40019d54286513b2d94b912bcd1cae55b2e4819ea28a797369"
+  },
+  "data/record/calculations/archive/r3/05-edition-forms-appendix/calculations/forms_budget_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-05-edition-forms-appendix-return/calculations/forms_budget_checks.py",
+    "sha256": "3cf10b660fd9f25796fc6118932c2f76bc1e7c9d81b8d8c4d1840e3d3e169d0a"
+  },
+  "data/record/calculations/archive/r3/06-formal-verdicts-first-half/calculations/gram_and_rounding.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-06-formal-verdicts-first-half-return/calculations/gram_and_rounding.output.json",
+    "sha256": "845df42fc64fe9f81ffdb8357eed833ad9e06e0c976d485c49c19ccf68db8e2e"
+  },
+  "data/record/calculations/archive/r3/06-formal-verdicts-first-half/calculations/gram_and_rounding.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-06-formal-verdicts-first-half-return/calculations/gram_and_rounding.py",
+    "sha256": "b766ef3c5226ec792b3ca64ca8eb0b3896ec4d8725fb427a6f99f53058af2f9b"
+  },
+  "data/record/calculations/archive/r3/06-formal-verdicts-first-half/calculations/period_checks.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-06-formal-verdicts-first-half-return/calculations/period_checks.output.json",
+    "sha256": "400558d706e46997333683eed15e0f8d952bbc7cadea81b64e76dae8575164ab"
+  },
+  "data/record/calculations/archive/r3/06-formal-verdicts-first-half/calculations/period_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-06-formal-verdicts-first-half-return/calculations/period_checks.py",
+    "sha256": "f5c04b29958ee5122019741cd16c56188059037a2b75c2a1eaace1fe6007587c"
+  },
+  "data/record/calculations/archive/r3/07-formal-verdicts-second-half/calculations/two_scale_true_weights.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-07-formal-verdicts-second-half-return/calculations/two_scale_true_weights.output.txt",
+    "sha256": "c6fd277adee9991d0c3bd3532ac257af2bd4aee8e5859f0d053e51b75d321096"
+  },
+  "data/record/calculations/archive/r3/07-formal-verdicts-second-half/calculations/two_scale_true_weights.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-07-formal-verdicts-second-half-return/calculations/two_scale_true_weights.py",
+    "sha256": "50e4189620cf57ae03d2192be5e47a35b35abb977bd337a5774f83ace1595720"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/01_landau_boundary.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/01_landau_boundary.command.txt",
+    "sha256": "c54a5b402fb7c2f768e69a2d8e6385c874f145b2f65adb7987e17060431d61da"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/01_landau_boundary.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/01_landau_boundary.output.txt",
+    "sha256": "89ca614bb5a94fd1a4a3e45f74f681ce6653ef6294e34d5b17ca65dc055b9956"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/01_landau_boundary.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/01_landau_boundary.py",
+    "sha256": "761e461b3696d072d9ab80077abe42c8973d5f46adb0f6bf52686f87caa71990"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/02_prime_power_ramps.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/02_prime_power_ramps.command.txt",
+    "sha256": "befca00ce04fa6b31c5c28a8e99f33b30f92daf88305fc3a1e55d113c29d84ec"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/02_prime_power_ramps.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/02_prime_power_ramps.output.txt",
+    "sha256": "50b90bf433adfe8511742b4fb39ed58f57fa0f3a6050c05518f2e2aa38e15d29"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/02_prime_power_ramps.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/02_prime_power_ramps.py",
+    "sha256": "a7e0b644245873b73ea4b1a3dcb2df594691b3931db40aa36026e3828e74d688"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/03_residue_models.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/03_residue_models.command.txt",
+    "sha256": "31af93c76360825f494db3552c927947f5ff73703e4026cbf873f2e112bfa241"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/03_residue_models.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/03_residue_models.output.txt",
+    "sha256": "aabfc97bacb2b695921141812886f1f7dfcef6a0e7590f46fcf72e8fcf5eb5a4"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/03_residue_models.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/03_residue_models.py",
+    "sha256": "ae9f9af907e245d44e7bae6e8cf36a499b40dbe549c98f950ec4583836992055"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/15_induction.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/15_induction.command.txt",
+    "sha256": "c1c229ee907ebde1f1036c350b202edab4c7d333a015b3a5578ecd20c0f1a295"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/15_induction.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/15_induction.output.txt",
+    "sha256": "3120a8fd9fd5683603872cdc779b523da47105e7713d8a47ee2f86b05b9d4159"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/15_induction.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/15_induction.py",
+    "sha256": "d5046c34e3d0fa9522eec2c9d355633ed60a5302f649026a04a3ea473ea885c0"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/a1_valuation_exceptions.csv": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/a1_valuation_exceptions.csv",
+    "sha256": "fe0012f61f7dd2ea84962334b74e3dc1aaa9e58b8e0a50606037b7a0f3b975b9"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/appendix_a1_a2.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/appendix_a1_a2.command.txt",
+    "sha256": "6878482cc1219aba70aef472c67fde02539b6693bd19f5b9f5a6df6927b849a8"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/appendix_a1_a2.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/appendix_a1_a2.output.txt",
+    "sha256": "263ac86efe36b9d96fb585533451025d6374f0f258438420ead59f849e76b295"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/appendix_a1_a2.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/appendix_a1_a2.py",
+    "sha256": "cbfaeabc1229cebf544035d7373d5b384c3faaa74a9c86c3590245fd5a1078cf"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/level_spanning.commands.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/level_spanning.commands.txt",
+    "sha256": "718a3bd185733a1a3c8077b7798f38cc177d7e9e0f70b67ad77b07a48905c4d9"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/level_spanning.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/level_spanning.out.txt",
+    "sha256": "076e0d006072d96a09e194d12102b079e579a677ae23ab97f9c7abe271a70dcd"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/level_spanning.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/level_spanning.py",
+    "sha256": "f574fe9c15705e52fe1048f7f0a844cf293315069c6eb334b02d89fd0850e9be"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/seesaw_fock.commands.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/seesaw_fock.commands.txt",
+    "sha256": "a971848d26b2a0ca9edcba5d2bf22b98831f694adef10e514bc0ac5a62a6e82d"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/seesaw_fock.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/seesaw_fock.out.txt",
+    "sha256": "b6b2f302a38f26cabd72fe13ae593ec81ae6400889853ce2f5362c7c4b20948d"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/seesaw_fock.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/seesaw_fock.py",
+    "sha256": "6e3a7185aad2de6d264283f32b4cf632812b9510759a13ee5197d8acf2b12266"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_main_term.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_main_term.command.txt",
+    "sha256": "2113be8b3b7eed65218830ce8b0ecf7d218788bdc1411412646c9b4b1c361c5f"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_main_term.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_main_term.out.txt",
+    "sha256": "794aa8bf5cfcc72b5b01adf15bee08526879004532166b804528aa7dc7121bb8"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_main_term.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_main_term.py",
+    "sha256": "a16a0ae6fc8154348b508b0b8127b1a58da236dcfbb9d34822fb4b5aef4ebfb2"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_two_scale.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_two_scale.command.txt",
+    "sha256": "8965856ced8541bcba217b0eac73cab1719f62b25599bdbde02d800e3e71a8b2"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_two_scale.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_two_scale.out.txt",
+    "sha256": "8c4e79a29a86c90bfed07c914a5118412c0230c1090d6a07987a9a287df20d55"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step09_two_scale.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step09_two_scale.py",
+    "sha256": "86df6754b27f3bd3548b164c03191e9e4cce659343e2cf995c5e2de6f1eaeaf4"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step10_scales_cutoffs.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step10_scales_cutoffs.command.txt",
+    "sha256": "d816495e85418ce68308df5a2e4e95e9b7db36857c6ef5568e565c14ff0c3a1f"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step10_scales_cutoffs.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step10_scales_cutoffs.out.txt",
+    "sha256": "1fdd747aded609ee7cb17d41605a81d7db22796f48d329eb0893394d9d56dc76"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/step10_scales_cutoffs.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/step10_scales_cutoffs.py",
+    "sha256": "db681f024f559134a39c6985e89de1f61697643dfcf09c034fda3a60b26a2572"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/steps_5_8.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/steps_5_8.command.txt",
+    "sha256": "743338c96f25765efd87f5a7cd0e0bbd4cb5ad0e7b506d5199e7c5bf854fb08f"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/steps_5_8.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/steps_5_8.output.txt",
+    "sha256": "4c0ca56087a8eb78d4ea52be2be1b9afc42b95346369762b7768e630033adf17"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/steps_5_8.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/steps_5_8.py",
+    "sha256": "f4a849cd1fcab25d3c285336676690c248d49df3078714ce450d18071008e303"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/theta_polynomial.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/theta_polynomial.command.txt",
+    "sha256": "a67aeef919ea603168c6b5f3963196ed6e00794265cf02be37fe332747ad5c68"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/theta_polynomial.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/theta_polynomial.output.txt",
+    "sha256": "35b9670439df88fd4079b394f63131f1255fa457bc179142eea028308ca09987"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/theta_polynomial.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/theta_polynomial.py",
+    "sha256": "8ceda65233591e4d6e2f659f9058a6088926375eb2fddee85138647388a40e92"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/twisted_ledger.commands.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/twisted_ledger.commands.txt",
+    "sha256": "851db0a982581cb9473b1847fca3a0a10c827b6e0da5ce11168b81b98aecf025"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/twisted_ledger.out.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/twisted_ledger.out.txt",
+    "sha256": "be004b2242408b9ca57d3497a32cc8a618de151f8fc6e8f55034f4cdc3dc3662"
+  },
+  "data/record/calculations/archive/r3/08-worked-examples/calculations/twisted_ledger.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-08-worked-examples-return/calculations/twisted_ledger.py",
+    "sha256": "0c79f391637b4e5bcda026030d0013f3ddc2a4423dc116822cfb5e0286e1fd8d"
+  },
+  "data/record/calculations/archive/r3/09-literature/calculations/analytic_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/calculations/analytic_checks.py",
+    "sha256": "05fcf895428be46eb0f7a03a00db50f27e5e7c4f646c8e590aca2152be056058"
+  },
+  "data/record/calculations/archive/r3/09-literature/calculations/arithmetic-checks-output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/calculations/arithmetic-checks-output.json",
+    "sha256": "b8b6a0c4e369f5be4d0b8468d67985b765c92cddc6ac8722e5bf98523a7fb7a8"
+  },
+  "data/record/calculations/archive/r3/09-literature/calculations/arithmetic-checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/calculations/arithmetic-checks.py",
+    "sha256": "10784f56f99b148091f51a581272d60c6c804e0eb994df82b03e34d64b703025"
+  },
+  "data/record/calculations/archive/r3/09-literature/calculations/finite_comparisons.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/calculations/finite_comparisons.output.txt",
+    "sha256": "14e1835b336552f407a40d89463a1726d2bdc67d1f51cf2a33fd3adf4f32b230"
+  },
+  "data/record/calculations/archive/r3/09-literature/calculations/finite_comparisons.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/calculations/finite_comparisons.py",
+    "sha256": "d34b8ca0ade210359708af16569892cf276de4be95064a83b64905786cf8eaaf"
+  },
+  "data/record/calculations/archive/r3/09-literature/notes/analytic-comparisons.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/notes/analytic-comparisons.md",
+    "sha256": "0c858834c91ad94f4ff4a5a257d0a153477eeba0a9abd88485ec347f370e2e5c"
+  },
+  "data/record/calculations/archive/r3/09-literature/notes/theta-and-mass-comparisons.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-09-literature-return/notes/theta-and-mass-comparisons.md",
+    "sha256": "515c278332a5f2a9668d856076a9f7a0bf895bd0a36b962f8d3e9ed87a82a8c4"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/README.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/README.md",
+    "sha256": "f071cd5f238032d02a417ddaff990cdac99e89ba6dedda5941e51d22879f4576"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/analytic_reader_checks.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/analytic_reader_checks.output.txt",
+    "sha256": "2dc6ace5be502237cf91a9658ad6789396ebf3932a4a0cd124a7ff414253819a"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/analytic_reader_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/analytic_reader_checks.py",
+    "sha256": "5dc8f4da66d74b65d1ca89232b3a299d20305aebde5271862d216a9926211709"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/analytic_reader_linear_models.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/analytic_reader_linear_models.output.txt",
+    "sha256": "0c6e6448360e29e23f4fca6149a94f03559c82dccece42651e5c84054c6bb6b6"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/analytic_reader_linear_models.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/analytic_reader_linear_models.py",
+    "sha256": "07284878ccf654004258960c2488b0aab81ca56a8cca8cfbbe0c332ec070e087"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/cm_period_checks.output.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/cm_period_checks.output.txt",
+    "sha256": "cbbc1d9ce0956b708e8fb1c8bf8ae897ba323e8b6265c9135830cde30a2bba01"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/seesaw-forms-models.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/seesaw-forms-models.output.json",
+    "sha256": "b2f21c8edabe917fa3aab34e7d2d37b31de9f9ff9cd79acb1236504c70e7a2df"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/calculations/seesaw-forms-models.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/calculations/seesaw-forms-models.py",
+    "sha256": "0289f285b3a7a24c59acdd5a2e67d6123b47c46e5b19547837f755349e512eaf"
+  },
+  "data/record/calculations/archive/r3/10-analytic-reader/notes/SEESAW-DERIVATIONS.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-10-analytic-reader-return/notes/SEESAW-DERIVATIONS.md",
+    "sha256": "1b62a276e46a4b82f73a3417f5153d8baddc3b66763d08da233da7e15d2a03b3"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/arithmetic_lemniscate.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/arithmetic_lemniscate.json",
+    "sha256": "1b23dc4c7f67d99bf7c52e80a113fd99ab217929c2baadee14e6255638410864"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/arithmetic_lemniscate_excess_cases.csv": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/arithmetic_lemniscate_excess_cases.csv",
+    "sha256": "3a9b4c543f3b3db87d416aeaa9387f88eeff78bb0620728523de7734afba7fd7"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/arithmetic_local_checks.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/arithmetic_local_checks.json",
+    "sha256": "898f7b705ac9aec8c14d4ded41635ec208ca8dbc54f660a6f6dffa55b37ca841"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/arithmetic_local_checks.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/arithmetic_local_checks.py",
+    "sha256": "c03bf45ccd4165f35b715c644ea3d14cc8ef822582bb38c2c9e067eaa02695d6"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/lifts_calculations.command.txt": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/lifts_calculations.command.txt",
+    "sha256": "dc362809592077e7dac0caffe6a2ce48885b2fda5bb383d1c46ca8c39b59f99c"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/lifts_calculations.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/lifts_calculations.output.json",
+    "sha256": "0bc42ad111345ee7182b7066e1bf21dd7e3e4f2a5c5439f56000e541be7bae73"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/calculations/lifts_calculations.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/calculations/lifts_calculations.py",
+    "sha256": "65033e9de7352df06c1439908053d369558198dd9ebb5d47786ef4a8268d5138"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/notes/analytic.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/notes/analytic.md",
+    "sha256": "ed97e03b6127f5e0c8e8249f6d3255e2b6991231aff5e7d09a03f95e6d4cc5ce"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/notes/arithmetic.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/notes/arithmetic.md",
+    "sha256": "bed00e21df24b651c411558d52ff6ab5707efd7deef514378a6371d4a9dd1f02"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/notes/lifts.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/notes/lifts.md",
+    "sha256": "043759354370d7728c0d3e64913adc8cb32c6eeb9296bd45eed53fc3ac7f9e94"
+  },
+  "data/record/calculations/archive/r3/12-open-questions/proposals/arithmetic_lean_statements.md": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-12-open-questions-return/proposals/arithmetic_lean_statements.md",
+    "sha256": "7682597893907222656245ba6a53b25378715364748597f0c19ec2b7b367d916"
+  },
+  "data/record/calculations/archive/r3/15-editor/calculations/a1_replay.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-15-editor-return/calculations/a1_replay.output.json",
+    "sha256": "9adf22ad122ef166a92701b5d43b5167b0b73b7dcddc1a21ab6fbc9edaeb9611"
+  },
+  "data/record/calculations/archive/r3/15-editor/calculations/a1_replay.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-15-editor-return/calculations/a1_replay.py",
+    "sha256": "45d8e8fb87e698cafd46a21a3da902e18f75191606884765a612fc3b721ea1ac"
+  },
+  "data/record/calculations/archive/r3/15-editor/calculations/landau_boundary.output.json": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-15-editor-return/calculations/landau_boundary.output.json",
+    "sha256": "e3105032b9e3be0ada48bb52ab5551f3b4862df6c9e4249c7b9cf95a10aaadce"
+  },
+  "data/record/calculations/archive/r3/15-editor/calculations/landau_boundary.py": {
+    "source_archive": "ROUND-3-RETURNS.zip",
+    "member": "rubinstein-r3-15-editor-return/calculations/landau_boundary.py",
+    "sha256": "64012cf06c69b5ce9b60c3c56cb30681731b95badf7fe1423bf2db2690364552"
+  },
+  "data/record/calculations/archive/r4/03-twist-and-chebyshev/calculations/chebyshev_checks.command.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-03-twist-and-chebyshev-return/calculations/chebyshev_checks.command.txt",
+    "sha256": "c1950622d810995633bbea93642c9ec22e84c59ed2115d9f67257fb5e0915713"
+  },
+  "data/record/calculations/archive/r4/03-twist-and-chebyshev/calculations/chebyshev_checks.output.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-03-twist-and-chebyshev-return/calculations/chebyshev_checks.output.json",
+    "sha256": "7947f2c022cc1b287cb618b8f5a0df22ec373a7d4786f6153b37a7843876f75b"
+  },
+  "data/record/calculations/archive/r4/03-twist-and-chebyshev/calculations/chebyshev_checks.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-03-twist-and-chebyshev-return/calculations/chebyshev_checks.py",
+    "sha256": "3d0b49a2dbafac8a0ff49e2bec2f0c049262be18794d4ec98256084262c0b44c"
+  },
+  "data/record/calculations/archive/r4/03-twist-and-chebyshev/notes/density_tradeoff.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-03-twist-and-chebyshev-return/notes/density_tradeoff.md",
+    "sha256": "4f4966fe95a576f42418b6e4cb3840dad40e578eaf537231c56c6f2147a1e1e8"
+  },
+  "data/record/calculations/archive/r4/03-twist-and-chebyshev/notes/two_prime_model.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-03-twist-and-chebyshev-return/notes/two_prime_model.md",
+    "sha256": "1e462bd43c157fc51b5d4184c284516e7308298001d0484bb3e51e5762043be6"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/calculations/check_costs-output.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/calculations/check_costs-output.json",
+    "sha256": "ddf54203f2e88b0b2e98e215add0c85ff03da4f8a40ceeecf48044e2e011d426"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/calculations/check_costs.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/calculations/check_costs.py",
+    "sha256": "dc83945a75baddd4b9331740d4c0afc8446227562b282cd756750ab9660f9ed9"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/calculations/check_gram_models-output.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/calculations/check_gram_models-output.json",
+    "sha256": "0af43f0001bdf55e34c4453b609eaab6a248df10a2602960bfb162bde3de5ba7"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/calculations/check_gram_models.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/calculations/check_gram_models.py",
+    "sha256": "311965fbfa695b7236dfd420dcbb03eeb151fd93ef4902679946cb04841b0d9f"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/notes/determinant-method.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/notes/determinant-method.md",
+    "sha256": "03dc1aea2f8c3e279ba938af5bca0abf63565c5dcda7d10dc7d451b639c7a23a"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/notes/sharper-bound.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/notes/sharper-bound.md",
+    "sha256": "00436aca00f197fa29f446595df138c9196d92e75183f8c5f90183914026b7f2"
+  },
+  "data/record/calculations/archive/r4/05-gram-determinant/notes/worked-examples.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-05-gram-determinant-return/notes/worked-examples.md",
+    "sha256": "d6f9299bc075e98836d705b0873e505d935de821b3056f02bdc2b844dbbf34b0"
+  },
+  "data/record/calculations/archive/r4/06-main-term-and-lifts/calculations/audit_arithmetic.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-06-main-term-and-lifts-return/calculations/audit_arithmetic.py",
+    "sha256": "085feea798ff7750194eec9b555ac5dbbec1cb335f5e66a8a60ee2f8d7d5f615"
+  },
+  "data/record/calculations/archive/r4/06-main-term-and-lifts/calculations/cancellation_refinement.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-06-main-term-and-lifts-return/calculations/cancellation_refinement.py",
+    "sha256": "11db2017f1ed5a6063acc6c4a811bbf21f2e1098b1dd7fd494542cc3d66b8d09"
+  },
+  "data/record/calculations/archive/r4/07-theorems-a-b-c/calculations/check_ab.output.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-07-theorems-a-b-c-return/calculations/check_ab.output.json",
+    "sha256": "52a5a187385710f661e4f4d55616ac8049bc35c2aa129e555f304b087cdbe56f"
+  },
+  "data/record/calculations/archive/r4/07-theorems-a-b-c/calculations/check_ab.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-07-theorems-a-b-c-return/calculations/check_ab.py",
+    "sha256": "2ba3f1e689b6f0ca4c840e8aad37edc8065a85ad8e08093de1cbbc4d2aa66809"
+  },
+  "data/record/calculations/archive/r4/07-theorems-a-b-c/calculations/congruence_lattice.output.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-07-theorems-a-b-c-return/calculations/congruence_lattice.output.json",
+    "sha256": "56af0586dec8aebe65daef20bfd7b04317ff499480a35a8cf8815e7ad26ab44f"
+  },
+  "data/record/calculations/archive/r4/07-theorems-a-b-c/calculations/congruence_lattice.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-07-theorems-a-b-c-return/calculations/congruence_lattice.py",
+    "sha256": "92c94edbf512a4b22a7853cdb4698e94611e12c9e531e06ee59526f7a99b04f7"
+  },
+  "data/record/calculations/archive/r4/07-theorems-a-b-c/notes/congruence-lattice.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-07-theorems-a-b-c-return/notes/congruence-lattice.md",
+    "sha256": "8a12777f05570a09f424ad68207ef29b82f944825910fee8798b107d0e8a66ff"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/calculations/arithmetic_bridge_checks.command.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/calculations/arithmetic_bridge_checks.command.txt",
+    "sha256": "1401a680dea42fb696128bb859feef48f73cd08de5e28a83b6f334856e64c69d"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/calculations/arithmetic_bridge_checks.output.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/calculations/arithmetic_bridge_checks.output.txt",
+    "sha256": "77e6c819e903a27dd10529d8d0a9a3aba52dec7f363469d6120c90d94d206a24"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/calculations/arithmetic_bridge_checks.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/calculations/arithmetic_bridge_checks.py",
+    "sha256": "0246e8a115db87e406ca44aba1ce38f594dd283d20531e2d194271b25c0c1996"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/calculations/density_checks.output.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/calculations/density_checks.output.txt",
+    "sha256": "e26a6f2c7908d0cad06def302ce1c4dfddc5909a443db5b37ee2e0890fffe052"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/calculations/density_checks.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/calculations/density_checks.py",
+    "sha256": "d9afe13c68072975716bd92f2ae0bd3410927b2d68170b2e41f15347124ee844"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/notes/ARITHMETIC-INTERFACES.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/notes/ARITHMETIC-INTERFACES.md",
+    "sha256": "9e996a8ac926e92d34be273ae5cdc3695e1557825187d111b388be3fdc1cb13d"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/notes/LANDAU-CRITERION-AUDIT.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/notes/LANDAU-CRITERION-AUDIT.md",
+    "sha256": "86bbd515bb8f511264f6be1fa126d947a6cc4b8213885fd5239b70da882c5335"
+  },
+  "data/record/calculations/archive/r4/10-referee-analytic/notes/STEPS-5-AND-10.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-10-referee-analytic-return/notes/STEPS-5-AND-10.md",
+    "sha256": "faadcde46c91353156b9675b25241fc855326064f21adb20d2f7a2fbc64c4caf"
+  },
+  "data/record/calculations/archive/r4/11-referee-arithmetic/calculations/cm_period_checks.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-11-referee-arithmetic-return/calculations/cm_period_checks.py",
+    "sha256": "71d34c49d4e6c8d101dfb3738a71329fa85a51596caa75221cb3b542a16bdf80"
+  },
+  "data/record/calculations/archive/r4/11-referee-arithmetic/calculations/gram_arithmetic.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-11-referee-arithmetic-return/calculations/gram_arithmetic.py",
+    "sha256": "cc25a6d3df8dad28ba70ac738fad769cca46956d064a2217f54d7fc16e591175"
+  },
+  "data/record/calculations/archive/r4/11-referee-arithmetic/calculations/theta_valuation_checks.command.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-11-referee-arithmetic-return/calculations/theta_valuation_checks.command.txt",
+    "sha256": "a144b68a2039d2f93eca59f87a0448dd9d98823143a33c8bf3ce28adf5640784"
+  },
+  "data/record/calculations/archive/r4/11-referee-arithmetic/notes/theta_exact_valuation.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-11-referee-arithmetic-return/notes/theta_exact_valuation.md",
+    "sha256": "3fa409f44761effb7a27cbc3f36f3b5484b8193ac632263bf4d41ecd70ce9174"
+  },
+  "data/record/calculations/archive/r4/11-referee-arithmetic/notes/two_prime_ledger.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-11-referee-arithmetic-return/notes/two_prime_ledger.md",
+    "sha256": "bc84b7846e4fc082b0b27d3517ebcb1096f2cc5d6ab198758f4d9ee62c0d9dd8"
+  },
+  "data/record/calculations/archive/r4/12-literature/calculations/analytic_checks.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-12-literature-return/calculations/analytic_checks.py",
+    "sha256": "e128be347095aa9cfd4704d447285989cb71248bf97ab5b37a1fa74f5e366c8e"
+  },
+  "data/record/calculations/archive/r4/12-literature/calculations/cm-normalisations.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-12-literature-return/calculations/cm-normalisations.py",
+    "sha256": "dc4da6b7a6a6b715688ed50c22d946e8f2503d4f9cce3cc80eb9cbacd4997171"
+  },
+  "data/record/calculations/archive/r4/12-literature/notes/automorphic-literature.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-12-literature-return/notes/automorphic-literature.md",
+    "sha256": "51d26e8dc5d81a1e74759449508e4302d7761f179a9fb15579d2d69935a06579"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/C2001_split_factor_certificate.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/C2001_split_factor_certificate.json",
+    "sha256": "7b95fc69eddd3b938dadef5577865f19a2e96a5d697d904f5e5d961c4b7b29e9"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/cofactor_certificates.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/cofactor_certificates.json",
+    "sha256": "ed8e09d6d5437104cabbd29d286963729824ea088e57001805a87f55c88f1cf6"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/universal_cm_derivatives.json": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/universal_cm_derivatives.json",
+    "sha256": "e1113f6856f77cb3f9540c30b8bdd14796a9db74125714b9afd36d11b8e5ebd2"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/universal_cm_derivatives.output.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/universal_cm_derivatives.output.txt",
+    "sha256": "cc53e29ce8282357cda8cd535785e2cd0ddb8c5ce8c64746b2ae86c2a02feb5c"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/universal_cm_derivatives.py": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/universal_cm_derivatives.py",
+    "sha256": "5b1f19569c3ee4c926832409507a821ed6faadc50d465bdfe5ac47fc705da790"
+  },
+  "data/record/calculations/archive/r4/15-open-items/calculations/verify_split_factor.output.txt": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/calculations/verify_split_factor.output.txt",
+    "sha256": "cfd7aaa669600e7a7f485c738248bea119f41aa9d31aae435f94b25e1f510445"
+  },
+  "data/record/calculations/archive/r4/15-open-items/notes/arithmetic-resolution.md": {
+    "source_archive": "ROUND-4-RETURNS.zip",
+    "member": "rubinstein-r4-15-open-items-return/notes/arithmetic-resolution.md",
+    "sha256": "ccb63a8ceb00cd06a7ef80c782ed307cee9396b6e84895b799cc9cc442a938a2"
+  },
+  "data/record/calculations/archive/r5/01-introduction/calculations/check_gram_and_rank.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/01-introduction/calculations/check_gram_and_rank.py",
+    "sha256": "fac2ef81113ee73b1955cd92a2e71e4bf617f330a0f2929ec05b6cf9b495e751"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/analytic_models.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/analytic_models.py",
+    "sha256": "fe63eb57eaea14acdaa12af7bd86cff1398c6cbbb0363fea9b21226796ecae18"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/complete_remainders.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/complete_remainders.output.json",
+    "sha256": "7c3d5a04bfd990bf8f9def3707484ce17e97982815d53cd9c0e8eaa3eda18cf2"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/constant_certificate/independent_hurwitz_jet_checks.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/constant_certificate/independent_hurwitz_jet_checks.json",
+    "sha256": "5cb79912cbcf23cc858ae8034f0da3a91799fe70a9a465f57ba0cd1ff563ea2f"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/constant_certificate/summary.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/constant_certificate/summary.json",
+    "sha256": "8a83c30ddd328cf3acb46946f148dd344386b7433e53b069c7e2f892dbc621d6"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/independent_checks.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/independent_checks.output.json",
+    "sha256": "29dbd528e05034105fb03592b6b0011897b2142c5db0b97e395abe36c3e434be"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/calculations/verify_constant_ledger.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/calculations/verify_constant_ledger.output.json",
+    "sha256": "be8ebcc01c4dc437f597fb5f60e8fb2b5722b988439d4db8d0f25b7f60f25867"
+  },
+  "data/record/calculations/archive/r5/02-analytic-steps/notes/constant-certificate-method.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/02-analytic-steps/notes/constant-certificate-method.md",
+    "sha256": "3f815318111821cf3144a2dcd6e66e21110776789c67353f633232420d7c3ab3"
+  },
+  "data/record/calculations/archive/r5/03-twist-and-chebyshev/calculations/prime_inventory.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/03-twist-and-chebyshev/calculations/prime_inventory.json",
+    "sha256": "c8bf168b68576355fde7e106c5d9ad0165070b1274eb219046ae4d7bfe2b1753"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/cm-9239-weber-model.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/cm-9239-weber-model.json",
+    "sha256": "2f25b748e39775bb5119857cf5da3c86d685110c69e8d3cc0e83a8110ecaed96"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/complete-census.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/complete-census.json",
+    "sha256": "07c10594e201d3dae361afd65be9f92d13a98efc6f5c84a92ca2a9173665e548"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/independent-norm-checks.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/independent-norm-checks.json",
+    "sha256": "8e5dc31232fc15cccb9c0ff8385c4e1214045d77cad4397f60b7da13c3c0beab"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/local-valuations.csv": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/local-valuations.csv",
+    "sha256": "2380056d988967a23bf5690bf2cc76ff4cbb9bf3c408d8d24cf34656745ee415"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/minimum-and-average.csv": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/minimum-and-average.csv",
+    "sha256": "bbe642552003d357a69ffd04102d452565708eaf8ff2301635546953b2b2e6ea"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/theta_unit_residue_check.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/theta_unit_residue_check.output.json",
+    "sha256": "b66c6aa3f303d019487066fe7f18f77712bd3b9ebecd436f69eff231be2cb98a"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/theta_unit_residue_check.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/theta_unit_residue_check.py",
+    "sha256": "e9a53c6f5daca3b70b5c5cb609e0a9464552cc573dff8ec50761046356494ca1"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/calculations/verify_census_independently.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/calculations/verify_census_independently.output.json",
+    "sha256": "91b96048ef85c7c3d4d270580e7f6b8982f69ec10b1f40b8019ed6e3d210aba0"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/notes/CENSUS-INDEPENDENT-REVIEW.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/notes/CENSUS-INDEPENDENT-REVIEW.md",
+    "sha256": "e2acee4e90f6d90f0973a7bef75ad77b8705529c6b5c3c8ae1a5955440976660"
+  },
+  "data/record/calculations/archive/r5/04-cm-and-period/notes/CM-9239-CENSUS.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/04-cm-and-period/notes/CM-9239-CENSUS.md",
+    "sha256": "b511989f3ba69bce4a4eb39550cfe3bcb2f13fbbb5253a4b617d9937953c9f3e"
+  },
+  "data/record/calculations/archive/r5/05-gram-determinant/calculations/verify_gaussian_gram.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/05-gram-determinant/calculations/verify_gaussian_gram.command.txt",
+    "sha256": "8cd42de7c13961fea6bd3030a05a9e1bc481cee7cb0a73fcf75b39b33f1f8931"
+  },
+  "data/record/calculations/archive/r5/05-gram-determinant/calculations/verify_gaussian_gram.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/05-gram-determinant/calculations/verify_gaussian_gram.output.json",
+    "sha256": "3500f5460c6892109d07bda835eab4993315afc16867e216e0aece71af22921d"
+  },
+  "data/record/calculations/archive/r5/05-gram-determinant/calculations/verify_gaussian_gram.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/05-gram-determinant/calculations/verify_gaussian_gram.py",
+    "sha256": "778daee16e4dbb083eef80476c4b07588a3a6d98df14e98f62ac756e7e3cdfb7"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.json",
+    "sha256": "c5f1f761ea2bfaec9f5b6054fe811b7016f0242e9d94a0b31a122e9431351581"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.output.txt",
+    "sha256": "1cf07fb580ec1e8e7cb8a5003dc02a0f5d7f136b3c6cc4ab9d50a751d864ef7d"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/inert-share/certify_inert_share.py",
+    "sha256": "1c18e6bb37af146ada10194d2a3d97d06c55f4d2798308ccb40f1590b052c0be"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/retained_rank.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/retained_rank.command.txt",
+    "sha256": "fdeceed60f2d1a37be002e45e8f48d85044bafb46cd2125e5fc5945050c8060f"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/retained_rank.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/retained_rank.output.json",
+    "sha256": "c7eb775f206aaaa134766bb5d8d184492a0258aa9498e9408bd8e09396f373db"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/calculations/retained_rank.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/calculations/retained_rank.py",
+    "sha256": "ab2a2e5720b6bd2ba2ba41c09cdcf2d971d5ec0689190fb3754d0083a61e5c0c"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/notes/FORMAL_AUDIT.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/notes/FORMAL_AUDIT.md",
+    "sha256": "bf797ef483a0c3cb7a1c2b8ede294eaaf67c56196b1618baa30b63c77160e3e1"
+  },
+  "data/record/calculations/archive/r5/06-main-term-and-lifts/notes/INERT-SHARE-REPORT.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/06-main-term-and-lifts/notes/INERT-SHARE-REPORT.md",
+    "sha256": "bb329482c3c1b3527c005d49c567488527c181737523afa856b59abb53eda3eb"
+  },
+  "data/record/calculations/archive/r5/07-theorems-a-b-c/calculations/check_sharp_rank.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/07-theorems-a-b-c/calculations/check_sharp_rank.py",
+    "sha256": "8894f9d81aa3a2d8dc4c61df4e239a26b40c6dcd58c053be4aa9ca4f750df8d2"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a2/a2_exact-r5.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a2/a2_exact-r5.output.txt",
+    "sha256": "4a192ac1538325d84cc170fd67329bc6a8aa19d4ab6414a2ccb83499279964f6"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a2/a2_exact.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a2/a2_exact.command.txt",
+    "sha256": "560361786ff1cee6d2f56e229dc3a335320e6a2be9302b3c2ff4d873669ce928"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a2/a2_exact.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a2/a2_exact.output.txt",
+    "sha256": "4a192ac1538325d84cc170fd67329bc6a8aa19d4ab6414a2ccb83499279964f6"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a2/a2_two_adic.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a2/a2_two_adic.output.txt",
+    "sha256": "35b28788f6f19d998839f6f9b649a9cb9e9a2b92ab8c04832abe1911fe6caaaa"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a3a4/appendix_a3.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a3a4/appendix_a3.command.txt",
+    "sha256": "d695eeb632f13c66e6ffec1cef9af4d7769c64bfedc6e1bfa8a6b1eaf0dc5744"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/a3a4/appendix_a3.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/a3a4/appendix_a3.output.txt",
+    "sha256": "ba3a7a4f4f272aef8d0654e33ca228c28c752870271736c85bc3c5682ea2076a"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/cofactor/cofactor_certificates.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/cofactor/cofactor_certificates.py",
+    "sha256": "5b6401c09df0a729002844c7192cb75c5ad74b06865186e81652b00b4bf8af32"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/cofactor/verify_cofactor_return.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/cofactor/verify_cofactor_return.output.json",
+    "sha256": "b81bd2616321a129984049164ef7cb12be4a6c85e26a58f2ef4dbebc673549e6"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/cofactor/verify_cofactor_return.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/cofactor/verify_cofactor_return.py",
+    "sha256": "159327bedc0a0cb8cc89d5c29c10cf897b45939627c0b3af2d2d02a29ea3b452"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/cofactor/verify_split_factor.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/cofactor/verify_split_factor.py",
+    "sha256": "5e67b5a9d68934f4eb7ec972478ea500970fcf5cd106339f27472fb5a2e527dc"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/meta/check_elementary.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/meta/check_elementary.output.json",
+    "sha256": "4c590f49a10fb3d21c16624f9c3a1b914d9945e74071b16d4a3afb999aa815ae"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/meta/check_elementary.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/meta/check_elementary.output.txt",
+    "sha256": "4c590f49a10fb3d21c16624f9c3a1b914d9945e74071b16d4a3afb999aa815ae"
+  },
+  "data/record/calculations/archive/r5/08-appendix/calculations/meta/check_elementary.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/08-appendix/calculations/meta/check_elementary.py",
+    "sha256": "5c26f7c2ebc572242b923492e68e729070b794e550f0c0306ed8a30a4a0408dc"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/analytic/analytic_checks.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/analytic/analytic_checks.command.txt",
+    "sha256": "c777f36aa3e893eed8fd9e30e57da088c6425d8a25ae0905cb248ddb03a5a19e"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/analytic/analytic_checks.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/analytic/analytic_checks.output.json",
+    "sha256": "3406ea51c6bf59dbfcf28e1173e012c0972c543bf3d72aa5a14f59876c2f0ad1"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/analytic/analytic_checks.output.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/analytic/analytic_checks.output.txt",
+    "sha256": "3406ea51c6bf59dbfcf28e1173e012c0972c543bf3d72aa5a14f59876c2f0ad1"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/analytic/analytic_checks.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/analytic/analytic_checks.py",
+    "sha256": "de15ae18db0b8f0e13a03da3292637b29818c7f14d86d4e64319309f0008493d"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/appendix/appendix_extra_checks.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/appendix/appendix_extra_checks.output.json",
+    "sha256": "005fc88276d2d58f36342710a69970689221f65a1a6fd889d4ff879c569b7bb0"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/appendix/appendix_extra_checks.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/appendix/appendix_extra_checks.py",
+    "sha256": "2ecbecdd9de7d65962b32b1380d241d2ca09fa60a19d6e6bd04534372f70261b"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/appendix/cofactor/cofactor_certificates.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/appendix/cofactor/cofactor_certificates.py",
+    "sha256": "5b6401c09df0a729002844c7192cb75c5ad74b06865186e81652b00b4bf8af32"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/cm_gram/cm_gram_checks.command.txt": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/cm_gram/cm_gram_checks.command.txt",
+    "sha256": "0e0e66e18b21f9bb482aa7c207d0128c40f7b0322d2cfb3ac26e3c4fc3e5577e"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/cm_gram/cm_gram_checks.output.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/cm_gram/cm_gram_checks.output.json",
+    "sha256": "9fa4b39a8c04ca5413959e84a6d363c0b3c474815daee316b6c60dc9e6016dd2"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/cm_gram/cm_gram_checks.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/cm_gram/cm_gram_checks.py",
+    "sha256": "d795090e7571499abe1c6887ff881e94c30d15ccfc88dab51df48cb96f539fb4"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/later/independent_checks.out.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/later/independent_checks.out.json",
+    "sha256": "01b69a71884ff1f10cc3245bdd8111b40077f10b5ea1fca1a2ceae87c53a71f8"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/later/independent_checks.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/later/independent_checks.py",
+    "sha256": "f54e87e3f03c690b3df1b2acecc31e4e7d56cfd72e81d5cadb077bf062eb04a6"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/later/induced_interval.out.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/later/induced_interval.out.json",
+    "sha256": "2634ac0f59c18bd33d7b13bc82de65ad2b7a4bbb9d72be1bcc7671b9d3076a31"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/later/induced_interval.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/later/induced_interval.py",
+    "sha256": "49c728a41730dc99976984e5b98e1ec3de5011c7c760318aa613fe6e8771d9c7"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/calculations/later/reproduced/receipt.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/calculations/later/reproduced/receipt.json",
+    "sha256": "2b2e26998358e048a908ea2cb07412d50ed02a52982d41a002aae943a31cb461"
+  },
+  "data/record/calculations/archive/r5/09-original-notes/notes/audits/appendix/PROOFS.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/09-original-notes/notes/audits/appendix/PROOFS.md",
+    "sha256": "dd7aff68e29e5c416b497f4db41b0ee52896490c7727c863fe01a35e53c046da"
+  },
+  "data/record/calculations/archive/r5/14-referee/notes/SHARPER-RANK.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/14-referee/notes/SHARPER-RANK.md",
+    "sha256": "f3549c204eae2b28cebc745b892d41aea6ec7251652985a39f68ec622715518a"
+  },
+  "data/record/calculations/archive/r5/15-open-items/calculations/explicit_prime_second_moment.py": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/15-open-items/calculations/explicit_prime_second_moment.py",
+    "sha256": "39cfd4e9a093a9c426549042a80e811ebcc657c5163c9d59749c6ed5088edb43"
+  },
+  "data/record/calculations/archive/r5/15-open-items/calculations/factor_ledger.json": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/15-open-items/calculations/factor_ledger.json",
+    "sha256": "bea8c83b741376e2f182b075d9945224ad4b1a789e137c5c96b0db5bd9a7733f"
+  },
+  "data/record/calculations/archive/r5/15-open-items/notes/ARITHMETIC.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/15-open-items/notes/ARITHMETIC.md",
+    "sha256": "dcf604e75e2b4d1d1fb7e0e5a6a5d3d775c48d006dccceb35bc967c90a3f6771"
+  },
+  "data/record/calculations/archive/r5/15-open-items/notes/SECOND-MOMENT-BOUND.md": {
+    "source_archive": "ROUND-5-RETURNS.zip",
+    "member": "returns/15-open-items/notes/SECOND-MOMENT-BOUND.md",
+    "sha256": "5a5c610be91140df78e6e16499f56fdd1099503385106c7e9583fc9a4257a2ec"
+  },
+  "data/record/calculations/archive/r6/01-introduction/calculations/check_admissibility_and_cancellation.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/01-introduction/calculations/check_admissibility_and_cancellation.output.json",
+    "sha256": "b8a218e994ae3a23bc9d2304deb62b02e04178468d7a941214be6fcedce3a36c"
+  },
+  "data/record/calculations/archive/r6/01-introduction/notes/ADMISSIBILITY-AND-CANCELLATION.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/01-introduction/notes/ADMISSIBILITY-AND-CANCELLATION.md",
+    "sha256": "5cbe8c01c20641380e2867b334cd0aff166a164242ef80432d2b23922267a38f"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/METHOD.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/METHOD.md",
+    "sha256": "68c54b9a151c8d90fc72334e6a11753c746ebcf860e1f256ef818abe67081bbf"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/RUN_RECEIPT.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/RUN_RECEIPT.json",
+    "sha256": "511826289be3dedda3500722466387a6ab9e2254e531c5e93fe8cdda3dc8a341"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/continuous_interval_certificate.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/continuous_interval_certificate.json",
+    "sha256": "9e255096c9ca14543ae06ee3cc75acdfaf13aa67acb2f49e7157015429bfbe38"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/dense_remainder_grid.csv": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/dense_remainder_grid.csv",
+    "sha256": "1c4c6263e7639bf7303bd2154520972ba5cce714926ce437c4611c5a0935f7c0"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/dense_remainder_grid.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/dense_remainder_grid.output.json",
+    "sha256": "e631e2bd1cd214dc1f8dbaae4847d25a0f8f350af0021b987a76462dab364705"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/run_grid.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/run_grid.py",
+    "sha256": "14eac3c38f751da5cc74296ff5080c617d29bb4c13b41e82a6063e9d11957357"
+  },
+  "data/record/calculations/archive/r6/02-analytic-steps/calculations/table_rows.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/02-analytic-steps/calculations/table_rows.json",
+    "sha256": "eeadf893b9da94b6c9ed89652b79e2826425c90ec42a29525f37b5c8b0f6c55c"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/check_fundamental_periods.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/check_fundamental_periods.output.json",
+    "sha256": "038ba5ccc13f24251b08bebec3fe203283c3d6712ffc3089b2d9eb63ff5ea867"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/prime/prime_contour_406516.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/prime/prime_contour_406516.json",
+    "sha256": "7760544d5b846ea90fd58734b34b86dfa08d25b45d032ede2701c9f75f5fec4f"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/prime/prime_replay.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/prime/prime_replay.py",
+    "sha256": "0dc77ecf0992e3d46bfb09fd7f71198c9028a23cc14f4feb39f0ac078b2cd0e7"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/theta_cm7.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/theta_cm7.output.json",
+    "sha256": "9f03b5dc12136501ea6889dcdb528b2714bdb093a9740a1090f98480253bf81d"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/theta_progressions.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/theta_progressions.json",
+    "sha256": "147e6b239e72cb891aeb38ffb83ece01b40660b2fe4c574f04bd908975554631"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/theta_progressions.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/theta_progressions.output.json",
+    "sha256": "147e6b239e72cb891aeb38ffb83ece01b40660b2fe4c574f04bd908975554631"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/calculations/theta_progressions.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/calculations/theta_progressions.py",
+    "sha256": "6536fbdfca6a49c55830df816590c02b0258927c4900f96342b4bf99bd3baee8"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/notes/CM-VALUATION-PROOFS.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/notes/CM-VALUATION-PROOFS.md",
+    "sha256": "f0a421401ebecc7366a995d0097793ff002f9964081a544c9de83a8734b18299"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/notes/PERIOD_FORMAL_BRIDGE.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/notes/PERIOD_FORMAL_BRIDGE.md",
+    "sha256": "cf14f5a682aceacd82b8adf52d2fd90491b3b0ad87b1425d988e136f31592cc9"
+  },
+  "data/record/calculations/archive/r6/03-arithmetic-steps/notes/THETA-CENSUS.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/03-arithmetic-steps/notes/THETA-CENSUS.md",
+    "sha256": "cee9ef1c44d2a4629152c4dcc6195e1a83420515254abf9130bf0d5219203332"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/determinant/verify_calculations.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/determinant/verify_calculations.output.json",
+    "sha256": "91f60f8a99191e47c50b954a9e39c9c77af85fc3efc89debcc75defb948097df"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/determinant/verify_calculations.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/determinant/verify_calculations.py",
+    "sha256": "9388dd5b51b8e5ba0dd5274bb045fddc8cf6d1bcaa748a89297d38504b8afcbe"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/main_term/check_budgets.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/main_term/check_budgets.output.json",
+    "sha256": "6396f3c8a4cfb86a9821a778ddcd68964d597187c75dd6db422476a412e66d44"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/main_term/check_budgets.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/main_term/check_budgets.py",
+    "sha256": "52f8fcd9291848a0fe456fe87803754a16988f2f152cddbafbd3354c638bb7b4"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/seesaw_checks.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/seesaw_checks.output.json",
+    "sha256": "218806981c81892f88b74814ccbe7ebc88b0880cf1853ec34ad190a29d375f97"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/seesaw_checks.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/seesaw_checks.py",
+    "sha256": "70fd22745ef2a2897ce694b4140dc1741bdba5f57ddf7f0b7cb3974edd8e5a99"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/seesaw_nonzero.compile.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/seesaw_nonzero.compile.json",
+    "sha256": "29551e7104892550490f135cd79d0685d5aa759cb24273fa80d604bdf0a0b15e"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/seesaw_nonzero.lean": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/seesaw_nonzero.lean",
+    "sha256": "2408fd51a72eeec8a8d6f8066a5d10454bb790e84a5ee39c7b04c1079cfc961f"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/calculations/seesaw_nonzero.output.txt": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/calculations/seesaw_nonzero.output.txt",
+    "sha256": "655841e392abd7f46be06450c0b1980850b252e4f613d2cbdaad9530082cee0a"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/notes/seesaw-nonvanishing.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/notes/seesaw-nonvanishing.md",
+    "sha256": "b3ed56d64a24ac88665976855e1cb82c6b4352b54242f0526d7b1477174fcb28"
+  },
+  "data/record/calculations/archive/r6/04-determinant-and-main-term/notes/seesaw-splitting-character.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/04-determinant-and-main-term/notes/seesaw-splitting-character.md",
+    "sha256": "e96ea6b0c84275643e019ece8ac34fe803496022438bb4fb08cbadd779a08335"
+  },
+  "data/record/calculations/archive/r6/05-theorems-a-b-c/calculations/level13_checks.out.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/05-theorems-a-b-c/calculations/level13_checks.out.json",
+    "sha256": "1f6fafb13ba100d62bd294af505b75fed349cb0724f1295b08543f19a7f0bbbd"
+  },
+  "data/record/calculations/archive/r6/05-theorems-a-b-c/calculations/level13_checks.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/05-theorems-a-b-c/calculations/level13_checks.py",
+    "sha256": "5e4abce1bdb6afd72541d9e148395cabb4a3bdf325dbf55ba0a21601c1c684df"
+  },
+  "data/record/calculations/archive/r6/05-theorems-a-b-c/notes/THETA-EXAMPLE.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/05-theorems-a-b-c/notes/THETA-EXAMPLE.md",
+    "sha256": "c4ac840b64c29a3aeb502c4d842cde4a78653af392923995c635c607cde33806"
+  },
+  "data/record/calculations/archive/r6/06-appendix/calculations/lean/FamilyComparison.compile.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/06-appendix/calculations/lean/FamilyComparison.compile.json",
+    "sha256": "84e46c23ddfa6b2b97e5a80227fedfe3393791ef1a777517c2f96f5367ed7795"
+  },
+  "data/record/calculations/archive/r6/07-referee-analytic/calculations/analytic_checks.output.json": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "calculations/analytic_checks.output.json",
+    "sha256": "5b577d32da6e99d4cdfe29463109ec4fd42905a2945c224f3fa985f6156f63b3"
+  },
+  "data/record/calculations/archive/r6/07-referee-analytic/calculations/analytic_checks.py": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "calculations/analytic_checks.py",
+    "sha256": "834152c9b161daaa303ecb8cfbe61a9bc26d325eedff35c1a2e2950fec75d251"
+  },
+  "data/record/calculations/archive/r6/07-referee-analytic/notes/EXPLICIT-FORMULA.md": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "notes/EXPLICIT-FORMULA.md",
+    "sha256": "17e984c5368de0eea7b63def726aa1d37373ec84476240400be777afa9a7a780"
+  },
+  "data/record/calculations/archive/r6/07-referee-analytic/notes/density/density-proof-206.md": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "notes/density/density-proof-206.md",
+    "sha256": "abf240133f9166b44782a5745e2907521663d47509bed7fddcdc78ac3b0fd5a6"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/Q101_trial.json": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/Q101_trial.json",
+    "sha256": "7276c01fc066fdef7df89f28adbaa45f083995ed747caedb5fdfc0f5e9819011"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/Q501_trial.json": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/Q501_trial.json",
+    "sha256": "78360b512866339120294e67fd99b09bf75cb840107d5c94df490e57a18ad121"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/trial_bound.rerun.json": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/trial_bound.rerun.json",
+    "sha256": "d2d5906227ccd168752f15d54ea3592308611c725ba24c97da8ed724aaf3cdcb"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/trial_segmented.rerun.json": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/trial_segmented.rerun.json",
+    "sha256": "790e2fbca7402d869e36b084c1e56efe3379c34499b4c1d00f53c97f79a2dbcf"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/verify_appendix_factors.output.json": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/verify_appendix_factors.output.json",
+    "sha256": "297a5d68165c7b09bf3476ac1176d70cb383b17ebc61a8dfe1c1592e30c77df2"
+  },
+  "data/record/calculations/archive/r6/08-appendix/out/work/verify_appendix_factors.py": {
+    "source_collection": "rubinstein-round6",
+    "member": "adj6/08-appendix/out/work/verify_appendix_factors.py",
+    "sha256": "2b40ef4b716b14081d5b4600355ad72fd3e347251562e6bd62152319c9f9661b"
+  },
+  "data/record/calculations/archive/r6/10-reader-newcomer/calculations/analytic_checks.output.json": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/analytic_checks.output.json",
+    "sha256": "b0793170713d95f17892f57c239fee63eb6044e120a4803d73d2b837d057fee3"
+  },
+  "data/record/calculations/archive/r6/10-reader-newcomer/calculations/analytic_checks.py": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/analytic_checks.py",
+    "sha256": "88c95313adc4e190c3aa4a80c3f48aeea6570102c3e2a4e131b78e01a4111b7d"
+  },
+  "data/record/calculations/archive/r6/10-reader-newcomer/notes/ANALYTIC_REVIEW.md": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "notes/ANALYTIC_REVIEW.md",
+    "sha256": "acc5d7d83ce73b2a3c077f3b629ef1e8071b5a746599ba9984403d94ccf397eb"
+  },
+  "data/record/calculations/archive/r6/10-reader-newcomer/notes/determinant-report.md": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "notes/determinant-report.md",
+    "sha256": "17d6be8e904361281448c01e0a270fb78edbc37998f78160c77d5baa32676019"
+  },
+  "data/record/calculations/archive/r6/11-copy-editor/calculations/check_question_corrections.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/11-copy-editor/calculations/check_question_corrections.output.json",
+    "sha256": "d41e7c248fda86d9715b5fc2991090d6a68c5a60b5064a115af66a5e5918fd60"
+  },
+  "data/record/calculations/archive/r6/11-copy-editor/calculations/check_question_corrections.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/11-copy-editor/calculations/check_question_corrections.py",
+    "sha256": "a7f629b5336ceb3e40dc853d3990acc4097b474b97181de8ce8001a1f9d98e2a"
+  },
+  "data/record/calculations/archive/r6/12-original-notes/notes/arithmetic-editing.md": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "notes/arithmetic-editing.md",
+    "sha256": "ec5967595fa179af9e6d21e471e0cbaa5df2e9f42ba72de0feb6a77259a071a8"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/admissibility/check_scales.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/admissibility/check_scales.py",
+    "sha256": "4553a6ea405674a345541a9a4d46f69816bc0a572c382f1f48c6c01c2eca9afb"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/admissibility/scales.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/admissibility/scales.output.json",
+    "sha256": "442f313800c2a23c087f2c6d0d4cc68be1f83d2bd5e7c5991e7f9160184c7c82"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/analytic_algebra.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/analytic_algebra.output.json",
+    "sha256": "4fcaa21bfcf725b8fa54cf87a0aea24f4f7b5510a637d34d462284c088274082"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/analytic_algebra.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/analytic_algebra.py",
+    "sha256": "3584c782468f8d23e1f43416274eda65a79716d6a63ee7b0b6bf7c828498aafd"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/appendix/spectral_bound.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/appendix/spectral_bound.output.json",
+    "sha256": "cd378bcb6255a8f3b3e33ef2f04847b5c9766838e77d2321d22f7fac4e321f31"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/appendix/spectral_bound.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/appendix/spectral_bound.py",
+    "sha256": "deea7cfa9f2cce0ed120073b3e28f3d24db7afb76e3909259f620f71e03f479c"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/remainder/centre_ledger_replay.output.txt": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/remainder/centre_ledger_replay.output.txt",
+    "sha256": "e05c84ae9d205722e28706427842c1196cec213348eafda51fa5b5b68621841d"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/remainder/certify_grid.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/remainder/certify_grid.py",
+    "sha256": "172e519997d33ad3dc89aff90d2a578d73b7073489d934a1f3ed28d8ba2a9666"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/remainder/grid.output.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/remainder/grid.output.json",
+    "sha256": "bc2257a8b325a8c52233fceb3e2ac29a289bfc89966d99163a86d6fd432e5057"
+  },
+  "data/record/calculations/archive/r6/15-open-items/calculations/remainder/remainder_grid.csv": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/calculations/remainder/remainder_grid.csv",
+    "sha256": "070c93367a16784e0a2c1c855e3825fbee1906d01184e28a2244b79a4a949a53"
+  },
+  "data/record/calculations/archive/r6/15-open-items/notes/ADMISSIBILITY.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/notes/ADMISSIBILITY.md",
+    "sha256": "7c7aa55e5a4cc197d6a1f0f26567bd4c3b205b81d0b4bb5678de50cefb15250d"
+  },
+  "data/record/calculations/archive/r6/15-open-items/notes/ANALYTIC-OPEN-ITEMS.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/notes/ANALYTIC-OPEN-ITEMS.md",
+    "sha256": "907819f80d3681ef745ae1fbc5b280968d5ce64497b6833bf843d2bf38bdcad0"
+  },
+  "data/record/calculations/archive/r6/15-open-items/notes/CONDUCTOR-4-OSCILLATION.md": {
+    "source_collection": "rubinstein-round7",
+    "member": "r6ret/15-open-items/notes/CONDUCTOR-4-OSCILLATION.md",
+    "sha256": "295494d61472317915710c7d40fb284b38578f44f8451c4416fd12f66d74421a"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/analytic_identity_checks.py": {
+    "source_archive": "rubinstein-r6-13-argument-graph-return.zip",
+    "member": "calculations/analytic_identity_checks.py",
+    "sha256": "b2aa786fe9a408206ea0333c2f62ebbf3fccc96a0a0c206cdbc2496395000b63"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/appendix_exact_checks.command.txt": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/appendix_exact_checks.command.txt",
+    "sha256": "7037e1b1610676eaf30ceea51fe3cfbc38cea1c2b016234ddb0ac6295f0379ba"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/appendix_exact_checks.json": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/appendix_exact_checks.json",
+    "sha256": "db2b8b8307179f57f04336f4a91597cb68883ee0bb3f370919febc70c012429e"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/appendix_exact_checks.output.txt": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/appendix_exact_checks.output.txt",
+    "sha256": "c8a71266e1f03e2b4e09fcbd509437698ec7ecd063c93a70e2781d51ee9776fe"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/appendix_exact_checks.py": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/appendix_exact_checks.py",
+    "sha256": "b96d9276e2c3ec5de1a90e1ef0799692b90aa28b85d1834c3b6deb0f88675e33"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/class_polynomial_certificate.command.txt": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/class_polynomial_certificate.command.txt",
+    "sha256": "dff90e2ab10c9f071ef0e1db8a0e18e89a98777f7762386bc159c091e9d50836"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/class_polynomial_certificate.json": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/class_polynomial_certificate.json",
+    "sha256": "994a0f258a83b66b232337c4725fce899752f8168e7e6bdf1ad88d969f2a4957"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/class_polynomial_certificate.output.txt": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/class_polynomial_certificate.output.txt",
+    "sha256": "ac2edae662e12ce657089230b870d0e8f998cde4b2ce3d18c722972894113537"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/appendix/class_polynomial_certificate.py": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/appendix/class_polynomial_certificate.py",
+    "sha256": "a989ed68f3490e547968c81520591e52641da8a2dff7bb2b0b7142bbd3b8c73d"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/arithmetic-r6-checks.py": {
+    "source_archive": "rubinstein-r6-12-original-notes-return.zip",
+    "member": "calculations/arithmetic-r6-checks.py",
+    "sha256": "e07a4326385a226e644688a302d66154d1c32506913b18209af89bc5565a45f0"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/cm/newcomer_cm_examples.output.json": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/cm/newcomer_cm_examples.output.json",
+    "sha256": "dae8eb3e059d910d8052ba0477b9592ae469df64afa65e9d606973cbb4035f83"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/cm/newcomer_cm_examples.py": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/cm/newcomer_cm_examples.py",
+    "sha256": "b569930f5f0de74f8345172c4820ad0f67a18e12da4b4869ad6c3985ad293927"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/density/density_certificate_206.output.json": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "calculations/density/density_certificate_206.output.json",
+    "sha256": "888cb2211fd98bc83164e2959df46881ae92affc8ee2b0bdfaf4380f5125db28"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/density/density_certificate_206.py": {
+    "source_archive": "rubinstein-r6-07-referee-analytic-return.zip",
+    "member": "calculations/density/density_certificate_206.py",
+    "sha256": "3c809b15fe85a252d9906004f68ed0e29256db99512579d29ad6c6d7179eaed2"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/newcomer_linear_algebra.output.json": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/newcomer_linear_algebra.output.json",
+    "sha256": "47b2310a515ea0563134c9c049d3c8bbbccc8daca6075460dffbf74296c06610"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/newcomer_linear_algebra.py": {
+    "source_archive": "rubinstein-r6-10-reader-newcomer-return.zip",
+    "member": "calculations/newcomer_linear_algebra.py",
+    "sha256": "5da7570a3219e1765c67781918eb451354f4df1771bfd2e6062063d49589c983"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/normalisation_checks.output.json": {
+    "source_archive": "rubinstein-r6-14-literature-map-return.zip",
+    "member": "calculations/normalisation_checks.output.json",
+    "sha256": "8a817700840b941cb323dad789e7d125dec14c5dd2c52c1eb8d5106720618c4c"
+  },
+  "data/record/calculations/archive/r6/calculation/calculations/normalisation_checks.py": {
+    "source_archive": "rubinstein-r6-14-literature-map-return.zip",
+    "member": "calculations/normalisation_checks.py",
+    "sha256": "c3fcd939313f88c24281ba2289d0a7a984ebe40adad84e4b54cd2a85105d9d06"
+  },
+  "data/record/calculations/archive/r7/02-analytic-steps/out/work/independent_204.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/02-analytic-steps/out/work/independent_204.py",
+    "sha256": "0a8b283eff8d020a812ab0f57d7bfef0ea41da3ff98a875b07261981dc73cea0"
+  },
+  "data/record/calculations/archive/r7/04-determinant-and-main-term/out/work/build_edits.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/04-determinant-and-main-term/out/work/build_edits.py",
+    "sha256": "a2aefaebe5edb7629166c8b7e10b37a589062f70b3ee06ebf24cdd1ecdadba2a"
+  },
+  "data/record/calculations/archive/r7/06-appendix/out/work/shifted_residuals.out.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/06-appendix/out/work/shifted_residuals.out.json",
+    "sha256": "d19472ead10e4b41467be55b11d1da98a5e312de8037972f8b7c7a234431fcca"
+  },
+  "data/record/calculations/archive/r7/06-appendix/out/work/shifted_residuals.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/06-appendix/out/work/shifted_residuals.py",
+    "sha256": "a32494b0b21a3cd62e57bad008f072e3ea5fb419a570e9bd96f7021d0934bd35"
+  },
+  "data/record/calculations/archive/r7/06-appendix/out/work/shifted_residuals_trial.out.json": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/06-appendix/out/work/shifted_residuals_trial.out.json",
+    "sha256": "0936577ca755f843adee984ea9f5cf8a7780b2f6396948a9b1f272ed7bd6b76b"
+  },
+  "data/record/calculations/archive/r7/08-constants/out/work/adjudicate_constants.out.txt": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/08-constants/out/work/adjudicate_constants.out.txt",
+    "sha256": "aa2b5f04bff2b490f17403c2430ed70b115c6d51aa3a58ab818a1925c076ef70"
+  },
+  "data/record/calculations/archive/r7/08-constants/out/work/adjudicate_constants.py": {
+    "source_collection": "rubinstein-round7",
+    "member": "work/adj7/08-constants/out/work/adjudicate_constants.py",
+    "sha256": "eaf8330f328e1ba58d31f692a92c033e31b6d05391a21d3ce70cce17d2400041"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "rubinstein-centring-conductor-certificate/1",
+  "precision_bits": 192,
+  "step_bits": 40,
+  "gaussian_cutoff": 80,
+  "f": 1,
+  "dimensions": [],
+  "primitive_characters": 1,
+  "twisted": {
+    "q": 9239,
+    "N": 486,
+    "used_n": 486,
+    "c_N_squared": "[80.3151443237682437224724014024337550855974265023057143079 +/- 9.46e-56]",
+    "Lambda_half_tail_bound": "[1.936516071719136447205477224555067513451997941712350110e-32 +/- 1.79e-87]",
+    "Lambda_prime_half_tail_bound": "[9.682580358595682236027386122775337567259989708561750550e-33 +/- 8.95e-88]"
+  },
+  "untwisted": null,
+  "elapsed_seconds": 0.3006870319986774,
+  "rows": [
+    {
+      "conductor": 1,
+      "conrey_number": 1,
+      "group_index": 0,
+      "parity": 0,
+      "order": 1,
+      "root_number": {
+        "real": "1.000000000000000000000000000000000000000000000000000000",
+        "imag": "0"
+      },
+      "twisted_conductor": 9239,
+      "twisted_L_at_1": {
+        "real": "[4.543098881140427767979453962695617325804708923099795385 +/- 1.32e-35]",
+        "imag": "[+/- 1.32e-35]"
+      },
+      "twisted_log_derivative": {
+        "real": "[-1.897026150537988865735049617080378514864016940617969404 +/- 1.52e-24]",
+        "imag": "[+/- 6.69e-36]"
+      },
+      "untwisted_L_at_1": null,
+      "untwisted_log_derivative": null,
+      "difference": {
+        "real": "[-1.897026150537988865735049617080378514864016940617969404 +/- 1.52e-24]",
+        "imag": "[+/- 6.69e-36]"
+      }
+    }
+  ]
+}

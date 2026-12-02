@@ -1,0 +1,1163 @@
+% Expository paper: an outline of the shortened Lean proof of RH, step by step.
+% Build: pdflatex rh-outline.tex (three times).
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{maintheorem}{Theorem}
+\newtheorem*{gramcorollary}{Corollary}
+\newcounter{proofstep}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\renewcommand{\sl}{\mathrm{sl}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\status}[1]{\textup{[\emph{#1}]}}
+
+\title[The shortened proof of RH: reading edition]{An outline of the shortened proof of the Riemann Hypothesis\\[3pt]\normalsize Reading edition}
+% Original and edition credits are given below.
+\date{}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{abstract}
+We outline the shortened formal proof of the Riemann hypothesis and Dirichlet GRH. An upper bound for a smoothed prime-power sum excludes zeros
+by Landau's lemma and quadratic-twist zero density. The arithmetic bound
+compares the squared volume of a nearly spanning family of theta lifts
+with its forced divisibility. The common main term has a nonpositive coefficient after subtraction; $m\asymp\sqrt x$ theta lifts give the exponent $1/2$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}\small Adapted from Michael O. Rubinstein\textquotesingle s \href{https://hexagonmath.org/2611.01258v2}{outline} (v1.5.6, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}); compared with v1.5.7. This reading edition revises the exposition and adds links to the formal sources.\end{center}
+
+%======================================================================
+\setcounter{section}{-1}
+\section{Introduction}\label{sec:list}
+
+We give the reduction of the theorem announced in \cite{alpoge} to
+three estimates for theta lifts (Theorems~\ref{thm:A}, \ref{thm:B}
+and~\ref{thm:C}), whose proofs are outlined from \cite{short}.
+
+\begin{maintheorem}[Riemann hypothesis and Dirichlet GRH]\label{thm:intro-grh}
+For every $q_\chi\ge1$ and every Dirichlet character $\chi$ modulo
+$q_\chi$, with principal character $1_{q_\chi}$,
+\[
+ L(s,\chi)\ne0\quad\text{if}\quad
+ \re s>\tfrac12\quad\text{and}\quad
+ (\chi\ne1_{q_\chi}\ \text{or}\ s\ne1).
+\]
+Consequently, every zero of $L(s,\chi)$ in $0<\re s<1$ has real part
+$1/2$. In particular, every nontrivial zero of $\zeta$ lies on that line.
+\end{maintheorem}
+
+\paragraph{The analytic reduction.}
+For $18480\mid Q$, $Q>0$, and each prime $d\equiv Q/2-1\pmod Q$, let $\chi_d$
+be the quadratic character of $\Q(\sqrt{-d})$. Define
+\[
+ S_d(y)=\sum_{\substack{n\le y\\n\equiv1\; (\mathrm{mod}\ Q)}}
+ \Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1y\right),
+ \qquad R(y)=S_d(y)-\frac{\log y}{\varphi(Q)}-c_d,
+\]
+where $c_d$ is given by \eqref{eq:cd}, so that $R(y)\to0$.
+Theorem~\ref{thm:onesided} proves, for every such $d$ and every $\eta>0$,
+\[
+ R(y)\le y^{-1/2+\eta}\qquad\text{for all sufficiently large real }y,
+\]
+with threshold depending on $d$ and $\eta$.
+
+To exclude a zero $\rho$ with $1/2<\re\rho<1$, fix
+$1/2<\beta<\re\rho$ and $H=|\im\rho|$. Theorem~\ref{thm:choice}
+chooses one $d$ for which all $L(s,\psi\chi_d)$, $\psi\bmod Q$,
+are nonzero on $\re s\ge\beta$, $|\im s|\le H$.
+For this fixed $d$, take $\eta=\beta-1/2$.
+Landau's lemma, applied to the nonnegative tail deficit
+$y^{\beta-1}-R(y)$, excludes a real convergence boundary above $\beta$:
+a pole there would give the Mellin transform of $R$ a negative residue,
+whereas its real residues in $(\beta,1)$ are nonnegative and it is regular at $1$.
+At $\rho$, the vanishing residue forces the sum of untwisted zero multiplicities
+to vanish (Theorem~\ref{thm:criterion}); the class $1\bmod Q$ gives each character weight $1$.
+Applying this at $Q'=18480q_\chi$, with $d\equiv Q'/2-1\pmod{Q'}$,
+and inducing characters proves half-plane nonvanishing;
+the primitive functional equation gives the strip assertion
+(Section~\ref{sec:dirichlet}).
+
+\paragraph{The arithmetic comparison.}
+CM derivatives supply inert-prime divisibility, and the Gaussian pairing
+and CM period supply the matching archimedean terms.
+For an auxiliary multiple $q$ of $Q$, put $f=\varphi(q)$, $a=xb$,
+$L=\log b$ and $\mathcal E=faL^4$, where $x$ is the cutoff and $b$ a larger scale.
+Write $\mathrm{rem}$ for the signed surplus \eqref{eq:rem}.
+Theorem~A gives integral spanning forms with short normalised translated
+lifts at every conjugate and a bound for their index.
+Choose the translates by Theorem~B and a maximal independent family
+among their images of these forms, of rank $n$ with $(1-4/b^2)D\le n\le D$
+in the target of dimension $D>0$.
+An injective chain of $m$ lifts makes their Gram determinant positive; $m$ denotes its length.
+With $h=h_{\mathrm{main}}\ge0$, Hadamard's inequality and Theorem~C give
+\[
+ c=n(h-m\,\mathrm{rem}+\mathcal E),\qquad
+ D(h-3\mathcal E)\le c+2\delta,
+\]
+where $c$ bounds logarithmic squared volume at every conjugate and
+$\delta$ the index allowance (\S\ref{sec:abc}). Theorem~C completes the family and applies
+the product formula to the untwisted Gram determinant, using auxiliary
+twists to estimate that same determinant at finite places.
+Thus
+\[
+ nm\,\mathrm{rem}\le(n-D)h+(3D+n)\mathcal E+2\delta
+ \le4D\mathcal E+2\delta.
+\]
+Here $(n-D)h\le0$. For $b\ge3$, $n\ge D/2$; the translate bound gives
+$\delta\le30D\mathcal E$. Hence the main inequality of
+Section~\ref{sec:abc} follows:
+\[
+ m\,\mathrm{rem}\le128\mathcal E\le fa(\log b)^5\qquad(\log b\ge128).
+\]
+With the second cutoff $x_1$ defined below, the two-scale identity \eqref{eq:twoscale} yields
+$\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)]$, where $A_0=|\Phi_a|=f/\varphi(Q)\le B_0\log b$ and $B_0=|\Phi_b|$
+(Section~\ref{sec:abc}). Consequently
+\[
+ R(x)\le\frac{\varphi(Q)L^6}{m} +|R(x_1)|+L|R_1(x_1)|,
+\]
+where $R_1$ is the centred remainder without the progression condition.
+Fix $\varepsilon=\min(\eta/7,1/200)$ and a parameter bound
+$C\ge Q+2d+6$ before $x$. Admissible data exist for every sufficiently
+large integer $x$, with
+$m\asymp\sqrt x$, $\log b\asymp x^\varepsilon$ and
+$x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor$.
+The quadratic chain errors permit this length; the fixed-modulus prime
+number theorem bounds both distant tails by $x^{-2}$ eventually.
+The first term is $O_Q(x^{-1/2+6\varepsilon})$; $7\varepsilon\le\eta$
+allows absorption of the constant. Monotonicity of $S_d$
+extends the bound to real $y$.
+
+\paragraph{Plan.}
+Sections~\ref{sec:landau}--\ref{sec:box} prove the analytic criterion;
+Section~\ref{sec:density} chooses the prime. Sections~\ref{sec:cheb}--\ref{sec:det}
+develop the partner congruence at odd inert powers, the Gaussian norm,
+CM period and determinant comparison. Sections~\ref{sec:abc}--\ref{sec:sqrt}
+deduce the one-sided bound from Theorems~A--C; Section~\ref{sec:seesaw}
+gives the seesaw identity and Sections~\ref{sec:thmA}, \ref{sec:thmB},
+\ref{sec:thmC} give the three estimates (shortness, rank and the lower bound)
+from the formal development \cite{short} at revision \texttt{72fead10}.
+Section~\ref{sec:dirichlet} treats all Dirichlet $L$-functions.
+Sharper allowances for $m\,\mathrm{rem}$ and the finite certificates at $d=9239$
+are in the expansions; the latter do not establish the eventual estimate.
+\section{Landau's lemma}\label{sec:landau}
+
+Nonnegativity of the transformed density excludes a regular real convergence boundary, the input to Theorem~\ref{thm:criterion}.
+\begin{lemma}[Landau {\cite[pp.~547--548]{landau}};
+{\cite[Lemma~15.1, p.~463]{MV}}]\label{lem:landau}
+Let $g\colon[0,\infty)\to[0,\infty)$ be measurable and bounded on
+bounded sets. Suppose that $F(s)=\int_0^\infty g(v)e^{-sv}\,dv$
+converges for some real $s$, and let $\sigma_c$ be the infimum of
+such $s$. Then $F$ is analytic for $\re s>\sigma_c$; if
+$\sigma_c>-\infty$, it has no analytic continuation to a
+neighbourhood of the real point $\sigma_c$.
+\end{lemma}
+The Mellin form in \cite[Lemma~15.1, p.~463]{MV} assumes local Riemann integrability,
+which the continuous density in Section~\ref{sec:box} has.
+For measurable $g$, nonnegative Taylor terms and Tonelli give convergence to the left of $\sigma_c$ if continuation across $\sigma_c$ is possible. Changing $g$ on a bounded interval
+changes its transform by an entire function, so eventual
+nonnegativity suffices.
+
+\section{The smoothed prime-power sum}\label{sec:sum}
+
+Let $Q>0$, $18480\mid Q$, and let $d\equiv Q/2-1\pmod Q$ be prime.
+Write $\chi_d(n)=(\frac nd)$. Since $-d\equiv1\pmod{Q/2}$,
+$-d\equiv1\pmod8$ and $d$ is prime to $Q$. Every prime dividing $Q$ splits in
+$K=\Q(\sqrt{-d})$, so $\chi_d(p)=1$ for $p\mid Q$.
+Let $\psi$ run over characters modulo $Q$, with principal character $\psi_0$;
+every $\psi\chi_d$ is nonprincipal. All nonprincipal $L$-functions
+in these families are nonzero at $1$ \cite[Theorem~4.9, p.~122]{MV}. For $y>0$ define
+\setcounter{equation}{2}
+\begin{equation}\label{eq:Sdef}
+\begin{aligned}
+ S_d(y)&=\sum_{\substack{n\le y\\n\equiv1\ (Q)}}
+ \Lambda(n)(1-\chi_d(n))\left(\frac1n-\frac1y\right),\\
+ R(y)&=S_d(y)-\frac{\log y}{\varphi(Q)}-c_d,
+\end{aligned}
+\end{equation}
+where $\gamma$ is Euler's constant and
+\begin{equation}\label{eq:cd}
+\begin{aligned}
+ \varphi(Q)c_d={}&\frac{L'}L(1,\chi_d)-\gamma-1\\
+ &+\sum_{\psi\ne\psi_0}
+ \left(\frac{L'}L(1,\psi\chi_d)-\frac{L'}L(1,\psi)\right).
+\end{aligned}
+\end{equation}
+
+\setcounter{theorem}{1}
+\begin{proposition}[Centring]\label{prop:expected}
+As $y\to\infty$, $S_d(y)=\log y/\varphi(Q)+c_d+o(1)$;
+equivalently, $R(y)\to0$.
+\end{proposition}
+\begin{proof}
+For fixed nonprincipal $\xi$, partial summation of the prime number
+theorem \cite[Theorem~11.16, p.~378]{MV} gives
+$\sum_{n\le y}\xi(n)\Lambda(n)(1/n-1/y)\to-L'/L(1,\xi)$.
+The principal sum is
+$\log y-\gamma-1-\sum_{p\mid Q}\log p/(p-1)+o(1)$.
+Character orthogonality and the identical Euler factors at $p\mid Q$
+in $L(s,\psi_0)$ and $L(s,\psi_0\chi_d)$ give \eqref{eq:cd}.
+Pairing conjugate characters gives $c_d\in\R$.
+\end{proof}
+
+Put $\Psi_d(t)=\sum_{n\le t,\ n\equiv1\,(Q)}
+\Lambda(n)(1-\chi_d(n))$. Partial summation and the proposition give
+\setcounter{equation}{7}
+\begin{equation}\label{eq:Rtail}
+ S_d(y)=\int_1^y\frac{\Psi_d(t)}{t^2}\,dt,\qquad
+ R(y)=-\int_y^\infty\frac{\Psi_d(t)-t/\varphi(Q)}{t^2}\,dt
+ \quad(y\ge1).
+\end{equation}
+For each $B>0$, the same estimate gives $|R(y)|\le(\log y)^{-B}$ for all sufficiently large $y$.
+For $Q=18480$ and $d=9239$, the finite interval computation gives
+$|R(y)|<23/(200\sqrt y)$ for $10^8\le y\le10^{13}$.
+We shall prove that for every eligible $d$ and every $\varepsilon>0$,
+\begin{equation}\label{eq:goal}
+ R(y)\le y^{-1/2+\varepsilon}\qquad
+ \text{for all sufficiently large }y.
+\end{equation}
+The threshold may depend on $d$ and $\varepsilon$.
+
+\section{The one-sided criterion}\label{sec:box}
+
+Theorem~\ref{thm:criterion} uses an upper bound on $R$ and a twist-free box containing both the candidate zero and the real segment $(\beta,1)$.
+Since $R(y)\to0$, its Mellin transform
+$\Phi_d(s)=\int_1^\infty R(y)y^{-s}\,dy$ converges absolutely for
+$\re s>1$. Orthogonality gives
+\setcounter{equation}{3}
+\begin{equation}\label{eq:Ad}
+ A_d(s)=\sum_{n\equiv1\,(Q)}\frac{\Lambda(n)(1-\chi_d(n))}{n^s}
+ =\frac1{\varphi(Q)}\sum_\psi
+ \left(\frac{L'}L(s,\psi\chi_d)-\frac{L'}L(s,\psi)\right).
+\end{equation}
+
+\begin{proposition}\label{prop:res}
+$\Phi_d$ is meromorphic for $\re s>0$ and analytic at $1$.
+Its possible poles are simple, at zeros $z\ne1$ of the two
+$L$-families, with
+\[
+ \operatorname{Res}_{s=z}\Phi_d(s)
+ =\frac{N(z)-N_d(z)}{\varphi(Q)z(1-z)}.
+\]
+Here $N(z)$ and $N_d(z)$ count untwisted and twisted zeros,
+respectively, with multiplicity. Equal counts make the pole removable.
+\end{proposition}
+\begin{proof}
+Termwise integration, using
+$\int_n^\infty(1/n-1/y)y^{-s}\,dy=n^{-s}/(s(s-1))$, gives
+\begin{equation}\label{eq:PhiA}
+ \Phi_d(s)=\frac{A_d(s)}{s(s-1)}
+ -\frac1{\varphi(Q)(s-1)^2}-\frac{c_d}{s-1}.
+\end{equation}
+The Euler-factor cancellation in \eqref{eq:cd} makes
+$G_Q(s)=A_d(s)-s/(\varphi(Q)(s-1))$ analytic at $1$, with
+$G_Q(1)=c_d$. Thus
+$\Phi_d(s)=(G_Q(s)/s-G_Q(1))/(s-1)$ is regular there.
+A zero of order $m$ gives $L'/L$ the simple pole $m/(s-z)$,
+which yields the residue formula.
+\end{proof}
+
+\begin{theorem}[One-sided criterion]\label{thm:criterion}
+Let $0<\beta<1$, $C\ge0$ and $H\ge0$. Suppose that
+$R(y)\le Cy^{\beta-1}$ eventually and that every
+$L(s,\psi\chi_d)$ is nonzero for $\re s\ge\beta$,
+$|\im s|\le H$. Then every $L(s,\psi)$ is nonzero at each
+$\rho\ne1$ with $\re\rho>\beta$, $|\im\rho|\le H$.
+\end{theorem}
+\begin{proof}
+Enlarge $C$ to $C_*$ on the initial bounded interval, so
+$C_*y^{\beta-1}-R(y)\ge0$ for all $y\ge1$ ($R$ is continuous). Its transform is
+$F(s)=C_* /(s-\beta)-\Phi_d(s)$; after $y=e^v$ its density is
+$C_*e^{\beta v}-e^vR(e^v)\ge0$.
+If its convergence abscissa $\sigma_c\le1$ were greater than
+$\beta$, Lemma~\ref{lem:landau} would force a singularity there.
+By Proposition~\ref{prop:res}, this is a simple pole with $\beta<\sigma_c<1$. Positivity of $F(\sigma)$ for real
+$\sigma>\sigma_c$ makes its residue strictly positive. Thus
+$\Phi_d$ has a negative residue at $\sigma_c$.
+But twist nonvanishing on the real segment gives
+$\operatorname{Res}_{\sigma_c}\Phi_d
+=N(\sigma_c)/(\varphi(Q)\sigma_c(1-\sigma_c))\ge0$,
+a contradiction. Hence $\Phi_d$ is analytic for $\re s>\beta$.
+For $\rho$ as in the theorem, twist nonvanishing gives
+$0=\operatorname{Res}_{\rho}\Phi_d
+=N(\rho)/(\varphi(Q)\rho(1-\rho))$.
+As $N(\rho)$ is a sum of nonnegative multiplicities, each is zero.
+\end{proof}
+
+\begin{corollary}[Given \eqref{eq:goal} and Theorem~\ref{thm:choice}]
+The Riemann hypothesis holds.
+\end{corollary}
+\begin{proof}
+Suppose $\zeta(\rho)=0$ with $1/2<\re\rho<1$, choose
+$1/2<\beta<\re\rho$ and $H=|\im\rho|$, then $d$ by
+Theorem~\ref{thm:choice}. For this $d$, \eqref{eq:goal} with
+$\varepsilon=\beta-1/2$ supplies the criterion with $C=1$,
+contradicting $L(\rho,\psi_0)
+=\zeta(\rho)\prod_{p\mid Q}(1-p^{-\rho})=0$.
+Nonvanishing on $\re s=1$ and the functional equation
+\cite[\S25.10(i), (25.4.3)]{DLMF} finish.
+\end{proof}
+
+\section{Choosing the twisting prime}\label{sec:density}
+For $18480\mid Q$, $Q>0$, call an eligible prime $d\equiv Q/2-1\pmod Q$ bad
+if some $L(s,\xi\chi_d)$, $\xi\bmod Q$, vanishes in
+$\re s\ge\beta$, $|\im s|\le H$; let $B(X)$ count these primes up to $X$.
+
+\begin{theorem}[Choice of the prime]\label{thm:choice}
+Let $\beta>\frac12$, $H\in\R$ and $\delta=(\beta-\frac12)/9$.
+There is a prime $d\equiv Q/2-1\pmod Q$ such that, for every character $\xi\bmod Q$,
+$L(s,\xi\chi_d)\ne0$ whenever $\re s\ge\beta$, $|\im s|\le H$.
+Moreover, $B(X)\le KX^{1-\delta/2}$ for all $X\ge2$, with $K$ depending only on $Q,\delta,H$.
+\end{theorem}
+\begin{proof}
+The cases $H<0$ and $\beta\ge1$ have $B(X)=0$.
+Otherwise fix $\xi$ induced by a primitive character $\xi^*$ of conductor $f\mid Q$. Let $B_\xi(X)$ count eligible primes $d\le X$ for which $L(s,\xi\chi_d)$ vanishes in the box. The twist $\psi_d=\xi^*\chi_d$ is primitive of conductor $fd$;
+the Euler factors relating it to $\xi\chi_d$ are nonzero for $\re s>0$
+\cite[(9.2), p.~282, Lemma~9.3, p.~283]{MV}.
+Put $T^2=QX$ and $\alpha_v(n)=\xi^*(n)(-v/n^\circ)$, where $n^\circ$ is the odd part of $n$ and $(-v/n^\circ)$ is the Jacobi symbol. Since $d\equiv7\pmod8$, $\chi_d(2)=1$; reciprocity gives $\alpha_d=\psi_d$, with fixed parity $j\in\{0,1\}$, so $\psi_d(-1)=(-1)^j$. For $\mu$ the M\"obius function and a sequence $c(n)$, set
+\[
+ \theta_c(u)=u^{1/2}\sum_{n\ge1}c(n)(nu)^je^{-\pi n^2u^2},\qquad
+ J(c,T)=\int_{1/T}^{\infty}(|\theta_c(u)|+|\theta_{\mu c}(u)|)\frac{du}{u}.
+\]
+The theta functional equation and the three-lines theorem give the lower bound
+$J(\psi_d,T)>T^{2\delta}$ when this twist has a zero in the box and $T$ is sufficiently large in terms of
+$\delta,H$. P\'olya--Vinogradov, applied after separating pairs with square odd
+part, gives the mean estimate
+$\sum_{v\le T^2}J(\alpha_v,T)\ll_\delta T^{2+\delta}$.
+These are the \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L275-L296}{detector}
+and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L615-L624}{mean estimate} of \cite{short}.
+Thus
+\[
+ B_\xi(X)T^{2\delta}\le\sum_{v\le T^2}J(\alpha_v,T)
+ \ll_\delta T^{2+\delta},\qquad
+ B(X)\le\sum_{\xi\bmod Q}B_\xi(X)\ll_{Q,\delta,H}X^{1-\delta/2}.
+\]
+Increasing the implied constant covers all $X\ge2$. Dyadic summation gives
+$\sum_{d\ {\rm bad}}(\log d)/d<\infty$, whereas the eligible class has partial
+sums $(\log X)/\varphi(Q)+O_Q(1)$ \cite[Corollary~4.12(b), p.~126]{MV}.
+There are therefore infinitely many good primes in this class.
+\end{proof}
+
+The supplement gives proofs of the two estimates, classical density comparisons, and logarithmic-height and exponent refinements.
+\setcounter{theorem}{3}
+\begin{remark}[Finite computations]\label{rem:explicit-prime}
+For $Q=18480$, $\beta=3/4$, $H=1$, two interval computations certify all $3840$ twists at
+$d=9239$, the least eligible and hence least good prime. For this box an explicit density estimate gives a good prime $d<10^{204}$. The two calculations are in the supplement, independently of the pinned Lean proof.
+\end{remark}
+Fix $\rho$, then $1/2<\beta<\re\rho$ and $H=|\im\rho|$, and choose this common $d$
+before applying Theorem~\ref{thm:criterion}. The cutoff in $y$ may depend on $d$.
+\section{Chebyshev's principle}\label{sec:cheb}
+
+The norm comparison bounds total prime divisibility, and the local ramp \eqref{eq:ramp} is the summand used in Theorem~\ref{thm:A}.
+For $n\ge1$, every prime $n<p\le2n$ divides $\binom{2n}{n}$, so
+\[
+ \sum_{n<p\le2n}\log p\le\log\binom{2n}{n}\le n\log4.
+\]
+Legendre's formula and dyadic summation give
+$\psi(t)=\sum_{p^h\le t}\log p\le6t$ for $t\ge0$
+\cite[\S\S1,3, pp.~194--196]{erdos}
+[\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L39-L39}{\nolinkurl{New.sum_Icc_vonMangoldt_le_six_mul}}].
+More generally, for a number field $F$ of degree $[F:\Q]=m$, if $0\ne\Delta\in\cO_F$,
+$p^{e_p}\mid\Delta$ with $e_p\in\Z_{\ge0}$, and
+$|\sigma(\Delta)|\le e^U$ at every embedding, the norm gives
+\[
+ \sum_pe_p\log p\le m^{-1}\log|N_{F/\Q}(\Delta)|\le U.
+\]
+For the completed Gram determinant, Section~\ref{sec:det} applies
+the product formula with the denominators and the permitted twists;
+the two arguments of the pairing account for $2\delta$.
+
+The CM construction uses the positive-part identity
+\begin{equation}\label{eq:ramp}
+ \left(\frac a{p^h}-w\right)_+
+ =a\left(\frac1{p^h}-\frac1x\right)_+,
+ \qquad x=\frac aw,\quad a,w>0,\quad u_+=\max(u,0).
+\end{equation}
+In \eqref{eq:ramp}, $x=a/w$ is a local cutoff. Here $a$ is the differentiation order and $w$ the weight at the
+partner embedding $-p^h\tau$ of Lemma~\ref{lem:partner}. At odd powers of
+inert primes, $1-\chi_d(p^h)=2$; after imposing $p^h\equiv1\pmod Q$,
+their weighted ramp sum is $a/2$ times the inert contribution to
+$S_d(x)$ in \eqref{eq:Sdef}. The ramified prime is treated separately.
+
+Round once at each prime. The normaliser $c_B$ of \eqref{eq:normalizedP} uses the floor
+$g_p=\lfloor\mathrm{gain}_p-\mathrm{err}_p\rfloor$ of the total local gain less its error for each prime of
+$S=\mathcal P_{\mathrm{ns}}\cup\{N\}$, the nonsplit primes below $x_1$
+together with the auxiliary level prime $N$ of Section~\ref{sec:seesaw}; $x_1$ is the second cutoff. One has
+$\sum_{p\in S}\log p\le b$
+[\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean\#L112-L112}{\nolinkurl{New.Data.sum_log_smallNonsplitPrimes_union_le}}].
+The rounding error is at most $b/a=1/x$ after division by $a=xb$, or $2/x$ for the normalised logarithmic squared norm.
+The local errors contribute the separate sum $\sum_p\mathrm{err}_p\log p$.
+
+%======================================================================
+\section{CM divisibility}\label{sec:cm}
+At inert primes, Frobenius pairs theta variables, giving the ramps of Theorem~\ref{thm:A}.
+Keep $Q,d$ as in Section~\ref{sec:box}. Put $K=\Q(\sqrt{-d})$,
+$q=Q3^c2^s$ with integers $c\ge5$, $s\ge0$, $\zeta=e^{2\pi i/q}$ and $E=K(\zeta)$.
+Since $d\nmid q$, $d$ ramifies in $K$ alone. The fields are linearly disjoint and their discriminants are coprime; hence $[E:\Q]=2\varphi(q)$ and $\cO_E=\Z[(1+\sqrt{-d})/2,\zeta]$
+\cite[Theorem~6.4(a)--(c), Lemma~6.5, pp.~99--100]{milneANT}.
+Fixing $\sqrt{-d}\mapsto i\sqrt d$ identifies the $f=\varphi(q)$ complex
+places with $\tau\in(\Z/q)^\times$, by $\zeta\mapsto\zeta^\tau$; thus
+\begin{equation}\label{eq:alpha}
+ \alpha=\sum_{k\bmod q}c_k\zeta^k,\qquad c_k\in K,\qquad
+ \alpha(\tau)=\sum_k c_k e^{2\pi ik\tau/q}.
+\end{equation}
+The congruence for $d$ gives
+\begin{equation}\label{eq:qsplit}
+ \text{every prime dividing $q$ splits in $K$.}
+\end{equation}
+
+\begin{lemma}[Partner congruence]\label{lem:partner}
+Let $p\nmid q$ be an inert prime of $K$ (so $-d$ is a nonsquare modulo $p$). Put
+$R_p=\Z_{(p)}[\zeta,\sqrt{-d}]$\label{eq:Rp} (localisation away from $p$) and let the automorphism $F_p$ send
+$\zeta\mapsto\zeta^p$, $\sqrt{-d}\mapsto-\sqrt{-d}$\label{eq:Fp}.
+For $\alpha\in R_p$ and $h\ge1$,
+\begin{equation}\label{eq:partnerE}
+ \alpha^{p^h}-F_p^h(\alpha)\in pR_p.
+\end{equation}
+For odd $h$, a single $\beta\in R_p$ satisfies
+$\alpha(\tau)^{p^h}-\overline{\alpha(-p^h\tau)}=p\beta(\tau)$ for every $\tau$.
+\end{lemma}
+\begin{proof}
+Modulo $p$, $F_p$ agrees with the $p$th-power map on the generators of
+$R_p$, by Fermat's theorem and Euler's criterion. Iterate, then use
+$F_p^h(\alpha)(\tau)=\overline{\alpha(-p^h\tau)}$ for odd $h$.
+\end{proof}
+
+Let $\Lambda=\omega\cO_K$ be a CM period lattice ($\omega\ne0$), distinct from the function $\Lambda(n)$; put $A_\Lambda=\operatorname{area}(\C/\Lambda)$ and
+$\omega_0=(1+\sqrt{-d})/2$. Choose the nonzero half-period $t_0$ with
+$\omega_0t_0,\bar\omega_0t_0\notin\Lambda$, and scale so that
+$\wp''_\Lambda(t_0)=2$, with $\wp_\Lambda$ the Weierstrass function. The Gaussian-normalised sigma function satisfies
+$\sigma_\Lambda(z+l)=\varepsilon(l)
+ e^{\pi\bar l(z+l/2)/A_\Lambda}\sigma_\Lambda(z)$ for $l\in\Lambda$,
+where $\varepsilon(l)=1$ on $2\Lambda$ and $-1$ otherwise. Set
+\begin{equation}\label{eq:thetadef}
+ \theta(z)=\exp\Bigl(-\frac{\pi z\,\bar t_0}{A_\Lambda}\Bigr)\frac{\sigma_\Lambda(z+t_0)}{\sigma_\Lambda(t_0)}.
+\end{equation}
+Then $\theta$ is entire and even, with $\theta(0)=1$. The translation law makes $|\theta(z)|e^{-\pi|z|^2/(2A_\Lambda)}$ periodic. Cauchy's inequality on $|z|^2=jA_\Lambda/\pi$ gives $|\theta^{(j)}(0)|\le C^{j+1}\sqrt{j!}$ for $j\ge1$, with $C=C(\Lambda)$; take $C\ge1$ for $j=0$.
+
+At inert $p$, read the algebraic Taylor coefficients in any $\mathbb C_p$ ($v_p(p)=1$). There exist
+$\varpi$ with $v_p(\varpi)=1/(p^2-1)$ and $W,\Xi\in\cO_{\C_p}[[z]]$, with
+$W(0)=1$, $\Xi(0)=0$, such that
+\begin{equation}\label{eq:normalform}
+ \theta(\varpi z)=W(z)\exp\Bigl(\frac{\varpi^{p+1}}p\,\Xi(z)\Bigr),
+ \qquad
+ \Xi\equiv\sum_{\substack{h\ge1\text{ odd}\\j\ge0}}
+ \lambda_{h,j}(z^{p^h}z)^{p^j}\pmod p,
+\end{equation}
+where $\lambda_{h,j}$ are integral and $\lambda_{h,0}$ are units
+(\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean\#L702-L709}{\texttt{New.CMLattice.exists\_exponent\_tsum}}).
+Changing $\Xi$ by $pR$ changes $W$ by an integral exponential factor: $v_p(m!)\le v_p(\varpi^{m(p+1)})$. Here $R\in z\cO_{\C_p}[[z]]$.
+The degree-$p+1$ coefficient of the canonical exponent gives $v_p(\theta^{(p+1)}(0))=0$, whereas the elliptic floor $\lfloor np/(p^2-1)\rfloor$ is $1$ at $n=p+1$. Completing the theta census for $d=9239$ requires an algebraic identification of $\eta=\theta''(0)$.
+
+For the multivariable theta product, let finitely many vectors $u_j\in R_p^n$, indexed in coordinates by the embedding and the row, with weights
+$w_j\in\mathbb Z_{>0}$, resolve the identity:
+$\sum_jw_j u_{j,i}(\rho)\overline{u_{j,k}(\sigma)}
+=\delta_{\rho\sigma}\delta_{ik}$.
+Put $u_j^*z=\sum_{\sigma,k}\overline{u_{j,k}(\sigma)}z_{\sigma,k}$ and
+form the theta product $\prod_j\theta(\varpi u_j^*z)^{w_j}$. Read all algebraic coefficients at the same finite embedding. By Lemma~\ref{lem:partner}, for odd $h$,
+\[
+ \sum_jw_j(u_j^*z)^{p^h}(u_j^*z)
+ \equiv\sum_{\tau,i}z_{\tau,i}^{p^h}z_{-p^h\tau,i}\pmod p.
+\]
+Modulo an integral factor, the exponent has only partner couplings. At order $a$ and positive idle weights $\kappa(\sigma)$, the leading gain at $\tau$ is
+\[
+ \sum_{h\ge1\text{ odd}}(a/p^h-\kappa(-p^h\tau))_+.
+\]
+Theorem~A treats these simultaneously, with the rank and digit-sum
+losses, and treats $p=d$ separately. For weight $a/x$, summing the
+progression $p^h\equiv1\pmod Q$ with weights $\log p$ gives
+$a/2$ times the inert part of $S_d(x)$; squared lengths double this
+contribution to \eqref{eq:sfin}.
+
+\section{A Gaussian norm and the period}\label{sec:norm}
+
+The Gaussian norm and CM period give $s_\infty$ in Theorem~\ref{thm:A}.
+For a polynomial jet in $r$ variables (multi-index $\alpha$, $\alpha!=\prod_i\alpha_i!$), the Gaussian norm is given in squared form by
+\[
+ \pi^{-r}\int_{\C^r}\left|\sum_\alpha c_\alpha z^\alpha\right|^2
+       e^{-|z|^2}\,dA=\sum_\alpha|c_\alpha|^2\alpha!
+\]
+\cite[p.~199, (1)--(3)]{bargmann62}, where $dA$ is product planar area measure. Taylor coefficients contribute $|\partial^\alpha f(0)|^2/\alpha!$.
+
+Keep the data of Section~\ref{sec:cm}, so $f=[E:K]$. Put $\mathrm{rd}_E=|\operatorname{disc}E|^{1/(2f)}$. For $\sigma\in\operatorname{Aut}(\C/K)$ let $A_\sigma$ be the area of the lattice with conjugate algebraic data. There is one algebraic $u\ne0$, with $|\iota_pu|_p=1$ for every prime $p$ and every finite embedding $\iota_p$, such that
+\[
+ A_\sigma|\sigma u|^2
+ =\frac{2\pi^2}{\sqrt d}\exp\left(\gamma-\re\frac{L'}L(1,\chi_d)\right)
+ \quad\text{for every }\sigma.
+\]
+This is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ChowlaSelberg.lean\#L696-L755}{\nolinkurl{New.CMLattice.chowla_selberg}}:
+sum Kronecker's limit formula over all ideal classes and use product-one
+ideal representatives. The relative different supplies the algebraic vacuum scalar $s_0$ with $|\sigma s_0|^2=\mathrm{rd}_E/\sqrt d$; $s_0/u$ is a unit at every finite place above a prime not dividing $q$, hence at every nonsplit prime by \eqref{eq:qsplit}.
+
+Choose an area scale $\omega_\sigma$ with $|\omega_\sigma|^2=2A_\sigma/\sqrt d$, in each ideal class. The squared jet scale $|c_\sigma|^2=|\sigma(s_0/u)|^2\pi/A_\sigma$ then gives
+\begin{equation}\label{eq:LeanOmega}
+ |c_\sigma|^2=\Omega^{-1},\qquad
+ \Omega=\exp\left(\gamma-\re\frac{L'}L(1,\chi_d)\right)
+              \frac{2\pi}{\mathrm{rd}_E}.
+\end{equation}
+In degree $j$ the squared scale is $(M/\Omega)^j$. Hence $s_\infty(j)=\log j!+j\log(M/\Omega)$.
+For an integer $a\ge1$, put $c_1=L'/L(1,\chi_d)-\gamma-1$ and
+$\log\bar\kappa=f^{-1}\sum_\tau\log\kappa(\tau)$, with the positive
+weights of Section~\ref{sec:abc}. The bound
+$\log a!\le a\log a-a+1+\tfrac12\log a$ gives
+\[
+ s_\infty(a)-a\bigl(\log(a/\bar\kappa)+c_1\bigr)
+ \le a\log\frac{\bar\kappa M\,\mathrm{rd}_E}{2\pi}
+          +1+\tfrac12\log a.
+\]
+Thus the $a\log a+ac_1$ terms match the prime-sum main term.
+
+The classical period class modulo $\overline{\Q}^{\times}$ has positive representative ($h_K$ the class number, $e_K=|\mu_K|$) \cite[\S4, (7), p.~373]{CS49}
+\begin{equation}\label{eq:CS}
+ \omega_{\mathrm{CS}}=\sqrt\pi\prod_{b=1}^{d-1}
+       \Gamma(b/d)^{e_K\chi_d(b)/(4h_K)}.
+\end{equation}
+Lerch's identity \cite[p.~13, $(22^*)$, $(22^a)$]{Lerch} is
+\begin{equation}\label{eq:lerch}
+ \sum_{b=1}^{d-1}\chi_d(b)\log\Gamma(b/d)
+       =L'(0,\chi_d)+L(0,\chi_d)\log d.
+\end{equation}
+Together with $L(0,\chi_d)=2h_K/e_K$ and the functional equation it gives
+$|\omega_{\mathrm{CS}}|^2=2\pi^2e^{\gamma-L'/L(1,\chi_d)}$.
+Thus $\Omega=|\omega_{\mathrm{CS}}|^2/(\pi\,\mathrm{rd}_E)$.
+
+\section{A Gram determinant}\label{sec:det}
+
+The completed Gram determinant gives the lower bound of Theorem~\ref{thm:C}.
+Fix the admissible data of Section~\ref{sec:abc}, put $L=\log b$, $\mathcal E=faL^4$, and let $V$ be the $D$-dimensional space of good target forms on the rank-$r$ hermitian space $Y_0$.
+Write $h\ge0$ for the main term in \eqref{eq:hmain}. The map $\mathfrak p:S\to V$ is the normalised Poincar\'e map; $\Theta_1$ is the untwisted injective chain of $m$ lifts from $V$ to forms on the definite space $Y_m$ (Section~\ref{sec:seesaw}).
+Section~\ref{sec:abc} selects a maximal independent family $y_i=g_i\mathfrak p\varphi_i$ ($1\le i\le n$) from the Theorem~B translates of the short integral family of Theorem~A, with $\mathfrak p$ as in \eqref{eq:normalizedP}, $g_i\in G$, and
+\begin{equation}\label{eq:Ggroup}
+ G=\prod_{i=0,1}\prod_{w\mid p_i}\mathrm{GL}_r(\mathbb F_{p_i}).
+\end{equation}
+Here $w$ runs over the $f$ chosen places above $p_i$, one per conjugate pair. Put $v_i=\Theta_1y_i$. Equivariance of the chain for $G$, hence for
+its group algebra, and \eqref{eq:normalizedP} give
+\begin{equation}\label{eq:vcomposite}
+ v_i=c_B|G|\,g_i e_0\mathcal L_1\varphi_i.
+\end{equation}
+The seesaw identity cancels $c_{\mathrm{ss}}^{-1}$. Trivial final stabilisers give a rational positive definite integral metric (the class sums and coefficient pairing).
+
+For the full space $S_{\mathrm{full}}$ of source forms on $X_0$ one also has
+\begin{equation}\label{eq:Dbounds}
+ (1-5b^{-4})\dim S_{\mathrm{full}}\le D
+ \le |G|\deg\,\mathrm{mass}(E,r),\qquad |G|\le M^{fr^2}.
+\end{equation}
+Here $E=K(\zeta_q)$, $M=p_0p_1$, and $\deg$ is the product of the local Bessel formal degrees, equal by the Weyl dimension formula to the coefficient dimension on the definite rank-$r$ comparison space. The bounds follow from the projected-map kernel estimate and the definite class count via Hecke multiplicities, respectively.
+Only the dimension bounds \eqref{eq:Dbounds} are needed.
+
+\paragraph{Conjugates and completion.}
+For independent $y_1,\ldots,y_n\in V$ put $v_i=\Theta_1y_i$, $H=\det\operatorname{Gram}(v_1,\ldots,v_n)>0$. For $\sigma\in\operatorname{Aut}(\C)$ acting on coordinates put
+\begin{equation}\label{eq:Hsigma}
+ H_\sigma=\det\operatorname{Gram}(\sigma v_1,\ldots,\sigma v_n)>0.
+\end{equation}
+The rational metric and $\sigma^c(z)=\overline{\sigma(\bar z)}$ give
+\begin{equation}\label{eq:mixed}
+ \sigma\langle v,w\rangle=\langle\sigma^cv,\sigma w\rangle.
+\end{equation}
+Cauchy--Schwarz on exterior powers therefore gives
+\begin{equation}\label{eq:CSdet}
+ |\sigma(H)|^2\le H_{\sigma^c}H_\sigma.
+\end{equation}
+For the selected short family, Hadamard's inequality and Theorem~A give
+\begin{equation}\label{eq:Hsmall}
+ \log H_\sigma\le n(h-m\,\mathrm{rem}+\mathcal E).
+\end{equation}
+A covolume bound $c$ means $\log H_\sigma\le c$ for every $\sigma$.
+Uniform squared-length bounds force algebraic coordinates, since transcendental automorphism orbits are unbounded.
+
+Complete $y$ to a basis $w=(y,z)$ with $n'=D-n$ auxiliary forms, using the spanning family with a common scalar for each twist. For an $m$-fold twist $\xi$ of Section~\ref{sec:seesaw}, including $\xi=1$ (the trivial twist), let $\Theta_\xi$ be its chain and put
+\begin{equation}\label{eq:Zxi}
+ Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)>0,
+ \qquad \widetilde H(\xi)=\det\operatorname{Gram}(\Theta_\xi w).
+\end{equation}
+Injectivity gives positivity. Changing basis on the full target gives
+\[
+ \widetilde H(\xi)=Z(\xi)\det\operatorname{Gram}(w),\qquad
+ \widetilde H(1)=\widetilde H(\xi)\frac{Z(1)}{Z(\xi)}.
+\]
+This cancellation requires a full basis: the determinant ratio is independent of the chosen basis, so the local twists can bound the same untwisted determinant. Fischer's block inequality,
+Hadamard, and \eqref{eq:CSdet} give
+\begin{equation}\label{eq:normHtilde}
+ |\sigma(\widetilde H(1))|
+ \le\exp\{c+n'B_{\mathrm{aux}}\},\qquad
+ B_{\mathrm{aux}}=2x_1^2b^2.
+\end{equation}
+For the Gram matrix of the completed basis, the Schur complement gives $\det A\det(C-B^*A^{-1}B)\le\det A\det C$.
+
+\paragraph{The determinant of one lift.}
+For $1\le j\le m$, put $\eta=\xi^j$ in the $j$th comparison lift $u_{j,\eta}$. Let $P_{j,\eta}$ project onto its image and $U_{j,\eta}$ be the comparison operator. The exchange
+identity yields
+\begin{equation}\label{eq:onelift}
+ \begin{gathered}
+ Z_j(\eta)\Delta_j(\eta)
+ =C_j\left(\frac{\Gamma_j(\eta)}{\Gamma_j(1)}\right)^D,\qquad
+ Z_j(\eta)=\det(u_{j,\eta}^*u_{j,\eta}),\\
+ \Delta_j(\eta)=
+ \det\bigl(P_{j,\eta}U_{j,\eta}|_{\operatorname{im}u_{j,\eta}}\bigr),
+ \qquad C_j=Z_j(1)\Delta_j(1)>0.
+ \end{gathered}
+\end{equation}
+By Hecke multiplicities the source has dimension $D$; $\Gamma_j$ is the product of three exchange factors (partial $L$-values and normalisations). The exchange identity is $u^*Uu=\rho U^\circ$, with $\rho=\Gamma_j(\eta)/\Gamma_j(1)$ and fixed positive definite $U^\circ$. Write $u=qa$, $q$ isometric onto the image, $a=(u^*u)^{1/2}$. Taking determinants in $a(q^*Uq)a=\rho U^\circ$ gives \eqref{eq:onelift} with $C_j=\det U^\circ$. The argument uses the compression of $U$ to the image, without assuming invariance.
+The exchange identities and their signed bounds are supplied by
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean\#L625-L629}{\texttt{exists\_normDet\_sq\_mul\_det\_eq}}
+and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean\#L180-L204}{\texttt{heightLe\_chainDeterminant\_one\_div}}.
+
+\paragraph{The product formula.}
+For a local family $a_\iota$ (indexed by finite embeddings), a signed height bound $B$ consists of one common scalar $A\ne0$, $\alpha\in\R$ and $e_\ell\ge0$ such that
+\[
+ |\sigma(A)|\le e^\alpha,\qquad
+ |\iota(Aa_\iota)|_\ell\le\ell^{e_\ell},\qquad
+ \alpha+\sum_{\ell\in S}e_\ell\log\ell\le B
+\]
+for every $\sigma\in\operatorname{Aut}(\C)$, field isomorphism $\iota:\C\simeq\overline{\Q_\ell}$ and finite prime set $S$; $|\ell|_\ell=\ell^{-1}$. Products add bounds. For constant $a\ne0$ with $|\sigma(a)|\le e^c$, $A,a$ are algebraic by boundedness; the product formula for $Aa$ gives $0\le c+B$. The common multiplier and the real term $\alpha$ allow a negative bound.
+
+The index supplies carrying matrices at $\iota\mid\ell$ and $\bar\iota=\iota\circ\mathrm{conj}$, each with determinant valuation in $[0,\delta_\ell]$ and valid for every allowed twist; $\sum_{\ell\in S}\delta_\ell\log\ell\le\delta$ for every finite $S$. Choose the simultaneous family of good twists $\xi_\iota$ prime to $\ell$ with the signed single-lift and small-ratio bounds; both matrices apply to $\xi_\iota$.
+A common scalar $\gamma=\gamma(\xi_\iota)\ne0$ makes the auxiliary lifts
+integral at both places. Integrality of the mixed pairing then gives
+\[
+ |\iota((\bar\gamma\gamma)^{n'}\widetilde H(\xi_\iota))|_\ell
+ \le\ell^{2\delta_\ell},\qquad
+ \widetilde H(1)=
+ ((\bar\gamma\gamma)^{n'}\widetilde H(\xi_\iota))
+ (\bar\gamma\gamma)^{-n'}\frac{Z(1)}{Z(\xi_\iota)}.
+\]
+The two carrying matrices account for $2\delta$. The auxiliary scalar
+and chain comparison give signed bounds $b$ and $D(b+\mathcal E-h)$
+for $(\bar\gamma\gamma)^{-1}$ and $Z(1)/Z(\xi_\iota)$, respectively.
+Together with \eqref{eq:normHtilde}, the product formula proves
+\[
+ 0\le c+2\delta+(D-n)(2x_1^2b^2+b)+D(b+\mathcal E-h).
+\]
+This is Theorem~C before estimating the completion term. If
+$n\ge(1-4/b^2)D$, the completion term is at most $Db$, by $4(2x_1^2+b^{-1})\le b$; since
+$b\le\mathcal E$, it follows that
+\begin{equation}\label{eq:Hlarge}
+ D(h-3\mathcal E)\le c+2\delta.
+\end{equation}
+These allowances are supplied by \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean\#L214-L248}{\texttt{integral\_forms\_long}}; the displayed
+product-formula argument is
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean\#L477-L508}{\texttt{covolume\_add\_index\_nonneg}}.
+
+\section{One main term, bounded from both sides}\label{sec:abc}
+
+Theorems~A--C bound the signed remainder $\mathrm{rem}$ by (M); the
+two-scale identity then gives the prime-sum estimate of Section~\ref{sec:sqrt}.
+Fix $18480\mid Q$, $Q>0$, a prime $d\equiv Q/2-1\pmod Q$, and
+$0<\varepsilon<1/100$. Use the definitions of Section~\ref{sec:sum} at this modulus.
+For every sufficiently large integer $x$, the admissible data of
+Section~\ref{sec:seesaw} can be chosen with
+\[
+ x_1=\lfloor e^{x^{\varepsilon/6}}\rfloor,\quad qx_1\mid b,
+ \quad x^\varepsilon\le L=\log b\le x^\varepsilon+1,
+ \quad a=xb,\quad \sqrt x\le m\le2\sqrt x,
+\]
+where $m$ is a power of two and $Q\mid q$. For the $f=\varphi(q)$ unit residues, put $\Phi_a=\{\tau\equiv1\pmod Q\}$ and
+$\Phi_b\subset\{\tau\equiv-1\pmod Q\}$, with
+$A_0=|\Phi_a|=f/\varphi(Q)\le B_0L$, $B_0=|\Phi_b|$.
+The weight is $\kappa=b=a/x$ on $\Phi_b$ and $a/x_1$ elsewhere;
+$x<x_1<a$ for large $x$. Put $\lambda(n)=\Lambda(n)(1-\chi_d(n))$,
+$u_+=\max(u,0)$ and, for a unit residue $\tau$ and $y>0$,
+\begin{align}
+ s_{\mathrm{fin}}(y,\tau)
+ &=\sum_{\substack{n\ge1\\(n,q)=1}}
+       \lambda(n)\bigl(y/n-\kappa(-n\tau)\bigr)_+,
+ &s_{\mathrm{main}}
+ &=a\left(\log a-\frac1f\sum_\sigma\log\kappa(\sigma)+c_1\right),
+ \label{eq:sfin}\\
+ c_1&=\frac{L'}{L}(1,\chi_d)-\gamma-1,
+ &\mathrm{rem}&=\sum_{\tau\in\Phi_a}
+            \bigl(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}}\bigr).
+ \label{eq:rem}
+\end{align}
+Every prime dividing $q$ splits by \eqref{eq:qsplit}, so terms with
+$(n,q)>1$ have weight zero; ramified powers $d^j$ have weight $\log d$.
+Write $R_1(y)=\sum_{n\le y}\lambda(n)(1/n-1/y)-\log y-c_1$.
+
+\begin{proposition}[Two-scale identity]\label{prop:twoscale}
+\begin{equation}\label{eq:twoscale}
+ \mathrm{rem}
+ =a\bigl[B_0(R(x)-R(x_1))+A_0R_1(x_1)\bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $F_z(n)=(a/n-a/z)_+$. For $(n,q)=1$, multiplication by $-n$
+sends $\Phi_a$ onto the residues congruent to $-n$ modulo $Q$; its image
+contains $\Phi_b$ exactly when $n\equiv1\pmod Q$. Hence
+\[
+ \sum_{\tau\in\Phi_a}(a/n-\kappa(-n\tau))_+
+ =A_0F_{x_1}(n)+B_0\mathbf1_{n\equiv1\,(Q)}
+                         \bigl(F_x(n)-F_{x_1}(n)\bigr).
+\]
+Multiply by $\lambda(n)$ and sum, using $F_z(n)=a(1/n-1/z)$ for
+$n\le z$ and zero otherwise. The two restricted sums cancel $c_d$;
+the remaining centring terms equal
+\[
+ A_0s_{\mathrm{main}}=a\left[A_0(\log x_1+c_1)+
+ \frac{B_0}{\varphi(Q)}\log(x/x_1)\right],
+\]
+since $\sum_\sigma\log\kappa(\sigma)=f\log(a/x_1)-B_0\log(x/x_1)$.
+Subtract this expression to obtain \eqref{eq:twoscale}.
+\end{proof}
+
+\paragraph{The covolume comparison.}
+Put $h=h_{\mathrm{main}}$ as in \eqref{eq:hmain} and $\mathcal E=faL^4$.
+We have $h\ge0$ by Theorem~\ref{thm:A} and its main-term estimate.
+Covolume at most $c$ means $H_\sigma\le e^c$ in \eqref{eq:Hsigma} for
+every $\sigma\in\operatorname{Aut}(\C)$. Index at most $\delta$ means that
+there are $\delta_\ell\ge0$
+with $\sum_{\ell\in F}\delta_\ell\log\ell\le\delta$ for every finite set
+$F$ of primes. At each embedding $\iota$ above $\ell$ one integral matrix
+$U_\iota$ of determinant valuation at most $\delta_\ell$ ($v_\ell(\ell)=1$)
+carries the family into forms whose lifts are integral for every permitted
+$m$-fold twist of conductor prime to $\ell$. The two slots of the hermitian pairing contribute $2\delta$.
+
+Choose $T$ by Theorem~\ref{thm:B}, then a maximal independent family
+$y_1,\ldots,y_n$ among its translates of the short integral images in
+Theorem~\ref{thm:A}. Their span is $\sum_{g\in T}g\mathfrak p(S)$, so
+Theorems~A and~B give, for this family,
+\[
+ (1-4/b^2)D\le n\le D,\qquad
+ \delta=10D\log(1+2b^2)\,\mathcal E/L,
+ \qquad c=n(h-m\,\mathrm{rem}+\mathcal E),
+\]
+with index at most $\delta$ by A(b) and covolume at most $c$ by Hadamard.
+Theorem~\ref{thm:C} gives $D(h-3\mathcal E)\le c+2\delta$, and therefore
+\[
+ nm\,\mathrm{rem}
+ \le(n-D)h+(n+3D)\mathcal E+2\delta
+ \le4D\mathcal E+2\delta.
+\]
+Since $D>0$ and $b\ge3$, we have $n\ge D/2>0$ and $\log(1+2b^2)\le3L$.
+Thus
+\begin{equation}\tag{M}\label{eq:main-inequality}
+ m\,\mathrm{rem}\le8\mathcal E+4\delta/D
+ \le128\mathcal E\le faL^5\qquad(L\ge128).
+\end{equation}
+The admissibility conditions $x^{10^6}\le x_1$, $x_1^{10^6}\le b$ give
+$L\ge10^{12}\log x>128$. No sign assumption on $\mathrm{rem}$ is needed.
+\status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean\#L87-L156}{\nolinkurl{New.star_inequality}}.}
+The final allowance, retaining the errors of A--C, sharpens the coefficient
+$128$; numerical comparisons are in the expansions.
+\section{Iteration and the square root}\label{sec:sqrt}
+
+We deduce the one-sided bound used in Theorem~\ref{thm:criterion}
+from (M) and \eqref{eq:twoscale}.
+The $m$ theta lifts add $m$ copies of the local gain, while the comparison
+and denominator costs, $O(fm^2bL^2)$ and $O(fm^2bL)$, are respectively
+$O(m^2/(xL^2))$ of $faL^4$ and $faL^3$. Thus the admissible choice
+$\sqrt x\le m\le2\sqrt x$ absorbs the quadratic costs and division by
+$m$ supplies $x^{-1/2}$.
+The joint existence of admissible data for every sufficiently large integer $x$ is the input of Section~\ref{sec:seesaw}.
+The centring in Section~\ref{sec:sum} identifies $R$ with the formal
+remainder: each $p\mid Q$ has $\chi_d(p)=1$ by the congruence on $d$.
+
+\begin{lemma}\label{lem:divide}
+For every sufficiently large integer $x$, with the data of
+Section~\ref{sec:abc},
+\[
+ R(x)\le\frac{\varphi(Q)L^6}{m}+|R(x_1)|+L|R_1(x_1)|.
+\]
+\end{lemma}
+\begin{proof}
+Since $0<A_0\le B_0L$, divide (M) and \eqref{eq:twoscale} by $maB_0>0$:
+\[
+ R(x)\le\frac{f L^5}{mB_0}+R(x_1)-\frac{A_0}{B_0}R_1(x_1).
+\]
+Use $A_0/B_0\le L$ and $f=A_0\varphi(Q)$, taking absolute values of the two tails.
+\end{proof}
+
+\begin{lemma}[Fixed-modulus prime number theorem]\label{lem:pnt}
+For fixed $Q,d$ and every $B>0$, both $|R(y)|$ and $|R_1(y)|$ are at
+most $(\log y)^{-B}$ for all sufficiently large $y$.
+\end{lemma}
+\begin{proof}
+Character orthogonality and \cite[Theorem~11.16, pp.~378--379]{MV}
+give $\Psi_d(t)-t/\varphi(Q)=O_{Q,d}(t e^{-c\sqrt{\log t}})$ for some
+$c>0$. The characters modulo $Q,Qd,1,d$ are fixed, so any exceptional term
+$O(t^{\beta_0})$, $\beta_0<1$, is absorbed. Integrating the error in
+\eqref{eq:Rtail} gives
+$R(y)=O_{Q,d}((1+\sqrt{\log y})e^{-c\sqrt{\log y}})$; the same argument for the unrestricted progression, using $\zeta$ and $L(s,\chi_d)$ gives $R_1$.
+\end{proof}
+
+\begin{theorem}[One-sided bound]\label{thm:onesided}
+For every positive multiple $Q$ of $18480$, prime $d\equiv Q/2-1\pmod Q$
+and $\eta>0$, $R(y)\le y^{-1/2+\eta}$ for all sufficiently large real $y$.
+\end{theorem}
+\begin{proof}
+Fix $\varepsilon=\min(\eta/7,1/200)$ and an integer
+$B\ge24/\varepsilon$. Eventually
+$\log x_1\ge x^{\varepsilon/12}$, so Lemma~\ref{lem:pnt} bounds both
+tails at $x_1$ by $x^{-2}$. Since $m\ge\sqrt x$ and $L\le2x^\varepsilon$,
+Lemma~\ref{lem:divide} gives, at every sufficiently large integer $x$,
+\[
+ R(x)\le(64\varphi(Q)+3)x^t,\qquad t=-\tfrac12+6\varepsilon\in(-1,0).
+\]
+For real $y$, put $n=\lceil y\rceil$. The sum $S_d$ is nondecreasing,
+so
+\[
+ R(y)\le R(n)+\frac{\log(n/y)}{\varphi(Q)}
+ \le\left(64\varphi(Q)+3+\frac1{\varphi(Q)}\right)y^t.
+\]
+Here $n^t\le y^t$, $\log(n/y)\le1/y$ and $y^{-1}\le y^t$ for $y\ge1$.
+For sufficiently large $y$, absorb the coefficient into $y^\varepsilon$ and use $7\varepsilon\le\eta$.
+\end{proof}
+The general-modulus arithmetic input is \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean\#L200-L202}{\nolinkurl{New.eventually_primeRemainder_le_rpow}}; the centring identity above applies at that modulus. Together with Theorems~\ref{thm:criterion} and~\ref{thm:choice}, this
+proves the Riemann hypothesis. The sharper integer-cutoff bounds are in the expansions.
+\section{The seesaw identity}\label{sec:seesaw}
+
+The seesaw identity equates the chain on $Y_j$ with a definite chain on
+$X_j$; Theorem~\ref{thm:A} uses the latter to estimate the same forms
+that Theorems~B and~C use.
+For the admissible data of Section~\ref{sec:abc}, let $r$ be a power of three with $x^5\le r\le3x^5$, and put $k=r+1-m$, $t=5r$ and $k_j=k+j(t+1)$ ($0\le j\le m$). The auxiliary prime $N$ splits completely in $E$, with $\pi_N\in\cO_E$, $N=\pi_N\bar\pi_N$. The definite spaces $X_j$ have rank $k_j$; the spaces $Y_j$
+have rank $r+jt$ and $\lfloor(m-j)/2\rfloor$ negative squares at every infinite
+place. Here $Y_0=X_0\perp\mathbb H^{m/2-1}\perp\langle-N\rangle$, with
+$\mathbb H$ a hyperbolic plane and $N=\pi_N\bar\pi_N$; $Y_m$ is the
+complement of a vector of length $N$ in $X_m$. The ranks, levels and weights are those in
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean\#L898-L923}{\texttt{New.eventually\_exists\_data}}.
+
+On the full source $S_{\mathrm{full}}$ of forms on $X_0$, let $T_w$,
+$w\mid\pi_N$, be the commuting norm-one scalar translations with
+$T_w^{N-1}=1$. The ramified source space is
+\[
+ S=\bigcap_{w\mid\pi_N}\ker\sum_{i=0}^{N-2}T_w^i
+  =\operatorname{im}\prod_{w\mid\pi_N}(1-T_w).
+\]
+The second equality follows by simultaneous diagonalisation. Thus, for every $w\mid\pi_N$, a vector of $S$ is a difference $\psi-T_w\psi$, which annihilates terms invariant under $T_w$.
+A twist $\xi$ is a finite-order norm-one idelic character, trivial on $E^1=\{u\in E^\times:u\bar u=1\}$ and at infinity, with tame support $\mathcal T$ of primes of $E$ prime to $MN$ and disjoint from $\overline{\mathcal T}$. Put $q_\xi=\prod_{w\in\mathcal T}\mathrm{Nm}(w)$ (the one-sided support norm).
+It is $m$-fold when every $\xi^j$, $1\le j\le m$, remains nontrivial at each
+place of $\mathcal T$. Normalise Haar measure by volume $1$ on full finite lattice stabilisers and use counting measure on rational points. The lower chain uses the base character
+times $\xi^j$ in its $j$th arrow; writing $K_{j-1}^0$ for the full lattice stabiliser, $J_{j-1}(\xi)$ for the lift level and $\theta_{\xi,j}$ for the theta integral, put
+\[
+ \Theta_{\xi,j}=[K_{j-1}^0:J_{j-1}(\xi)]\theta_{\xi,j},\qquad
+ \Theta_\xi=\Theta_{\xi,m}\circ\cdots\circ\Theta_{\xi,1}.
+\]
+
+The definite chain pairs consecutive lifts $X_{2i}\to X_{2i+1}\to X_{2i+2}$,
+with simple poles above $\pi_N$ in the first factor and $\bar\pi_N$ in the
+second. A finitely supported function $\Psi_\xi$ on tuples of finite adelic
+translations combines the glued tensors of these paired lifts.
+Restrict the resulting form $F$ to $Y_m$ by
+\[
+ (\mathcal RF)(h)=c_N B\bigl(F(\operatorname{diag}(h,1))\bigr),\qquad
+ c_N=\prod_\tau\bar\pi_N(\tau)^{-n_\tau},\quad
+ n_\tau=a\mathbf1_{\Phi_a}(\tau)-mr^8,
+\]
+where $B$ is the integral branching matrix and $h\in\mathrm U(Y_m)$; write $\mathcal L_\xi\varphi$ for
+this restricted chain with datum $\Psi_\xi$. At every conjugate, restriction multiplies squared size
+(pointwise in the coefficient metric) by at most $\exp(x^{70}-(A_0a-fmr^8)\log N)$.
+
+Fix the Bessel functional and archimedean point defining $\mathcal P$, the Poincar\'e map representing the Bessel period.
+There is one $c_{\mathrm{ss}}\ne0$ such that every twist $\xi$ admits
+$\Psi_\xi$, chosen before $\varphi\in S$, with
+\begin{equation}\label{eq:seesaw}
+ \Theta_\xi(\mathcal P\varphi)=c_{\mathrm{ss}}\mathcal L_\xi\varphi
+ \qquad(\varphi\in S).
+\end{equation}
+The translations in its support vanish away from $Mq_\xi$ and are
+admissible (integral away from $q_\xi$ after multiplication by $\bar\pi_M$,
+where $M=\pi_M\bar\pi_M$). Its coefficients are integral away from
+$q_\xi$ and its glued tensor is jointly level invariant on $X_0,\ldots,X_{m-1}$
+with identity on $X_m$. For
+$\mathcal T=\emptyset$, they satisfy
+$\sum_u|\sigma(\Psi_\xi(u))|\le M^{3fm k_m^2}$ at every complex automorphism
+$\sigma$.
+\status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean\#L624-L660}{\texttt{New.Data.seesaw\_identity}}.}
+
+\begin{proof}[Proof outline]
+Pair the lower chain with a form on $Y_m$ and use adjointness of each theta lift. Unfolding the Bessel period produces the paired
+finite tensors. Terms fixed by a local scaling cancel on $S$, and branching
+identifies the remaining pairing with the restricted definite route. The
+unfolding and finite gluing give a common scalar $c_0C$. If it vanishes,
+take zero coefficients and $c_{\mathrm{ss}}=1$. Otherwise, the finite
+combination has denominator dividing $H_M^{2m}$ and untwisted coefficient
+sum at most $H_M^m$, where $H_M=M^{fk_m^2}$. Clearing the denominator gives
+$H_M^{3m}$ and $c_{\mathrm{ss}}=c_0C/H_M^{2m}$, independent of $\xi$.
+Nondegeneracy of the terminal pairing gives \eqref{eq:seesaw}; the finite
+support and joint invariance are part of the cited formal theorem.
+\end{proof}
+
+Let $e_0$ be the good central projector in the group algebra of
+$G$ from \eqref{eq:Ggroup}. Write $2s_p(y,\tau)\log p$ for the $p$-part of $s_{\mathrm{fin}}(y,\tau)$ in \eqref{eq:sfin}. The local gain is
+\[
+ \mathrm{gain}_p=m\Bigl(\sum_{\tau\in\Phi_a}s_p(a,\tau)+k\sum_\tau s_p(\kappa(\tau),\tau)\Bigr).
+\]
+In particular the gain at the split prime $N$ is zero. Fix the nonnegative local errors of Theorem~\ref{thm:A}, with
+$\sum_p\mathrm{err}_p\log p\le fa(\log b)^3$, and put
+\[
+ g_p=\lfloor\mathrm{gain}_p-\mathrm{err}_p\rfloor,\qquad
+ c_B=\prod_{p\in\mathcal P_{\mathrm{ns}}\cup\{N\}}p^{-g_p},
+\]
+where $\mathcal P_{\mathrm{ns}}=\{p<x_1:p\text{ prime and nonsplit in }K\}$.
+At each finite embedding above $p$, the local source module of Theorem~A is chosen before the twist and its chain datum. Its colength is bounded by a carrying matrix of determinant valuation at most $D_X\mathrm{err}_p$. On this module, multiplication of the composite lift by $c_B$ leaves
+valuation at least $\mathrm{gain}_p-\mathrm{err}_p-g_p\ge0$; its factor at
+$N$ is $N^{\lceil\mathrm{err}_N\rceil}$. The common normalised map is
+\begin{equation}\label{eq:normalizedP}
+ \mathfrak p=c_Bc_{\mathrm{ss}}^{-1}|G|e_0\mathcal P.
+\end{equation}
+The scalar cancels in the seesaw identity for every twist; centrality of $e_0$ makes the normalisation compatible with every translate.
+
+
+
+%======================================================================
+\section{Short forms: Theorem A}\label{sec:thmA}
+Theorem~\ref{thm:A} bounds squared lifted lengths at every conjugate and the index of translated integral forms. Fix admissible data as in Section~\ref{sec:seesaw}. Let $S$ be the ramified source, $S_\Z$ its forms integral at every finite place, and $D_X=\dim S_{\mathrm{full}}$ the full source dimension.
+The map $\mathfrak p$ and group $G$ are those of \eqref{eq:normalizedP}.
+Put $L=\log b$, $\mathcal E_0=faL^3$, $\mathcal E=faL^4$, and
+\begin{equation}\label{eq:sinfty}
+ s_\infty(j)=\log j!+j\log(M/\Omega)\qquad(j\in\Z_{\ge0}),
+\end{equation}
+\begin{equation}\label{eq:hmain}
+ h_{\mathrm{main}}=mk\sum_{\sigma\in(\Z/q)^\times}
+ \bigl(s_\infty(\kappa(\sigma))-s_{\mathrm{fin}}(\kappa(\sigma),\sigma)\bigr)\ge0.
+\end{equation}
+Here $\Omega$ is \eqref{eq:LeanOmega}; the charge is logarithmic squared size, and $\|v\|_\sigma^2=\|\sigma v\|^2$ uses the final rational metric.
+Each lift has $k$ idle contributions of order $\kappa(\sigma)$ per residue $\sigma$ and distinguished rows of order $a$ at $\Phi_a$.
+The sign follows from \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean\#L289-L289}{\nolinkurl{New.Data.le_mainAmount}}.
+
+\begin{theorem}[A: short forms]\label{thm:A}
+\emph{(a)} The $\varphi\in S_\Z$ satisfying
+\[
+ \|\Theta_1(g\mathfrak p\varphi)\|_\sigma^2
+ \le e^{h_{\mathrm{main}}-m\,\mathrm{rem}+\mathcal E}
+ \quad(g\in G,\ \sigma\in\operatorname{Aut}(\C))
+\]
+span $S$. \emph{(b)} For every finite $T\subset G$, every finite family in
+$\bigcup_{g\in T}g\mathfrak p(S_\Z)$ has index at most $2|T|\dim(S)\mathcal E_0$.
+\end{theorem}
+These are \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean\#L254-L286}{\nolinkurl{New.Data.span_short_integralRamified_eq_top}} and
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean\#L373-L379}{\nolinkurl{New.Data.indexLe_normalizedPoincare}}. The source forms are independent of $g$ and $\sigma$, and the local carrying matrix is independent of the twist.
+
+Use the spanning set of short integral source forms from
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean\#L1002-L1003}{\nolinkurl{New.Data.span_isShort_ramifiedSourceForms_eq_top}}.
+For these forms, the seesaw identity and local divisibility estimates give
+\begin{equation}\label{eq:Abudget}
+ \|\Theta_1(g\mathfrak p\varphi)\|_\sigma^2
+ \le\exp\!\bigl(h_{\mathrm{main}}-m\,\mathrm{rem}
+                 +x^{99}+4\mathcal E_0+2b+faL\bigr).
+\end{equation}
+The rational normaliser subtracts twice the finite-place gains, leaving $h_{\mathrm{main}}$ from idle rows and $-m\,\mathrm{rem}$ from distinguished rows.
+The remaining level bracket is at most $faL$. With
+$G_0=\log(M\,\mathrm{rd}_E/(2\pi))$ and
+$\log\bar\kappa=f^{-1}\sum_\sigma\log\kappa(\sigma)$, it satisfies
+\begin{equation}\label{eq:logN}
+ \log N=m\log\bar\kappa+(m-1)G_0-\tfrac{15}2L+\Delta_N,
+ \qquad0\le\Delta_N\le\sqrt L.
+\end{equation}
+\begin{lemma}[Level budget]\label{lem:A-level-budget}
+For $A_0=|\Phi_a|$, the admissible data satisfy
+$A_0[m(s_\infty(a)-s_{\mathrm{main}})-a\log N]\le faL$.
+\end{lemma}
+The one-place bound is $32aL$ (\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean\#L105-L106}{\nolinkurl{New.Data.mul_jetSize_sub_mainPrimeSum_sub_le}}); $f=A_0\varphi(Q)$ and $\varphi(Q)\ge3840$ give the lemma.
+The lower endpoint in \eqref{eq:logN} suffices here; Theorem~\ref{thm:B} uses its upper endpoint.
+
+Since $x^{99}\le\mathcal E_0$, $b\le fa$ and $L\ge10$, the error in \eqref{eq:Abudget} is at most $6\mathcal E_0\le\mathcal E$, which gives~(a). For~(b), partition the family by translate; the local cost $D_X\mathrm{err}_p$ adds over blocks. Summing over primes gives $|T|D_X\mathcal E_0$, and $D_X\le2\dim S$ gives the stated bound.
+
+
+
+\section{Enough forms: Theorem B}\label{sec:thmB}
+Theorem B selects the translates used in Section~\ref{sec:abc}. Keep the data of Theorem~\ref{thm:A}, with target dimension $D$ and $D_X=\dim S_{\mathrm{full}}>0$.
+\begin{theorem}[B; \status{from the Lean}]\label{thm:B}
+$D>0$, and some finite $T\subset G$ satisfies
+$|T|\dim S\le5D\log(1+2b^2)$ and
+$\dim\sum_{g\in T}g\mathfrak p(S)\ge(1-4/b^2)D$.
+\end{theorem}\nopagebreak[4]
+\status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean\#L448-L453}{\nolinkurl{New.Data.enough_forms}}}.
+
+We first spread the full source and then restrict to $S$. For the scaled Poincar\'e map $P$ and the orthogonal good projection $e_0$, the moment and near-isometry bounds, for every subspace $U\subset S_{\mathrm{full}}$, are
+\begin{equation}\label{eq:secondmoment}
+ \sum_g\|P^*gP\|_{\mathrm{HS}}^2
+ \le\frac{(1+9b^{-4})D_X^2}{\deg\,\mathrm{mass}(E,r)},
+ \qquad
+ \|e_0P\,\mathrm{pr}_U\|_{\mathrm{HS}}^2\ge\dim U-5b^{-4}D_X.
+\end{equation}
+The kernel bound gives $D\ge(1-5b^{-4})D_X>0$. Using $D\le|G|\deg\,\mathrm{mass}(E,r)$ from \eqref{eq:Dbounds}, Cauchy--Schwarz and the moment bound show that the mean of $\|\mathrm{pr}_FgP\|_{\mathrm{HS}}^2$ is at most $D_X\sqrt{(1-t)(1+9b^{-4})}$, where $F$ is the current span of projected images and $t=1-\dim F/D$. Choose $g$ attaining at most this mean. On $U_g=(e_0gP)^{-1}F$ the maps $e_0gP$ and $\mathrm{pr}_FgP$ agree; equivariance of $e_0$, near-isometry and the arithmetic--geometric mean inequality give $\dim U_g\le D_X(1-t/2+19b^{-4}/2)$. By rank--nullity, some translate adds at least $D_X(t-19b^{-4})/2$ dimensions.
+
+For $b\ge3$ put
+$\rho=D_X/(2D)\in(0,1)$. While $t>39/(2b^4)$ the increment is positive and $t_{\mathrm{next}}-19b^{-4}\le(1-\rho)(t-19b^{-4})$. Starting at $t=1$, use $1-\rho\le e^{-\rho}$: the missed share falls to $39/(2b^4)$ after at most $\lceil\log(2b^4-38)/\rho\rceil$ translates (or earlier). Hence $|T|D_X\le2D(1+\log(2b^4-38))\le5D\log(1+2b^2)$. Since $D_X-\dim S\le b^{-8}D_X$, restriction to $S$ loses at most $b^{-8}|T|D_X\le D/(2b^4)$ dimensions. The normalising scalar is nonzero, so the span has dimension at least $(1-20/b^4)D\ge(1-4/b^2)D$. With
+$\dim S\le D_X$ this proves Theorem~\ref{thm:B}. See the supplement for unfolding, level-window estimates and the variable stopping rule.
+
+\section{Integral forms are long: Theorem C}\label{sec:thmC}
+\begin{samepage}
+Theorem C gives the lower covolume bound for the family selected in Section~\ref{sec:abc}. Keep its admissible data and covolume and index conventions, with $L=\log b$, $\mathcal E=faL^4$ and $h=h_{\mathrm{main}}$.
+\begin{theorem}[C; \status{from the Lean}]\label{thm:C}
+If $y_1,\ldots,y_n$ are independent target forms with
+$n\ge(1-4/b^2)D$, covolume at most $c$ and index at most $\delta$, then
+$D(h-3\mathcal E)\le c+2\delta$.
+\end{theorem}
+\status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean\#L214-L248}{\nolinkurl{New.Data.integral_forms_long}}}.
+\par\end{samepage}
+
+Complete the family to a basis $w$ using $D-n$ auxiliary forms with untwisted squared lengths at most $e^{B_{\mathrm{aux}}}$ at every conjugate, where $B_{\mathrm{aux}}=2x_1^2b^2$.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean\#L517-L518}{The simultaneous twisting theorem} supplies a family $(\xi_\iota)_\iota$, with each conductor prime to the corresponding local prime, simultaneously for all lifts. The inverse chain ratio $Z(1)/Z(\xi_\iota)$ has signed height at most $D(b+\mathcal E-h)$ by \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean\#L180-L204}{\nolinkurl{New.Data.heightLe_chainDeterminant_one_div}}. The quantitative input is a single family of good twists with signed height
+\[
+ \operatorname{ht}\bigl(Z_j(1)/Z_j(\xi_\iota^j)\bigr)
+ \le D(\mathcal E-h)/m\quad(1\le j\le m).
+\]
+Here $\operatorname{ht}$ denotes an upper bound in the common-multiplier sense of Section~\ref{sec:det}. Projection denominators are bounded by lengths of Selmer groups; the exchange factors of \eqref{eq:onelift} retain the negative main term. Multiplying the $m$ bounds and paying at most $Db$ for the chain scalar gives the asserted height.
+The product formula for the fixed completed determinant $\widetilde H(1)$ of \eqref{eq:Zxi} gives the inequality preceding \eqref{eq:Hlarge}. Indeed $D-n\le4D/b^2$ and $8x_1^2+4/b\le b$, so $(D-n)(B_{\mathrm{aux}}+b)\le Db\le D\mathcal E$; the other $Db$ term is absorbed in the same way. This gives \eqref{eq:Hlarge}. See the supplement for common height multipliers, the arithmetic input, the rank-dependent inequality and one-lift errors.
+
+\section{Dirichlet $L$-functions}\label{sec:dirichlet}
+The one-sided estimate and the fixed-prime criterion imply the half-plane theorem at every modulus.
+\begin{theorem}[\status{nonvanishing from the Lean}]\label{thm:dirichlet}
+Let $\chi$ be a Dirichlet character modulo $q_\chi\ge1$, with principal character $1_{q_\chi}$.
+If $\re s>1/2$ and either $\chi\ne1_{q_\chi}$ or $s\ne1$, then $L(s,\chi)\ne0$.
+For $\chi=1_{q_\chi}$ there is a simple pole at $1$ of residue $\varphi(q_\chi)/q_\chi$.
+\end{theorem}
+\begin{proof}
+Nonvanishing on $\re s\ge1$, with the stated principal exception, follows from the Euler product and \cite[Theorems~4.9 and~11.3, pp.~122, 360]{MV}. For a candidate zero $\rho$ with $1/2<\re\rho<1$, put $Q'=18480q_\chi$ and $a_0=Q'/2-1$. Then $a_0$ is odd, $Q'=2(a_0+1)$ and $a_0\equiv7\pmod8$, so $(a_0,Q')=1$. For every prime $d\equiv a_0\pmod{Q'}$, $Q'\mid2(d+1)$ but $Q'\nmid d+1$; $-d\equiv1\pmod p$ for odd $p\mid Q'$ and $-d\equiv1\pmod8$. Thus every prime dividing $Q'$ splits in $\Q(\sqrt{-d})$.
+Choose $1/2<\beta<\re\rho$ and $H=|\im\rho|$. The proof of Theorem~\ref{thm:choice} uses only that the class is invertible and that its primes are $7\bmod8$ and prime to the modulus; its \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean\#L796-L835}{general-modulus form} supplies one prime $d\equiv a_0\pmod{Q'}$ for which all twists modulo $Q'$ are zero-free on $\re z\ge\beta$, $|\im z|\le H$.
+For this fixed $d$ and $\eta=\beta-1/2>0$, the general-modulus bound \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean\#L200-L235}{\nolinkurl{New.eventually_primeRemainder_le_rpow}} gives $R_{Q',d}(y)\le y^{\beta-1}$ for all sufficiently large $y$, with the centring of Section~\ref{sec:sum} (the two centred sums have limit zero and differ by a constant). The proof of Theorem~\ref{thm:criterion} applies at $Q'$ by the same character orthogonality and residue identity, excluding zeros at $\rho$ for every character modulo $Q'$. Writing $\chi_{\mathrm{ind}}$ for the character induced by $\chi$ modulo $Q'$, we have \[ 0\ne L(\rho,\chi_{\mathrm{ind}})
+ =L(\rho,\chi)\prod_{\substack{p\mid Q'\\p\nmid q_\chi}}(1-\chi(p)p^{-\rho}),
+\]
+so $L(\rho,\chi)\ne0$ \status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean\#L239-L267}{\nolinkurl{New.grh}}}.
+Finally $L(s,1_{q_\chi})=\zeta(s)\prod_{p\mid q_\chi}(1-p^{-s})$ gives the pole and residue.
+\end{proof}
+\begin{samepage}
+\begin{corollary}[\status{from the Lean}]\label{cor:dirichlet-strip}
+For every Dirichlet character $\chi$ of positive modulus, each zero in $0<\re s<1$ has $\re s=1/2$.
+\end{corollary}
+The functional equation reflects the zero to $1-s$ for $\bar\chi$ (first pass to the primitive inducing character); apply Theorem~\ref{thm:dirichlet} to both points \status{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean\#L17-L17}{\nolinkurl{LFunction_eq_zero_re}}}. The additional Euler factors of imprimitive characters are nonzero in the open strip.
+\par\end{samepage}
+
+\begin{remark}[Weighted subfamilies; \status{proved here}]\label{rem:dirichlet-weighted-family}
+Fix $Q'>0$ with $18480\mid Q'$ and $1/2<\beta<1$. Every character modulo $Q'$ is zero-free on $\re s>\beta$, apart from the principal pole, if $R_{Q',d}(y)\le y^{\beta-1}$ holds for all sufficiently large $y$ for each $d$ in a set of primes $\mathcal D\subset\{d:d\equiv Q'/2-1\pmod{Q'}\}$ with $\sum_{d\in\mathcal D}(\log d)/d=\infty$. For each fixed height the bad primes have a convergent weighted sum, so a good $d\in\mathcal D$ can be fixed before its own threshold is used. The more general exponent-of-convergence criterion is given in the expansion.
+\end{remark}
+
+\section*{What is classical and what is new}
+Landau's criterion, character orthogonality, the CM period formula and theta correspondence supply the classical identities; the new comparison requires the three estimates of Sections~\ref{sec:thmA}--\ref{sec:thmC}. The quantitative input is the simultaneous size, rank and denominator control in Theorems A, B and C. Section~\ref{sec:abc} compares the bounds on the same family; $(n-D)h\le0$ removes the main term. Iteration through $m\asymp\sqrt x$ lifts gives the one-sided estimate of Section~\ref{sec:sqrt}. See the supplement for literature comparisons, sharper constants and examples.
+\appendix
+\section{Worked examples}\label{sec:examples}
+Examples A.1--A.4 compare derivatives, periods and Gram determinants in models with one chosen embedding of an imaginary quadratic field ($f=1$). Exact arithmetic and interval certificates support the reported bounds. The main construction uses $f\ge3840$ chosen embeddings; A.5 returns to that family of target forms.
+
+\noindent\emph{A.1. Derivatives, the ramp and the cofactor.}
+For the lemniscate sine $\sl$ (the solution of $\sl(0)=0$, $\sl'(0)=1$, $(\sl')^2=1-\sl^4$), put $A_n=\sl^{(n)}(0)$ and take $n=2001$.
+The forced prime part and its positive integral quotient satisfy
+\begin{equation}\label{eq:excof}
+ A_n^2=P_nC_n^2,\qquad
+ P_n=2^{n-1}\prod_{\substack{p<n\\p\equiv3\ (4)}}
+ p^{2\lfloor np/(p^2-1)\rfloor},\qquad C_n=|A_n|/\sqrt{P_n}.
+\end{equation}
+Here $C_{2001}=8101\cdot491594075114633\cdot C_{**}$, with both
+displayed prime factors split. The $2196$-digit composite $C_{**}$ is
+$1$ modulo $4$; whether it has an inert prime divisor remains open.
+See the supplement for the pole calculation and the residual certificate for $n\equiv1\pmod4$, $1649\le n\le10^8$.
+
+\noindent\emph{A.2. Gram determinants and inert factors.}
+For $X=(A_{a+4i+4j})_{0\le i,j<8}$, exact determinants at
+$a=5,101,501$ compare Hadamard's bound with prime divisibility.
+The path recurrence proves nonsingularity and the exact $2$-adic
+valuation for every matrix size and positive $a\equiv1\pmod4$.
+Prime certificates, exclusion through $10^8$ and complementary
+congruences give inert contributions
+exceeding $52.38632061\%$ and $51.77482141\%$ of
+$\log((\det X)^2)$ at $a=101$ and $501$, respectively.
+
+\noindent\emph{A.3. Three-class periods.}
+For $K=\Q(\sqrt{-23})$, arithmetic in
+$\Q[\alpha]/(\alpha^3-\alpha-1)$ computes derivatives and norms over
+all three ideal classes. Averaging their periods recovers the character
+constant in the prime sum; the chosen curve and differential determine
+the remaining linear term.
+
+\noindent\emph{A.4. Repeated class sums.}
+The same derivatives give nine-dimensional Gram matrices with determinants $H_m$ after $m$ class-sum lifts. A square first lift with three degree blocks gives
+$H_m=H_1(\det\Pi)^{3(m-1)}$ for $m\ge1$, with $H_1>0$ and
+$\Pi>0$ the positive class operator $M_{25}^*M_{25}/25!+M_{27}^*M_{27}/27!$ with $M_j=(\tfrac12 t_{c-b}^{(j)}(0))_{c,b\in\Z/3}$ and $t=-2\wp/\wp'$ on the curves of A.3, indexed by their three classes. This finite model imposes no
+automorphic weight or level condition.
+
+\noindent\emph{A.5. The family covolume comparison.}
+A maximal independent family chosen from translated images of short integral source forms retains the lifted-length and index bounds and has the rank required by Theorem~C. For its common baseline $h\ge0$
+and rank $n\le D$, subtraction gives $(n-D)h\le0$. See the supplement for the derivation and sharper bounds.
+\section*{Formal sources for the revised passages}
+The Lean declarations cited here refer to the readable project at
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{\texttt{72fead10}}.
+The declaration concordance records the correspondence in hypotheses, quantifiers and normalisation between each printed claim and its linked declaration. Sutherland's verification record~\cite{sutherland} reports successful compilation, axiom and statement checks, and independent kernel checks of the five exported theorems.
+Compilation receipts and numerical certificates are recorded separately with the worked computations and sharper constants.
+\begin{thebibliography}{99}\small
+\bibitem{alpoge} L.~Alp\"oge, \href{https://alpo.ge/remark.pdf}{[Announcement of a Lean proof of RH and Dirichlet GRH]}, accessed 1 Dec.~2026.
+
+
+
+\bibitem{CS49} S.~Chowla, A.~Selberg, \href{https://doi.org/10.1073/pnas.35.7.371}{On Epstein's Zeta Function (I)}, Proc.\ Natl.\ Acad.\ Sci.\ USA 35 (1949), 371--374.
+\bibitem{Lerch} M.~Lerch, \href{https://dml.cz/handle/10338.dmlcz/501780}{Dal\v{s}\'i studie v oboru Malmst\'enovsk\'ych \v{r}ad}, Rozpravy \v{C}esk\'e Akad., T\v{r}\'ida II, 3 (1894), no.~28, 1--63; Hermite's appended letter, 62--63.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibitem{landau} E.~Landau, \href{https://doi.org/10.1007/BF01449495}{\"Uber einen Satz von Tschebyschef}, Math.\ Ann.\ 61 (1905), 527--550.
+\bibitem{erdos} P.~Erd\H os, \href{https://acta.bibl.u-szeged.hu/13396/}{Beweis eines Satzes von Tschebyschef}, Acta Litt.\ Sci.\ Szeged 5 (1932), 194--198.
+
+\bibitem{bargmann62} V.~Bargmann, \href{https://doi.org/10.1073/pnas.48.2.199}{Remarks on a Hilbert space of analytic functions}, Proc.\ Natl.\ Acad.\ Sci.\ USA 48 (1962), 199--204.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibitem{MV} H.~L.~Montgomery, R.~C.~Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Stud.\ Adv.\ Math.\ 97, Cambridge Univ.\ Press, 2006.
+\bibitem{short} L.~Sernau et al., \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{\emph{GRH for Dirichlet L-functions, in Lean 4}}, source revision \texttt{72fead10}, 25 Nov.~2026.
+
+\bibitem{sutherland} A.~Sutherland, Verification records for the \href{https://math.mit.edu/~drew/grh/}{original} and \href{https://math.mit.edu/~drew/shortgrh/}{shorter} Lean proofs of RH and Dirichlet GRH, accessed 1 Dec.~2026; shorter-proof record updated 27 Nov.~2026, revision \texttt{72fead10}.
+
+
+
+
+
+
+\bibitem{milneANT} J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{\emph{Algebraic Number Theory}}, course notes, version~3.08, 19 July 2020.
+
+
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, accessed 2 Dec.~2026.
+\end{thebibliography}
+\end{document}

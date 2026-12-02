@@ -1,0 +1,24 @@
+COMMON MULTIPLIER COUNTERMODEL
+N=1: local valuations all zero; max H_l=1/3=3^(-N)
+N=2: local valuations all zero; max H_l=1/9=3^(-N)
+N=6: local valuations all zero; max H_l=1/729=3^(-N)
+General reason: l does not divide l+1, and l+1 >= 3 for every prime l.
+A multiplier allowed to depend on l would give the constant family 1 cost -N log 3.
+
+TWO PLACES ABOVE 5 IN Q(i)
+roots of X^2+1 modulo 25: [7, 18]
+valuations of 2+i at these places: [0, 1]; absolute values: 1 and 1/5
+Norm(2+i)=(2+i)(2-i)=5; the place with i=3 modulo 5 is the divisible one.
+
+INDEX ENTERS BOTH HERMITIAN SLOTS
+Gram determinant=1/25; carrying determinant=5; corrected determinant=1
+Thus c=-2 log 5 and delta=log 5 give c+2 delta=0.
+
+THREE-CLASS CHAIN MODEL, USING DEGREES 2 AND 3
+Pi first row=[Fraction(9, 8), Fraction(23, 24), Fraction(23, 24)]; Fourier eigenvalues=73/24, 1/6, 1/6; det Pi=73/864
+m=1: H_m=1; verified H_m=H_1(det Pi)^(3(m-1))
+m=2: H_m=389017/644972544; verified H_m=H_1(det Pi)^(3(m-1))
+m=3: H_m=151334226289/415989582513831936; verified H_m=H_1(det Pi)^(3(m-1))
+Scope: structural rational model only; the CM entries and degrees 25,27 are not evaluated.
+
+All exact checks passed.

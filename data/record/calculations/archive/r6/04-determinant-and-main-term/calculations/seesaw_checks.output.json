@@ -1,0 +1,180 @@
+{
+  "arithmetic": "exact Gaussian integers and fractions; no numerical truncation",
+  "Gaussian_splitting_character": {
+    "field": "Q(i)",
+    "lambda": [
+      1,
+      1
+    ],
+    "lambda_cubed": [
+      -2,
+      2
+    ],
+    "quotient_cardinality": 8,
+    "unit_cardinality": 4,
+    "unit_lift_epsilon": [
+      {
+        "residue": [
+          0,
+          1
+        ],
+        "epsilon": [
+          0,
+          1
+        ]
+      },
+      {
+        "residue": [
+          0,
+          3
+        ],
+        "epsilon": [
+          0,
+          -1
+        ]
+      },
+      {
+        "residue": [
+          1,
+          0
+        ],
+        "epsilon": [
+          1,
+          0
+        ]
+      },
+      {
+        "residue": [
+          1,
+          2
+        ],
+        "epsilon": [
+          -1,
+          0
+        ]
+      }
+    ],
+    "epsilon_multiplicative": true,
+    "epsilon_commutes_with_conjugation": true,
+    "conductor_exponents_for_powers_1_to_4": [
+      3,
+      2,
+      3,
+      0
+    ],
+    "minus_one_equal_one_mod_lambda_squared": true,
+    "minus_one_not_equal_one_mod_lambda_cubed": true,
+    "rational_unit_restriction": "epsilon(n)=1 for n=1 mod4, -1 for n=3 mod4",
+    "primary_generator_at_13": [
+      3,
+      2
+    ],
+    "local_uniformizer_value_at_3_plus_2i": "(3-2i)/sqrt(13)",
+    "idele_formula": "chi(x)=(x_inf/a)/abs(x_inf/a) * epsilon(x_lambda/a)^(-1)",
+    "proof_of_global_idele_properties": "notes/seesaw-splitting-character.md"
+  },
+  "torus_source": {
+    "N": 13,
+    "pi_N": [
+      3,
+      2
+    ],
+    "i_mod_pi_N": 5,
+    "source_level_index": 12,
+    "class_cosets": [
+      [
+        1,
+        5,
+        8,
+        12
+      ],
+      [
+        2,
+        3,
+        10,
+        11
+      ],
+      [
+        4,
+        6,
+        7,
+        9
+      ]
+    ],
+    "class_mass": "1/12",
+    "source_norm_squared": "1/4",
+    "level_normalised_source_norm_squared": "3",
+    "twelve_term_character_trace": [
+      "0",
+      "0"
+    ],
+    "difference_preimage_coefficient": "(2+zeta_3)/3",
+    "source_dimension": 3,
+    "ramified_source_dimension": 2
+  },
+  "two_lift_rank_and_character_data": [
+    {
+      "arrow": "X0 to X1",
+      "source_rank": 1,
+      "target_rank": 12,
+      "source_character_exponent": 1,
+      "target_character_exponent": 12,
+      "source_character_finite_conductor_exponent": 3,
+      "target_character_finite_conductor_exponent": 0,
+      "target_global_Witt_index": 0,
+      "M_minus_w_minus_n": 11,
+      "M_minus_2n": 10
+    },
+    {
+      "arrow": "X1 to X2",
+      "source_rank": 12,
+      "target_rank": 23,
+      "source_character_exponent": 12,
+      "target_character_exponent": 23,
+      "source_character_finite_conductor_exponent": 0,
+      "target_character_finite_conductor_exponent": 3,
+      "target_global_Witt_index": 0,
+      "M_minus_w_minus_n": 11,
+      "M_minus_2n": -1
+    },
+    {
+      "arrow": "Y0 to Y1",
+      "source_rank": 2,
+      "target_rank": 12,
+      "source_character_exponent": 2,
+      "target_character_exponent": 12,
+      "source_character_finite_conductor_exponent": 2,
+      "target_character_finite_conductor_exponent": 0,
+      "target_global_Witt_index": 0,
+      "M_minus_w_minus_n": 10,
+      "M_minus_2n": 8
+    },
+    {
+      "arrow": "Y1 to Y2",
+      "source_rank": 12,
+      "target_rank": 22,
+      "source_character_exponent": 12,
+      "target_character_exponent": 22,
+      "source_character_finite_conductor_exponent": 0,
+      "target_character_finite_conductor_exponent": 2,
+      "target_global_Witt_index": 0,
+      "M_minus_w_minus_n": 10,
+      "M_minus_2n": -2
+    }
+  ],
+  "measure_change_example": {
+    "beta": "2",
+    "alpha_1": "3",
+    "eta_0": "5",
+    "eta_1": "7",
+    "c_prime_over_c": "6/35",
+    "alpha_0_cancels": true
+  },
+  "scope": {
+    "classical_splitting_character_constructed": true,
+    "compatible_global_theta_kernels_constructed": false,
+    "global_theta_integrals_evaluated": false,
+    "c_ss_computed": false,
+    "large_data_nonvanishing_proof": "notes/seesaw-nonvanishing.md"
+  }
+}

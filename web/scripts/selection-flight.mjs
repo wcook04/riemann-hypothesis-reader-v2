@@ -1,0 +1,127 @@
+/** Exercise the Navier title flight through a real click on an RH manuscript mark. */
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const base = new URL(process.argv[2] || "http://127.0.0.1:8000/");
+const shots = process.env.READER_SCREENSHOTS;
+if (shots) await mkdir(shots, { recursive: true });
+const browser = await chromium.launch({
+  channel: process.env.BROWSER_CHANNEL || undefined,
+});
+const first = 'button[data-anchor="at-01-t001"]';
+const second = 'button[data-anchor="at-01-n021"]';
+
+async function setup(reducedMotion = "no-preference", pause = false) {
+  const page = await browser.newPage({
+    viewport: { width: 1380, height: 900 },
+    reducedMotion,
+  });
+  await page.addInitScript(
+    ({ pause }) => {
+      window.flights = [];
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.addedNodes) {
+            if (
+              !(
+                node instanceof HTMLElement && node.matches(".selection-flight")
+              )
+            )
+              continue;
+            const animation = node.getAnimations()[0];
+            const flight = {
+              frames: [],
+              framesSeen: 0,
+              text: node.textContent,
+            };
+            window.flights.push(flight);
+            function frame() {
+              if (!node.isConnected) return;
+              const { x, y } = node.getBoundingClientRect();
+              flight.frames.push([x, y]);
+              flight.framesSeen++;
+              if (pause && !flight.paused && animation.currentTime > 100) {
+                animation.pause();
+                flight.paused = true;
+              }
+              requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+          }
+      }).observe(document, { childList: true, subtree: true });
+    },
+    { pause },
+  );
+  await page.goto(base.href);
+  await page.locator(first).waitFor();
+  await page.locator(first).scrollIntoViewIfNeeded();
+  return page;
+}
+try {
+  const page = await setup("no-preference", Boolean(shots));
+  await page.locator(first).hover();
+  await page.waitForTimeout(320);
+  assert.equal(
+    await page.evaluate(() => window.flights.length),
+    0,
+    "hover is silent",
+  );
+  await page.locator(first).click();
+  if (shots) {
+    await page.waitForFunction(() => window.flights[0]?.paused);
+    await page.screenshot({
+      path: path.join(shots, "selection-flight-midpoint.png"),
+    });
+    await page
+      .locator(".selection-flight")
+      .evaluate((el) => el.getAnimations()[0].play());
+  }
+  await page.waitForFunction(
+    () => window.flights.length && !document.querySelector(".selection-flight"),
+  );
+  const flight = await page.evaluate(() => window.flights[0]);
+  assert.match(flight.text, /Lean/);
+  assert.ok(flight.framesSeen >= 2);
+  assert.ok(
+    Math.hypot(...flight.frames.at(-1).map((x, i) => x - flight.frames[0][i])) >
+      50,
+  );
+  const title = page.locator('[data-record="01-t001"] .record-line strong');
+  assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
+  if (shots)
+    await page.screenshot({
+      path: path.join(shots, "selection-flight-landed.png"),
+    });
+  await page.close();
+
+  const rapid = await setup();
+  await rapid.locator(first).click();
+  await rapid.locator('[data-record="01-t001"]').waitFor();
+  await rapid.locator(second).click();
+  await rapid.locator('[data-record="01-n021"]').waitFor();
+  assert.equal(
+    await rapid.evaluate(() => window.flights.length),
+    1,
+    "rapid reselection lands immediately",
+  );
+  await rapid.close();
+
+  for (const mode of ["reduce", "clipped"]) {
+    const quiet = await setup(mode === "reduce" ? "reduce" : "no-preference");
+    if (mode === "clipped")
+      await quiet.addStyleTag({
+        content: ".record-line strong { transform: translateY(-200vh); }",
+      });
+    await quiet.locator(first).click();
+    await quiet.locator('[data-record="01-t001"]').waitFor();
+    assert.equal(await quiet.evaluate(() => window.flights.length), 0, mode);
+    await quiet.close();
+  }
+  console.log(
+    "Verified the paper-to-record flight, its landing, hover, rapid reselection, reduced motion and clipped destination.",
+  );
+} finally {
+  await browser.close();
+}

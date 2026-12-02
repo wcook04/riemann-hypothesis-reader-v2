@@ -1,0 +1,15 @@
+{
+  "schema": "rubinstein-centring-ledger-verification/1",
+  "characters_exactly_covered": 3840,
+  "nonzero_L_balls_checked": 7679,
+  "native_jet_crosschecks": 21,
+  "strict_decimal_enclosure": [
+    "-0.003721789078745664263",
+    "-0.003721789078745664261"
+  ],
+  "reconstructed_c_ball": {
+    "real": "[-0.003721789078745664261991638434490283664648843776265857868 +/- 3.90e-22]",
+    "imag": "[5.7926548775515571259593e-59 +/- 1.25e-22]"
+  },
+  "passed": true
+}

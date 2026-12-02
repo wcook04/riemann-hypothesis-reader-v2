@@ -1,0 +1,11 @@
+{
+  "lower_exclusive": 100000000,
+  "upper_inclusive": 10000000000,
+  "factors": [],
+  "primes_checked": 449291056,
+  "inert_primes_checked": 224648285,
+  "blocks": 990,
+  "remaining_mod4": 1,
+  "cpu_seconds": 134.258304,
+  "conclusion": "Every prime in the stated interval was tested by exact division."
+}

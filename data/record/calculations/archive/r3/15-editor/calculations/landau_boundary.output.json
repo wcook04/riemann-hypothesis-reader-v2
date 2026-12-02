@@ -1,0 +1,17 @@
+{
+  "sympy_version": "1.14.0",
+  "nonnegative_density": "cos(v) + 1",
+  "transform": "s/(s**2 + 1) + 1/s",
+  "laplace_convergence_abscissa": "0",
+  "residues": {
+    "0": "1",
+    "I": "1/2",
+    "-I": "1/2"
+  },
+  "integral_to_T": "T + sin(T), which tends to infinity",
+  "signed_density": "cos(v)",
+  "signed_transform": "s/(s**2 + 1)",
+  "signed_transform_value_at_zero": "0",
+  "interpretation": "Positivity forces a singularity at the real abscissa; it does not exclude nonreal boundary singularities.",
+  "checks_passed": true
+}

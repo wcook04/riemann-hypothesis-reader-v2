@@ -1,0 +1,18 @@
+STEP 11: one weighted exchange
+source weights: [Fraction(1, 2), Fraction(1, 3)] target weights: [Fraction(1, 2), Fraction(1, 4), Fraction(1, 6)] kernel: [[2, 1], [-1, 3], [4, -2]]
+source f: [3, -2] target h: [1, 2, -1]
+lift: [Fraction(7, 3), Fraction(-7, 2), Fraction(22, 3)] reverse lift: [Fraction(-1, 6), Fraction(7, 3)]
+pairing in either order = -65/36
+
+STEP 11 / A.4: Fock contraction with w^(2i)
+n=3, i=1: binomial/(n+2i)!=1/12; after pairing=1/6=1/3!
+n=25, i=2: binomial/(n+2i)!=1/372269041039943663616000000; after pairing=1/15511210043330985984000000=1/25!
+For tau5=(63452160,111144960,83877120), coefficient of z^3 after half-weight lift = [Fraction(5287680, 1), Fraction(9262080, 1), Fraction(6989760, 1)]
+
+STEP 11: restriction and division, with a unit coordinate on the complement
+vector v=(1,2), N=5; unit coordinate z*(2,-1)/sqrt(5) on v-perp.
+F(x,y)=(x+y)^4 restricts to z^4/25; bar(pi)^4 = (Fraction(-7, 1), Fraction(-24, 1))
+coefficient after division = (Fraction(-7, 15625), Fraction(24, 15625)) ; squared norm ratio = 1/625
+Gaussian squared norms before/after = 24/625 24/390625
+Scope: finite-sum exchange and homogeneous restriction models; no automorphic or local N-integrality claim.
+All assertions passed.

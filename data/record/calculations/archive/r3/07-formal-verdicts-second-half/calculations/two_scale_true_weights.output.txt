@@ -1,0 +1,22 @@
+Q=8, q=32, d=7, a=1600, x=8, x1=20
+Phi_a=[1, 9, 17, 25]; Phi_b=[7, 23]; A0=4; B0=2; f=16; phi(Q)=4
+All 1600 weighted term identities agree exactly.
+Nonzero terms: n, lambda(n)/log(p), unweighted ramp total, coefficient of log(p)
+  3, 2, 5440/3, 10880/3
+  5, 2, 960, 1920
+  7, 1, 4160/7, 4160/7
+  13, 2, 2240/13, 4480/13
+  17, 2, 480/17, 960/17
+  19, 2, 320/19, 640/19
+Both sides of (9.6), as rational coefficients of formal symbols:
+  c_1: -6400
+  log(13): 4480/13
+  log(17): 960/17
+  log(19): 640/19
+  log(2): -13600
+  log(3): 10880/3
+  log(5): -3680
+  log(7): 4160/7
+The coefficient of c_Q cancels to zero.
+The ramified n=d=7 term contributes (4160/7)*log(7) on both sides.
+Scope: the residue and split-prime hypotheses hold in this toy; the large-scale admissible-data hypotheses are not imposed.

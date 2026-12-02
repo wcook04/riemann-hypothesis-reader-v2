@@ -1,0 +1,9 @@
+# Prime supply for the fixed rectangle
+
+Run `python paper/calculations/density/check.py` from the repository root with python-flint 0.9.0 installed. It checks the source digest, constructs the 124 conductor/parity cells, independently enumerates all 3,840 characters, and evaluates the bounds in the [derivation](method.md) with 320-bit Arb intervals. It tests every eligible decimal exponent through 204 with the printed chord bound and choices $e_0=1/134$ and $e_1=1/140$.
+
+For $X=10^{204}$, the upper bound for bad primes divided by the lower bound for eligible prime supply is less than $0.87306671595296$. The resulting existence bound applies to the rectangle $\operatorname{Re}s\ge3/4$, $|\operatorname{Im}s|\le1$, with $Q=18480$. The separate [twist certificate](../../../certificates/README.md) identifies $9239$ as the least good prime for this box.
+
+The [deposited calculation](prime_bound.output.json) contains the coefficients and every conductor contribution. The [second implementation](independent_204.py) uses mpmath to compare numerical quadrature and the chord bound. It can be run with `python -m pip install mpmath==1.3.0` followed by `python paper/calculations/density/independent_204.py`. The substitution $u=z^e$ removes the integrable singularity at zero. The resulting quadrature gives a ratio of about 1.059838 at $10^{203}$ using the integral directly.
+
+For an interval check of that last comparison, `check.py` partitions $[0,1]$ into 256 panels. On each it computes the mass and the mean of $z$ with weight $z^{e-1}$. The function $g(z)=\sqrt{d+O z^2}$ is convex, so $g(\mathrm{mean})$ bounds its weighted mean from below and the endpoint chord bounds it from above. Propagating both bounds through all 124 cells gives a ratio strictly between 1.056 and 1.061. Even with exact integration, these fixed parameters and moment estimates give a comparison above one at exponent 203.

@@ -1,0 +1,2665 @@
+{
+  "schema": "rh-guides/1",
+  "glossary": [
+    {
+      "term": "von Mangoldt function",
+      "tex": "\\Lambda(n)",
+      "definition": "$\\Lambda(p^h)=\\log p$ for a prime $p$ and integer $h\\ge1$, and $\\Lambda(n)=0$ otherwise. It gives every prime power the logarithm of its underlying prime, which is the unit charged by a valuation.",
+      "convention": "$\\Lambda(1)=0$ and all logarithms are natural. The period lattice $\\Lambda$ in the CM sections and the denominator-clearing operator $\\Lambda$ in the projection comparison have separate meanings.",
+      "differs_from_paper": null,
+      "introduced_at": "step:1",
+      "used_at": [
+        "eq:Sdef",
+        "eq:Ad",
+        "eq:sfin",
+        "lem:pnt"
+      ],
+      "lean": [
+        "New.sum_Icc_vonMangoldt_le_six_mul"
+      ]
+    },
+    {
+      "term": "Chebyshev function",
+      "tex": "\\psi(x)",
+      "definition": "$\\psi(x)=\\sum_{n\\le x}\\Lambda(n)=\\sum_{p^h\\le x}\\log p$. Its one-sided error bound motivates the smoothed remainder used in the construction.",
+      "convention": "The argument distinguishes the function $\\psi(x)$ from a Dirichlet character $\\psi$. Prime powers, including all exponents $h\\ge1$, occur in this count.",
+      "differs_from_paper": null,
+      "introduced_at": "step:1",
+      "used_at": [
+        "eq:onesided",
+        "step:5",
+        "lem:pnt",
+        "passage:real-cutoff"
+      ],
+      "lean": [
+        "New.sum_Icc_vonMangoldt_le_six_mul"
+      ]
+    },
+    {
+      "term": "Euler's constant",
+      "tex": "\\gamma",
+      "definition": "$\\gamma=\\lim_{n\\to\\infty}(\\sum_{k=1}^n1/k-\\log n)$ is the constant term of $\\zeta(s)$ at its pole $s=1$. It enters the exact prime-sum constant and the CM period scale.",
+      "convention": "Here $\\gamma$ is real. The later denominator-clearing scalar $\\gamma(\\xi)$ depends on an automorphic twist and is a different object.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:cd",
+      "used_at": [
+        "eq:c1",
+        "eq:period",
+        "eq:LeanOmega",
+        "eq:exL4"
+      ],
+      "lean": [
+        "New.re_logDerivMean_one_eq_add_re_logDeriv"
+      ]
+    },
+    {
+      "term": "Euler's totient",
+      "tex": "\\varphi(Q)",
+      "definition": "$\\varphi(Q)=|(\\mathbb Z/Q\\mathbb Z)^\\times|$ counts the Dirichlet characters modulo $Q$. Character orthogonality divides the prime sum and its zero residues by this number; $\\varphi(18480)=3840$.",
+      "convention": "$\\varphi(1)=1$. In the arithmetic sections a form denoted $\\varphi$ is identified by its argument or its source space.",
+      "differs_from_paper": null,
+      "introduced_at": "step:2",
+      "used_at": [
+        "eq:Sdef",
+        "eq:Ad",
+        "prop:res",
+        "thm:choice",
+        "eq:rem"
+      ],
+      "lean": [
+        "New.logDerivMean"
+      ]
+    },
+    {
+      "term": "Base progression modulus and its enlargement",
+      "tex": "Q,\\ Q'",
+      "definition": "$Q=18480$ is the initial modulus. For a character of modulus $q_\\chi$, the Dirichlet endpoint uses $Q'=18480q_\\chi$ and admissible primes $d\\equiv Q'/2-1\\pmod{Q'}$.",
+      "convention": "The modulus is fixed before the prime $d$ is chosen, and both are fixed before the cutoff tends to infinity. The cyclotomic modulus $q$ can then grow with the cutoff.",
+      "differs_from_paper": null,
+      "introduced_at": "step:2",
+      "used_at": [
+        "eq:Sdef",
+        "thm:choice",
+        "passage:induced-character"
+      ],
+      "lean": [
+        "New.eventually_primeRemainder_le_rpow",
+        "New.grh"
+      ]
+    },
+    {
+      "term": "Admissible twisting prime",
+      "tex": "d",
+      "definition": "A prime $d$ satisfying $d\\equiv Q/2-1\\pmod Q$, initially $d\\equiv9239\\pmod{18480}$. It determines $K=\\mathbb Q(\\sqrt{-d})$ and the Legendre character $\\chi_d(n)=(n/d)$. A prime is good for a specified box if every $L(s,\\psi\\chi_d)$, $\\psi\\bmod Q$, is nonzero there.",
+      "convention": "Admissibility gives $d\\equiv7\\pmod8$, $\\gcd(d,Q)=1$ and splitting of all primes dividing $Q$ in $K$. The choice theorem supplies a good admissible prime after the box is fixed. At $d=9239$, $77$ of the $3840$ twists, in $48$ of the $1952$ conjugation orbits, are known to be zero-free on $\\operatorname{Re}s\\ge3/4$, $|\\operatorname{Im}s|\\le1$; no specific good prime is known.",
+      "differs_from_paper": null,
+      "introduced_at": "step:2",
+      "used_at": [
+        "thm:choice",
+        "passage:analytic-order-of-choices",
+        "eq:alpha",
+        "eq:qsplit"
+      ],
+      "lean": [
+        "New.exists_entireL_quadTwist_ne_zero",
+        "New.eventually_primeRemainder_le_rpow"
+      ]
+    },
+    {
+      "term": "Quadratic character and splitting types",
+      "tex": "\\chi_d(n)",
+      "definition": "$\\chi_d(n)=(n/d)$ is the Legendre symbol. For a rational prime $p\\ne d$, the values $-1$ and $1$ identify inert and split primes of $\\mathbb Q(\\sqrt{-d})$; $\\chi_d(d)=0$ identifies the ramified prime.",
+      "convention": "The discriminant of the quadratic field is $-d$. At an inert prime, $1-\\chi_d(p^h)$ equals $2$ for odd $h$ and $0$ for even $h$. At $d$ it equals $1$ for every $h\\ge1$.",
+      "differs_from_paper": null,
+      "introduced_at": "step:2",
+      "used_at": [
+        "passage:prime-powers",
+        "eq:ramp",
+        "lem:partner",
+        "passage:ramified-prime-d"
+      ],
+      "lean": [
+        "New.lambdaKResidueClass",
+        "New.one_sub_chiK_mem_Icc"
+      ]
+    },
+    {
+      "term": "Dirichlet characters in the analytic family",
+      "tex": "\\psi,\\ \\psi_0,\\ \\xi",
+      "definition": "A Dirichlet character modulo $Q$ is a multiplicative character of $(\\mathbb Z/Q\\mathbb Z)^\\times$, extended by zero to nonunits. The principal character $\\psi_0$ equals $1$ on units; analytic sums over $\\psi$ or $\\xi$ include all $\\varphi(Q)$ characters.",
+      "convention": "The later finite-order character $\\xi$ of the norm-one ideles of $E$ is an automorphic twist. Its domain and conductor convention are specified in the seesaw and determinant sections.",
+      "differs_from_paper": null,
+      "introduced_at": "sec:sum:definition:1",
+      "used_at": [
+        "eq:cd",
+        "eq:Ad",
+        "thm:choice",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.logDerivMean",
+        "New.quadTwist_ne_one"
+      ]
+    },
+    {
+      "term": "Dirichlet L-function",
+      "tex": "L(s,\\chi)",
+      "definition": "$L(s,\\chi)=\\sum_{n\\ge1}\\chi(n)n^{-s}$ for $\\operatorname{Re}s>1$, with its analytic continuation elsewhere. A nonprincipal character gives an entire function. The principal character modulo $q$ gives a simple pole at $1$ with residue $\\varphi(q)/q$.",
+      "convention": "The Dirichlet series and Euler product are used initially in their half-plane of absolute convergence. The partial Hecke $L$-functions in the exchange factors belong to a different family.",
+      "differs_from_paper": null,
+      "introduced_at": "sec:sum:definition:1",
+      "used_at": [
+        "eq:Ad",
+        "prop:res",
+        "thm:choice",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.entireL",
+        "New.grh"
+      ]
+    },
+    {
+      "term": "Logarithmic derivative",
+      "tex": "\\frac{L'}{L}(s,\\chi)",
+      "definition": "The quotient $L'(s,\\chi)/L(s,\\chi)$ has a simple pole of residue $m$ at a zero of order $m$, and residue $-1$ at the principal pole $s=1$. For $\\operatorname{Re}s>1$, its negative is $\\sum_n\\Lambda(n)\\chi(n)n^{-s}$.",
+      "convention": "Zero multiplicity changes the residue, while the pole remains simple. These signs give $N_d-N$ in $A_d$ and $N-N_d$ in the transform $\\Phi_d$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:cd",
+      "used_at": [
+        "eq:Ad",
+        "prop:res",
+        "eq:period",
+        "passage:gamma-to-period"
+      ],
+      "lean": [
+        "New.tendsto_logDerivMean_residue"
+      ]
+    },
+    {
+      "term": "Smoothed inert-prime sum",
+      "tex": "S_d(y)",
+      "definition": "$S_d(y)=\\sum_{n\\le y,\\ n\\equiv1\\ (Q)}\\Lambda(n)(1-\\chi_d(n))(1/n-1/y)$. The smoothing factor vanishes when a term first enters, so the sum is continuous in $y$.",
+      "convention": "$y>0$ is real. The congruence is imposed on the whole prime power $n=p^h$. Odd powers of inert primes have twice the prime logarithm; eligible ramified powers have one copy.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Sdef",
+      "used_at": [
+        "passage:prime-powers",
+        "prop:expected",
+        "eq:Rtail",
+        "eq:twoscale"
+      ],
+      "lean": [
+        "New.lambdaKSum",
+        "New.primeRemainder_eq_sum_posPart"
+      ]
+    },
+    {
+      "term": "Exact centring constant",
+      "tex": "c_d",
+      "definition": "The real constant for which $S_d(y)-\\log y/\\varphi(Q)\\to c_d$. Formula [(2.4)](#mark:eq:cd) expresses it as a finite character average of logarithmic derivatives, including $-\\gamma-1$ from the principal contribution.",
+      "convention": "$Q$ and $d$ are fixed. Replacing $c_d$ by $c_d+\\Delta$ changes the remainder transform by $-\\Delta/(s-1)$, so cancellation of the pole at $1$ requires the exact constant. Formula [(2.4)](#mark:eq:cd) equals this limit because every prime dividing $Q$ splits in $K$. At a general modulus $q$ the limit $G_q(1)$ differs from that formula by $-\\frac{2}{\\varphi(q)}\\sum_{p\\mid q,\\ \\chi_d(p)=-1}\\frac{p\\log p}{p^2-1}$.",
+      "differs_from_paper": "The formal definition uses $\\operatorname{Re}G_Q(1)$. The adapted edition derives its explicit character formula for general $Q$; the catalogue contains a named formal evaluation at modulus $1$.",
+      "introduced_at": "eq:cd",
+      "used_at": [
+        "prop:expected",
+        "eq:PhiA",
+        "eq:c1",
+        "eq:twoscale"
+      ],
+      "lean": [
+        "New.logDerivMean",
+        "New.ofReal_re_logDerivMean_one",
+        "New.re_logDerivMean_one_eq_add_re_logDeriv"
+      ]
+    },
+    {
+      "term": "Centred prime-sum remainder",
+      "tex": "R(y)",
+      "definition": "$R(y)=S_d(y)-\\log y/\\varphi(Q)-c_d$. Equivalently, $R(y)=-\\int_y^\\infty(\\Psi_d(t)-t/\\varphi(Q))t^{-2}\\,dt$, so an excess of the weighted count beyond $y$ makes the remainder smaller.",
+      "convention": "The required estimate is an eventual upper bound for each fixed admissible $d$ and each positive exponent allowance. The final target rank $R$ has no cutoff argument.",
+      "differs_from_paper": "The formal remainder is centred by $\\operatorname{Re}G_Q(1)$ and writes the two weighted sums separately. The general-modulus character-sum identification is derived in the adapted text.",
+      "introduced_at": "eq:Sdef",
+      "used_at": [
+        "eq:Rtail",
+        "eq:goal",
+        "thm:criterion",
+        "eq:twoscale",
+        "thm:onesided"
+      ],
+      "lean": [
+        "New.primeRemainder",
+        "New.tendsto_primeRemainder",
+        "New.eventually_primeRemainder_le_rpow"
+      ]
+    },
+    {
+      "term": "Unsmoothed weighted count",
+      "tex": "\\Psi_d(t)",
+      "definition": "$\\Psi_d(t)=\\sum_{n\\le t,\\ n\\equiv1\\ (Q)}\\Lambda(n)(1-\\chi_d(n))$. Its error from $t/\\varphi(Q)$ is integrated with weight $t^{-2}$ to obtain the signed remainder $R$.",
+      "convention": "The count is a step function. The analytic detector $\\Psi(z)$ in the density argument is a different function, identified by its complex argument and its gamma factors.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Rtail",
+      "used_at": [
+        "prop:expected",
+        "eq:Sdef",
+        "thm:criterion"
+      ],
+      "lean": [
+        "New.countError",
+        "New.primeRemainder_eq_integral_countError_sub"
+      ]
+    },
+    {
+      "term": "Remainder at modulus one",
+      "tex": "c_1,\\ R_1(y)",
+      "definition": "With $d$ fixed and the congruence condition removed, $c_1=L'/L(1,\\chi_d)-\\gamma-1$ and $R_1(y)=\\sum_{n\\le y}\\Lambda(n)(1-\\chi_d(n))(1/n-1/y)-\\log y-c_1$.",
+      "convention": "The subscript $1$ changes the progression modulus, while retaining the same quadratic field and character. This remainder occurs at the large cutoff $x_1$ in the two-scale identity.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:c1",
+      "used_at": [
+        "eq:rem",
+        "eq:twoscale",
+        "lem:pnt",
+        "passage:period-scale"
+      ],
+      "lean": [
+        "New.re_logDerivMean_one_eq_add_re_logDeriv",
+        "New.eventually_abs_primeRemainder_exp_le"
+      ]
+    },
+    {
+      "term": "Weighted Dirichlet series",
+      "tex": "A_d(s)",
+      "definition": "$A_d(s)=\\sum_{n\\equiv1\\ (Q)}\\Lambda(n)(1-\\chi_d(n))n^{-s}$ for $\\operatorname{Re}s>1$. Character orthogonality identifies it with the average of the twisted logarithmic derivatives minus the untwisted ones.",
+      "convention": "The principal pole has residue $1/\\varphi(Q)$, and $A_d(s)=1/(\\varphi(Q)(s-1))+c_d+1/\\varphi(Q)+O(s-1)$ near $1$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ad",
+      "used_at": [
+        "eq:PhiA",
+        "prop:res",
+        "eq:cd"
+      ],
+      "lean": [
+        "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean"
+      ]
+    },
+    {
+      "term": "Pole-removed character average",
+      "tex": "G_Q(s)",
+      "definition": "$G_Q(s)=A_d(s)-s/(\\varphi(Q)(s-1))$ initially for $\\operatorname{Re}s>1$. It extends analytically to $1$ with $G_Q(1)=c_d$, allowing $\\Phi_d(s)=(G_Q(s)/s-G_Q(1))/(s-1)$.",
+      "convention": "Subtracting $s/(\\varphi(Q)(s-1))$ removes the pole and the constant $1/\\varphi(Q)$. The formal definition uses logarithmic derivatives of the pole-removed principal $L$-function.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:cd",
+      "used_at": [
+        "eq:Ad",
+        "eq:PhiA",
+        "prop:res"
+      ],
+      "lean": [
+        "New.logDerivMean",
+        "New.analyticAt_logDerivMean_of_one_le_re"
+      ]
+    },
+    {
+      "term": "Mellin transform of the remainder",
+      "tex": "\\Phi_d(s)",
+      "definition": "$\\Phi_d(s)=\\int_1^\\infty R(y)y^{-s}\\,dy$ initially for $\\operatorname{Re}s>1$. Its continuation records the difference between untwisted and twisted zero multiplicities and is regular at $1$.",
+      "convention": "The measure is $dy$, so the exponent is $-s$. After $y=e^v$, the integrand is $R(e^v)e^{(1-s)v}\\,dv$. Its value at $1$ is $G_Q'(1)-G_Q(1)$.",
+      "differs_from_paper": "The adapted text establishes the integral for $\\operatorname{Re}s>1$. The catalogue integral identity starts at $\\operatorname{Re}s>2$; the formal polar statement provides the continuation used by Landau.",
+      "introduced_at": "prop:res",
+      "used_at": [
+        "eq:PhiA",
+        "thm:criterion",
+        "passage:box-two-jobs"
+      ],
+      "lean": [
+        "New.integral_primeRemainder",
+        "New.isPolar_primeRemainder"
+      ]
+    },
+    {
+      "term": "Total zero multiplicities",
+      "tex": "N(z),\\ N_d(z)",
+      "definition": "$N(z)=\\sum_{\\psi\\bmod Q}\\operatorname{ord}_zL(s,\\psi)$ and $N_d(z)=\\sum_{\\psi\\bmod Q}\\operatorname{ord}_zL(s,\\psi\\chi_d)$, for $0<\\operatorname{Re}z<1$. Their difference gives the residue $[N(z)-N_d(z)]/[\\varphi(Q)z(1-z)]$.",
+      "convention": "Each sum counts a common zero once per character and with its order. The identity residue class makes all weights $1$, so a sum of zero orders vanishes only when every order vanishes. The level prime $N$ has no argument.",
+      "differs_from_paper": null,
+      "introduced_at": "prop:res",
+      "used_at": [
+        "passage:opposite-residues",
+        "passage:fixed-position-zeros",
+        "thm:criterion"
+      ],
+      "lean": [
+        "New.isPolar_primeRemainder",
+        "New.tendsto_logDerivMean_residue"
+      ]
+    },
+    {
+      "term": "Candidate zero and zero-free region",
+      "tex": "\\rho,\\ \\beta,\\ H",
+      "definition": "For a proposed zero $\\rho$ to the right of $1/2$, choose $1/2<\\beta<\\min(1,\\operatorname{Re}\\rho)$ and $H=|\\operatorname{Im}\\rho|$. The region $\\operatorname{Re}s\\ge\\beta$, $|\\operatorname{Im}s|\\le H$ supplies one twisting prime.",
+      "convention": "The region includes the real segment $(\\beta,1)$ and the candidate. The effective compact part has $\\beta\\le\\operatorname{Re}s\\le1$, since the twists are nonprincipal and classically nonzero on $\\operatorname{Re}s\\ge1$. Here $H$ is a height.",
+      "differs_from_paper": null,
+      "introduced_at": "thm:criterion",
+      "used_at": [
+        "passage:box-two-jobs",
+        "thm:choice",
+        "passage:analytic-order-of-choices",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.exists_entireL_quadTwist_ne_zero",
+        "New.LFunction_ne_zero_of_primeRemainder_le"
+      ]
+    },
+    {
+      "term": "Positive exponent allowances",
+      "tex": "\\varepsilon,\\ \\eta",
+      "definition": "The requested final allowance is $\\eta>0$ in $R(y)\\le y^{-1/2+\\eta}$. The introduction and the final deduction fix $\\varepsilon=\\min(\\eta/7,1/200)$, so $0<\\varepsilon<1/100$ and $7\\varepsilon\\le\\eta$.",
+      "convention": "The parameters are fixed before the cutoff grows. Section 2 uses $\\varepsilon$ locally for the arbitrary allowance in [the goal](#mark:eq:goal), and the density refinements use a separate small mean-estimate exponent.",
+      "differs_from_paper": "The pinned final theorem uses its letter $\\varepsilon$ for the requested allowance. Its proof introduces a smaller positive exponent; this is the quantity denoted $\\varepsilon$ in the adapted final deduction.",
+      "introduced_at": "eq:goal",
+      "used_at": [
+        "eq:paramsizes",
+        "eq:M",
+        "thm:onesided",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.eventually_primeRemainder_natCast_le",
+        "New.eventually_primeRemainder_le_rpow"
+      ]
+    },
+    {
+      "term": "Nonnegative Laplace transform",
+      "tex": "g(v),\\ F(s)",
+      "definition": "For a measurable, locally bounded, eventually nonnegative density $g$, $F(s)=\\int_0^\\infty g(v)e^{-sv}\\,dv$. In the remainder argument the density is $g_Y(v)=\\mathbf1_{v\\ge\\log Y}(e^{\\beta v}-e^vR(e^v))\\ge0$.",
+      "convention": "Changing $g$ on a bounded interval adds an entire function. In the criterion, $F(s)=1/(s-\\beta)-\\Phi_d(s)+E_Y(s)$ with $E_Y$ entire. Positivity constrains the sign of a real boundary residue.",
+      "differs_from_paper": null,
+      "introduced_at": "lem:landau",
+      "used_at": [
+        "eq:onesided",
+        "thm:criterion",
+        "passage:box-two-jobs"
+      ],
+      "lean": [
+        "New.IsPolar.landau"
+      ]
+    },
+    {
+      "term": "Abscissa of convergence",
+      "tex": "\\sigma_c",
+      "definition": "$\\sigma_c=\\inf\\{\\sigma\\in\\mathbb R:\\int_0^\\infty g(v)e^{-\\sigma v}\\,dv<\\infty\\}$ for the nonnegative density. Landau's lemma puts a singularity at the real point $\\sigma_c$ when this number is finite.",
+      "convention": "The infimum may be $-\\infty$. In the remainder criterion, the initial convergence estimate gives $\\sigma_c\\le1$; excluding a positive boundary pole then gives $\\sigma_c\\le\\beta$.",
+      "differs_from_paper": null,
+      "introduced_at": "lem:landau",
+      "used_at": [
+        "thm:criterion",
+        "passage:box-two-jobs"
+      ],
+      "lean": [
+        "New.IsPolar.landau"
+      ]
+    },
+    {
+      "term": "Identity residue class and character orthogonality",
+      "tex": "n\\equiv1\\pmod Q",
+      "definition": "The identity $\\mathbf1_{n\\equiv1\\ (Q)}=\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}\\psi(n)$ turns the congruence into a character average. Every coefficient is positive and equal, so shared zeros within one family add their multiplicities.",
+      "convention": "For a general unit class $a$, the coefficient becomes $\\overline{\\psi(a)}$, which can be nonreal. The arithmetic construction supplies the identity class through its partner coordinates.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ad",
+      "used_at": [
+        "passage:fixed-position-zeros",
+        "eq:Sdef",
+        "eq:rem",
+        "prop:twoscale"
+      ],
+      "lean": [
+        "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean"
+      ]
+    },
+    {
+      "term": "Primitive inducing character and conductor",
+      "tex": "\\xi^*,\\ q_\\xi",
+      "definition": "Every Dirichlet character $\\xi\\bmod Q$ is induced by a unique primitive character $\\xi^*$ of conductor $q_\\xi\\mid Q$. For an admissible $d$, the product $\\xi^*\\chi_d$ is primitive of conductor $q_\\xi d$.",
+      "convention": "In the analytic density proof $q_\\xi$ is an integer conductor. The one-sided conductor norm denoted $q_\\xi$ in the exchange scalar belongs to an automorphic idele-class character and has a separate definition.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-mean",
+      "used_at": [
+        "passage:density-detection",
+        "thm:choice",
+        "passage:induced-character"
+      ],
+      "lean": [
+        "New.isPrimitive_quadTwist"
+      ]
+    },
+    {
+      "term": "Quadratic twist of the analytic family",
+      "tex": "\\psi_d=\\xi^*\\chi_d",
+      "definition": "Multiplying the primitive inducing character by the quadratic character gives a nonprincipal primitive $L$-function of conductor $q_\\xi d$. The same quadratic factor is used for every character modulo $Q$.",
+      "convention": "The parity is fixed as $d$ varies in the eligible class: $\\psi_d(-1)=-\\xi^*(-1)$. The twist parameter is chosen after the candidate region has been fixed.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-mean",
+      "used_at": [
+        "thm:choice",
+        "prop:res",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.quadTwist_ne_one",
+        "New.isPrimitive_quadTwist"
+      ]
+    },
+    {
+      "term": "Euler factors from induction",
+      "tex": "1-\\chi^*(p)p^{-s}",
+      "definition": "Inducing a primitive character from conductor $q$ to a multiple $Q$ multiplies its $L$-function by $\\prod_{p\\mid Q,\\ p\\nmid q}(1-\\chi^*(p)p^{-s})$. These factors account for the finite difference between the two Euler products.",
+      "convention": "Every factor is nonzero for $\\operatorname{Re}s>0$, because its subtracted term has modulus less than $1$. Boundary zeros can occur on $\\operatorname{Re}s=0$, which is why the final zero statement uses the open strip.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-mean",
+      "used_at": [
+        "passage:induced-character",
+        "sec:dirichlet:theorem:1",
+        "passage:zeta-right-half"
+      ],
+      "lean": [
+        "New.prod_euler_factor_ne_zero",
+        "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero"
+      ]
+    },
+    {
+      "term": "Pole-removed principal L-function",
+      "tex": "(s-1)L(s,\\psi_0)",
+      "definition": "The formal character average replaces the principal $L$-function by the analytic continuation of $(s-1)L(s,\\psi_0)$, while retaining the usual $L$-function for nonprincipal characters. This removes the pole before logarithmic differentiation.",
+      "convention": "The value at $s=1$ is filled in by analytic continuation. The paper writes the ordinary meromorphic principal $L$-function; the gamma factor in a completed $L$-function supplies a separate analytic normalisation.",
+      "differs_from_paper": "The pinned definition [`entireL`](#lean:New.entireL) uses the pole-removed principal function. Consequently the formal average subtracts $1$ before dividing by $\\varphi(Q)$ to obtain $G_Q$.",
+      "introduced_at": "eq:Ad",
+      "used_at": [
+        "eq:PhiA",
+        "prop:res",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.entireL",
+        "New.logDerivMean"
+      ]
+    },
+    {
+      "term": "Bad twisting primes",
+      "tex": "B(X),\\ B_\\xi(X)",
+      "definition": "$B(X)$ counts eligible primes $d\\le X$ for which at least one character modulo $Q$ has a twisted zero in the prescribed region. $B_\\xi(X)$ counts failures for a single character, so $B(X)\\le\\sum_\\xi B_\\xi(X)$.",
+      "convention": "A prime is counted once in $B(X)$ even if it causes several zeros or failures for several characters. The base density estimate fixes $Q$, $\\beta$ and $H$ as $X\\to\\infty$.",
+      "differs_from_paper": null,
+      "introduced_at": "thm:choice",
+      "used_at": [
+        "passage:density-counting",
+        "passage:choose-twist"
+      ],
+      "lean": [
+        "New.zero_density_quadTwist",
+        "New.exists_card_zero_quadTwist_le"
+      ]
+    },
+    {
+      "term": "Density exponent",
+      "tex": "\\delta",
+      "definition": "The density argument sets $\\delta=(\\beta-1/2)/9>0$, detects a zero by $J>T^{2\\delta}$, and bounds the mean of $J$ by $O_\\delta(T^{2+\\delta})$. Hence the number of bad primes is $O(X^{1-\\delta/2})$.",
+      "convention": "This density parameter is local to Section 4. The index allowance $\\delta$ of a family in the determinant comparison is a separate later use of the letter.",
+      "differs_from_paper": null,
+      "introduced_at": "thm:choice",
+      "used_at": [
+        "passage:density-detection",
+        "passage:density-mean",
+        "passage:density-counting"
+      ],
+      "lean": [
+        "New.eventually_rpow_lt_thetaTailIntegral",
+        "New.zero_density_quadTwist"
+      ]
+    },
+    {
+      "term": "Conductor scale of the zero detector",
+      "tex": "T",
+      "definition": "The detector scale $T>0$ is chosen so the primitive conductor $q$ satisfies $q\\le T^2$. Its tail integrals start at $1/T$; counting primes $d\\le X$ may use $T^2=QX$.",
+      "convention": "This $T$ is independent of the height parameter $H$. The set $T\\subset G$ of automorphic translates is a separate later use of the letter.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "passage:density-mean",
+        "passage:density-counting"
+      ],
+      "lean": [
+        "New.eventually_rpow_lt_thetaTailIntegral",
+        "New.sum_thetaTailIntegral_le"
+      ]
+    },
+    {
+      "term": "Character parity",
+      "tex": "j\\in\\{0,1\\}",
+      "definition": "$\\chi(-1)=(-1)^j$ selects the even or odd Gaussian theta series for a primitive character $\\chi$. The same $j$ is used in the theta kernel, its Mellin factor and its functional equation.",
+      "convention": "For $\\chi=\\xi^*\\chi_d$ with $d\\equiv7\\pmod8$, this parity depends only on $\\xi^*$. The index $j$ along a chain of lifts is locally bound and has a different range.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "passage:density-mean",
+        "thm:choice"
+      ],
+      "lean": [
+        "New.eventually_rpow_lt_thetaTailIntegral"
+      ]
+    },
+    {
+      "term": "Gaussian theta series in the zero detector",
+      "tex": "\\theta_c(u)",
+      "definition": "$\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^j e^{-\\pi n^2u^2}$, where $u>0$, $|c(n)|\\le1$ and $j\\in\\{0,1\\}$. For character coefficients, its Mellin transform supplies the gamma factor times the Dirichlet $L$-function.",
+      "convention": "The factor $u^{1/2}$ fixes the critical-line normalisation. This one-variable analytic series is distinct from the even CM theta function differentiated in the arithmetic construction.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "passage:density-mean",
+        "thm:choice"
+      ],
+      "lean": [
+        "New.thetaSeries",
+        "New.sum_sq_thetaSeries_jacobiSym_le"
+      ]
+    },
+    {
+      "term": "Möbius coefficients",
+      "tex": "\\mu(n)",
+      "definition": "$\\mu(n)=0$ when a prime square divides $n$, and $\\mu(n)=(-1)^k$ for a product of $k$ distinct primes. For $\\operatorname{Re}s>1$, $\\sum_n\\mu(n)\\chi(n)n^{-s}=1/L(s,\\chi)$.",
+      "convention": "The detector uses both $\\theta_\\chi$ and $\\theta_{\\mu\\chi}$; the latter approximates the reciprocal $L$-function after truncation. The bound $|\\mu(n)|\\le1$ lets the same mean estimate treat both.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "passage:density-mean"
+      ],
+      "lean": [
+        "New.mellin_thetaSeries_moebius",
+        "New.sum_thetaTailIntegral_le"
+      ]
+    },
+    {
+      "term": "Theta tail integral",
+      "tex": "J(c,T)",
+      "definition": "$J(c,T)=\\int_{1/T}^\\infty(|\\theta_c(u)|+|\\theta_{\\mu c}(u)|)\\,du/u$. A zero sufficiently far to the right forces this nonnegative quantity to exceed the detector threshold.",
+      "convention": "The same cutoff $1/T$ occurs in both terms, and the same parity is fixed throughout. The mean estimate averages over a larger Jacobi-symbol family that includes the eligible quadratic twists.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "passage:density-mean",
+        "passage:density-counting"
+      ],
+      "lean": [
+        "New.thetaTailIntegral",
+        "New.eventually_rpow_lt_thetaTailIntegral",
+        "New.sum_thetaTailIntegral_le"
+      ]
+    },
+    {
+      "term": "Gamma factor of the zero detector",
+      "tex": "\\Gamma_j(s)",
+      "definition": "$\\Gamma_j(s)=\\tfrac12\\pi^{-(s+j)/2}\\Gamma((s+j)/2)$ satisfies $\\int_0^\\infty\\theta_\\chi(u)u^{s-1/2}\\,du/u=\\Gamma_j(s)L(s,\\chi)$. On the compact candidate region its modulus has a positive minimum.",
+      "convention": "The factor $1/2$ comes from using positive integers in the theta series. The exchange-factor product $\\Gamma_j(\\eta)$ in the determinant comparison has a separate definition.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "thm:choice",
+        "passage:density-mean"
+      ],
+      "lean": [
+        "New.mellin_thetaSeries",
+        "New.eventually_rpow_lt_thetaTailIntegral"
+      ]
+    },
+    {
+      "term": "Truncated reciprocal and zero-detection function",
+      "tex": "M(z),\\ \\Psi(z)",
+      "definition": "For a primitive nonprincipal character $\\chi$ of parity $j$, put $M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u$ and $\\Gamma_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)$. On $\\operatorname{Re}z=2$, $M$ approximates $\\Gamma_j/L(z,\\chi)$. Thus $\\Psi(z)=\\Gamma_j(z)L(z,\\chi)M(z)-\\Gamma_j(z)^2$ is small on that line and equals $-\\Gamma_j(z)^2$ at an $L$-zero.",
+      "convention": "Here $\\mu$ is the Möbius function and $\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^je^{-\\pi n^2u^2}$. If $J(\\chi,T)\\le T^{2\\delta}$, the theta functional equation bounds $\\Psi$ by a multiple of $T^{4\\delta}$ on $\\operatorname{Re}z=\\frac12$, and the three-lines theorem makes $|\\Gamma_j(s)|^2=|\\Psi(s)|$ too small at a zero. The level $M$ of the arithmetic construction and the weighted prime count $\\Psi_d(t)$ are separate objects.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "thm:choice"
+      ],
+      "lean": [
+        "New.eventually_rpow_lt_thetaTailIntegral"
+      ]
+    },
+    {
+      "term": "Jacobi-symbol averaging family and odd part",
+      "tex": "\\alpha_v(n),\\ n^\\circ",
+      "definition": "Writing $n^\\circ=n/2^{v_2(n)}$, define $\\alpha_v(n)=\\xi^*(n)(-v/n^\\circ)$ using the Jacobi symbol. Quadratic reciprocity and $(2/d)=1$ give $\\alpha_d(n)=\\xi^*(n)\\chi_d(n)$ for every eligible prime $d$.",
+      "convention": "The mean runs over all integers $1\\le v\\le T^2$, which includes the eligible primes. The pairs with $(nm)^\\circ$ a square are separated before applying cancellation to the remaining Jacobi character.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-mean",
+      "used_at": [
+        "passage:density-counting"
+      ],
+      "lean": [
+        "New.sum_sq_thetaSeries_jacobiSym_le",
+        "New.sum_thetaTailIntegral_le"
+      ]
+    },
+    {
+      "term": "Positive part and local ramp",
+      "tex": "u_+,\\ (a/p^h-w)_+",
+      "definition": "$u_+=\\max(u,0)$ and $(a/p^h-w)_+=a(1/p^h-1/x)_+$ with $x=a/w$. The ramp records a guaranteed local gain that is positive before the cutoff and vanishes at the cutoff.",
+      "convention": "$a,w>0$. All smooth contributions are summed before one floor is taken for each prime; the resulting rounding loss is charged separately. The prime-power exponent $h$ is distinct from the main amount $h_{\\mathrm{main}}$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:ramp",
+      "used_at": [
+        "eq:sfin",
+        "lem:posPart",
+        "eq:rampmin",
+        "eq:exramp"
+      ],
+      "lean": [
+        "New.primeRemainder_eq_sum_posPart",
+        "New.Data.log_invGainFactor_le"
+      ]
+    },
+    {
+      "term": "Real cutoff and natural-number floor",
+      "tex": "y,\\ \\lfloor y\\rfloor,\\ \\lceil y\\rceil",
+      "definition": "Prime sums are evaluated at real $y>0$ by summing over the integers $n\\le y$. The construction first proves its estimate at an integer cutoff $x$, then compares the real cutoff with a neighbouring integer.",
+      "convention": "The natural-number floor in the formal sum is $\\max(0,\\lfloor y\\rfloor)$, agreeing with $\\lfloor y\\rfloor$ for $y\\ge0$. Smoothing makes a term entering at $y=n$ have zero initial contribution.",
+      "differs_from_paper": "The adapted real-cutoff discussion includes a $12/y$ floor estimate and a ceiling argument. The pinned floor comparison supplies $26/y$, which is sufficient for the same final exponent.",
+      "introduced_at": "eq:Sdef",
+      "used_at": [
+        "passage:prime-powers",
+        "passage:real-cutoff",
+        "thm:onesided"
+      ],
+      "lean": [
+        "New.primeRemainder_sub_primeRemainder_floor_le",
+        "New.abs_primeRemainder_sub_le"
+      ]
+    },
+    {
+      "term": "Fixed-prime nonvanishing criterion",
+      "tex": "",
+      "definition": "An eventual bound $R(y)\\le C y^{\\beta-1}$ with fixed $C\\ge0$, nonnegative real residues on $(\\beta,1)$ and twist nonvanishing at the candidate exclude an untwisted zero there. The real-axis argument first makes the remainder transform analytic throughout $\\operatorname{Re}s>\\beta$.",
+      "convention": "The argument keeps $d$ fixed and works for $0<\\beta<1$. The separate density theorem needs $\\beta>1/2$ to provide a suitable $d$. A fixed coefficient bounds boundary residues and does not by itself remove poles on $\\operatorname{Re}s=\\beta$.",
+      "differs_from_paper": "The paper states a criterion for one fixed prime and a box. The pinned final criterion assumes the remainder bound for every eligible prime and chooses the prime internally; the fixed-prime assembly is proved in the adapted text.",
+      "introduced_at": "thm:criterion",
+      "used_at": [
+        "passage:box-two-jobs",
+        "passage:analytic-order-of-choices",
+        "sec:dirichlet:theorem:1"
+      ],
+      "lean": [
+        "New.IsPolar.landau",
+        "New.LFunction_ne_zero_of_primeRemainder_le"
+      ]
+    },
+    {
+      "term": "Open critical strip and zero reflection",
+      "tex": "0<\\operatorname{Re}s<1",
+      "definition": "In this open strip, inducing a character preserves its zeros because every omitted Euler factor is nonzero. The primitive completed functional equation sends a zero at $s$ to a zero for the conjugate character at $1-s$.",
+      "convention": "Applying right-half-plane nonvanishing to both characters places the original zero on $\\operatorname{Re}s=1/2$. On the boundary $\\operatorname{Re}s=0$, imprimitive Euler factors may add zeros.",
+      "differs_from_paper": null,
+      "introduced_at": "sec:dirichlet:theorem:1",
+      "used_at": [
+        "passage:induced-character",
+        "passage:zeta-right-half"
+      ],
+      "lean": [
+        "New.zeros_on_line",
+        "New.prod_euler_factor_ne_zero",
+        "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero"
+      ]
+    },
+    {
+      "term": "Cyclotomic CM field and its real subfield",
+      "tex": "E=K(\\zeta_q),\\quad E^+",
+      "definition": "Here $K=\\mathbb Q(\\sqrt{-d})$, $\\zeta_q=e^{2\\pi i/q}$ and $E=\\mathbb Q(\\sqrt{-d},\\zeta_q)$. Since $d\\nmid q$, the two constituent fields have coprime discriminants and $[E:\\mathbb Q]=2\\varphi(q)$. Complex conjugation fixes the totally real subfield $E^+$, with $[E:E^+]=2$. The field $E$ indexes the differentiation coordinates and the unitary groups.",
+      "convention": "The particular derivative coefficients may lie in a larger number field, denoted $F$ when applying the product formula. The letter $E$ in Appendix A.3 instead denotes a real coefficient in the size-minus-ramp asymptotic.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:alpha",
+      "used_at": [
+        "lem:partner",
+        "eq:fischer",
+        "eq:LeanOmega"
+      ],
+      "lean": [
+        "New.Parameters.E",
+        "New.Parameters.numInfPlaces_E"
+      ]
+    },
+    {
+      "term": "CM coordinates and complex places",
+      "tex": "\\tau,\\quad \\alpha(\\tau),\\quad z_\\tau",
+      "definition": "Fix $\\sqrt{-d}\\mapsto i\\sqrt d$. The extensions of this embedding to $E$ are labelled by $\\tau\\in(\\mathbb Z/q\\mathbb Z)^\\times$, through $\\zeta_q\\mapsto e^{2\\pi i\\tau/q}$. Their values on $\\alpha$ are $\\alpha(\\tau)$; one variable $z_\\tau$ is attached to each such embedding. There are $f=\\varphi(q)$ conjugate pairs of embeddings.",
+      "convention": "An expansion $\\alpha=\\sum_{k\\bmod q}c_k\\zeta_q^k$ with $c_k\\in K$ can fail to be unique; the value $\\alpha(\\tau)$ is well-defined. A complex place is a conjugate pair; a chosen embedding represents it.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:alpha",
+      "used_at": [
+        "eq:partnerE",
+        "eq:thetaprod",
+        "eq:coupling"
+      ],
+      "lean": [
+        "New.Parameters.numInfPlaces_E"
+      ]
+    },
+    {
+      "term": "Integral rings and localisation above a rational prime",
+      "tex": "\\mathcal O_K,\\quad\\mathcal O_E,\\quad R_p",
+      "definition": "$\\mathcal O_K=\\mathbb Z[(1+\\sqrt{-d})/2]$ and $\\mathcal O_E=\\mathbb Z[(1+\\sqrt{-d})/2,\\zeta_q]$. For an odd prime $p\\nmid q$, the ring $R_p=\\mathbb Z_{(p)}[\\zeta_q,\\sqrt{-d}]$ consists of elements integral at every prime of $E$ above $p$. Here $\\mathbb Z_{(p)}$ allows exactly the rational denominators prime to $p$.",
+      "convention": "This is simultaneous integrality above the rational prime. It is stronger than integrality at one chosen prime of $E$. The equality with the displayed generators uses $p\\ne2$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Rp",
+      "used_at": [
+        "lem:partner",
+        "eq:partnerE",
+        "passage:local-derivatives"
+      ],
+      "lean": [
+        "New.Parameters.adjoin_betaKInE_zetaInt_eq_top",
+        "New.IsIntegralAbove.exists_mul_eq"
+      ]
+    },
+    {
+      "term": "Inert Frobenius and the partner permutation",
+      "tex": "F_p,\\quad\\tau\\longmapsto-p^h\\tau",
+      "definition": "The label $\\tau\\in(\\mathbb Z/q)^\\times$ specifies one complex embedding of $E=\\mathbb Q(\\sqrt{-d},\\zeta_q)$ extending the chosen embedding of $K$. At a fixed inert prime $p\\nmid q$, Frobenius acts by $\\zeta_q\\mapsto\\zeta_q^p$, $\\sqrt{-d}\\mapsto-\\sqrt{-d}$. For odd $h$, this gives $\\alpha(\\tau)^{p^h}\\equiv\\overline{\\alpha(-p^h\\tau)}\\pmod p$ for $\\alpha\\in R_p$. The second label names the variable paired with the first in the theta exponent.",
+      "convention": "The congruence holds in the ring $R_p$ of elements integral at every prime above $p$, before taking coordinates. Its modulus stays $p$. The partner map is a permutation and need not be an involution; even $h$ fixes $K$ and gives the unconjugated coordinate $\\alpha(p^h\\tau)$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Fp",
+      "used_at": [
+        "eq:partnerE",
+        "eq:qsplit",
+        "eq:coupling"
+      ],
+      "lean": [
+        "New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star",
+        "New.Parameters.norm_conj_pow_sub_partner_le"
+      ]
+    },
+    {
+      "term": "Conjugate automorphism and Hermitian convention",
+      "tex": "\\sigma^c(z)=\\overline{\\sigma(\\overline z)}",
+      "definition": "For $\\sigma\\in\\operatorname{Aut}(\\mathbb C)$, conjugation on both sides defines $\\sigma^c$. The Hermitian pairing is conjugate-linear in its first argument. With a rational Gram matrix, $\\sigma\\langle v,w\\rangle=\\langle\\sigma^c v,\\sigma w\\rangle$. Thus an algebraic conjugate of a Gram determinant is a mixed pairing determinant.",
+      "convention": "$\\sigma$ need not commute with complex conjugation or preserve positivity. The nonnegative quantities used in the size bound are $H_\\sigma=\\det\\operatorname{Gram}(\\sigma v)$ and $H_{\\sigma^c}$, which control $|\\sigma H|$ together.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:mixed",
+      "used_at": [
+        "eq:Hsigma",
+        "eq:CSdet",
+        "passage:galois-attachment"
+      ],
+      "lean": [
+        "New.conjAut",
+        "New.norm_det_pairing_sq_le"
+      ]
+    },
+    {
+      "term": "Finite embeddings, valuations and conjugate embeddings",
+      "tex": "v_\\ell,\\quad|\\cdot|_\\ell,\\quad\\iota,\\quad\\bar\\iota",
+      "definition": "Choose a field isomorphism $\\iota:\\mathbb C\\simeq\\overline{\\mathbb Q}_\\ell$ extending the required algebraic embedding, and set $\\bar\\iota=\\iota\\circ\\mathrm{conj}$. Normalise $v_\\ell(\\ell)=1$ and $|x|_\\ell=\\ell^{-v_\\ell(x)}$. For a prime $\\mathfrak p$ of a number field above $\\ell$, this valuation is $\\operatorname{ord}_{\\mathfrak p}/e_{\\mathfrak p}$.",
+      "convention": "These field isomorphisms are used algebraically. Conjugate primes can give different valuations. Uniform estimates at both $\\iota$ and $\\bar\\iota$ are required; equality of their valuations is not assumed.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:local-derivatives",
+      "used_at": [
+        "passage:family-index",
+        "passage:local-twists",
+        "appendix:A.3"
+      ],
+      "lean": [
+        "New.TwistedLattice.IndexLe"
+      ]
+    },
+    {
+      "term": "Normalised CM lattice and its conjugate areas",
+      "tex": "\\Lambda,\\quad A_\\Lambda,\\quad A_\\sigma",
+      "definition": "A CM lattice is a discrete rank-two lattice in $\\mathbb C$ stable under $\\mathcal O_K$. Its Euclidean fundamental area is $A_\\Lambda$. The chosen half-period $t_0$ fixes the scale through $\\wp_\\Lambda^{\\prime\\prime}(t_0)=2$. Conjugating the algebraic curve and its marked two-torsion point gives another normalised CM lattice, whose area is $A_\\sigma$.",
+      "convention": "The period lattice is distinct from the von Mangoldt function $\\Lambda(n)$. The area of a conjugate lattice is an analytic quantity attached to conjugated algebraic data; it is not defined by applying an arbitrary field automorphism to a real area.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:normalized-theta",
+      "used_at": [
+        "eq:thetadef",
+        "eq:period",
+        "eq:LeanOmega"
+      ],
+      "lean": [
+        "New.CMLattice",
+        "New.CMLattice.galConjugate"
+      ]
+    },
+    {
+      "term": "Entire CM theta function and its marked half-period",
+      "tex": "\\theta,\\quad\\sigma_\\Lambda,\\quad t_0",
+      "definition": "The function is $\\theta(z)=\\exp(-\\pi z\\overline{t_0}/A_\\Lambda)\\sigma_\\Lambda(z+t_0)/\\sigma_\\Lambda(t_0)$, where $\\sigma_\\Lambda$ is the sigma function with Gaussian translation law. For $\\omega_0=(1+\\sqrt{-d})/2$, the nonzero half-period $t_0$ is characterised by $\\omega_0t_0,\\overline{\\omega_0}t_0\\notin\\Lambda$. The function is entire, even and satisfies $\\theta(0)=1$.",
+      "convention": "The scale satisfies $\\wp_\\Lambda^{\\prime\\prime}(t_0)=2$. Its derivatives have algebraic integrality after the stated powers of $\\sqrt{-d}$, and all odd derivatives vanish. The meromorphic function $t=-2\\wp/\\wp^{\\prime}$ used in the examples is a different function.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:thetadef",
+      "used_at": [
+        "eq:normalform",
+        "eq:thetaprod",
+        "passage:local-derivatives"
+      ],
+      "lean": [
+        "New.CMLattice.θ",
+        "New.CMLattice.theta_neg",
+        "New.CMLattice.theta_zero",
+        "New.CMLattice.differentiable_theta"
+      ]
+    },
+    {
+      "term": "Elliptic coordinate, Weierstrass invariants and model scaling",
+      "tex": "t=-2\\wp/\\wp^{\\prime},\\quad g_2,\\quad g_3",
+      "definition": "The Weierstrass parametrisation satisfies $(\\wp^{\\prime})^2=4\\wp^3-g_2\\wp-g_3$, with invariant differential $dx/y=dz$. The local parameter $t=-2\\wp/\\wp^{\\prime}$ is meromorphic and has $t(z)=z+O(z^5)$. On the Appendix model $y^2=x^3+Ax+B$, the coordinates are $x=\\wp$, $y=\\wp^{\\prime}/2$, so the same parameter is $-x/y$ and the differential is $dx/(2y)=dz$.",
+      "convention": "Replacing $\\Lambda$ by $c\\Lambda$ multiplies $t^{(n)}(0)$ by $c^{1-n}$. A numerical valuation therefore requires the algebraic model, invariant differential and prime above $p$ to be specified.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:local-derivatives",
+      "used_at": [
+        "passage:period-scale",
+        "eq:excurve",
+        "eq:extau"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Lemniscate sine, integer derivatives and the derivation",
+      "tex": "\\operatorname{sl},\\quad A_n,\\quad\\mathcal D",
+      "definition": "The lemniscate sine is the inverse near zero of $t\\mapsto\\int_0^t(1-u^4)^{-1/2}\\,du$. Put $A_n=\\operatorname{sl}^{(n)}(0)$. From $\\operatorname{sl}^{\\prime\\prime}=-2\\operatorname{sl}^3$ one obtains an integer recurrence, so $A_n\\in\\mathbb Z$; $\\operatorname{sl}(iz)=i\\operatorname{sl}(z)$ forces $A_n=0$ unless $n\\equiv1\\pmod4$. On $y^2=1-x^4$, the derivation $\\mathcal D x=y$, $\\mathcal D y=-2x^3$ gives $A_n=(\\mathcal D^nx)(0,1)$.",
+      "convention": "For inert $p\\equiv3\\pmod4$, $v_p(A_n)\\ge\\lfloor np/(p^2-1)\\rfloor$. All odd inverse powers of $p$ are summed before taking this floor. Here $\\mathcal D$ is a derivation; $D$ elsewhere is the good target dimension.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:lemniscate-triplication",
+      "used_at": [
+        "sec:cm:theorem:1",
+        "prop:lemncong",
+        "eq:exsize",
+        "eq:exvec"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Ordinary and supersingular reduction; formal height",
+      "tex": "\\operatorname{ht}(\\widehat E)=1\\ \\text{or}\\ 2",
+      "definition": "An elliptic curve with good reduction in characteristic $p$ has a one-dimensional formal group. Its height $h$ means that the first nonzero term of the reduced multiplication series $[p](T)$ has degree $p^h$ and a nonzero coefficient. Height one is ordinary reduction; height two is supersingular reduction. A CM curve with good reduction is supersingular when $p$ is inert or ramified in its CM field.",
+      "convention": "Good reduction is part of the statement. For the square-lattice example at odd primes, $p\\equiv3\\pmod4$ gives height two and $p\\equiv1\\pmod4$ gives height one. This local height has a separate meaning from the main term $h$ and the signed height bound used later.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:local-derivatives",
+      "used_at": [
+        "eq:normalform",
+        "sec:cm:theorem:1",
+        "appendix:A.3"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Local rescaling parameter at an inert prime",
+      "tex": "v_p(\\varpi)=\\frac1{p^2-1}",
+      "definition": "The local parameter $\\varpi\\in\\mathbb C_p$ rescales the variable so that the theta normal form has integral series $W$ and $\\Xi$. The exponent scalar $\\varpi^{p+1}/p$ has valuation $1/(p-1)-1$, which is negative for the inert primes in the construction.",
+      "convention": "This $p$-adic parameter is unrelated to the positive real lemniscate period also denoted $\\varpi$. Integrality of $\\Xi$ does not by itself imply integrality of its exponential after multiplication by the exponent scalar.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normalform",
+      "used_at": [
+        "passage:theta-normal-form",
+        "eq:coupling"
+      ],
+      "lean": [
+        "New.CMLattice.exists_exponent_tsum"
+      ]
+    },
+    {
+      "term": "Theta normal form and its canonical exponent",
+      "tex": "\\theta(\\varpi z)=W(z)\\exp\\!\\left(\\frac{\\varpi^{p+1}}p\\Xi(z)\\right)",
+      "definition": "This identity separates an integral series $W$, with $W(0)=1$, from the exponential carrying the denominators; $v_p(\\varpi)=1/(p^2-1)$ and $\\Xi(0)=0$. The canonical exponent has no degree below $p+1$ and a unit coefficient at $p+1$. Although $W$ and $\\Xi$ are integral, the scalar $\\varpi^{p+1}/p$ has negative valuation. The multivariable product uses the reduction of $\\Xi$ to isolate monomials joining Frobenius partners.",
+      "convention": "The ramps measure gains for combinations of derivatives; a single derivative of the actual theta function can be a unit, as at $p=19$, where the derivatives of orders $20$ and $360$ are units. Modulo $p$, the exponent is supported on $(z^{p^h}z)^{p^j}$ with $h$ odd and $j\\ge0$; replacing $\\Xi$ by $\\Xi+pR$ is absorbed by $W\\exp(-\\varpi^{p+1}R)$ when $R(0)=0$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normalform",
+      "used_at": [
+        "passage:theta-normal-form",
+        "eq:coupling",
+        "eq:rampmin"
+      ],
+      "lean": [
+        "New.CMLattice.exists_exponent_tsum",
+        "New.CMLattice.exponentSeries",
+        "New.CMLattice.coeff_exponentSeries_eq_zero_of_lt",
+        "New.CMLattice.norm_coeff_exponentSeries_eq_one"
+      ]
+    },
+    {
+      "term": "Exact theta valuation on multiples of the first exponent degree",
+      "tex": "v_p(\\theta^{(m(p+1))}(0))=v_p((m(p+1))!)-m-v_p(m!)",
+      "definition": "For the normalised theta function at an inert prime, the displayed identity holds for every integer $m\\ge0$ and every place above $p$. In the exponential expansion the term using $m$ copies of the unit coefficient of degree $p+1$ has strictly smallest valuation. The derivatives are therefore nonzero, are units for $0\\le m<p$, and have valuation $(p^e-1)/(p-1)$ when $m=p^e$.",
+      "convention": "The leading rate is $n/(p^2-1)$ on this progression. The elliptic example has the larger leading rate $np/(p^2-1)$. The linked declarations supply the normal-form coefficients; the equality is the edition's deduction from them.",
+      "differs_from_paper": "The outline gives the elliptic divisibility bound and the theta normal form. The adapted edition adds this exact equality for the normalised theta derivatives.",
+      "introduced_at": "eq:normalform",
+      "used_at": [
+        "passage:local-derivatives",
+        "eq:coupling"
+      ],
+      "lean": [
+        "New.CMLattice.coeff_exponentSeries_eq_zero_of_lt",
+        "New.CMLattice.norm_coeff_exponentSeries_eq_one"
+      ]
+    },
+    {
+      "term": "Base-p digit sums and factorial valuations",
+      "tex": "s_p(j),\\quad v_p(j!)=\\frac{j-s_p(j)}{p-1}",
+      "definition": "Here $s_p(j)$ is the sum of the base-$p$ digits of the nonnegative integer $j$. Legendre's formula converts the factorial denominator in a Taylor coefficient into a linear term and a digit-sum correction. For the theta progression this gives $v_p(\\theta^{(m(p+1))}(0))=(m+s_p(m)-s_p(m(p+1)))/(p-1)$.",
+      "convention": "The two-argument expression $s_p(y,\\tau)$ later denotes a local derivative ramp. It is a real-valued gain depending on the coordinate and cutoffs, rather than a digit sum.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:local-derivatives",
+      "used_at": [
+        "eq:normalform",
+        "eq:rampmin",
+        "passage:one-vector"
+      ],
+      "lean": []
+    },
+    {
+      "term": "CM period class and the Gamma representative",
+      "tex": "\\omega\\bmod\\overline{\\mathbb Q}^{\\times},\\quad\\omega_{\\mathrm{CS}}",
+      "definition": "For an algebraic elliptic curve with CM by $\\mathcal O_K$, the period lattice of its algebraic invariant differential is $\\omega\\mathfrak a$ for a fractional ideal $\\mathfrak a$ of $K$. The class of $\\omega$ modulo nonzero algebraic factors is its CM period class. For prime $d>3$ with $d\\equiv3\\pmod4$, a positive representative is $\\omega_{\\mathrm{CS}}=\\sqrt\\pi\\prod_{a=1}^{d-1}\\Gamma(a/d)^{e_K\\chi_d(a)/(4h_K)}$.",
+      "convention": "The Gamma formula determines the period up to an algebraic factor. Its ratio with a period of a chosen model need not be a unit at finite places. The later finite-unit identity supplies the additional arithmetic normalisation.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:period-scale",
+      "used_at": [
+        "eq:CS",
+        "eq:lerch",
+        "eq:period",
+        "eq:LeanOmega"
+      ],
+      "lean": [
+        "New.CMLattice.chowla_selberg"
+      ]
+    },
+    {
+      "term": "Class numbers and roots of unity",
+      "tex": "h_K,\\quad e_K,\\quad h_E",
+      "definition": "$h_K$ is the order of the ideal class group of $K$, $e_K=|\\mu_K|$ is its number of roots of unity, and $h_E$ is the class number of $E$. The CM Gamma exponent is $e_K/(4h_K)$. For prime $d>3$, $e_K=2$; for the lemniscate field $\\mathbb Q(i)$, $e_K=4$ and $h_K=1$.",
+      "convention": "The subscript matters: the main term $h$ in the determinant comparison is an analytic quantity, and the formal-group height is a local integer. Neither is a class number.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:CS",
+      "used_at": [
+        "eq:period",
+        "eq:Dbounds",
+        "appendix:A.3"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Real lemniscate period and the nearest pole distance",
+      "tex": "\\varpi=\\frac{\\Gamma(1/4)^2}{2\\sqrt{2\\pi}},\\quad R=\\frac{\\varpi}{\\sqrt2}",
+      "definition": "The positive real number $\\varpi=2\\int_0^1(1-t^4)^{-1/2}\\,dt$ is the least positive real period of $dx/y$ on $y^2=4x^3-4x$. The four nearest poles of $\\operatorname{sl}$ are $(\\pm1\\pm i)\\varpi/2$, at distance $R$. Their contributions reinforce for derivative orders $n\\equiv1\\pmod4$.",
+      "convention": "For $\\mathbb Q(i)$ the Chowla–Selberg Gamma representative is $\\omega_{\\mathrm{CS}}=2\\varpi$, so its squared scale is four times larger. This real $\\varpi$ and this pole radius $R$ are local to the lemniscate illustration; the $p$-adic rescaling parameter and the remainder function have other meanings.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normpreview",
+      "used_at": [
+        "eq:CS",
+        "eq:exsizeasym",
+        "eq:exmatch"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Root discriminant and the common period scale",
+      "tex": "\\mathrm{rd}_E,\\quad\\Omega",
+      "definition": "The root discriminant is $\\operatorname{rd}_E=|\\operatorname{disc}(E)|^{1/[E:\\mathbb Q]}$. The positive number $\\Omega=(2\\pi/\\operatorname{rd}_E)\\exp(\\gamma-L^{\\prime}/L(1,\\chi_d))$ fixes the squared derivative scale: an order-$j$ rescaling contributes $\\Omega^{-j}$. At level $M$, the size charge is $s_\\infty(j)=\\log j!+j\\log(M/\\Omega)$. With $G_0=\\log(M\\operatorname{rd}_E/(2\\pi))$, its linear coefficient after Stirling is $L^{\\prime}/L(1,\\chi_d)-\\gamma-1+G_0$.",
+      "convention": "The first three terms of that coefficient match the character-weighted finite-prime main term. The identity $\\Omega=|\\omega_{\\mathrm{CS}}|^2/(\\pi\\operatorname{rd}_E)$ uses the classical Gamma calculation; the formal scale theorem reaches the exponential expression through the normalised lattice area. For the real character $\\chi_d$ the value $L^{\\prime}/L(1,\\chi_d)$ is real; the formal definition uses its real part.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:LeanOmega",
+      "used_at": [
+        "eq:sinfty",
+        "eq:hmain",
+        "passage:cancel-main-term"
+      ],
+      "lean": [
+        "New.Parameters.bigOmega",
+        "New.chowlaSelbergConst"
+      ]
+    },
+    {
+      "term": "Finite-unit correction and the derivative scaling factor",
+      "tex": "u,\\quad s_0,\\quad c=\\frac{s_0}{u\\omega}\\sqrt{\\frac{2\\pi}{\\sqrt d}}",
+      "definition": "The normalised CM lattice admits an algebraic number $u$ that is a unit at every finite prime and satisfies $A_\\sigma|\\sigma u|^2=(2\\pi^2/\\sqrt d)\\exp(\\gamma-L^{\\prime}/L(1,\\chi_d))$. The different contributes $s_0$ with $|\\sigma s_0|^2=\\mathrm{rd}_E/\\sqrt d$. Together they give $|c|^2=\\Omega^{-1}$, so a degree-$j$ jet gains $\\Omega^{-j}$ in squared size.",
+      "convention": "The factor $s_0/u$ is a unit at primes not dividing $q$; this preserves the nonsplit-prime estimates. The symbol $c$ in the family covolume bound is a separate real budget. The period $\\omega$ remains attached to the chosen lattice and differential.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:gamma-to-period",
+      "used_at": [
+        "eq:period",
+        "eq:LeanOmega",
+        "eq:sinfty"
+      ],
+      "lean": [
+        "New.CMLattice.chowla_selberg",
+        "New.Parameters.norm_gal_vacuumRoot",
+        "New.Parameters.norm_iota_periodFactor_eq_one",
+        "New.Parameters.norm_jetScale_sq"
+      ]
+    },
+    {
+      "term": "Gaussian or Fischer pairing and Taylor lengths",
+      "tex": "\\langle P,Q\\rangle=\\pi^{-r}\\int_{\\mathbb C^r}\\overline P Qe^{-|z|^2}\\,dA",
+      "definition": "For polynomials the Gaussian pairing makes distinct monomials orthogonal and gives $\\|z^\\alpha\\|^2=\\alpha!$. Hence the Taylor term $A_\\alpha z^\\alpha/\\alpha!$ has squared length $|A_\\alpha|^2/\\alpha!$. For example $A_5=-12$ gives $6/5$. For several polynomials, the same pairing produces their Gram matrix; its determinant is their squared volume and is positive exactly when the polynomials are independent.",
+      "convention": "The first slot is conjugate-linear. These formulas are applied to finite jets. The factorial in the denominator contributes to finite-prime valuations; for rational $A_n\\ne0$, $v_p(A_n^2/n!)=2v_p(A_n)-v_p(n!)$. The algebraic pairing in [`fockPairing_eq_sum`](#lean:New.fockPairing_eq_sum) is bilinear; conjugating the coefficients in one slot gives this Hermitian form.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normpreview",
+      "used_at": [
+        "eq:fischer",
+        "eq:formip",
+        "eq:exsize"
+      ],
+      "lean": [
+        "New.fockPairing_eq_sum",
+        "New.fockPairing_toPoly_toPoly"
+      ]
+    },
+    {
+      "term": "Integral coefficient metric and the hook factor",
+      "tex": "C,\\quad F,\\quad h_{\\mathrm{hook}}",
+      "definition": "In a polynomial basis $b_i$, let $F_{ij}=\\langle b_i,b_j\\rangle$ be the Gaussian Gram matrix. The integral positive coefficient metric $C$ satisfies $CF=h_{\\mathrm{hook}}I$, with $h_{\\mathrm{hook}}$ the hook factor. Mapping a coefficient vector $u$ to $P_u=\\sum_i(Cu)_i b_i$ gives $\\langle P_u,P_w\\rangle=h_{\\mathrm{hook}}\\overline u^{\\,t}Cw$.",
+      "convention": "The displayed identity fixes the direction of the change of basis. The integral coefficient pairing is $\\overline u^{\\,t}Cw$. Its rationality is what permits the mixed-conjugate Gram comparison.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:fischer",
+      "used_at": [
+        "eq:mixed",
+        "eq:formip",
+        "eq:exvec"
+      ],
+      "lean": [
+        "New.weylGram_mul_fockPairing",
+        "New.fockPairing_toPoly_toPoly"
+      ]
+    },
+    {
+      "term": "Archimedean derivative charge",
+      "tex": "s_\\infty(j)=\\log(j!)+j\\log(M/\\Omega)",
+      "definition": "The charge for $j$ derivatives combines the factorial norm with the period scale and the level contribution $M$. With $G_0=\\log(M\\mathrm{rd}_E/(2\\pi))$ and $c_1=L^{\\prime}/L(1,\\chi_d)-\\gamma-1$, one has $1+c_1+G_0=\\log(M/\\Omega)$. This exact linear coefficient is needed when the finite-prime gain is subtracted.",
+      "convention": "The argument is a nonnegative integer. The factorial term belongs to the squared Gaussian norm. The factor $M$ here is the level-size parameter, distinct from the class-sum matrix $M_n$ in Appendix A.4.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:sinfty",
+      "used_at": [
+        "eq:hmain",
+        "passage:cancel-main-term",
+        "eq:logN"
+      ],
+      "lean": [
+        "New.Data.jetSize",
+        "New.Data.jetSize_sub_mainPrimeSum_le"
+      ]
+    },
+    {
+      "term": "Distinguished coordinate classes and their cardinalities",
+      "tex": "\\Phi_a,\\quad\\Phi_b,\\quad A_0=|\\Phi_a|,\\quad B_0=|\\Phi_b|",
+      "definition": "The set $\\Phi_a$ consists of residues $\\tau\\equiv1\\pmod Q$. The set $\\Phi_b$ is a sparse subset of the residues $\\tau\\equiv-1\\pmod Q$. Their cardinalities satisfy $A_0=f/\\varphi(Q)$ and $A_0\\le B_0\\log b$. The first set selects coordinates whose finite gain is compared with the common main term; the second selects the shorter prime-sum cutoff $x$.",
+      "convention": "The entire residue class $-1\\pmod Q$ and its chosen sparse subset have different roles. A partner lying in that class need not belong to $\\Phi_b$.",
+      "differs_from_paper": null,
+      "introduced_at": "step:9",
+      "used_at": [
+        "eq:sfin",
+        "eq:rem",
+        "eq:twoscale"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Derivative cutoffs and their geometric mean",
+      "tex": "\\kappa(\\tau),\\quad\\log\\bar\\kappa=f^{-1}\\sum_\\tau\\log\\kappa(\\tau)",
+      "definition": "The derivative weight is $\\kappa(\\tau)=b=a/x$ on the sparse set $\\Phi_b$ and $\\kappa(\\tau)=a/x_1$ elsewhere. With $x_1>x$, the first weight is larger and its ramp $(a/n-\\kappa(\\tau))_+$ vanishes at the smaller prime-power cutoff $n=x$. The background ramp vanishes at $n=x_1$. Both weights are positive integers in the admissible construction. The geometric mean satisfies $\\log\\bar\\kappa=f^{-1}\\sum_\\tau\\log\\kappa(\\tau)$ and enters the common main term.",
+      "convention": "The adjective short describes a cutoff of the prime sum in this definition. Shortness of a form later means an upper bound for its squared norm. The gain at coordinate $\\tau$ uses the weight at its partner $-n\\tau$. The formal data store the cutoffs as a weight function.",
+      "differs_from_paper": null,
+      "introduced_at": "step:9",
+      "used_at": [
+        "eq:sfin",
+        "eq:rem",
+        "eq:twoscale",
+        "eq:hmain"
+      ],
+      "lean": [
+        "New.Data.sum_log_weight"
+      ]
+    },
+    {
+      "term": "Total finite-prime derivative gain",
+      "tex": "s_{\\mathrm{fin}}(y,\\tau)=\\sum_{(n,q)=1}\\lambda(n)(y/n-\\kappa(-n\\tau))_+",
+      "definition": "The weight is $\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))$. Thus an odd power of an inert prime contributes $2\\log p$, and each positive power of the ramified prime $d$ contributes $\\log d$. The positive part retains the derivative gain left after paying for the partner cutoff. For $y\\le a$, all nonzero terms have $n<x_1$, so the sum is finite.",
+      "convention": "The formula includes the ramified contribution. In the formal definition the sum runs over $1\\le n\\le a$; the extra terms vanish, and nonunits modulo $q$ have zero character weight because primes dividing $q$ split.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:sfin",
+      "used_at": [
+        "eq:rem",
+        "eq:hmain",
+        "passage:ramified-prime-d"
+      ],
+      "lean": [
+        "New.Data.primeSum"
+      ]
+    },
+    {
+      "term": "Common main term for finite gains",
+      "tex": "s_{\\mathrm{main}}=a(\\log a-\\log\\bar\\kappa+c_1)",
+      "definition": "The comparison subtracts this same main term from $s_{\\mathrm{fin}}(a,\\tau)$ at each distinguished coordinate. Here $c_1=L^{\\prime}/L(1,\\chi_d)-\\gamma-1$. Averaging the logarithms of the cutoffs gives the coefficient $-\\log\\bar\\kappa$, while the period identity supplies the matching logarithmic derivative on the archimedean side.",
+      "convention": "The expression is an exact definition of the main term, rather than an asserted asymptotic formula for every coordinate. The coordinate deviations are collected in $\\operatorname{rem}$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:c1",
+      "used_at": [
+        "eq:rem",
+        "eq:twoscale",
+        "passage:cancel-main-term"
+      ],
+      "lean": [
+        "New.Data.mainPrimeSum",
+        "New.Data.card_aPlaces_mul_mainPrimeSum"
+      ]
+    },
+    {
+      "term": "Arithmetic surplus and the two-scale identity",
+      "tex": "\\operatorname{rem}=\\sum_{\\tau\\in\\Phi_a}(s_{\\mathrm{fin}}(a,\\tau)-s_{\\mathrm{main}})",
+      "definition": "The surplus is exactly $a\\{B_0[R(x)-R(x_1)]+A_0R_1(x_1)\\}$. Summing over distinguished coordinates converts the partner cutoffs into two ramp scales. It is this signed quantity that passes from prime sums into the Gram determinant upper bound.",
+      "convention": "The symbol is a defined arithmetic remainder, not an unspecified error term. It can have either sign. The modulus-$1$ remainder $R_1(x_1)$ is retained in the identity.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:rem",
+      "used_at": [
+        "eq:twoscale",
+        "eq:Hsmall",
+        "passage:cancel-main-term"
+      ],
+      "lean": [
+        "New.Data.totalRemainder",
+        "New.Data.totalRemainder_eq"
+      ]
+    },
+    {
+      "term": "Common main term in the determinant bounds",
+      "tex": "h=mk\\sum_\\tau\\bigl(s_\\infty(\\kappa(\\tau))-s_{\\mathrm{fin}}(\\kappa(\\tau),\\tau)\\bigr)",
+      "definition": "The quantity $h$ is the total archimedean charge after subtracting the finite gains at the cutoff degrees and summing over the $mk$ repeated blocks. The upper and lower determinant estimates both contain this same main term. Positivity, and the stronger lower bound used in the proof, permit the contribution from the missing dimensions to be discarded in the final comparison.",
+      "convention": "This $h$ is a real-valued common term. It is separate from a class number, a formal-group height, an exponent in $p^h$, and a hook factor. Section 14 denotes the inner sum by $u$, so $h=mku$. Its cancellation does not require an independent numerical evaluation.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:hmain",
+      "used_at": [
+        "eq:Hsmall",
+        "eq:Hlarge",
+        "passage:integral-forms-long",
+        "passage:cancel-main-term"
+      ],
+      "lean": [
+        "New.Data.mainAmount",
+        "New.Data.mainAmount_nonneg",
+        "New.Data.le_mainAmount"
+      ]
+    },
+    {
+      "term": "Error budgets for derivative and determinant estimates",
+      "tex": "\\mathcal E_0=fa(\\log b)^3,\\quad\\mathcal E=fa(\\log b)^4",
+      "definition": "The budget $\\mathcal E_0$ appears in the derivative estimates, and the larger budget $\\mathcal E$ absorbs it together with later losses. For a family of size $n$ in a target of dimension $D$, the comparison has the form $nm\\operatorname{rem}\\le(n-D)h+(n+3D)\\mathcal E+2\\delta$. For an independent family with $D/2\\le n\\le D$ and $h\\ge0$, this gives $m\\operatorname{rem}\\le7\\mathcal E+4\\delta/D$.",
+      "convention": "The formal numerical route allows a coarser constant at the corresponding cancellation step. These budgets are fixed positive expressions in the chosen parameters; the linear coefficient $E$ of Appendix A.3 is different.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Hsmall",
+      "used_at": [
+        "eq:Hlarge",
+        "eq:Abudget",
+        "passage:cancel-main-term"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Selected vectors, basis completion and missing dimensions",
+      "tex": "y_1,\\ldots,y_n,\\quad v_i=\\Theta_1y_i,\\quad w=(y,z),\\quad n^{\\prime}=D-n",
+      "definition": "The vectors $y_i$ are independent target forms selected from the integral construction, and $v_i$ are their untwisted lifts. Auxiliary vectors $z_1,\\ldots,z_{n^{\\prime}}$ complete the $y_i$ to a basis $w$ of the good $D$-dimensional target. The rank bound gives $n\\ge(1-4/b^2)D$, so only a small number of auxiliary directions is needed.",
+      "convention": "$n$ counts selected vectors and $D$ is the ambient good dimension. In Appendix A, $n$ often denotes a derivative order instead. Completion is what makes a full determinant ratio independent of the chosen basis.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Hn",
+      "used_at": [
+        "eq:nsize",
+        "passage:complete-to-a-basis",
+        "eq:Zxi"
+      ],
+      "lean": [
+        "New.exists_extend_basis_of_span_eq_top",
+        "New.det_gram_comp"
+      ]
+    },
+    {
+      "term": "Gram determinant and positive conjugate norms",
+      "tex": "H=\\det\\operatorname{Gram}(v_i),\\quad H_\\sigma=\\det\\operatorname{Gram}(\\sigma v_i)",
+      "definition": "The Gram determinant is the squared volume of the parallelotope spanned by the lifted family. Independence makes $H>0$. For every coefficient automorphism, $H_\\sigma\\ge0$ is the determinant formed after applying $\\sigma$ to the vectors. The mixed pairing identity gives $|\\sigma H|^2\\le H_{\\sigma^c}H_\\sigma$.",
+      "convention": "A bound on $\\log H$ is a bound on logarithmic squared volume. A conjugate $\\sigma H$ need not itself be positive or equal to $H_\\sigma$. Estimating only the original complex embedding would not suffice for the product formula.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Hn",
+      "used_at": [
+        "eq:Hsigma",
+        "eq:mixed",
+        "eq:CSdet",
+        "passage:covolume"
+      ],
+      "lean": [
+        "New.norm_det_pairing_sq_le"
+      ]
+    },
+    {
+      "term": "Completed Gram determinant and the twist ratio",
+      "tex": "\\widetilde H(\\xi),\\quad G_\\xi,\\quad Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)",
+      "definition": "For the completed basis $w$ and the injective lifts, set $\\widetilde H(\\xi)=\\det\\operatorname{Gram}(\\Theta_\\xi w)$. Then $\\widetilde H(\\xi)=Z(\\xi)\\det\\operatorname{Gram}(w)$, so $\\widetilde H(1)=\\widetilde H(\\xi)Z(1)/Z(\\xi)$. Theorem C writes the completed determinants as $G_\\xi$. The fixed untwisted determinant $G_1$ is the nonzero scalar whose height and conjugates enter the product-formula argument.",
+      "convention": "The ratio formula uses a full basis of the good target. Local choices of twist estimate that fixed scalar; they do not change the scalar between places. The determinant for the initially selected family has size $n$ and a different role.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normHtilde",
+      "used_at": [
+        "eq:Zxi",
+        "passage:complete-to-a-basis",
+        "passage:local-twists",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.det_gram_comp",
+        "New.TwistedLattice.covolume_add_index_nonneg"
+      ]
+    },
+    {
+      "term": "Covolume bound for a family",
+      "tex": "H_\\sigma\\le e^c\\quad\\text{for every }\\sigma",
+      "definition": "A family has covolume bound $c$ when its lifted Gram determinant after every complex coefficient automorphism is at most $e^c$. Through the mixed Gram inequality this bounds the absolute values of all algebraic conjugates of its determinant.",
+      "convention": "The budget measures logarithmic squared volume, so there is no factor $1/2$. The exponential formulation also makes sense for dependent families with zero determinant. This $c$ is separate from the period scaling factor of Section 7.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:covolume",
+      "used_at": [
+        "eq:Hsigma",
+        "eq:CSdet",
+        "passage:integral-forms-long"
+      ],
+      "lean": [
+        "New.TwistedLattice.CovolumeLe",
+        "New.TwistedLattice.CovolumeLe.norm_map_det_gram_le"
+      ]
+    },
+    {
+      "term": "Uniform family index and the carrying matrices",
+      "tex": "\\delta,\\quad\\delta_\\ell,\\quad U_\\iota",
+      "definition": "An index bound $\\delta$ means there are $\\delta_\\ell\\ge0$ with $\\sum_{\\ell\\in F}\\delta_\\ell\\log\\ell\\le\\delta$ for every finite set $F$ of primes. For every $\\iota$ above $\\ell$, one may choose an integral matrix $U_\\iota$ with $v_\\ell(\\det U_\\iota)\\le\\delta_\\ell$ that carries the family into vectors whose lifts are integral for every allowed twist at $\\ell$.",
+      "convention": "The global numbers $\\delta_\\ell$ are fixed before the embeddings; the matrix is chosen before the twist. The allowance $\\delta$ may contain slack. Applying the two matrices at $\\iota$ and $\\bar\\iota$ to the same twist costs at most $2\\delta$.",
+      "differs_from_paper": "The original notation writes an infinite-sum equality. The adapted notation table, adapted body and formal definition all use finite partial sums bounded above by $\\delta$, allowing slack in the global budget.",
+      "introduced_at": "passage:family-index",
+      "used_at": [
+        "eq:Abudget",
+        "passage:integral-forms-long",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.TwistedLattice.IndexLe"
+      ]
+    },
+    {
+      "term": "Auxiliary integrality scalar",
+      "tex": "\\gamma(\\xi)",
+      "definition": "The scalar $\\gamma(\\xi)$ makes all auxiliary lifted vectors integral away from the conductor of the chosen twist. At a fixed rational prime, the construction uses one twist and one scalar for both $\\iota$ and $\\bar\\iota$. The inverse squared scalar contributes a bounded denominator cost for each auxiliary direction.",
+      "convention": "The algebraic square modulus is $\\overline{\\gamma}\\gamma$ before a finite embedding is applied. A complex absolute value is not transported as an analytic operation through $\\iota$. The symbol differs from Euler's constant $\\gamma$.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:complete-to-a-basis",
+      "used_at": [
+        "passage:exchange-scalar",
+        "passage:local-twists",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.TwistedLattice.heightLe_pow_mul_det_gram"
+      ]
+    },
+    {
+      "term": "Auxiliary, denominator and chain-volume budgets",
+      "tex": "B_{\\mathrm{aux}}=2x_1^2b^2,\\quad B_{\\mathrm{denom}}=b,\\quad B_{\\mathrm{volume}}=D(b+\\mathcal E-h)",
+      "definition": "The auxiliary budget bounds the logarithm of squared archimedean length per added basis vector. The denominator budget controls the cost of its integrality scalar. The volume budget controls the twist ratio for the full chain. With $n^{\\prime}=D-n$, the product formula yields $0\\le c+2\\delta+n^{\\prime}(B_{\\mathrm{aux}}+B_{\\mathrm{denom}})+B_{\\mathrm{volume}}$.",
+      "convention": "The volume budget is signed and can be negative because it includes $-Dh$. After the missing-dimension estimate, the inequality gives $D(h-\\mathcal E-2b)\\le c+2\\delta$, and then the stated coarser bound with $3\\mathcal E$.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:integral-forms-long",
+      "used_at": [
+        "eq:Hlarge",
+        "passage:cancel-main-term",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.TwistedLattice.covolume_add_index_nonneg",
+        "New.Data.integral_forms_long"
+      ]
+    },
+    {
+      "term": "Signed height bound for place-dependent scalars",
+      "tex": "a_\\iota,\\quad A,\\quad\\alpha,\\quad e_\\ell,\\quad B",
+      "definition": "This bound supplies one common multiplier $A\\in\\mathbb C^\\times$, a real archimedean allowance $\\alpha$, and nonnegative local allowances $e_\\ell$. They satisfy $|\\sigma A|\\le e^\\alpha$, $|\\iota(Aa_\\iota)|_\\ell\\le\\ell^{e_\\ell}$, and $\\alpha+\\sum_{\\ell\\in F}e_\\ell\\log\\ell\\le B$ for every finite set of primes $F$. Multiplication adds such budgets.",
+      "convention": "The family may depend on the finite embedding, while the multiplier and the local allowances are common. Both $\\alpha$ and $B$ can be negative. This differs from the usual nonnegative absolute logarithmic height. For a constant nonzero scalar whose complex conjugates have modulus at most $e^c$, the product formula implies $c+B\\ge0$.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:local-twists",
+      "used_at": [
+        "passage:exchange-scalar",
+        "passage:quadratic-chain-cost",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.HeightLe",
+        "New.HeightLe.mul",
+        "New.HeightLe.neg_le_of_norm_map_le"
+      ]
+    },
+    {
+      "term": "Product formula and local degree weights",
+      "tex": "\\prod_\\sigma|\\sigma\\alpha|\\prod_\\ell\\prod_{\\mathfrak p\\mid\\ell}|\\alpha|_{\\mathfrak p}^{[F_{\\mathfrak p}:\\mathbb Q_\\ell]}=1",
+      "definition": "For $\\alpha\\in F^\\times$ in a number field, take all embeddings $\\sigma:F\\hookrightarrow\\mathbb C$ and finite absolute values with $|\\ell|_{\\mathfrak p}=\\ell^{-1}$. The displayed formula balances all archimedean sizes against all finite valuations. Its logarithmic version is the bridge from the completed Gram determinant to the covolume-index inequality.",
+      "convention": "Complex conjugate embeddings are both counted; equivalently, count one complex place with squared modulus. Finite places have weights $[F_{\\mathfrak p}:\\mathbb Q_\\ell]=e_{\\mathfrak p}f_{\\mathfrak p}$. Taking the minimum valuation above $\\ell$ can give a bound, but cannot replace the weighted sum in an exact norm calculation.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:gram-volume",
+      "used_at": [
+        "passage:integral-forms-long",
+        "passage:lower-bound",
+        "appendix:A.3"
+      ],
+      "lean": [
+        "New.HeightLe.nonneg_of_one",
+        "New.TwistedLattice.covolume_add_index_nonneg"
+      ]
+    },
+    {
+      "term": "Lemniscate size, full ramp and centred residual",
+      "tex": "\\mathrm{size}(n),\\quad\\mathrm{ramp}(n),\\quad\\Delta(n)",
+      "definition": "For $n\\equiv1\\pmod4$, $\\mathrm{size}(n)=\\log(A_n^2/n!)$ and $\\mathrm{ramp}(n)=\\sum_{k\\ge1}\\Lambda(k)(1-\\chi_4(k))(n/k-1)_+$. Here $\\chi_4(n)=0$ for even $n$ and $\\chi_4(n)=(-1)^{(n-1)/2}$ for odd $n$. The centred residual is $\\Delta(n)=\\mathrm{size}(n)-\\mathrm{ramp}(n)-2n\\log(2/\\pi)$. The asymptotic comparison is $\\mathrm{size}(n)-\\mathrm{ramp}(n)=2n\\log(2/\\pi)+o(n)$.",
+      "convention": "The full ramp includes the ramified powers $2^j$. Omitting them changes the linear coefficient to $\\log(8/\\pi^2)$. A finite verification of a bound for $\\Delta$ is distinct from this limiting statement.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:exsize",
+      "used_at": [
+        "eq:exramp",
+        "eq:exmatch",
+        "passage:cofactor-at-2001"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Guaranteed square divisor and the residual cofactor",
+      "tex": "P_n=2^{n-1}\\prod_{\\substack{p<n\\\\p\\equiv3\\ (4)}}p^{2\\lfloor np/(p^2-1)\\rfloor},\\quad C_n=|A_n|/\\sqrt{P_n}",
+      "definition": "The explicit integer $P_n$ is the guaranteed square divisor in the lemniscate example. After removing its square root from $|A_n|$, the remaining integer $C_n$ measures divisibility beyond this guarantee. The exact decomposition is $\\mathrm{size}(n)-\\mathrm{ramp}(n)=(\\log P_n-\\mathrm{ramp}(n))+(\\log C_n^2-\\log n!)$.",
+      "convention": "The remaining cofactor can contain further inert-prime factors as well as other factors. The factorial denominator remains in the second bracket. The symbol $P_n$ is local to Appendix A.1.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:excof",
+      "used_at": [
+        "passage:cofactor-at-2001",
+        "passage:example-cofactor"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Hankel derivative matrix and its weighted Gram determinant",
+      "tex": "X_{ij}=A_{a+4i+4j},\\quad H=\\frac{(\\det X)^2}{\\prod_j(a+4j)!}",
+      "definition": "The Appendix A.2 vectors use derivatives separated by four, producing a square Hankel matrix. Gaussian weights divide column $j$ by the square root of $(a+4j)!$. A guaranteed determinant valuation is obtained by $g_p=\\min_\\pi\\sum_i\\lfloor(a+4i+4\\pi(i))p/(p^2-1)\\rfloor$; the Gram valuation bound is $2g_p-\\sum_jv_p((a+4j)!)$.",
+      "convention": "The minimum runs over permutations in the determinant expansion, so cancellation can only increase the valuation. The first-shift family has the separate exact evaluation $\\det(A_{5+4i+4j})_{0\\le i,j<r}=(-1)^r\\prod_{i=0}^{r-1}(4i+2)!(4i+3)!$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:exvec",
+      "used_at": [
+        "passage:worked-gram",
+        "eq:exguar",
+        "eq:exH"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Cubic CM example and its averaged derivatives",
+      "tex": "\\alpha^3=\\alpha+1,\\quad\\tau_n(c),\\quad S(n),\\quad E",
+      "definition": "Appendix A.3 works over $F=\\mathbb Q(\\alpha)$ of discriminant $-23$ and uses the three ideal classes of $\\mathbb Q(\\sqrt{-23})$. For its fixed curve and differential, $\\tau_n(c)$ is the derivative of $t=-x/y$ in class $c$. For nonzero derivative orders the mean is $S(n)=\\frac13\\sum_c\\log(|\\tau_n(c)|^2/n!)$; $E=\\frac{10}3\\log2+2\\log3-2\\log\\pi+\\frac76\\log23$ is the coefficient in $S(n)-\\mathrm{ramp}(n)=nE+o(n)$.",
+      "convention": "These symbols are local to the example. At $p=11$, local valuations $8$ and $9$ with residue degrees $1$ and $2$ give norm valuation $8+2\\cdot9=26$. Their minimum $8$ is only a lower bound for the mean; the local-degree weights are essential.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:excurve",
+      "used_at": [
+        "eq:extau",
+        "eq:exS23",
+        "eq:exE",
+        "eq:exKron"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Finite class-sum lift matrix and repeated Gram factors",
+      "tex": "M_n,\\quad\\Pi,\\quad H_m",
+      "definition": "In the three-class model, $(M_n)_{cb}=\\tau_n(c-b)/2$ for $c,b\\in\\mathbb Z/3\\mathbb Z$. The positive operator is $\\Pi=M_{25}^*M_{25}/25!+M_{27}^*M_{27}/27!$. For the nine-vector family built from initial degrees $25,27,29$, repeated lifting gives $H_m=H_1(\\det\\Pi)^{3(m-1)}$.",
+      "convention": "The number of chosen vectors remains nine while the ambient dimension grows. This is a finite class-sum model; the trivial-level odd weights in the example do not define the nonzero global automorphic forms used by the main proof. The positive Gram factor is summed before its determinant is taken.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:exM",
+      "used_at": [
+        "eq:exlift1",
+        "eq:exliftm",
+        "eq:exQ",
+        "eq:exHm"
+      ],
+      "lean": []
+    },
+    {
+      "term": "The two cutoffs",
+      "tex": "x,\\ x_1",
+      "definition": "The construction is made for every sufficiently large integer $x$. Its second cutoff is $x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor$, with $0<\\varepsilon<1/100$ fixed. Thus $x_1$ grows much faster than every fixed power of $x$.",
+      "convention": "$Q$ and $d$ are fixed before $x$ grows. The two-scale estimate uses both $R(x)$ and $R(x_1)$; the fixed-modulus prime number theorem makes the distant tail negligible. The final real cutoff is written $y$, and the construction is available at all sufficiently large integer cutoffs.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:cutoffs",
+      "used_at": [
+        "prop:twoscale",
+        "passage:divide-by-chain",
+        "lem:divide",
+        "passage:real-cutoff",
+        "step:11"
+      ],
+      "lean": [
+        "New.eventually_exists_data"
+      ]
+    },
+    {
+      "term": "Integral weights and their logarithm",
+      "tex": "a,\\ b,\\ L",
+      "definition": "$b$ is a positive integer divisible by $q x_1$, with $x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1$. Set $a=xb$ and $L=\\log b$. The integer $a$ is the differentiation order on $\\Phi_a$; $b$ is the weight on $\\Phi_b$.",
+      "convention": "The divisibility $q x_1\\mid b$ makes the background weight $a/x_1$ integral. Both $a$ and $b$ are integers even where the formal scale is written as an exponential. The letter $L$ here means a real logarithm; a lattice $L_i$ and an $L$-function retain their own meanings.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:cutoffs",
+      "used_at": [
+        "eq:logN",
+        "eq:Abudget",
+        "passage:prime-N-colength",
+        "passage:quadratic-chain-cost"
+      ],
+      "lean": [
+        "New.eventually_exists_data"
+      ]
+    },
+    {
+      "term": "Length of the chain",
+      "tex": "m",
+      "definition": "$m$ is a power of $2$ chosen with $\\sqrt x\\le m\\le2\\sqrt x$. There are $m$ theta lifts in each chain and $m/2$ glued double lifts in the definite construction.",
+      "convention": "Each lift contributes the same arithmetic surplus, so the upper bound contains $m\\,\\mathrm{rem}$. Dividing by $m$ produces the square-root saving. The inequality $m^2\\le4x$ also absorbs the quadratic exchange costs when $a=xb$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ychain",
+      "used_at": [
+        "eq:seesaw",
+        "passage:divide-by-chain",
+        "eq:thetaprod",
+        "passage:quadratic-chain-cost"
+      ],
+      "lean": [
+        "New.Data.m_sq_mem_Icc",
+        "New.Data.m_pow_eq_two_pow_towerExp"
+      ]
+    },
+    {
+      "term": "Ranks and rank increments",
+      "tex": "r,\\ k,\\ t,\\ R",
+      "definition": "$r$ is a power of $3$ with $x^5\\le r\\le3x^5$. The source rank is $k=r+1-m$, the increment is $t=5r$, and the terminal rank is $R=r+mt$. The ranks of $X_j$ and $Y_j$ are $k+j(t+1)$ and $r+jt$, respectively.",
+      "convention": "$k$ is even. The definite chain ends in rank $R+1$, permitting restriction along a line to rank $R$. Each auxiliary comparison lift instead has ranks $r$ and $r+t=6r$. Ranks of hermitian spaces and dimensions of their spaces of automorphic forms are different quantities.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Rrank",
+      "used_at": [
+        "eq:Ychain",
+        "passage:dimension-orientation",
+        "eq:seesaw",
+        "eq:onelift"
+      ],
+      "lean": [
+        "New.Data.r_le_two_mul_k",
+        "New.Data.spaceY"
+      ]
+    },
+    {
+      "term": "Cyclotomic scale and number of coordinates",
+      "tex": "q,\\ f,\\ s,\\ l_0,\\ g",
+      "definition": "The growing modulus is $q=Q\\cdot3l_0\\cdot2^s$, where $2^s=m^{22}$ and $l_0$ is a power of $3$ satisfying $27s<l_0\\le81s$. The number of chosen complex coordinates is $f=\\varphi(q)=3\\varphi(Q)l_0m^{22}=[E:\\mathbb Q]/2$.",
+      "convention": "$Q$ is fixed, whereas $q$ and $f$ grow with $x$; for sufficiently large $x$ with the initial parameters fixed, the construction gives $x^{11}\\le f\\le x^{12}$. The element $g=1+3l_0Q$ parametrises the sparse weights through residues $-g^e$. The symbol $q_\\xi$ later denotes the support norm of a twist.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:alpha",
+      "used_at": [
+        "eq:paramsizes",
+        "step:11",
+        "eq:coupling",
+        "eq:Abudget"
+      ],
+      "lean": [
+        "New.Parameters.numInfPlaces_E"
+      ]
+    },
+    {
+      "term": "The two split level primes",
+      "tex": "p_0,\\ p_1,\\ M",
+      "definition": "$p_0$ and $p_1$ are distinct rational primes splitting completely in $E$, each between $b^{10}$ and $b^{11}$. Their product $M=p_0p_1$ satisfies $b^{20}\\le M\\le b^{22}$.",
+      "convention": "The principal level at these primes supplies the finite group $G$. The choice is made before the twisting character. The prime $N$, used for ramification and restriction, is a separate level parameter.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ggroup",
+      "used_at": [
+        "eq:M",
+        "eq:sinfty",
+        "eq:normalizedP",
+        "eq:secondmoment"
+      ],
+      "lean": [
+        "New.eventually_exists_data"
+      ]
+    },
+    {
+      "term": "The split restriction prime",
+      "tex": "N,\\ \\pi_N",
+      "definition": "$N$ is a rational prime splitting completely in $E$. An integral element $\\pi_N$ is chosen with $N=\\pi_N\\bar\\pi_N$. The coarse size bound is $m\\log b\\le\\log N\\le30m\\log b$.",
+      "convention": "Complete splitting gives residue field $\\mathbb F_N$ at every prime above $N$. Hence the local scaling used to ramify source forms has order $N-1$. The factorisation by $\\pi_N$ chooses one side of each conjugate pair for the first of two glued lifts; the second uses $\\bar\\pi_N$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:nsize",
+      "used_at": [
+        "eq:seesaw",
+        "eq:logN",
+        "passage:prime-N-colength",
+        "passage:enough-translates"
+      ],
+      "lean": [
+        "New.Data.log_N_mem_Icc",
+        "New.Data.le_finrank_ramifiedSourceForms"
+      ]
+    },
+    {
+      "term": "The logarithmic window for the level",
+      "tex": "\\lambda,\\ \\Delta_N",
+      "definition": "Put $\\lambda=m\\log\\bar\\kappa+(m-1)G_0-\\tfrac{15}{2}L$, where $L=\\log b$. The level is chosen so that $\\Delta_N=\\log N-\\lambda$ lies in $[0,\\sqrt L]$.",
+      "convention": "The lower endpoint supplies the archimedean saving in Theorem A. The upper endpoint bounds the relative contributions in the second-moment calculation of Theorem B. This $\\lambda$ is a real endpoint; the function $\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))$ is the prime-power weight.",
+      "differs_from_paper": "The outline writes the permitted displacement as $O(\\sqrt{\\log b})$. The formal choice used in the adapted edition is the one-sided interval $0\\le\\Delta_N\\le\\sqrt{\\log b}$, which supplies both inequalities used later.",
+      "introduced_at": "eq:logN",
+      "used_at": [
+        "eq:Abudget",
+        "eq:secondmoment",
+        "passage:second-moment"
+      ],
+      "lean": [
+        "New.Data.log_N_mem_Icc_logLevelTarget"
+      ]
+    },
+    {
+      "term": "Hermitian genus classes and stabilisers",
+      "tex": "L_i,\\ \\Gamma_i",
+      "definition": "A hermitian $\\mathcal O_E$-lattice is a full lattice in a hermitian space over $E$. A genus fixes its isometry class over every finite completion. The $L_i$ represent the resulting global classes, with the stated level structure; $\\Gamma_i$ is the corresponding rational stabiliser.",
+      "convention": "For the totally definite spaces used in these class sums, the stabilisers are finite. Full lattice level gives $\\Gamma_i=\\operatorname{Aut}(L_i)$; a finer level restricts this group. Both the class representatives and their stabilisers must therefore be read at the level under discussion.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:weighted-class-pairing",
+      "used_at": [
+        "eq:blocklift",
+        "eq:classicalseesaw",
+        "eq:Dbounds",
+        "eq:thetaprod"
+      ],
+      "lean": [
+        "New.classSum",
+        "New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum"
+      ]
+    },
+    {
+      "term": "Coefficient representation and algebraic forms",
+      "tex": "V,\\ \\deg",
+      "definition": "$V$ is the finite-dimensional polynomial coefficient representation of the definite unitary group, and $\\deg=\\dim V$. An algebraic form is represented by values $\\varphi_i\\in V^{\\Gamma_i}$ on the finite set of levelled classes.",
+      "convention": "The invariance condition is part of the definition: arbitrary values in $V$ are available only when the stabilisers act trivially. The dimension is $\\sum_i\\dim V^{\\Gamma_i}$. The factor $\\deg\\cdot\\mathrm{mass}$ enters dimension estimates together with the prescribed level and representation.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:blocklift",
+      "used_at": [
+        "passage:weighted-class-pairing",
+        "eq:Dbounds",
+        "eq:secondmoment"
+      ],
+      "lean": [
+        "New.Data.targetDim_le_card_mul_besselDegree_mul_mass"
+      ]
+    },
+    {
+      "term": "The weighted class pairing",
+      "tex": "\\langle\\varphi,\\psi\\rangle=\\sum_i|\\Gamma_i|^{-1}\\langle\\varphi_i,\\psi_i\\rangle_V",
+      "definition": "The hermitian pairing on algebraic forms sums the coefficient pairings over classes with weight $1/|\\Gamma_i|$. It is conjugate-linear in the first variable and linear in the second.",
+      "convention": "The full finite lattice stabiliser $K^0$ and the compact group at infinity have volume $1$, and rational points carry counting measure. At level $J$, the pairing is $[K^0:J]$ times the quotient integral; this factor converts the integral into the class sum with weights $1/|\\Gamma_i|$. Adjoint lifts, class-sum kernels and Gram determinants use this pairing.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:weighted-class-pairing",
+      "used_at": [
+        "eq:classicalseesaw",
+        "eq:Hsigma",
+        "eq:seesaw",
+        "eq:onelift"
+      ],
+      "lean": [
+        "New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum"
+      ]
+    },
+    {
+      "term": "Mass and the probability theta average",
+      "tex": "\\mathrm{mass}(E,l)=\\sum_i|\\Gamma_i|^{-1}",
+      "definition": "At level $J$, the mass is $\\mathrm{mass}(J)=\\sum_i|\\Gamma_i|^{-1}$. Under $\\mathrm{vol}(K^0)=1$, the adelic quotient has volume $\\mathrm{mass}(J)/[K^0:J]$. Equivalently, normalising $\\mathrm{vol}(J)=1$ makes its volume equal to this mass. Dividing the weighted theta sum by $\\mathrm{mass}(J)$ gives a probability average.",
+      "convention": "A scalar theta series has constant term $1$, so the unnormalised class sum has constant term equal to the mass. The mass in the dimension bound and the reciprocal mass in the second moment use compatible normalisations and cancel on multiplication.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:weighted-class-pairing",
+      "used_at": [
+        "eq:classicalseesaw",
+        "eq:Dbounds",
+        "eq:secondmoment"
+      ],
+      "lean": [
+        "New.classSum_stdRatPoints_eq_mass",
+        "New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le"
+      ]
+    },
+    {
+      "term": "The two chains of unitary spaces",
+      "tex": "\\mathrm U(Z),\\ [\\mathrm U(Z)],\\ X_j,\\ Y_j",
+      "definition": "For $F=E^+$, $\\mathrm U(Z)$ is the group of hermitian isometries and $[\\mathrm U(Z)]=\\mathrm U(Z)(F)\\backslash\\mathrm U(Z)(\\mathbb A_F)$. Each $X_j=E^{k+j(t+1)}$ is positive definite. The space $Y_j$ has rank $r+jt$ and $\\lfloor(m-j)/2\\rfloor$ negative squares.",
+      "convention": "$Y_0$ is $X_0$ plus $m/2-1$ hyperbolic planes and a line of length $-N$. Target forms start on $Y_0$ and their theta lifts end on the definite space $Y_m$. The definite $X$-chain ends one rank higher and is then restricted.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ychain",
+      "used_at": [
+        "eq:square",
+        "eq:seesaw",
+        "passage:seesaw-definite-endpoint",
+        "eq:Zxi"
+      ],
+      "lean": [
+        "New.Data.spaceY",
+        "New.Data.isStd_spaceY_last"
+      ]
+    },
+    {
+      "term": "Full, ramified and integral source forms",
+      "tex": "S_{\\mathrm{full}},\\ S,\\ S_{\\mathbb Z},\\ D_X",
+      "definition": "$S_{\\mathrm{full}}$ is the space of source forms on $X_0$, of dimension $D_X$. For each $w\\mid\\pi_N$, let $T_w$ be the commuting scalar translation of order $N-1$. Then $S=\\bigcap_w\\ker(\\sum_{i=0}^{N-2}T_w^i)=\\operatorname{im}\\prod_w(1-T_w)$. The module $S_{\\mathbb Z}$ consists of forms in $S$ integral at every finite embedding.",
+      "convention": "The condition removes each local invariant component and supplies cancellation in the seesaw. Its dimension loss is at most $fD_X/(N-1)\\le b^{-8}D_X$. A further integral-source condition at $N$ is imposed for the valuation estimate.",
+      "differs_from_paper": null,
+      "introduced_at": "step:11",
+      "used_at": [
+        "eq:seesaw",
+        "thm:A",
+        "thm:B",
+        "passage:prime-N-colength"
+      ],
+      "lean": [
+        "New.Data.ramifiedSourceForms",
+        "New.Data.ramifiedSourceForms_eq_range",
+        "New.Data.le_finrank_ramifiedSourceForms"
+      ]
+    },
+    {
+      "term": "Finite level group and target dimension",
+      "tex": "G,\\ D",
+      "definition": "$G$ is the product of groups $\\mathrm{GL}_r(\\mathbb F_p)$ over the chosen places above $p_0$ and $p_1$. It acts by right translation on forms at principal level. The dimension $D$ is that of the good target on $Y_0$, before any chain is applied.",
+      "convention": "There are $f$ chosen places above each of $p_0,p_1$, and $|G|\\le M^{fr^2}$. The dimension estimate is $D\\le|G|\\deg\\cdot\\mathrm{mass}(E,r)$. The source dimension $D_X$ is kept separate throughout the second moment and the restriction to $S$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ggroup",
+      "used_at": [
+        "eq:Dbounds",
+        "thm:B",
+        "eq:secondmoment",
+        "eq:Zxi"
+      ],
+      "lean": [
+        "New.Data.targetDim",
+        "New.Data.targetDim_le_card_mul_besselDegree_mul_mass"
+      ]
+    },
+    {
+      "term": "Good labels and the central projection",
+      "tex": "e_0,\\ q_2",
+      "definition": "A label is a monic squarefree polynomial of degree $r$ over a residue field, with nonzero constant term. After fixing the character-orbit identification, each irreducible factor receives partition $(1)$ in Green's parametrisation. A family is good if no root satisfies $\\alpha^{q_2}=1$, where $q_2=(Qd)^{s+6}$, and above each of $p_0,p_1$ at least one label is primitive.",
+      "convention": "Primitive means irreducible with a root generating the multiplicative group of the degree-$r$ extension. These labels select part of the irreducible character table. The central orthogonal idempotent $e_0$ projects onto the good target and commutes with the $G$-action.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:Ggroup",
+      "used_at": [
+        "eq:normalizedP",
+        "eq:secondmoment",
+        "passage:projection-denominators"
+      ],
+      "lean": [
+        "New.Data.isNearIsometry_e₀_comp_scaledPoincare"
+      ]
+    },
+    {
+      "term": "The Poincaré map and its Bessel period",
+      "tex": "\\mathcal P,\\ \\ell,\\ g_\\infty,\\ R_0",
+      "definition": "The map $\\mathcal P$ takes source forms to automorphic forms on $Y_0$. It represents the Bessel period: $\\langle y,\\mathcal P\\varphi\\rangle=\\int_{[R_0]}\\mathcal W_{\\ell,\\varphi}(r)\\overline{y(rg_\\infty)}\\,dr$. The subgroup $R_0$ contains $\\mathrm U(X_0)$ and the prescribed unipotent subgroup.",
+      "convention": "The functional $\\ell$ selects a scalar component of the polynomial value; the Bessel character and point $g_\\infty$ are fixed before the twist. The period identity uses the same conjugate-first Petersson convention as the later adjoint calculations.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:pipeline",
+      "used_at": [
+        "eq:normalizedP",
+        "eq:seesaw",
+        "eq:secondmoment"
+      ],
+      "lean": [
+        "New.Data.inner_poincareAt"
+      ]
+    },
+    {
+      "term": "The normalised and scaled Poincaré maps",
+      "tex": "\\mathfrak p,\\ P",
+      "definition": "On the ramified source $S$, the map used for short integral forms is $\\mathfrak p=c_Bc_{\\mathrm{ss}}^{-1}|G|e_0\\mathcal P$. Theorem B also uses a suitably scaled Poincaré map $P$ on $S_{\\mathrm{full}}$.",
+      "convention": "The factor $|G|$ clears the projection denominators, $c_{\\mathrm{ss}}^{-1}$ removes the uniform seesaw scalar, and $c_B$ accounts for local gains and losses. The second moment is stated for the full-source map $P$; its separate projected lower bound uses $e_0P$. Nonzero scalar rescaling preserves all image subspaces.",
+      "differs_from_paper": "The original composition uses a Poincaré map with normalisations implicit. The adapted edition names $\\mathcal P$, $\\mathfrak p$ and $P$ separately so that the source restriction, projection and scalar factors can be tracked.",
+      "introduced_at": "eq:normalizedP",
+      "used_at": [
+        "thm:A",
+        "eq:secondmoment",
+        "thm:B"
+      ],
+      "lean": [
+        "New.Data.normalizedPoincare",
+        "New.Data.coe_normalizedPoincare",
+        "New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le"
+      ]
+    },
+    {
+      "term": "The uniform seesaw scalar",
+      "tex": "c_{\\mathrm{ss}}",
+      "definition": "The nonzero scalar $c_{\\mathrm{ss}}$ satisfies $\\Theta_\\xi\\mathcal P\\varphi=c_{\\mathrm{ss}}\\mathcal L_\\xi\\varphi$ on $S$. One scalar is fixed before the twist and before the source form.",
+      "convention": "The quantifiers are $\\exists c_{\\mathrm{ss}}\\ne0\\ \\forall\\xi\\ \\exists\\Psi_\\xi\\ \\forall\\varphi\\in S$. Thus a single normalisation gives an equality of linear maps for every twist. The identity allows either image of a particular source form to vanish.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:seesaw",
+      "used_at": [
+        "eq:normalizedP",
+        "thm:A",
+        "thm:B"
+      ],
+      "lean": [
+        "New.Data.seesaw_identity",
+        "New.Data.exists_lowerChain_poincare_eq"
+      ]
+    },
+    {
+      "term": "The rational gain factor",
+      "tex": "c_B,\\ e_p,\\ \\mathrm{err}_p",
+      "definition": "With $v_p(p)=1$, put $e_p=\\lfloor\\mathrm{gain}_p-\\mathrm{err}_p\\rfloor$ and $c_B=\\prod_p p^{-e_p}$ over nonsplit primes below $x_1$ and the prime $N$. The nonnegative errors are chosen independently of twists and embeddings, with $\\sum_p\\mathrm{err}_p\\log p\\le\\mathcal E_0$.",
+      "convention": "Multiplication by $c_B$ makes every coordinate of valuation at least $\\mathrm{gain}_p-\\mathrm{err}_p$ integral. It contributes $2\\log c_B$ to logarithmic squared size. At $N$ the gain is zero, so the selected error function gives the factor $N^{\\lceil\\mathrm{err}_N\\rceil}$. The exhibited local estimate can also be cleared by $N^{2mfb}$; it does not define the selected error function.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:normalizedP",
+      "used_at": [
+        "eq:Abudget",
+        "eq:rampmin",
+        "passage:prime-N-colength"
+      ],
+      "lean": [
+        "New.Data.gainExponent",
+        "New.Data.invGainFactor",
+        "New.Data.log_invGainFactor_le"
+      ]
+    },
+    {
+      "term": "Automorphic twists and their powers",
+      "tex": "\\xi,\\ \\mathcal T,\\ \\xi^j",
+      "definition": "An automorphic twist is a finite-order character of the norm-one idele classes of $E$, trivial at infinity, with nontrivial tame local characters supported on a finite set $\\mathcal T$ prime to $MN$ and disjoint from $\\bar{\\mathcal T}$. The $j$th lift uses its prescribed base character multiplied by $\\xi^j$.",
+      "convention": "An $m$-fold twist keeps every local character of $\\xi^j$ nontrivial on $\\mathcal T$ for $1\\le j\\le m$. The trivial twist has empty support and is automatically $m$-fold. This automorphic $\\xi$ is distinct from the Dirichlet characters used in the analytic sections.",
+      "differs_from_paper": null,
+      "introduced_at": "step:11",
+      "used_at": [
+        "eq:seesaw",
+        "passage:exchange-scalar",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Data.MFoldTwist",
+        "New.Data.chainChar"
+      ]
+    },
+    {
+      "term": "One-sided norm of the twist support",
+      "tex": "q_\\xi=\\prod_{w\\in\\mathcal T}\\mathrm Nw",
+      "definition": "$q_\\xi$ is the product of residue-field cardinalities over the chosen member of each conjugate pair supporting $\\xi$. The associated anticyclotomic Hecke character is $x\\mapsto\\xi(x/\\bar x)$.",
+      "convention": "For the tame nontrivial twists used here, that Hecke character has conductor supported on both $\\mathcal T$ and $\\bar{\\mathcal T}$, with full conductor norm $q_\\xi^2$. The exchange scalar uses the one-sided $q_\\xi^{e/2}$. At a local prime excluded from the twist support this factor has absolute value $1$.",
+      "differs_from_paper": "The outline calls $q_\\xi$ a conductor norm. The adapted definition selects one place from each conjugate pair; using the full Hecke conductor norm in the same exponent would double its logarithmic contribution.",
+      "introduced_at": "step:11",
+      "used_at": [
+        "eq:seesaw",
+        "passage:exchange-scalar",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Data.exists_chainDeterminant_one_div_eq"
+      ]
+    },
+    {
+      "term": "Theta chains and their level indices",
+      "tex": "\\Theta_{\\xi,j},\\ \\Theta_\\xi,\\ J_{j-1}(\\xi)",
+      "definition": "If $\\theta_{\\xi,j}$ is the theta integral for the $j$th arrow and $K_{j-1}^0$ is the full lattice stabiliser, set $\\Theta_{\\xi,j}=[K_{j-1}^0:J_{j-1}(\\xi)]\\theta_{\\xi,j}$ and $\\Theta_\\xi=\\Theta_{\\xi,m}\\circ\\cdots\\circ\\Theta_{\\xi,1}$.",
+      "convention": "The index rescales the source Haar measure so that the level subgroup has volume $1$ and may depend on the twist. The source on $Y_0$ has principal level at $M$. The terminal level on $Y_m$ is principal at $M$ and block upper triangular at the twist places, with a character on its diagonal blocks. Its weight stays fixed.",
+      "differs_from_paper": "The adapted arrows include their source-level indices explicitly. Writing the raw theta integrals instead changes the seesaw scalar by the reciprocal of the product of these indices.",
+      "introduced_at": "eq:Ychain",
+      "used_at": [
+        "eq:seesaw",
+        "eq:Zxi",
+        "passage:seesaw-definite-endpoint"
+      ],
+      "lean": [
+        "New.Data.liftY",
+        "New.Data.lowerChain",
+        "New.Data.lowerChain_principalRep"
+      ]
+    },
+    {
+      "term": "The definite route and normalised restriction",
+      "tex": "\\mathcal L_\\xi,\\ \\mathcal R,\\ B,\\ c_N,\\ n_\\tau",
+      "definition": "$\\mathcal L_\\xi$ is the definite $X$-chain followed by restriction from $X_m$ to the complement of a vector of length $N$. The restriction is $(\\mathcal RF)(h)=c_NB(F(\\operatorname{diag}(h,1)))$, where $B$ is integral and $c_N=\\prod_\\tau\\tau(\\bar\\pi_N)^{-n_\\tau}$.",
+      "convention": "The weights give $n_\\tau=a_\\tau-mr^8$, with $a_\\tau=a$ on $\\Phi_a$ and zero elsewhere. Hence $|\\sigma(c_N)|^2=N^{-A_0a+fmr^8}$, and $\\|B\\|^2\\le e^{x^{70}}$. The saving $A_0a\\log N$ and both error terms belong to the squared-size estimate.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:seesaw",
+      "used_at": [
+        "eq:Abudget",
+        "eq:logN",
+        "passage:seesaw-definite-endpoint"
+      ],
+      "lean": [
+        "New.Data.restrictToY",
+        "New.Data.branchExponent_eq",
+        "New.Data.sum_branchExponent"
+      ]
+    },
+    {
+      "term": "Finite data for the definite chain",
+      "tex": "\\Psi_\\xi,\\ H_M",
+      "definition": "$\\Psi_\\xi$ is a finitely supported function on tuples of finite translations of the lift data. Its coefficients combine the glued double lifts and are chosen once for all source forms at the given twist. Put $H_M=M^{fk_m^2}$, where $k_m=R+1$.",
+      "convention": "The translations are trivial away from primes dividing $Mq_\\xi$, and coefficients are integral away from $q_\\xi$. Before the common rescaling, the denominator divides $H_M^{2m}$ and the untwisted sum of absolute coefficients is at most $H_M^m$. After rescaling, that sum is at most $H_M^{3m}$ at every complex conjugate.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:seesaw",
+      "used_at": [
+        "thm:A",
+        "eq:thetaprod",
+        "eq:Abudget"
+      ],
+      "lean": [
+        "New.Data.IsChainDatum",
+        "New.Data.seesaw_identity"
+      ]
+    },
+    {
+      "term": "The additional integral condition at the level prime",
+      "tex": "U_N,\\ U_N^{m/2}",
+      "definition": "$U_N$ is the local source operator arising when each glued double lift is rewritten as two direct lifts. The $N$-adic coordinate bound requires $U_N^{m/2}\\varphi$ to lie in the integral module for the rescaled source lattice.",
+      "convention": "Under this condition the composite lift has coordinate size at most $N^{2mfb}$. Imposing it costs logarithmic colength at most $mfbD_X\\log N$, measured in the full source dimension. Ramification supplies cancellation in the seesaw; this additional module condition supplies the valuation estimate.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:prime-N-colength",
+      "used_at": [
+        "eq:Abudget",
+        "thm:A",
+        "eq:seesaw"
+      ],
+      "lean": [
+        "New.Data.upIntegralForms",
+        "New.Data.gaugeLe_compositeLift_at_N",
+        "New.Data.exists_colengthDvd_upIntegralForms_pow"
+      ]
+    },
+    {
+      "term": "The resolution used in the theta product",
+      "tex": "u_j,\\ w_j",
+      "definition": "The vectors $u_j$ have $p$-integral coordinates in $E$, and the $w_j$ are positive integer multiplicities. They resolve the identity across coordinates and embeddings: $\\sum_jw_j u_{j,i}(\\tau)\\overline{u_{j,i'}(\\sigma)}=\\delta_{\\tau,\\sigma}\\delta_{i,i'}$.",
+      "convention": "This identity rewrites the relevant integral series as a product of CM theta functions and transfers Frobenius to the partner coordinate. The formal resolution permits zero multiplicities, which may be discarded. The vectors $u_j$ in this product are separate from the auxiliary one-step lift maps $u_{j,\\eta}$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:thetaprod",
+      "used_at": [
+        "eq:coupling",
+        "eq:rampmin",
+        "thm:A"
+      ],
+      "lean": [
+        "New.IsResolution",
+        "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul"
+      ]
+    },
+    {
+      "term": "Local ramp and divisibility gain",
+      "tex": "s_p(y,\\tau),\\ \\mathrm{gain}_p",
+      "definition": "The local ramp is $s_p(y,\\tau)=v_p(\\pi_p)\\sum_{h\\in I_p}(y/p^h-\\kappa(-p^h\\tau))_+$. For an inert prime, $I_p$ consists of odd positive $h$ and $v_p(\\pi_p)=1$; at $p=d$, all positive $h$ occur and the factor is $1/2$. Split primes have no such contribution.",
+      "convention": "The gain is $m(\\sum_{\\tau\\in\\Phi_a}s_p(a,\\tau)+k\\sum_\\tau s_p(\\kappa(\\tau),\\tau))$. Multiplying by $2\\log p$ recovers the corresponding squared finite-prime charge. The digit sum $s_p(j)$ used in the CM expansion has a different argument and meaning.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:rampmin",
+      "used_at": [
+        "passage:ramified-prime-d",
+        "eq:coupling",
+        "eq:Abudget"
+      ],
+      "lean": [
+        "New.Data.localPrimeSum"
+      ]
+    },
+    {
+      "term": "Exceptional inert primes",
+      "tex": "p\\not\\equiv\\pm1\\pmod m",
+      "definition": "An exceptional prime is an inert prime $p\\not\\equiv\\pm1\\pmod m$ for which there are $\\tau\\in\\Phi_a$ and a positive odd integer $h$ such that $-p^h\\tau\\in\\Phi_a$ and $p^{h-1}<m$. The associated coupling has two distinguished rows.",
+      "convention": "The divisibility argument uses an additional Hecke operation for this configuration. Its loss is included in the common local error budget; the sparse set $\\Phi_b$ controls how many large weights one partner sequence can encounter.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:coupling",
+      "used_at": [
+        "eq:rampmin",
+        "thm:A",
+        "eq:Abudget"
+      ],
+      "lean": []
+    },
+    {
+      "term": "Hilbert–Schmidt norm and the projected lower bound",
+      "tex": "A^*,\\ \\|A\\|_{\\mathrm{HS}},\\ \\mathrm{pr}_U",
+      "definition": "For conjugate-first hermitian pairings, the adjoint $A^*$ is characterised by $\\langle Av,w\\rangle=\\langle v,A^*w\\rangle$. For a linear map between finite-dimensional hermitian spaces, $\\|A\\|_{\\mathrm{HS}}^2=\\operatorname{tr}(A^*A)=\\sum_i\\|Ae_i\\|^2$ for any orthonormal source basis. The map $\\mathrm{pr}_U$ is orthogonal projection onto $U$.",
+      "convention": "The second moment sums $\\|P^*gP\\|_{\\mathrm{HS}}^2$ for the unprojected full-source map. The separate lower bound is $\\|e_0P\\,\\mathrm{pr}_U\\|_{\\mathrm{HS}}^2\\ge\\dim U-5b^{-4}D_X$ for every source subspace $U$. The additive error is measured against $D_X$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:secondmoment",
+      "used_at": [
+        "passage:second-moment",
+        "thm:B",
+        "passage:enough-translates"
+      ],
+      "lean": [
+        "New.Data.isNearIsometry_e₀_comp_scaledPoincare",
+        "New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le"
+      ]
+    },
+    {
+      "term": "Spread and the selected translates",
+      "tex": "T\\subset G",
+      "definition": "The set $T$ consists of translates whose images together cover almost all of the good target. The moment and projected lower bounds imply that, when the current span has dimension $\\alpha D$ and its deficit exceeds $2D/b^2$, some translate adds at least $\\tfrac25(1-\\alpha)D_X$ dimensions.",
+      "convention": "The exact increment is $D_X-\\dim(e_0gP)^{-1}(F)$, including the kernel in the preimage. Greedy selection gives $|T|\\dim S\\le5D\\log(1+2b^2)$ and final rank at least $(1-4/b^2)D$, after paying for the restriction from $S_{\\mathrm{full}}$ to $S$.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:enough-translates",
+      "used_at": [
+        "thm:B",
+        "eq:Hn",
+        "passage:integral-forms-long"
+      ],
+      "lean": [
+        "New.Data.isSpread_goodPoincare",
+        "New.IsSpread.exists_few_le_finrank_iSup_range",
+        "New.Data.enough_forms"
+      ]
+    },
+    {
+      "term": "Auxiliary comparison spaces and one-step lifts",
+      "tex": "W_j,\\ V_j,\\ u_{j,\\eta}",
+      "definition": "For each $1\\le j\\le m$, $W_j$ is a comparison hermitian space of rank $r$ and $V_j$ is positive definite of rank $r+t=6r$. The lift $u_{j,\\eta}$ maps the $D$-dimensional space of good forms on $W_j$ into forms on $V_j$.",
+      "convention": "These are the comparison spaces used after exchanging lifts and transposed lifts. The successive chain spaces remain $Y_0,\\ldots,Y_m$. In the determinant comparison the auxiliary twist is $\\eta=\\xi^j$, and each comparison source has the same dimension $D$.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:onelift",
+      "used_at": [
+        "eq:Zxi",
+        "passage:exchange-scalar",
+        "passage:projection-denominators"
+      ],
+      "lean": [
+        "New.Data.targetDim_eq_finrank_goodForms_spaceW",
+        "New.Data.exists_hasSum_inner_singleLift"
+      ]
+    },
+    {
+      "term": "Comparison operator and projection to the lift image",
+      "tex": "U_{j,\\eta},\\ P_{j,\\eta},\\ \\mathcal L_\\eta",
+      "definition": "$\\mathcal L_\\eta=\\operatorname{im}u_{j,\\eta}$ has dimension $D$. The operator $P_{j,\\eta}$ is its orthogonal projection, and $U_{j,\\eta}$ is the comparison operator on the ambient forms on $V_j$. The index $j$ is often suppressed.",
+      "convention": "$U_{j,\\eta}$ preserves integrality away from the twist conductor and sends lifts to forms orthogonal to all false lifts. At the trivial twist its norm at every conjugate is at most $e^{3A}$, where $A=fmb(\\log b)^2$. These properties permit the projected determinant estimates.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:onelift",
+      "used_at": [
+        "passage:projection-denominators",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.Data.IsComparisonOperator",
+        "New.Data.isComparisonOperator_comparisonOp"
+      ]
+    },
+    {
+      "term": "One-lift determinants and Hecke comparison scalars",
+      "tex": "Z_j(\\eta),\\ \\Delta_j(\\eta),\\ \\Gamma_j(\\eta),\\ C_j,\\ \\rho_j(\\eta)",
+      "definition": "$Z_j(\\eta)=\\det(u_{j,\\eta}^*u_{j,\\eta})$ is positive. Put $\\Delta_j(\\eta)=\\det(P_{j,\\eta}U_{j,\\eta}|_{\\mathcal L_\\eta})$ and $\\rho_j(\\eta)=\\Gamma_j(\\eta)/\\Gamma_j(1)$, where $\\Gamma_j$ is the product of the three Hecke exchange factors. Then $Z_j(\\eta)\\Delta_j(\\eta)=C_j\\rho_j(\\eta)^D$.",
+      "convention": "The nonzero scalar $C_j$ is independent of $\\eta$ and cancels on division by the identity at $1$. Thus $Z_j(1)/Z_j(\\eta)=(\\Delta_j(\\eta)/\\Delta_j(1))(\\Gamma_j(1)/\\Gamma_j(\\eta))^D$. Every determinant and the exponent $D$ concern the lift image, irrespective of the ambient dimension.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:onelift",
+      "used_at": [
+        "passage:projection-denominators",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.Data.IsComparisonOperator.exists_normDet_sq_mul_det_eq",
+        "New.Data.heightLe_liftDeterminant_ratio"
+      ]
+    },
+    {
+      "term": "Partial Hecke values",
+      "tex": "L^{\\mathcal S}(s,\\nu)",
+      "definition": "$L^{\\mathcal S}(s,\\nu)$ is the Hecke $L$-function of $\\nu$ with the finite Euler factors at $\\mathcal S\\cup\\bar{\\mathcal S}$ omitted. The set $\\mathcal S$ chooses one place from each relevant conjugate pair; $\\mathrm Nw$ is the residue-field cardinality.",
+      "convention": "The factors in $\\Gamma_j$ and in the exchanges are ratios at prescribed arguments with the stated omitted factors. The main-pair estimates use norm formulas for auxiliary lifts from $\\mathrm U(1)$, followed by projected test-form pairings and their denominator bounds.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:onelift",
+      "used_at": [
+        "passage:exchange-scalar",
+        "passage:projection-denominators",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Data.heckeValueProd",
+        "New.Data.heightLe_inv_heckeValueProd_div"
+      ]
+    },
+    {
+      "term": "Scalar from exchanging the chain",
+      "tex": "s(\\xi),\\ R_{ij}(\\xi),\\ e",
+      "definition": "The inverse chain determinant satisfies $Z(1)/Z(\\xi)=s(\\xi)^{-D}\\prod_{j=1}^mZ_j(1)/Z_j(\\xi^j)$, where $s(\\xi)=q_\\xi^{e/2}\\prod_{i<j}R_{ij}(\\xi)$. The integer $e$ is fixed, and each $R_{ij}$ contains at most $t$ partial Hecke-value ratios twisted by $\\xi^{j-i}$.",
+      "convention": "There are $m(m-1)/2$ exchanges in this triangular product. If each inverse ratio costs at most $x_1$, their total costs at most $m^2tx_1\\le b$ before the $D$th power. The completion scalar uses a separate $m$ by $m$ grid and has its own allowance.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:exchange-scalar",
+      "used_at": [
+        "eq:Zxi",
+        "passage:quadratic-chain-cost",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Data.exists_chainDeterminant_one_div_eq",
+        "New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant"
+      ]
+    },
+    {
+      "term": "Size and denominator allowances for one lift",
+      "tex": "A,\\ \\mathcal B,\\ \\beta_{j,\\ell}",
+      "definition": "For the comparison lift, $A=fmb(\\log b)^2$ and $\\mathcal B=fa(\\log b)^3/(mk)$. The local denominator allowances satisfy $\\sum_{\\ell\\in T}\\beta_{j,\\ell}\\le\\mathcal B$ for every finite set $T$ of primes.",
+      "convention": "Each $\\beta_{j,\\ell}$ already includes the factor $\\log\\ell$. The projection certificate has determinant bound $|\\iota(\\det\\Lambda)|_\\ell\\ge e^{-Dr\\beta_{j,\\ell}}$. A single family of local twists is chosen to satisfy these bounds for every $j$ and every required main pair.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:projection-denominators",
+      "used_at": [
+        "passage:local-twists",
+        "passage:quadratic-chain-cost",
+        "passage:lower-bound"
+      ],
+      "lean": [
+        "New.Data.IsComparisonOperator.norm_padic_det_liftCompression_le",
+        "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div"
+      ]
+    },
+    {
+      "term": "The denominator-clearing operator",
+      "tex": "\\Lambda",
+      "definition": "$\\Lambda$ acts on the lift image $\\mathcal L_\\eta$. The operator $\\Lambda P_\\eta$ takes integral forms orthogonal to the false lifts to integral lifts, with a lower bound for the local absolute value of $\\det\\Lambda$.",
+      "convention": "Because $U_\\eta$ preserves integrality and supplies that orthogonality, the composite $\\Lambda P_\\eta U_\\eta$ preserves integral lifts. Its determinant is locally integral; dividing by $\\det\\Lambda$ bounds $\\Delta_j(\\eta)$. The certificate is an operator and need not be a scalar. This $\\Lambda$ is separate from the period lattice and von Mangoldt function.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:projection-denominators",
+      "used_at": [
+        "passage:lower-bound",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Selmer.denominatorLe_range_goodLift",
+        "New.Data.IsComparisonOperator.norm_padic_det_liftCompression_le"
+      ]
+    },
+    {
+      "term": "False lifts",
+      "tex": "F_{w,\\eta}",
+      "definition": "At a split place $w$ outside the level, the false lifts are $F_{w,\\eta}=\\operatorname{range}(e_0)\\cap\\ker H_{w,\\eta}(\\lambda_{w,\\eta})\\cap\\mathcal L_\\eta^\\perp$. Here $H_{w,\\eta}$ is the Hecke polynomial operator and $\\lambda_{w,\\eta}$ is the specified lift root.",
+      "convention": "This is an exact characteristic-zero Hecke condition. A tested form must be orthogonal to these spaces at every permitted $w$. Integral congruences between distinct eigensystems then determine the obstruction to projecting such a form integrally onto the true lift image.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:projection-denominators",
+      "used_at": [
+        "passage:lower-bound",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.DescentPair.falseLiftsAt",
+        "New.Selmer.denominatorLe_range_goodLift"
+      ]
+    },
+    {
+      "term": "Congruence module and projection denominator",
+      "tex": "C=L/((L\\cap V_1)\\oplus(L\\cap V_2))",
+      "definition": "For a full lattice $L$ over a discrete valuation ring $\\mathcal O$ and a fraction-field splitting $V=V_1\\oplus V_2$, this finite module measures the failure of the lattice to split. If $P$ projects to $V_1$, its scalar denominator ideal is $\\{a:aP(L)\\subset L\\}=\\operatorname{Ann}_{\\mathcal O}(C)$.",
+      "convention": "Writing $C\\cong\\bigoplus_i\\mathcal O/(\\pi^{a_i})$, the least scalar denominator exponent is $\\max_i a_i$, bounded by the length $\\sum_i a_i$. The unitary argument obtains a quantitative operator certificate through Selmer length bounds and the false-lift orthogonality condition.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:projection-denominators",
+      "used_at": [
+        "passage:lower-bound",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.Selmer.denominatorLe_range_goodLift"
+      ]
+    },
+    {
+      "term": "Selmer classes and their length",
+      "tex": "H^1_{\\mathcal F}(E,A)",
+      "definition": "A Selmer group consists of Galois cohomology classes satisfying specified local conditions. A cocycle obeys $c(gh)=c(g)+\\rho(g)c(h)$, and classes are taken modulo coboundaries. The local conditions constrain ramification and, at the coefficient prime, the permitted $p$-adic Hodge behaviour.",
+      "convention": "The formal denominator argument uses finite-level cocycle modules with the local conditions above and vanishing at a chosen Galois element. This normalisation selects one representative per cohomology class when $\\rho(\\gamma)-1$ is invertible. The required bound is on length, normalised against the coefficient prime; an annihilator alone does not bound the number of cyclic summands. One twist is selected for the finitely many representations and all powers $1\\le j\\le m$.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:projection-denominators",
+      "used_at": [
+        "passage:local-twists",
+        "passage:galois-attachment"
+      ],
+      "lean": [
+        "New.Selmer.selmerCocycles",
+        "New.Selmer.HasDivisibleSelmerLengthLe",
+        "New.Selmer.exists_mFoldTwist_hasDenominatorsLe"
+      ]
+    },
+    {
+      "term": "A Galois representation attached to a Hecke system",
+      "tex": "\\rho:G_E\\longrightarrow\\mathrm{GL}_n(\\overline{\\mathbb Q}_\\ell)",
+      "definition": "An attached representation is continuous and records the Hecke characteristic polynomials at unramified Frobenius elements, with the prescribed duality and normalisations. The formal construction fixes the representation before asking for arbitrarily accurate approximations of its characteristic-polynomial coefficients.",
+      "convention": "The attachment hypothesis uses a nondegenerate trace form and approximation along the specified Frobenius filter. Continuity and Chebotarev give exact coefficient limits and trace identities. Unramified or crystalline compatibility and the Hodge–Tate conditions needed by the Selmer estimate are additional local assertions.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:galois-attachment",
+      "used_at": [
+        "passage:projection-denominators",
+        "passage:local-twists"
+      ],
+      "lean": [
+        "New.GaloisRep.Attached",
+        "New.GaloisRep.Attached.tendsto_charpoly_coeff",
+        "New.GaloisRep.Attached.trace_eq"
+      ]
+    },
+    {
+      "term": "Clean Schwartz data in the convergent inner product formula",
+      "tex": "\\Phi,\\ n_{\\mathrm{lit}},\\ m_{\\mathrm{lit}}",
+      "definition": "The formal inner product formula assumes $m_{\\mathrm{lit}}>2n_{\\mathrm{lit}}$, a rapidly decreasing source form and clean Schwartz data. Cleanliness holds if the source is definite, or under the stated partial Schrödinger tensor condition with a finite factor supported on matrices admitting a left inverse.",
+      "convention": "The auxiliary comparison has $(n_{\\mathrm{lit}},m_{\\mathrm{lit}})=(r,6r)$. The target quotient volume remains in the formula. Passing to its Hecke-operator sum uses the particular local data and level normalisations of the comparison lift.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:classicalseesaw",
+      "used_at": [
+        "eq:onelift",
+        "eq:seesaw",
+        "passage:seesaw-definite-endpoint"
+      ],
+      "lean": [
+        "New.SiegelWeil.inner_product_formula",
+        "New.Data.exists_hasSum_inner_singleLift"
+      ]
+    },
+    {
+      "term": "Taylor coefficients and finite jets",
+      "tex": "F=\\sum_\\alpha c_\\alpha z^\\alpha,\\quad P(\\partial)F(0)=\\sum_\\alpha p_\\alpha\\alpha!c_\\alpha",
+      "definition": "A finite jet records finitely many derivatives at a point. The polynomial $P=\\sum_\\alpha p_\\alpha z^\\alpha$ selects the value $P(\\partial)F(0)$, with $\\alpha!=\\prod_i\\alpha_i!$. The formal [`schurJet`](#lean:New.schurJet) collects such values in a matrix, using the polynomial entries attached to the chosen coefficient representations.",
+      "convention": "The derivative $\\partial^\\alpha F(0)$ equals $\\alpha!c_\\alpha$. This differential pairing is bilinear in $P$ and $F$; the Hermitian Gaussian pairing additionally conjugates the first polynomial. The coefficient matrix is finite even when the theta series supplying its entries is infinite.",
+      "differs_from_paper": null,
+      "introduced_at": "eq:blocklift",
+      "used_at": [
+        "eq:sinfty",
+        "eq:thetaprod",
+        "eq:vcomposite"
+      ],
+      "lean": [
+        "New.schurJet"
+      ]
+    },
+    {
+      "term": "Theta series, CM theta function and theta lift",
+      "tex": "\\theta_c(u),\\quad\\theta(z),\\quad\\Theta_\\xi",
+      "definition": "$\\theta_c(u)$ is the Gaussian series in the analytic zero detector. The entire CM function $\\theta(z)$ is differentiated to construct arithmetic coefficients. The operator $\\Theta_\\xi$ composes automorphic theta lifts, each an integral transform with a theta kernel. The seesaw carries estimates obtained from the CM derivatives to the target forms used in the volume comparison.",
+      "convention": "The input variable identifies the object: a positive real variable for the detector, complex coordinates for the CM derivatives, and a source automorphic form for a lift. Each construction has its own level, measure and scaling conventions.",
+      "differs_from_paper": null,
+      "introduced_at": "passage:density-detection",
+      "used_at": [
+        "eq:thetadef",
+        "eq:Ychain",
+        "eq:seesaw"
+      ],
+      "lean": []
+    }
+  ],
+  "section_aids": [
+    {
+      "section": "sec-list",
+      "aid": "Start with the desired upper bound for $R$ and the order in which a proposed zero fixes a box and then a prime $d$. The arithmetic checkpoint is the subtraction of the two family-volume bounds: $nh$ above and $Dh$ below leave $(n-D)h\\le0$. Compute the two-vector Gram example before following the maps that construct the family. Read A for shortness and index, B for rank and the number of translates, and C for the matching lower term. The last division turns $m\\asymp\\sqrt x$ into the requested exponent. The detailed parameter table and the determinant-ratio inputs can then be checked with each quantity assigned a role."
+    },
+    {
+      "section": "sec-landau",
+      "aid": "Subtract the error from its upper bound, creating a nonnegative function. Landau forces a singularity at any finite real convergence boundary. Real-axis nonvanishing removes that boundary; the resulting half-plane analyticity then excludes every pole caused by a proposed zero."
+    },
+    {
+      "section": "sec-sum",
+      "aid": "Keep the weight, congruence filter and centring separate. Inert odd powers carry $2\\log p$, ramified powers carry $\\log d$, and the whole prime power must be $1$ modulo $Q$. The exact constant comes from a regularised character average; it is also the constant which makes the transform regular at $1$. The later arithmetic argument must improve the slow tail estimate to the upper bound in [the goal](#mark:eq:goal)."
+    },
+    {
+      "section": "sec-box",
+      "aid": "Read the criterion with its two inputs: an upper bound for one fixed remainder and one box free of all twisted zeros The proof first excludes a real convergence boundary by its residue sign, then excludes the candidate zero by its multiplicity The corollary fixes the box, chooses $d$, and uses that prime's own eventual threshold. A fixed coefficient gives the open half-plane; the all-exponent goal also clears the closed box by supplying every positive coefficient at a slightly larger fixed exponent."
+    },
+    {
+      "section": "sec-density",
+      "aid": "The three numbered steps provide the prime required by the criterion: a zero makes one theta tail large, the mean estimate limits such events, and the eligible primes outnumber the exceptions. For the detector, first read why $M$ approximates the reciprocal $L$-function and how $u\\mapsto1/(qu)$ folds the theta integral. The explicit-prime remark combines the second moment, conjugation orbits and primitive conductors into two certified strict inequalities. Its numerical bound is an existence result; the finite-prime investigation has its own exact coverage record."
+    },
+    {
+      "section": "sec-cheb",
+      "aid": "Read the section in three stages. The binomial coefficient gives the direction of the inequality and the prime-power estimate $\\psi(x)\\le6x$. The norm and mixed Gram determinant compare complex size with local divisibility, and the two-prime example accounts for all five costs of completion and twisting. Finally, the ramp identifies the prime-sum kernel, while the signed integer floor isolates a rounding loss of at most $1/x$, or $2/x$ for a squared norm."
+    },
+    {
+      "section": "sec-cm",
+      "aid": "Follow the three operations that lead to a prime-sum term: the partner congruence identifies two coordinates; the weighted resolution of the identity removes the other mixed terms; the local jet estimate leaves $(a/p^h-\\kappa(-p^h\\tau))_+$. At $p=19$, an order $a=57$ and partner weight $2$ leave gain $1$. The one-variable theta derivative at order $20$ is nevertheless a unit. Read the normal form and the final partner calculation first; the lemniscate multiplication proof and the valuation census provide further local examples."
+    },
+    {
+      "section": "sec-norm",
+      "aid": "Carry forward two formulas: $\\|A_jz^j/j!\\|^2=|A_j|^2/j!$ and $s_\\infty(j)=\\log j!+j\\log(M/\\Omega)$. The example $A_5=-12$ gives $6/5$, so the factorial is an arithmetic denominator. The CM area identity makes $-\\log\\Omega$ contain $L^{\\prime}/L(1,\\chi_d)-\\gamma$; Stirling contributes $-1$, matching the finite-prime main term. First read the Gaussian calculation and the final linear-term subtraction. Return to the Gamma representative and the finite-unit normalisation to check that the analytic scale preserves the required finite valuations."
+    },
+    {
+      "section": "sec-det",
+      "aid": "Begin with (H1)–(H3): write $n$ for the selected rank, $D$ for the whole target dimension and $H$ for the Gram determinant of the lifted selected family. Read their cancellation before constructing the forms. Then follow the [pipeline](#mark:eq:pipeline), the [finite kernel matrix](#mark:eq:blocklift), and the completion to one fixed nonzero determinant. The dimension estimates can be read on a second pass; the final bound needs their control of $n/D$. The concluding $\\mathbb Q(i)$ model gives explicit values for all five product-formula charges."
+    },
+    {
+      "section": "sec-abc",
+      "aid": "Read the residue replacement first: it produces the exact two-scale identity. Then compare one selected family in two ways. Its upper bound contributes $nh$ and its lower bound $Dh$, so $n\\le D$ and $h\\ge0$ remove the main term with the required sign. Retaining $n/D$ improves the allowance without changing the family."
+    },
+    {
+      "section": "sec-sqrt",
+      "aid": "Three estimates account for the final exponent: the chain gives $1/m$, the residue count leaves $A_0/B_0\\le\\log b$, and the distant cutoff turns an inverse logarithm into a power of $x$. Fix the analytic modulus before these choices. The final ceiling step uses monotonicity of the uncentred sum."
+    },
+    {
+      "section": "sec-seesaw",
+      "aid": "Read the weighted-matrix exchange first, then trace both constructions to the same definite endpoint. The elementary adjoint identity explains the exchange of pairings. The specialised seesaw additionally supplies compatible finite data, a Bessel-period identity, ramification and branching, so those hypotheses remain part of the argument. The common scalar is fixed before the twist. Finally $c_B$ turns the local coordinate gains into integrality; keep the general exponent $\\lceil\\mathrm{err}_N\\rceil$ distinct from its available explicit witness."
+    },
+    {
+      "section": "sec-thmA",
+      "aid": "Theorem A combines CM divisibility, Gaussian size and the seesaw to produce a spanning collection of integral source forms whose translated lifts are short at every conjugate. The rational factor $c_B$ removes guaranteed gains and clears allowed denominators. The theorem also bounds the index of every finite family drawn from these images. Both conclusions must survive the later selection of independent target forms, using the same source collection."
+    },
+    {
+      "section": "sec-thmB",
+      "aid": "A second moment bounds correlations between the full-source Poincaré map and its translates; a separate projected norm estimate bounds the dimension lost on source subspaces. Their combination gives a translate that adds a definite fraction of the missing dimensions. Iteration uses few translates, then restriction to the ramified source pays a controlled loss. The target dimension and moment bounds contain the same mass and degree factors, which cancel."
+    },
+    {
+      "section": "sec-thmC",
+      "aid": "Keep $G_1$ fixed throughout: it is the untwisted Gram determinant after completion to a target basis. Twists vary with the finite embedding only to estimate that same scalar. Read the short signed-height example before the exchange-scalar calculation. The common multiplier allows the product formula, while the Hecke and denominator estimates supply the useful signed budget containing $-Dh$. The term $2\\delta$ comes from the two slots of the pairing. The exact sequence for the projection denominator is a later verification of this local allowance."
+    },
+    {
+      "section": "sec-dirichlet",
+      "aid": "Fix a character of modulus $q_\\chi$ and enlarge the analytic modulus once to $Q'=18480q_\\chi$. Then make the same box, prime and threshold choices as before. Nonvanishing passes from the induced character to the original one by the Euler-factor identity. To reflect a zero, first pass to the primitive inducing character and use its functional equation. The open strip keeps every omitted Euler factor nonzero. The principal pole at $s=1$ and the strip boundary require their stated exclusions."
+    },
+    {
+      "section": "star-what-is-classical-and-what-is-new",
+      "aid": "This synthesis locates the classical analytic and CM ingredients inside the larger construction. The arithmetic task is to obtain matching upper and lower volume estimates with enough rank and controlled denominators. The sign of $(n-D)h$ then removes the common term, and the chain length supplies the exponent. Classical theta identities provide inputs; the quantitative estimates for these particular unitary spaces are identified separately."
+    },
+    {
+      "section": "sec-examples",
+      "aid": "For a first pass, read the one-term calculation $A_5^2/5!=6/5$ in A.1, the two-vector Gram calculation at the start of A.2, then A.5, which applies the two bounds to the same family. A.3 explains the average over ideal classes, and A.4 explains repeated gain while the family rank stays fixed. The cofactor searches, all-shift valuation proof and long-time spectral certificate can be read afterwards. Each illustrates or verifies a specified operation; Theorem C supplies the lower-covolume premise used in A.5."
+    },
+    {
+      "section": "star-formal-sources-for-the-revised-passages",
+      "aid": "Read each numbered entry for the mathematical statement, its hypotheses and the direction in which the outline uses it. The final paragraphs identify which inputs specialise to the examples and which explicit determinant proofs or numerical certificates remain separate. The verification record reports external checks of the pinned projects."
+    }
+  ],
+  "primer": [
+    {
+      "id": "analytic-landau",
+      "title": "How an upper bound removes zeros",
+      "text": "Fix $0<\\beta<1$, one admissible $d$, and an eventual upper bound $R(y)\\le y^{\\beta-1}$. For a sufficiently large $Y$, the function $y^{\\beta-1}-R(y)$ is nonnegative on $[Y,\\infty)$ and, initially for $\\operatorname{Re}s>1$, its transform is $$F(s)=\\int_Y^\\infty(y^{\\beta-1}-R(y))y^{-s}\\,dy=\\frac1{s-\\beta}-\\Phi_d(s)+E_Y(s),$$ where $E_Y$ is entire. [Landau, in Montgomery and Vaughan, Lemma 15.1, p. 463](#ref:MV), forces a singularity at any finite real convergence boundary. If that boundary were greater than $\\beta$, the simple-pole structure and nonnegativity would give $F$ positive residue and $\\Phi_d$ negative residue. Twist nonvanishing on $(\\beta,1)$ instead makes the latter residue $N(u)/(\\varphi(Q)u(1-u))\\ge0$, so the integral continues to the whole half-plane $\\operatorname{Re}s>\\beta$. At a candidate $\\rho$ in the chosen box, twist nonvanishing gives $N_d(\\rho)=0$; analyticity then forces $N(\\rho)=0$, excluding every untwisted zero there. Thus the real segment and the candidate point have separate jobs, both supplied by one twist-free box.",
+      "for": "a number-theory graduate student following the analytic reduction",
+      "needed_at": [
+        "lem:landau",
+        "thm:criterion",
+        "passage:box-two-jobs"
+      ]
+    },
+    {
+      "id": "analytic-orthogonality",
+      "title": "Character orthogonality and the identity class",
+      "text": "For $\\gcd(a,Q)=1$, character orthogonality gives $\\mathbf1_{n\\equiv a\\ (Q)}=\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}\\overline{\\psi(a)}\\psi(n)$ ([Montgomery–Vaughan, Theorem 4.4, p. 116, and (4.27), p. 122](#ref:MV)). With $a=1$, every coefficient is $1$. Logarithmic differentiation therefore records total zero multiplicities with nonnegative integer weights. The same chapter gives $\\sum_{p\\le X,\\ p\\equiv a\\ (Q)}(\\log p)/p=(\\log X)/\\varphi(Q)+O_Q(1)$ in Corollary 4.12(b), p. 126. Thus the eligible primes have a divergent weighted sum. A bad-prime count $O(X^{1-\\delta/2})$ has a convergent weighted sum by dyadic summation, leaving infinitely many good primes. The arithmetic choice of the identity class and the analytic supply of twisting primes are separate uses of these classical character facts.",
+      "for": "an arithmetic geometer or graduate student",
+      "needed_at": [
+        "eq:Ad",
+        "passage:fixed-position-zeros",
+        "passage:density-counting"
+      ]
+    },
+    {
+      "id": "analytic-primitive",
+      "title": "Primitive characters and removal of Euler factors",
+      "text": "Every character modulo $Q$ has a unique primitive inducing character of conductor $q\\mid Q$. Products of primitive characters of coprime conductors are primitive of product conductor ([Montgomery–Vaughan, Theorem 9.2 and Lemma 9.3, pp. 283–284](#ref:MV)). Induction gives $L(s,\\chi)=L(s,\\chi^*)\\prod_{p\\mid Q,\\ p\\nmid q}(1-\\chi^*(p)p^{-s})$, equation (9.2), p. 282. For $\\operatorname{Re}s>0$, each factor is nonzero. The detector may therefore work with the primitive twist $\\xi^*\\chi_d$ of conductor $q_\\xi d$. At the final endpoint, nonvanishing for the character induced to $Q'=18480q_\\chi$ implies nonvanishing for the original $\\chi$ through the same identity. The implication from nonvanishing of the product to nonvanishing of its $L$-factor requires no separate estimate for the finite factors.",
+      "for": "an arithmetic geometer or graduate student",
+      "needed_at": [
+        "passage:density-mean",
+        "thm:choice",
+        "passage:induced-character"
+      ]
+    },
+    {
+      "id": "analytic-fixed-pnt",
+      "title": "Prime-number estimates after the character is fixed",
+      "text": "For a character modulo $q$ in the range $q\\le\\exp(2c\\sqrt{\\log t})$, [Montgomery–Vaughan, Theorem 11.16, pp. 378–379](#ref:MV), bounds $\\sum_{n\\le t}\\chi(n)\\Lambda(n)$ by its principal main term and $O(t e^{-c\\sqrt{\\log t}})$, with the additional term $-t^\\lambda/\\lambda$ when an exceptional real zero $\\lambda<1$ occurs. Once $q$ and $\\chi$ are fixed, that additional term is eventually absorbed in a bound of the same shape. For a fixed nonprincipal character, partial summation consequently gives $\\int_1^\\infty(\\sum_{n\\le t}\\chi(n)\\Lambda(n))t^{-2}\\,dt=-L'/L(1,\\chi)$. This is the input for the exact centring constant and for logarithmic decay at the second cutoff. Its threshold may depend on the chosen $d$, which is already fixed before the cutoff tends to infinity.",
+      "for": "a graduate student or arithmetic geometer",
+      "needed_at": [
+        "prop:expected",
+        "eq:cd",
+        "eq:Rtail",
+        "lem:pnt"
+      ]
+    },
+    {
+      "id": "analytic-polya",
+      "title": "Pólya–Vinogradov and the square-pair split",
+      "text": "For every nonprincipal character $\\chi$ modulo $q$ and integers $M,N$ with $N>0$, $|\\sum_{M<n\\le M+N}\\chi(n)|\\ll\\sqrt q\\log q$; primitivity is unnecessary ([Montgomery–Vaughan, Theorem 9.18, p. 307](#ref:MV)). In the theta mean square, the inner sum is the Jacobi character $(-v/(nm)^\\circ)$ in the variable $v$. When $(nm)^\\circ$ is a square, this character can be principal and its contribution is bounded by $T^2$. Otherwise Pólya–Vinogradov supplies cancellation. The parametrisation $n=2^a r b^2$, $m=2^{a'}r c^2$, with $r$ odd and squarefree, makes the square-pair contribution summable against the Gaussian weights. This separation is the reason the averaged detector remains valid for a fixed complex coefficient $\\xi^*(n)$ and also after multiplication by $\\mu(n)$.",
+      "for": "a graduate student or arithmetic geometer",
+      "needed_at": [
+        "passage:density-mean",
+        "passage:density-counting"
+      ]
+    },
+    {
+      "id": "analytic-real-sieve",
+      "title": "The large sieve for real characters and the extra detector step",
+      "text": "For the real primitive characters $\\mathcal S(D)$ of conductor at most $D$, [Heath-Brown, Corollary 1, p. 237](#ref:HB), proves $\\sum_{\\chi\\in\\mathcal S(D)}|\\sum_{n\\le N}\\mu(n)^2a_n\\chi(n)|^2\\ll_\\varepsilon(DN)^\\varepsilon(D+N)\\sum_{n\\le N}\\mu(n)^2|a_n|^2$ for arbitrary complex coefficients $a_n$. Replacing $a_n$ by $a_n\\xi(n)$ therefore permits a fixed complex twist in this mean-value estimate. His Theorem 3, p. 240, bounds zeros of the real primitive family by $(DT)^\\varepsilon D^{3(1-\\sigma)/(2-\\sigma)}T^{(3-2\\sigma)/(2-\\sigma)}$ for $1/2<\\sigma<1$. The edition supplies a detector and a separate mean estimate for its complex twisted family, obtaining the weaker count $O(X^{1-\\delta/2})$. The arbitrary-coefficient sieve and that complex-twist zero-density conclusion are distinct statements. The squarefree factors in the displayed sieve are part of its hypotheses.",
+      "for": "an arithmetic geometer or graduate student",
+      "needed_at": [
+        "thm:choice",
+        "passage:density-detection",
+        "passage:density-mean"
+      ]
+    },
+    {
+      "id": "analytic-theta-functional",
+      "title": "Theta transformation and reflection of zeros",
+      "text": "For a primitive character $\\chi$ of conductor $q>1$ and parity $j$, the Gaussian theta transformation interchanges $\\chi$ and $\\bar\\chi$, with root number of modulus $1$ ([Montgomery–Vaughan, Theorem 10.6, pp. 331–332](#ref:MV)). Mellin transformation gives $\\mathcal L(s,\\chi)=(q/\\pi)^{(s+j)/2}\\Gamma((s+j)/2)L(s,\\chi)$ and $\\mathcal L(s,\\chi)=\\epsilon(\\chi)\\mathcal L(1-s,\\bar\\chi)$ (Corollary 10.8, p. 333). The conductor-one case uses Corollary 10.3, p. 328. In the detector, the theta transformation folds the small-$u$ integral onto $u\\ge q^{-1/2}\\ge1/T$; taking absolute values removes the root number. At the endpoint, the gamma factors are finite and nonzero on $0<\\operatorname{Re}s<1$, so zero reflection and right-half-plane nonvanishing place every strip zero on the critical line.",
+      "for": "an arithmetic geometer or graduate student",
+      "needed_at": [
+        "passage:density-detection",
+        "sec:dirichlet:theorem:1",
+        "passage:induced-character"
+      ]
+    },
+    {
+      "id": "cm-formal-height",
+      "title": "From CM reduction to a formal-group exponent",
+      "text": "Let an elliptic curve over a number field have CM by an order in an imaginary quadratic field and good reduction above $p$. Its reduction is supersingular exactly when $p$ is inert or ramified in that field: see [Castryck–Panny–Vercauteren, Theorem 27, p. 21, author version of 9 March 2020](https://backoffice.biblio.ugent.be/download/8665499/8665507#page=21). For the formal group in characteristic $p$, finite height $h$ means that $[p](T)$ begins with a nonzero multiple of $T^{p^h}$. [Silverman, IV.7, Proposition 7.2, pp. 132–133, and Theorem V.3.1, pp. 144–145](#ref:silverman) identify heights two and one with supersingular and ordinary elliptic curves. For $y^2=x^3+x$ at odd $p$, Example V.4.5, p. 152, gives supersingularity exactly for $p\\equiv3\\pmod4$. This explains the square-lattice model. The exponent $p^2$ motivates the scale $v_p(\\varpi)=1/(p^2-1)$. The derivative bound still requires the integral coordinate and differential: changing a lattice by $c$ changes $t^{(n)}(0)$ by $c^{1-n}$. The entire theta normal form supplies its own, smaller single-derivative rate.",
+      "for": "an analyst encountering CM elliptic curves and formal groups",
+      "needed_at": [
+        "passage:local-derivatives",
+        "sec:cm:theorem:1",
+        "eq:normalform"
+      ]
+    },
+    {
+      "id": "cm-gaussian-fischer",
+      "title": "Why Taylor coefficients carry reciprocal factorials",
+      "text": "For polynomials in $r$ complex variables use $\\pi^{-r}e^{-|z|^2}\\,dA$ and take the first slot of the pairing conjugate-linearly. Angular integration makes distinct monomials orthogonal; the radial integral is $\\Gamma(j+1)=j!$. Thus $\\|z^\\alpha\\|^2=\\alpha!$ and $\\|a_\\alpha z^\\alpha/\\alpha!\\|^2=|a_\\alpha|^2/\\alpha!$. The normalisation and orthonormal monomials are in [Bargmann, “Remarks on a Hilbert Space of Analytic Functions” (1962), p. 199, equations (1)–(3)](https://pmc.ncbi.nlm.nih.gov/articles/PMC220756/); equations (7)–(7a) on that same page give differentiation and coordinate multiplication as adjoints. Polynomial calculations avoid convergence questions for infinite expansions. At finite primes the reciprocal factorial is a denominator: $v_p(|a_n|^2/n!)$ becomes $v_p(a_n)+v_p(\\overline{a_n})-v_p(n!)$. For rational $a_n$ this is $2v_p(a_n)-v_p(n!)$. The integral coefficient metric in Section 8 is related to this Gaussian pairing by its hook factor; carrying that factor through the basis change preserves both the archimedean norm and the arithmetic denominators.",
+      "for": "an arithmetic geometer translating derivative coefficients into norms",
+      "needed_at": [
+        "eq:normpreview",
+        "eq:fischer",
+        "eq:formip",
+        "eq:exsize"
+      ]
+    },
+    {
+      "id": "cm-period-algebraisation",
+      "title": "A CM period class and a finite-unit normalisation",
+      "text": "An algebraic elliptic curve with CM by $\\mathcal O_K$, together with an algebraic invariant differential, has periods $\\omega\\mathfrak a$ for a fractional ideal $\\mathfrak a$. The Gamma product determines the class of $\\omega$ modulo $\\overline{\\mathbb Q}^{\\times}$. For prime discriminant $-d$ and the normalisation used here, $\\omega_{\\mathrm{CS}}=\\sqrt\\pi\\prod_a\\Gamma(a/d)^{e_K\\chi_d(a)/(4h_K)}$. [Chowla–Selberg (1949), §4, p. 373, equation (7)](https://pmc.ncbi.nlm.nih.gov/articles/PMC1063041/) states the period formula with an algebraic multiplier. The multiplier's finite valuations are additional data. The normalised lattice supplies the stronger identity $A_\\sigma|\\sigma u|^2=(2\\pi^2/\\sqrt d)\\exp(\\gamma-L^{\\prime}/L(1,\\chi_d))$ with one $u$ a unit at every finite prime, as in [`chowla_selberg`](#lean:New.CMLattice.chowla_selberg). Combining this with the different factor $|\\sigma s_0|^2=\\mathrm{rd}_E/\\sqrt d$ yields the jet scale $|c|^2=\\Omega^{-1}$. In the lemniscate example the Gamma representative is $2\\varpi$, which illustrates why an algebraic factor can change the squared size even when the period class is unchanged.",
+      "for": "an analyst following the arithmetic normalisation of CM periods",
+      "needed_at": [
+        "eq:CS",
+        "eq:period",
+        "eq:LeanOmega",
+        "eq:sinfty"
+      ]
+    },
+    {
+      "id": "cm-product-formula",
+      "title": "The degree weights in the product formula",
+      "text": "For a number field $F$ and $\\alpha\\in F^\\times$, [J. S. Milne, Algebraic Number Theory, v3.08, Theorem 7.15 and Lemma 7.16, p. 112](https://www.jmilne.org/math/Course%4Eotes/ANT.pdf#page=114) give the product formula and compatibility with field norms. With $|\\ell|_{\\mathfrak p}=\\ell^{-1}$, its form here is $\\prod_\\sigma|\\sigma\\alpha|\\prod_\\ell\\prod_{\\mathfrak p\\mid\\ell}|\\alpha|_{\\mathfrak p}^{[F_{\\mathfrak p}:\\mathbb Q_\\ell]}=1$. The first product runs over every embedding, including both members of each complex pair. Equivalently, square the modulus at each complex place. The finite weight is $e_{\\mathfrak p}f_{\\mathfrak p}$ because the valuation is $\\operatorname{ord}_{\\mathfrak p}/e_{\\mathfrak p}$. This accounts for the weighted norm calculation in Appendix A.3. In the determinant argument the scalar is fixed first, and the same global multiplier is used in all local height estimates. Taking logarithms then turns the uniform conjugate bound, the index allowance and the twist-ratio height into one inequality. Signed height budgets can be negative because archimedean allowances and finite denominators are combined before the product formula is used.",
+      "for": "an analyst using local estimates in a global determinant inequality",
+      "needed_at": [
+        "passage:gram-volume",
+        "passage:family-index",
+        "passage:integral-forms-long",
+        "appendix:A.3"
+      ]
+    },
+    {
+      "id": "cm-gram-completion",
+      "title": "Mixed Gram bounds and completing the determinant",
+      "text": "For a positive semidefinite Hermitian form, exterior-power Cauchy–Schwarz gives $|\\det(\\langle a_i,b_j\\rangle)|^2\\le\\det\\operatorname{Gram}(a)\\det\\operatorname{Gram}(b)$. This is the exact finite-dimensional statement in [`norm_det_pairing_sq_le`](#lean:New.norm_det_pairing_sq_le), applied in [Rubinstein, (8.24)–(8.25), pp. 28–29](#mark:eq:CSdet). Rationality of the metric gives $a=\\sigma^c v$, $b=\\sigma v$, hence controls every algebraic conjugate of $H$. Next, let $T:V\\to W$ be linear between finite-dimensional Hermitian spaces and let $w$ be a basis of $V$. Then $\\det\\operatorname{Gram}(Tw)=\\det(T^*T)\\det\\operatorname{Gram}(w)$, the dimension-matched identity of [`det_gram_comp`](#lean:New.det_gram_comp). For the injective chain, completing the selected vectors to a basis therefore gives $\\widetilde H(1)=\\widetilde H(\\xi)Z(1)/Z(\\xi)$. For a partial family, the determinant samples only its subspace, so the full operator determinant does not supply this ratio. The few added vectors have explicit size and denominator costs. The local twist can then vary while the untwisted completed determinant remains the fixed nonzero scalar in the product-formula argument.",
+      "for": "a graduate reader moving from vector lengths to a determinant argument",
+      "needed_at": [
+        "eq:CSdet",
+        "passage:complete-to-a-basis",
+        "eq:Zxi",
+        "passage:lower-bound"
+      ]
+    },
+    {
+      "id": "cm-kronecker-class-average",
+      "title": "Kronecker’s limit formula and averaging CM classes",
+      "text": "For $\\tau=x+iy$ with $y>0$, put $Z_\\tau(s)=\\sum_{(m,n)\\ne(0,0)}y^s/|m+n\\tau|^{2s}$. [Siegel, Lectures on Advanced Analytic Number Theory, Chapter I, §1, Theorem 1, p. 13](https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr23.pdf#page=17) gives $Z_\\tau(s)=\\pi/(s-1)+2\\pi[\\gamma-\\log2-\\log(\\sqrt y|\\eta(\\tau)|^2)]+O(s-1)$. The factor $y^s$ and the coefficient $2\\pi$ fix the convention. For the three ideal classes of discriminant $-23$, summing the corresponding Epstein series relates their constant terms to the Dedekind zeta function $\\zeta(s)L(s,\\chi_{23})$. This produces the class-averaged period identity used at [the Appendix comparison](#mark:eq:exKron). A period factor can vary between individual class embeddings, while the class sum fixes the mean. This is why $S(n)$ averages three logarithmic squared derivative sizes. At finite primes, the matching average must also retain residue-degree weights.",
+      "for": "an arithmetic geometer or analyst reading the class-number-three example",
+      "needed_at": [
+        "passage:average-cm-periods",
+        "eq:exS23",
+        "eq:exKron"
+      ]
+    },
+    {
+      "id": "cm-hankel-fractions",
+      "title": "Hankel determinants from a Jacobi continued fraction",
+      "text": "Suppose a formal moment series has a Jacobi fraction $\\sum_{k\\ge0}\\mu_kx^k=\\mu_0/(1+a_0x-b_1x^2/(1+a_1x-b_2x^2/(\\cdots)))$. Then $\\det(\\mu_{i+j})_{0\\le i,j<r}=\\mu_0^r\\prod_{j=1}^{r-1}b_j^{r-j}$. This is Heilermann's identity as stated in [Krattenthaler, Advanced Determinant Calculus, §2.7, Theorem 11, p. 20, equation (2.30)](https://www.mat.univie.ac.at/~slc/wpapers/s42kratt.pdf#page=20). It is an identity of formal power series, so analytic convergence and positivity of the moments are unnecessary for this direction. Its use still requires a proved continued fraction for the particular moment sequence. In Appendix A.2 the moments are a shifted subsequence of lemniscate derivatives. The exact factorial evaluation of the first-shift determinant can reveal divisibility beyond the termwise inert-prime minimum. Gaussian column weights are then applied separately: the derivative determinant is squared and divided by the factorial product. The identity for the first shift alone supplies no formula for every other shift.",
+      "for": "a reader assessing the explicit determinant examples",
+      "needed_at": [
+        "eq:exvec",
+        "passage:worked-gram",
+        "eq:exguar",
+        "eq:exH"
+      ]
+    },
+    {
+      "id": "algebraic-forms-and-mass",
+      "title": "Algebraic forms as finite coefficient lists",
+      "text": "Fix the level and list the finitely many definite lattice classes $L_i$, with stabilisers $\\Gamma_i$ and coefficient representation $V$. An algebraic modular form is a tuple $\\varphi_i\\in V^{\\Gamma_i}$; the superscript means that every element of $\\Gamma_i$ fixes the value. Its squared norm is $$\\|\\varphi\\|^2=\\sum_i\\frac{\\|\\varphi_i\\|^2}{|\\Gamma_i|}.$$ For trivial one-dimensional coefficients, two classes with weights $1$ and $1/2$ give the model $\\varphi=(a,b)$ and $\\|\\varphi\\|^2=|a|^2+|b|^2/2$. The dimension is $2$, while the mass is $3/2$. In general $\\dim=\\sum_i\\dim V^{\\Gamma_i}$, whereas $\\mathrm{mass}=\\sum_i|\\Gamma_i|^{-1}$. The adelic description packages the same tuple: representatives of $G(F)\\backslash G(\\mathbb A_f)/K$ give the evaluation isomorphism of [Greenberg–Voight, Lemma 2.4, author version p. 5](https://jvoight.github.io/articles/orthohecke-240123.pdf). With the compact infinite group and $K$ given volume $1$, the class weights come from quotient measure. The probability theta average divides the class sum by the mass. In the proof, $X_0$ and $Y_m$ admit this definite description; the intermediate target on $Y_0$ is an automorphic space. This distinction locates the final coefficient vectors whose Gram determinant is estimated. The same mass convention must be used on both sides of the [second-moment comparison](#mark:eq:secondmoment).",
+      "for": "A number theorist who wants to see the entries of a source or terminal form before reading the adelic formulation.",
+      "needed_at": [
+        "eq:pipeline",
+        "eq:blocklift",
+        "passage:weighted-class-pairing",
+        "eq:Dbounds"
+      ]
+    },
+    {
+      "id": "theta-lifts-and-seesaws",
+      "title": "Theta lifts and the exchange of pairings",
+      "text": "A theta lift integrates a source form against the theta kernel obtained from a Schwartz function and the Weil representation. Two nested dual pairs can use the same kernel. When the resulting double integral is absolutely convergent, Fubini gives the seesaw identity; see [Ichino, Section 2.3, p. 1875](https://ems.press/content/book-chapter-files/33182?nt=1). With pairings conjugate-linear in the first variable, $Tf(u)=\\int K(u,v)f(v)\\,dv$ has adjoint $T^*h(v)=\\int\\overline{K(u,v)}h(u)\\,du$, so $\\langle Tf,h\\rangle=\\langle f,T^*h\\rangle$. This accounts for the conjugation in the [underlying exchange](#mark:eq:classicalseesaw). The [specialised seesaw](#mark:eq:seesaw) also unfolds a fixed Bessel period, glues finite data, cancels locally invariant terms by ramification and applies a branching restriction. Its source-level indices are included in the arrows. The uniform scalar and finite-data bounds are supplied by the [specialised identity](#lean:New.Data.seesaw_identity). The terminal space is definite, so its pairing can be expressed as a finite class sum with stabiliser weights.",
+      "for": "Readers familiar with theta series who need to understand the two routes to the same terminal form and the conventions in moving a lift across a pairing.",
+      "needed_at": [
+        "eq:classicalseesaw",
+        "eq:seesaw",
+        "passage:seesaw-definite-endpoint"
+      ]
+    },
+    {
+      "id": "unitary-siegel-weil-range",
+      "title": "The unitary Siegel–Weil formula and the applicable rank range",
+      "text": "For an ordinary unitary dual pair, write $n$ for half the dimension of the doubled split skew-hermitian space, $m$ for the hermitian dimension, and $w$ for its Witt index. [Yamana, Theorem 2, p. 237](https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-s.pdf) identifies the Eisenstein value at $s_0=(m-n)/2$ with the theta integral when $m-w>n$, with scalar $1$ under his measures; he also states the continued identity in the smaller range. The theta integral converges for $w=0$ or $m-w>n$, while the defining Eisenstein sum converges for $\\operatorname{Re}s>n/2$ (pp. 235–236). Here $(n,m,w)=(r,6r,0)$, so the theta integral and defining Eisenstein series converge. [Gan–Qiu–Takeda](#ref:GQT), Theorem 1.3, pp. 6–7, instead assumes $n<m\\le2n$ in the unitary case. The formal comparison retains its quotient-volume factor and assumes rapid decrease and [clean Schwartz data](#lean:New.SiegelWeil.inner_product_formula). On a definite quotient the theta integral is a stabiliser-weighted sum over lattice classes. This averaging set and its mass are part of the theta data; orthonormal source bases enter separately when a Hilbert–Schmidt norm is expanded.",
+      "for": "Readers using a classical Siegel–Weil or Rallis formula to interpret the rank-$r$ to rank-$6r$ comparison and its measure factor.",
+      "needed_at": [
+        "eq:classicalseesaw",
+        "eq:onelift",
+        "eq:seesaw"
+      ]
+    },
+    {
+      "id": "weighted-behrend-sphere",
+      "title": "Why a sphere excludes bounded weighted relations",
+      "text": "If vectors $u,v,w$ lie on the same Euclidean sphere and $a,b>0$ satisfy $au+bv=(a+b)w$, then $w$ is a convex combination of $u,v$. Expanding the squared norm gives $\\|w\\|^2=\\|u\\|^2-ab\\|u-v\\|^2/(a+b)^2$, so $u=v=w$. Encode coordinates in a base large enough that the bounded coefficients cause no carries. An integer weighted relation then becomes the same coordinatewise relation. [Shapira](#ref:shapira), Fact 3.4, p. 27, makes this bounded-coefficient passage explicit; Theorem 1, p. 18, gives sets of size at least $n\\exp(-c(h)\\sqrt{\\log n})$ avoiding the specified nontrivial three-term relations for coefficients bounded by $h$. The construction here uses this positive-weight consequence for the exponents $e$ in residues $-g^e$. Passing from their additive relations to multiplicative partner congruences is the further arithmetic step. It ensures that the partner sequences in the [theta divisibility calculation](#mark:eq:coupling) cannot repeatedly encounter the large weight $b$.",
+      "for": "Readers who want the geometric reason for the sparse exponent set and its subsequent use in controlling partner embeddings.",
+      "needed_at": [
+        "step:11",
+        "eq:coupling",
+        "eq:rampmin"
+      ]
+    },
+    {
+      "id": "hida-and-projection-denominators",
+      "title": "Congruence modules and denominators of projections",
+      "text": "Let $L$ be a full lattice over a discrete valuation ring $\\mathcal O$, inside $V_1\\oplus V_2$, and let $P$ project onto $V_1$. For $C=L/((L\\cap V_1)\\oplus(L\\cap V_2))$, one has $aP(L)\\subset L$ if and only if $aC=0$. Indeed, integrality of $aP(x)$ makes $a(1-P)x=ax-aP(x)$ integral as well. If $C=\\bigoplus_i\\mathcal O/(\\pi^{a_i})$, the required scalar exponent is $\\max a_i\\le\\operatorname{length}_{\\mathcal O}C$. [Hida](#ref:hida) takes a normalised primitive cusp form $f$ of weight $k\\ge2$ and conductor $N$. Theorem A, p. 226, gives $c(f)^2=e(N)^{2r(f)}d(f)\\in\\mathbb Z$, where $d(f)$ is his cohomological lattice discriminant and $r(f)$ the dimension of the span of the conjugates of $f$. Theorem B, p. 227, gives a congruent eigenform outside the Galois orbit when a prime $p$ divides that integer, $p>k-2$, and, for $k>2$, $p$ is prime to $e(N)N$; here $e(1)=6$, $e(2)=2$, and $e(N)=1$ for $N\\ge3$. This illustrates the lattice mechanism. The [unitary denominator theorem](#lean:New.Selmer.denominatorLe_range_goodLift) additionally requires false-lift orthogonality and the relevant Selmer length bounds, and supplies an operator $\\Lambda$ for [the composite integral map](#mark:passage:projection-denominators).",
+      "for": "Readers who need to connect congruences between eigensystems to a quantitative denominator bound for an orthogonal projection.",
+      "needed_at": [
+        "eq:onelift",
+        "passage:projection-denominators",
+        "passage:lower-bound"
+      ]
+    },
+    {
+      "id": "selmer-and-finite-depth-euler-systems",
+      "title": "Selmer conditions and what an Euler system controls",
+      "text": "A Selmer structure specifies subgroups $H^1_{\\mathcal F}(E_w,A)\\subset H^1(E_w,A)$, equal to the unramified subgroup away from finitely many places. The Selmer group is the kernel of the global localisation map to the quotients by those subgroups; see [Rubin, Euler systems and Kolyvagin systems, Definition 1.5.1, p. 9](https://webusers.imj-prg.fr/~christophe.cornut/ES/Ref/ESandKS.pdf). An Euler system adds norm-compatible classes over extensions, from which auxiliary-prime relations can constrain this kernel. In [Rubin, Euler Systems](#ref:rubin), Definition 9.3.1 and Theorem 9.3.3, pp. 179–180, the finite-depth theorem assumes the stated hypothesis $\\operatorname{Hyp}(K,T)$, $n_W=n_W^*=0$ and $W^{G_K}=0$, and supplies an annihilator involving the initial Euler-system class and local correction ideals. Quantitative length needs the additional detecting relations: one element can annihilate arbitrarily many copies of a fixed cyclic module. The [denominator theorem](#mark:passage:projection-denominators) requires a short twisted Selmer group for every relevant main summand. Its [simultaneous twisting statement](#lean:New.Selmer.exists_mFoldTwist_hasDenominatorsLe) chooses one $m$-fold twist serving all powers in the chain.",
+      "for": "Readers who know Galois cohomology and need the local conditions, the role of finite-depth classes and the distinction between annihilation and length.",
+      "needed_at": [
+        "passage:projection-denominators",
+        "passage:local-twists",
+        "passage:galois-attachment"
+      ]
+    },
+    {
+      "id": "automorphic-galois-attachment",
+      "title": "From a Hecke eigensystem to a Galois representation",
+      "text": "For a cohomological, conjugate self-dual cuspidal representation $\\Pi$ of $\\mathrm{GL}_n$ over a CM field, [Chenevier–Harris](#ref:CH), Theorem 3.2.3, author manuscript p. 11, constructs a continuous semisimple $\\ell$-adic representation. Away from $\\ell$ its Frobenius-semisimple Weil–Deligne representation has the prescribed semisimple part and a bounded monodromy relation; at unramified places this gives the Hecke characteristic polynomial. At places over $\\ell$ it is de Rham with the specified Hodge–Tate weights, and is crystalline when the local automorphic representation is spherical. The theorem uses the twist $|\\cdot|^{(1-n)/2}$ in local Langlands and the geometric-Frobenius convention. Applying it to a unitary eigensystem requires the corresponding transfer and compatible normalisations. In the [formal attachment predicate](#lean:New.GaloisRep.Attached), one representation is fixed before the desired approximation accuracy. Approximate Hecke polynomials on the specified Frobenius filter give [exact coefficient limits](#lean:New.GaloisRep.Attached.tendsto_charpoly_coeff) by continuity and Chebotarev. The local assertions used to define the Selmer conditions must accompany this global attachment.",
+      "for": "Readers who need to identify the classical existence theorem, its local conclusions and the quantifier order used in the final arithmetic input.",
+      "needed_at": [
+        "passage:galois-attachment",
+        "passage:projection-denominators",
+        "passage:local-twists"
+      ]
+    },
+    {
+      "id": "cm-taylor-gram-example",
+      "title": "From two Taylor polynomials to a Gram determinant",
+      "text": "For finite polynomials $v_i=\\sum_jX_{ij}z^{n_j}/n_j!$ with real coefficients, Gaussian orthogonality gives $G=XWX^{\\mathsf T}$, where $W=\\operatorname{diag}(1/n_j!)$. When $X$ is square, $\\det G=(\\det X)^2/\\prod_jn_j!$. For $X=\\begin{pmatrix}1&-12\\\\-12&3024\\end{pmatrix}$ and degrees $1,5$, this is $H=2880^2/120=69120>0$; the positive determinant proves independence. At $3$, the two products in $\\det X=3024-144$ have valuations $3$ and $2$, so $v_3(H)=2\\cdot2-v_3(120)=3$. Hadamard bounds this same $H$ above by the product of the two squared lengths. The global argument needs, in addition, the lower estimate of [Theorem C](#mark:passage:integral-forms-long).",
+      "for": "a number theorist seeing the determinant comparison for the first time",
+      "needed_at": [
+        "eq:exvec",
+        "passage:worked-gram",
+        "eq:exguar",
+        "eq:exH"
+      ]
+    },
+    {
+      "id": "analytic-detector-mechanism",
+      "title": "Why the detector uses a reciprocal",
+      "text": "For a primitive nonprincipal character $\\chi$ with parity $j$, the Gaussian sum $\\theta_\\chi(u)=u^{1/2}\\sum_{n\\ge1}\\chi(n)(nu)^j e^{-\\pi n^2u^2}$ has Mellin transform $\\Gamma_j(s)L(s,\\chi)$, where $\\Gamma_j(s)=\\tfrac12\\pi^{-(s+j)/2}\\Gamma((s+j)/2)$. Replacing $\\chi(n)$ by $\\mu(n)\\chi(n)$ gives $\\Gamma_j(s)/L(s,\\chi)$ for $\\operatorname{Re}s>1$. Truncate this second integral to $u\\ge1/T$ and call it $M(s)$. On $\\operatorname{Re}s=2$ the omitted integral is $O(T^{-1})$, so $$\\Psi(s)=\\Gamma_j(s)L(s,\\chi)M(s)-\\Gamma_j(s)^2$$ is small there. If the sum $J$ of the two absolute theta tails were at most $T^{2\\delta}$, the [theta functional equation](#mark:passage:density-detection) would also give $|\\Psi|\\ll T^{4\\delta}$ on $\\operatorname{Re}s=1/2$. Three-lines interpolation would make $|\\Psi(s)|$ tend to zero at a zero with $\\operatorname{Re}s\\ge1/2+9\\delta$, although there $\\Psi(s)=-\\Gamma_j(s)^2$ and the gamma factor has a positive minimum at fixed height. Hence each bad twist has a large $J$, which [the mean estimate](#mark:passage:density-mean) can count.",
+      "for": "a number-theory graduate student who has not used a theta zero detector",
+      "needed_at": [
+        "passage:density-detection",
+        "passage:density-mean",
+        "passage:density-counting"
+      ]
+    },
+    {
+      "id": "analytic-cutoff-handoff",
+      "title": "The fixed characters and the moving cutoffs",
+      "text": "The analytic modulus $Q$, the prime $d$ and a positive construction exponent $\\varepsilon$ are fixed before the cutoff $x$ grows. The auxiliary cyclotomic modulus $q$, the differentiation order $a$, the weight $b$ and the chain length $m$ may depend on $x$. The fixed-character prime number theorem controls $R_Q(y)$ and $R_1(y)$ by every $(\\log y)^{-B}$; it is applied only at the remote cutoff $x_1=\\lfloor e^{x^{\\varepsilon/6}}\\rfloor$. For large $x$, $\\log x_1\\ge x^{\\varepsilon/12}$, so choosing $B\\ge24/\\varepsilon$ once gives $|R_Q(x_1)|,|R_1(x_1)|\\le x^{-2}$. The arithmetic comparison separately supplies $$R_Q(x)\\le\\frac{\\varphi(Q)(\\log b)^6}{m}+|R_Q(x_1)|+(\\log b)|R_1(x_1)|.$$ Now $m\\ge\\sqrt x$ and $\\log b\\le2x^\\varepsilon$ give the desired exponent at $x$. The rate at the nearby cutoff comes from the arithmetic inequality; the classical theorem removes the two distant tails using fixed characters.",
+      "for": "a first reader checking where uniformity in the moduli is required",
+      "needed_at": [
+        "passage:divide-by-chain",
+        "lem:pnt",
+        "thm:onesided"
+      ]
+    },
+    {
+      "id": "cm-from-normal-form-to-ramp",
+      "title": "What passes from the theta normal form to a prime ramp",
+      "text": "There are three inputs. First the local theta function has $\\theta(\\varpi z)=W\\exp((\\varpi^{p+1}/p)\\Xi)$, with $W,\\Xi$ integral and a sparse reduction of $\\Xi$. Second, odd Frobenius gives $\\overline{u_{j,i}(\\tau)}^{p^h}\\equiv u_{j,i}(-p^h\\tau)\\pmod p$. Third, the weighted resolution $\\sum_jw_ju_{j,i}(\\rho)\\overline{u_{j,k}(\\sigma)}=\\delta_{\\rho\\sigma}\\delta_{ik}$ turns the corresponding coefficient in the product into zero unless $\\sigma=-p^h\\tau$ and $k=i$. The remaining coupling links two derivative directions. For an order $a$ at the first, removing the coupling costs either $a/p^h$ or the partner weight $\\kappa$; the smaller cost leaves $(a/p^h-\\kappa)_+$. For $p=19$, $a=57$, $\\kappa=2$ this is $1$. The simultaneous estimate for combinations, including its rank and factorial losses, is [the local jet theorem](#lean:New.Parameters.norm_jet_minorProd_le_of_hasNormalForm). Individual theta derivatives have another valuation law: the derivative of order $20$ is a unit at $19$.",
+      "for": "a number theorist who knows Frobenius but has not used theta jets",
+      "needed_at": [
+        "eq:normalform",
+        "passage:local-derivatives",
+        "eq:coupling",
+        "eq:rampmin"
+      ]
+    },
+    {
+      "id": "jets-as-finite-derivatives",
+      "title": "A jet is a finite derivative calculation",
+      "text": "Write $F(z)=\\sum_\\alpha c_\\alpha z^\\alpha$ and let $P(z)=\\sum_\\alpha p_\\alpha z^\\alpha$ be a polynomial. Replacing $z_i$ by $\\partial_i$ gives $$P(\\partial)F(0)=\\sum_\\alpha p_\\alpha\\alpha!c_\\alpha.$$ Only finitely many coefficients enter. For $F(z,w)=e^{2z+3w}$ and $P=z^2w-zw^2$, the coefficients are $c_{2,1}=6$ and $c_{1,2}=9$, so the jet is $2\\cdot6-2\\cdot9=-6$. For matrix variables, the minor $z_{11}z_{22}-z_{12}z_{21}$ gives $\\partial_{11}\\partial_{22}-\\partial_{12}\\partial_{21}$. Applied at zero to $e^{2z_{11}+z_{12}+3z_{21}+4z_{22}}$, it gives $8-3=5$. A [Schur jet](#lean:New.schurJet) collects the analogous values for a matrix of prescribed polynomials. The representation theory selects those polynomials and their transformation law. The derivative operation itself is finite. The later [size estimate](#mark:eq:sinfty) tracks the row lengths because their factorial costs differ from a cost based only on total derivative order.",
+      "for": "A reader who wants to connect theta Taylor coefficients to the finite matrices in the determinant.",
+      "needed_at": [
+        "eq:blocklift",
+        "eq:sinfty",
+        "eq:thetaprod"
+      ]
+    },
+    {
+      "id": "second-moment-isotropy",
+      "title": "Why the second moment measures spread",
+      "text": "First suppose $P:\\mathbb C^d\\to\\mathbb C^D$ is an isometry and a finite group $G$ acts unitarily on the target. Put $$A=\\sum_{g\\in G}gPP^*g^{-1},\\quad M=\\sum_{g\\in G}\\|P^*gP\\|_{\\mathrm{HS}}^2,\\quad C=\\frac{D}{|G|d}A.$$ Then $\\operatorname{tr}A=|G|d$ and $\\|A\\|_{\\mathrm{HS}}^2=|G|M$, so $$\\frac{\\|C-I\\|_{\\mathrm{HS}}^2}{D}=\\frac{DM}{|G|d^2}-1.$$ Thus the scale $|G|d^2/D$ is the value for a perfectly balanced orbit operator. The orthogonal complement of the span of the translated images is $\\ker A$; each orthogonal missing direction contributes $1$ to $\\|C-I\\|_{\\mathrm{HS}}^2$. For the group generated by $\\operatorname{diag}(1,-1)$ and $P(1)=(1,0)$, one gets $C=\\operatorname{diag}(2,0)$, and the excess detects the missing direction. In the proof the moment bound for the unprojected map carries the relative error $9b^{-4}$, and the projected map $e_0P$ satisfies the separate near-isometry with error $5b^{-4}$ ([the second moment](#mark:eq:secondmoment)). Theorem B must still select few translates and then restrict to the ramified source, since the family index charges the number of translates.",
+      "for": "A reader who knows the Hilbert–Schmidt norm and wants the geometric meaning of the moment scale.",
+      "needed_at": [
+        "eq:secondmoment",
+        "passage:second-moment",
+        "thm:B"
+      ]
+    },
+    {
+      "id": "signed-height-one-example",
+      "title": "How a local-family height can be negative",
+      "text": "Take $a_2=8$, $a_3=9$ and $a_\\ell=1$ at every other prime. Use the same multiplier $A=1/72$ at every place. Then $Aa_2=1/9$ is integral at $2$, $Aa_3=1/8$ is integral at $3$, and $1/72$ is integral at all other primes. Every local error exponent can therefore be zero. At infinity $\\log|A|=-\\log72$, so the signed budget is $-\\log72$. This is the comparison-ratio family extracted from the complete $\\mathbb Q(i)$ model at the end of the determinant section. The budget belongs to a place-dependent family with one common multiplier; the product formula is finally applied to the fixed completed determinant.",
+      "for": "A number theorist familiar with nonnegative Weil heights who needs this signed family convention.",
+      "needed_at": [
+        "passage:local-twists",
+        "eq:Zxi",
+        "passage:lower-bound"
+      ]
+    },
+    {
+      "id": "theta-three-uses",
+      "title": "Three uses of theta",
+      "text": "The proof uses three related constructions. In [the density argument](#mark:passage:density-detection), $\\theta_c(u)$ is a Gaussian series with arithmetic coefficients and real variable $u>0$; its tail detects zeros of twisted Dirichlet functions. In [the CM calculation](#mark:eq:thetadef), $\\theta(z)$ is one entire function attached to a normalised CM elliptic lattice; derivatives of its products supply algebraic coefficients with local divisibility. In [the chain](#mark:eq:Ychain), a theta kernel $K(g,h)$ defines a linear integral transform $f\\mapsto\\int K(g,h)f(g)\\,dg$ between automorphic form spaces. Its definite specialisation can be written as a finite class sum with stabiliser weights. The seesaw identifies two constructions of the same lifted form, so the CM derivative estimates apply to the automorphic family. [Ichino, Section 2.1, p. 1873](https://ems.press/content/book-chapter-files/33182?nt=1) gives the integral-transform definition, and Section 2.3, p. 1875, gives the common-kernel exchange of pairings. The specialised scalar, levels and integrality conditions are supplied by [the chain identity](#mark:eq:seesaw).",
+      "for": "A number theorist meeting a theta correspondence for the first time.",
+      "needed_at": [
+        "passage:density-detection",
+        "eq:thetadef",
+        "eq:Ychain",
+        "eq:seesaw"
+      ]
+    },
+    {
+      "id": "two-scale-residue-example",
+      "title": "A four-residue model of the two cutoffs",
+      "text": "To see the counting in [the two-scale identity](#mark:prop:twoscale), take the units $\\{1,3,5,7\\}$ modulo $8$, with $\\Phi_a=\\{1,5\\}$ and $\\Phi_b=\\{7\\}$. Use $Q=4$, $a=18$, $x=3$, $x_1=9$, and put $\\kappa(7)=6$ and $\\kappa=2$ elsewhere. For $n=5$, the partners of $1,5$ are $3,7$, giving ramps $8/5,0$; for $n=7$, the partners are $1,5$, giving $4/7,4/7$. Exactly one short-cutoff weight occurs when $n\\equiv1\\pmod4$. In $\\mathbb Q(\\sqrt{-23})$, the primes $2,3$ split and $5,7$ are inert. The total gain is $(16/5)\\log5+(16/7)\\log7=18[S_4(3)-S_4(9)+2S_1(9)]$, where $S_4$ has the class-$1$ restriction and $S_1$ omits it. Here $$s_{\\mathrm{main}}=18\\bigl[\\tfrac14\\log3+\\tfrac34\\log9+c_1\\bigr],\\qquad c_1=L^{\\prime}/L(1,\\chi_{23})-\\gamma-1.$$ Subtract $2s_{\\mathrm{main}}$ to obtain $18[R_4(3)-R_4(9)+2R_1(9)]$; the restricted centring constant cancels. These small data model the residue calculation. The global proof separately constructs admissible data and supplies their theta valuation estimates.",
+      "for": "A reader who wants to verify the partner count before following the general prime sum.",
+      "needed_at": [
+        "eq:sfin",
+        "prop:twoscale",
+        "passage:cutoffs"
+      ]
+    },
+    {
+      "id": "first-reading-quantities",
+      "title": "What to carry through the construction",
+      "text": "Keep one sheet with six quantities: $D$ is the target dimension, $n$ the chosen family size, $m$ the chain length, $h\\ge0$ the common size term, $\\mathcal E>0$ the error allowance, and $\\delta$ the index allowance. The signed surplus $\\operatorname{rem}$ is the total finite-prime gain after subtracting its main term. [A](#mark:thm:A) bounds lengths and index for images of one integral spanning collection. [B](#mark:thm:B) chooses translates giving $(1-4/b^2)D\\le n\\le D$, so in particular $n\\ge D/2$. [C](#mark:passage:integral-forms-long) supplies the lower volume estimate. Combining them yields $$nm\\operatorname{rem}\\le(n-D)h+(3D+n)\\mathcal E+2\\delta.$$ Since $(n-D)h\\le0$, the unevaluated main term disappears. The count of translates bounds $\\delta/D$, and the two-scale identity then bounds $R(x)$. Each construction has one of four jobs: shortness, rank, index, or the common lower term. At [the final division](#mark:lem:divide), $m\\asymp\\sqrt x$ supplies the square-root exponent.",
+      "for": "A first reading of the arithmetic construction before checking every classical input.",
+      "needed_at": [
+        "eq:Hn",
+        "passage:cancel-main-term",
+        "thm:A",
+        "thm:B",
+        "passage:integral-forms-long"
+      ]
+    }
+  ],
+  "showcase": [
+    {
+      "anchor_id": "passage:cancel-main-term",
+      "why": "The comparison fits into one inequality: $nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)\\mathcal E+2\\delta$. Independence gives $n\\le D$ and the size estimates give $h\\ge0$. This explains why the common term can be discarded and what Theorems A, B and C must provide for the same family."
+    },
+    {
+      "anchor_id": "eq:twoscale",
+      "why": "The identity $\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)]$ connects local divisibility to the analytic error. The progression centring constant cancels between the cutoffs; the modulus-one constant is matched by the period. This is the place to check signs before dividing the final arithmetic bound."
+    },
+    {
+      "anchor_id": "thm:criterion",
+      "why": "The fixed-prime criterion shows how an eventual upper bound can exclude a complex zero. The twist supplies a residue sign on the real segment and removes cancellation at the candidate point. These are the two analytic requirements that the choice of $d$ must satisfy."
+    },
+    {
+      "anchor_id": "thm:choice",
+      "why": "One prime must avoid the bad zero sets for every character of the fixed modulus. The detector and mean estimate make the union small enough for the prime progression to contain a good choice. The order of quantifiers explains why this selection introduces no dependence on the growing arithmetic cutoff."
+    },
+    {
+      "anchor_id": "eq:normalform",
+      "why": "The local theta normal form separates an integral factor from an exponential factor. Coefficient extraction then reveals how inert Frobenius produces derivative divisibility and where the ramp begins. It also distinguishes the entire theta function used in the proof from the elliptic functions in the examples."
+    },
+    {
+      "anchor_id": "eq:LeanOmega",
+      "why": "The period scale $\\Omega=(2\\pi/\\mathrm{rd}_E)\\exp(\\gamma-\\operatorname{Re}(L'/L)(1,\\chi_d))$ places the same logarithmic derivative in the squared-size charge as in the prime-sum constant. Its root-discriminant factor and finite-unit normalisation explain why a period chosen only up to algebraic multiplication is insufficient for the comparison."
+    },
+    {
+      "anchor_id": "eq:mixed",
+      "why": "An arbitrary field automorphism need not commute with complex conjugation. Conjugating a pairing therefore uses $\\sigma^c$ in its first slot and $\\sigma$ in its second. Determinant Cauchy–Schwarz converts the two positive Gram bounds into a bound for the conjugates of the fixed scalar used in the product formula."
+    },
+    {
+      "anchor_id": "eq:secondmoment",
+      "why": "The moment estimate controls the total squared correlation of an image with its translates. Combined with the separate projected norm bound, it forces some translate to add dimensions. The same mass and degree factor appears in the target dimension estimate and cancels, explaining how Theorem B achieves nearly full rank without evaluating that factor."
+    },
+    {
+      "anchor_id": "passage:local-twists",
+      "why": "At each finite embedding one twist must serve every lift in the chain, including all required powers. The carrying matrices and height multipliers are chosen with the necessary uniformity, while the completed untwisted determinant stays fixed. This order of choice makes the local estimates compatible with a single product-formula comparison."
+    },
+    {
+      "anchor_id": "lem:divide",
+      "why": "Dividing (M) through the two-scale identity leaves a first term of size $(\\log b)^6/m$ and two distant tails. The choice $m\\asymp\\sqrt{x}$ supplies the power $x^{-1/2}$, and the fixed-modulus prime number theorem controls the tails at $x_1$. This is the final passage from the family comparison to the analytic hypothesis."
+    }
+  ],
+  "adapted_edition_sha256": "c44b8ee51197ee5c0982982f5d1cd4e34f83273a0e7954df4812f96f8e5a7320"
+}

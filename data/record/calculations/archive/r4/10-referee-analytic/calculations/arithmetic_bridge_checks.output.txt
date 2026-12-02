@@ -1,0 +1,14 @@
+A.3: derivative tau_97 computed from the displayed curve over Q(alpha).
+Minimal polynomial X^3-X-1 has root 6 modulo 11; remaining factor is X^2+6X+2.
+Degree-one valuation: 8 ; degree-two valuation: 9 ; norm valuation: 26
+Norm check: 8+2*9=26.
+Tau_97 / 11^8 at the lifted linear root is 4 modulo 11 (a nonzero residue).
+A.3 complete census: 60 nonzero odd derivatives, orders 1 through 121.
+Minimum ideal-valuation equality counts for p=5,7,11,17,19,37: [50, 56, 59, 60, 60, 60]
+Maximum ideal valuations at p=13,29,31: [1, 1, 1]
+Subspace-energy example: projection C^1000 -> C^999 has trace((I-A*A)_+)=1=eta*d, eta=1/1000.
+Every U obeys ||A pr_U||_HS^2 >= dim(U)-1, although A has a nonzero kernel.
+d=9239: reduced forms= 139 ; inert primes <=71= [19, 23, 29, 31, 41, 47, 59, 61, 67, 71]
+There are 121 odd orders through 241; removing the universal zero at order 3 leaves 120.
+These data do not determine the reported 96.6% equality statistic.
+CHECKS PASSED

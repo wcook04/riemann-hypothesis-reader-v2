@@ -1,0 +1,8 @@
+Input: u"=6u^2+A*u+2; u(0)=u'(0)=0; (log theta)"=b-u; theta(0)=1.
+U18 = 2*A**8 + 1048176*A**6 + 2156779008*A**4 + 279192489984*A**2 + 2111592333312
+T20 mod19 = -2*A**8 - 3*A**6 + 7*A**4 - 2*A**2 - 7
+(T20+U18) mod19 = 0, as a polynomial in A,b.
+All terms involving b vanish modulo19.
+At the normalised CM input, U18/18! is a 19-adic unit by the pinned source theorem.
+18! mod19 = 18 ; hence v19(theta^(20)(0))=0.
+CHECKS PASSED

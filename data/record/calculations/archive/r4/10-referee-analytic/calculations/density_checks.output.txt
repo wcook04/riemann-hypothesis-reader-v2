@@ -1,0 +1,58 @@
+{
+  "precision_bits": 256,
+  "Q": 18480,
+  "phi_Q": 3840,
+  "parameterised_conclusion": "8(2-beta) eta + 3 pi A < 2 beta - 1 implies B_Q(X,A log X;beta) = O(X^(1-eta))",
+  "exact_asymptotic_witness": {
+    "beta": "3/4",
+    "r": "9/100",
+    "mean_loss": "1/200",
+    "decay": "1/60",
+    "saving": "17/400",
+    "example_target_saving": "1/25"
+  },
+  "rows": [
+    {
+      "name": "Retained original detector and mean; direct prime comparison",
+      "beta": "3/4",
+      "w": "1/6",
+      "mean_loss": "1/36",
+      "detector_power": "1/18",
+      "detector_decay": "1/18",
+      "counting_saving": "1/72",
+      "H": 1,
+      "C_ms": "[25641860.1664426107403395488106276531515095333166525414284545553173444614182 +/- 5.01e-68]",
+      "C_J": "[364592.105102179213490483604087861320237102706495211448494616847257177944132 +/- 4.10e-70]",
+      "K": "[22572554064569.2193780302163641103579045203316251936043494697356163674215972 +/- 1.81e-62]",
+      "bound": "10^1496",
+      "log_X": "[3444.667299119092343290915216207808854571247826988644372145858539847488624077 +/- 3.57e-73]",
+      "detection_log_margin": "[83.69883091384431065469115538164941887336347624946329967867804959540832875627 +/- 9.58e-75]",
+      "count_log_margin": "[0.00388808445275610716140178045157196012853401841877903713590513133723853283 +/- 5.43e-75]",
+      "gamma_upper_to_lower_ratio_bound": "[2.2337244435531840950809937683778028010274771797241912850544448041932867579e-37 +/- 1.94e-111]",
+      "bad_prime_upper_to_good_supply_lower_ratio": "[0.99611946436095560544413578635288901808457441254358999705475521539651086645 +/- 6.26e-75]",
+      "all_ball_inequalities_certified": true
+    },
+    {
+      "name": "Separated detector and mean powers",
+      "beta": "3/4",
+      "w": "1/6",
+      "mean_loss": "1/250",
+      "detector_power": "11/125",
+      "detector_decay": "1/50",
+      "counting_saving": "21/500",
+      "H": 1,
+      "C_ms": "[7747687599.32181086709836771238630741442680832557129954361231110032559832573 +/- 2.83e-66]",
+      "C_J": "[44010474.88758162351277395388339797420453277669125991134247279470275198533472 +/- 6.33e-69]",
+      "K": "[2067225071026836.04057517638943561127894505580110469248574578038374247815632 +/- 2.83e-60]",
+      "bound": "10^531",
+      "log_X": "[1222.672684379838258213553462437397394236184890461878450273697115413781055739 +/- 3.86e-73]",
+      "detection_log_margin": "[0.06569821597553836491758325576399612392961646603215710529569650716650595586 +/- 5.59e-75]",
+      "count_log_margin": "[0.03209989386609934851401849738850600780330993292944530058512362952455834327 +/- 7.10e-75]",
+      "gamma_upper_to_lower_ratio_bound": "[0.468206708131979382553922146700237480845044421830191571650516408081690042281 +/- 7.45e-76]",
+      "bad_prime_upper_to_good_supply_lower_ratio": "[0.96840983904446935421653403752587801897825312034871678284300365835012004421 +/- 3.95e-75]",
+      "all_ball_inequalities_certified": true
+    }
+  ],
+  "scope": "Arb verifies constants and inequalities. The underlying analytic estimates are proved separately. No Lean compilation or numerical search for twist zeros is performed.",
+  "primary_prime_supply": "Bennett-Martin-O'Bryant-Rechnitzer, Illinois J. Math. 62 (2018), Theorem 1.2 and (1.10)-(1.11), arXiv:1802.00085v3 pp.4-5. q=18480, x>=8*10^9; |theta-x/phi|<x/(160 log x)."
+}

@@ -1,0 +1,349 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact integers and rational intervals",
+  "log_series_terms": 70,
+  "toy": {
+    "D": 4,
+    "n": 3,
+    "h/log2": 30,
+    "E/log2": 3,
+    "delta/log2": 18,
+    "R/log2": 17,
+    "c/log2": 48,
+    "Gram_diagonal": 65536,
+    "lower/log2": 84,
+    "dropped_term/log2": -30,
+    "coarse_R/log2": 27
+  },
+  "saturation": [
+    {
+      "gamma": 3,
+      "kappa": 20,
+      "limiting_allowance": 44,
+      "deficit_numerator": 57,
+      "N_checked": [
+        3,
+        16,
+        81,
+        256,
+        10000
+      ]
+    },
+    {
+      "gamma": 1,
+      "kappa": 20,
+      "limiting_allowance": 42,
+      "deficit_numerator": 59,
+      "N_checked": [
+        3,
+        16,
+        81,
+        256,
+        10000
+      ]
+    },
+    {
+      "gamma": 1,
+      "kappa": 16,
+      "limiting_allowance": 34,
+      "deficit_numerator": 67,
+      "N_checked": [
+        3,
+        16,
+        81,
+        256,
+        10000
+      ]
+    }
+  ],
+  "recurrences": [
+    {
+      "b": 4,
+      "D": 37,
+      "DX": 31,
+      "tau": "1/8",
+      "J": 7,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.125119113489"
+    },
+    {
+      "b": 4,
+      "D": 97,
+      "DX": 96,
+      "tau": "1/8",
+      "J": 6,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.125119113489"
+    },
+    {
+      "b": 4,
+      "D": 257,
+      "DX": 17,
+      "tau": "1/8",
+      "J": 88,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.125119113489"
+    },
+    {
+      "b": 5,
+      "D": 37,
+      "DX": 31,
+      "tau": "2/25",
+      "J": 8,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.080020341212"
+    },
+    {
+      "b": 5,
+      "D": 97,
+      "DX": 96,
+      "tau": "2/25",
+      "J": 7,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.080020341212"
+    },
+    {
+      "b": 5,
+      "D": 257,
+      "DX": 17,
+      "tau": "2/25",
+      "J": 90,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.080020341212"
+    },
+    {
+      "b": 7,
+      "D": 37,
+      "DX": 31,
+      "tau": "2/49",
+      "J": 9,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.040817855204"
+    },
+    {
+      "b": 7,
+      "D": 97,
+      "DX": 96,
+      "tau": "2/49",
+      "J": 7,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.040817855204"
+    },
+    {
+      "b": 7,
+      "D": 257,
+      "DX": 17,
+      "tau": "2/49",
+      "J": 103,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.040817855204"
+    },
+    {
+      "b": 16,
+      "D": 37,
+      "DX": 31,
+      "tau": "1/128",
+      "J": 12,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.007812502743"
+    },
+    {
+      "b": 16,
+      "D": 97,
+      "DX": 96,
+      "tau": "1/128",
+      "J": 10,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.007812502743"
+    },
+    {
+      "b": 16,
+      "D": 257,
+      "DX": 17,
+      "tau": "1/128",
+      "J": 148,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.007812502743"
+    },
+    {
+      "b": 32,
+      "D": 37,
+      "DX": 31,
+      "tau": "1/512",
+      "J": 15,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.001953125014"
+    },
+    {
+      "b": 32,
+      "D": 97,
+      "DX": 96,
+      "tau": "1/512",
+      "J": 13,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.001953125014"
+    },
+    {
+      "b": 32,
+      "D": 257,
+      "DX": 17,
+      "tau": "1/512",
+      "J": 189,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.001953125014"
+    },
+    {
+      "b": 100,
+      "D": 37,
+      "DX": 31,
+      "tau": "1/5000",
+      "J": 21,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.000200000001"
+    },
+    {
+      "b": 100,
+      "D": 97,
+      "DX": 96,
+      "tau": "1/5000",
+      "J": 18,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.000200000001"
+    },
+    {
+      "b": 100,
+      "D": 257,
+      "DX": 17,
+      "tau": "1/5000",
+      "J": 258,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.000200000001"
+    },
+    {
+      "b": 4,
+      "D": 97,
+      "DX": 61,
+      "tau": "1/4",
+      "J": 6,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.250081219411"
+    },
+    {
+      "b": 16,
+      "D": 97,
+      "DX": 61,
+      "tau": "1/128",
+      "J": 16,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.007812502743"
+    },
+    {
+      "b": 64,
+      "D": 97,
+      "DX": 61,
+      "tau": "1/4096",
+      "J": 27,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.000244140626"
+    },
+    {
+      "b": 256,
+      "D": 97,
+      "DX": 61,
+      "tau": "1/131072",
+      "J": 38,
+      "stopping_verified": true,
+      "ceiling_verified": true,
+      "missing_fraction_upper": "0.000007629395"
+    }
+  ],
+  "L_ge_19_upper_fraction": "26659431/1433531",
+  "L_ge_19_positive_gap_fraction": "577658/1433531",
+  "L_ge_10_K4_upper_fraction": "23711/3996",
+  "L_ge_10_gap_below_6_fraction": "265/3996",
+  "L_ge_10_prerequisites": "x,f,x1 >= 1, L >= 10, x1^(10^6) <= b",
+  "budget_evaluations_only": [
+    {
+      "b": "256",
+      "x1": 2,
+      "K18_interval": [
+        "18.446084286707",
+        "18.446084286708"
+      ],
+      "K4_interval": [
+        "9.184704877832",
+        "9.184704877833"
+      ]
+    },
+    {
+      "b": "65536",
+      "x1": 2,
+      "K18_interval": [
+        "18.221479743182",
+        "18.221479743183"
+      ],
+      "K4_interval": [
+        "6.473383714390",
+        "6.473383714391"
+      ]
+    },
+    {
+      "b": "4294967296",
+      "x1": 2,
+      "K18_interval": [
+        "18.110682023041",
+        "18.110682023042"
+      ],
+      "K4_interval": [
+        "5.211080522588",
+        "5.211080522589"
+      ]
+    },
+    {
+      "b": "18446744073709551616",
+      "x1": 2,
+      "K18_interval": [
+        "18.055337396537",
+        "18.055337396538"
+      ],
+      "K4_interval": [
+        "4.599366585886",
+        "4.599366585887"
+      ]
+    },
+    {
+      "b": "340282366920938463463374607431768211456",
+      "x1": 2,
+      "K18_interval": [
+        "18.027668472332",
+        "18.027668472333"
+      ],
+      "K4_interval": [
+        "4.298154108106",
+        "4.298154108107"
+      ]
+    }
+  ],
+  "scope": "Finite certificates check formulae and constants; general proofs are in REPORT.md."
+}

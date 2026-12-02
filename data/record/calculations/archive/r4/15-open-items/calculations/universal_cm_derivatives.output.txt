@@ -1,0 +1,44 @@
+{
+  "class_number": 139,
+  "inert_primes": [
+    19,
+    23,
+    29,
+    31,
+    41,
+    47,
+    59,
+    61,
+    67,
+    71
+  ],
+  "universally_zero_odd_orders": [
+    3
+  ],
+  "max_degree_in_j": 20,
+  "proved_zero_exclusion_upper_odd_order": 1667,
+  "zero_exclusion_argument": "For CM discriminant -9239, j has degree 139. The recurrence has nonnegative rational coefficients and gives a nonzero polynomial for every odd order except 3. After monomial factors are removed, its degree in j is at most floor((n-1)/12). For odd n<=1667 this is <139, so no other derivative vanishes. All polynomials through n=241 are computed here, where the degree bound is 20.",
+  "percentage_populations": {
+    "all_odd_orders_including_zero": {
+      "total": 1210,
+      "equality_counts_rounding_to_96_6": [
+        1169
+      ]
+    },
+    "all_nonzero_odd_orders": {
+      "total": 1200,
+      "equality_counts_rounding_to_96_6": [
+        1159
+      ]
+    },
+    "only_p_le_n": {
+      "total": 991,
+      "equality_counts_rounding_to_96_6": [
+        957
+      ]
+    }
+  },
+  "scope": "The polynomial list, reduced forms and rounding counts are exact. No d=9239 valuation census is claimed."
+}
+polynomials_sha256 e1113f6856f77cb3f9540c30b8bdd14796a9db74125714b9afd36d11b8e5ebd2
+first_derivatives [{"n": 1, "terms": [{"g2_power": 0, "g3_power": 0, "numerator": "1", "denominator": "1"}], "degree_in_g2_cubed_over_g3_squared": 0}, {"n": 3, "terms": [], "degree_in_g2_cubed_over_g3_squared": null}, {"n": 5, "terms": [{"g2_power": 1, "g3_power": 0, "numerator": "12", "denominator": "1"}], "degree_in_g2_cubed_over_g3_squared": 0}, {"n": 7, "terms": [{"g2_power": 0, "g3_power": 1, "numerator": "540", "denominator": "1"}], "degree_in_g2_cubed_over_g3_squared": 0}, {"n": 9, "terms": [{"g2_power": 2, "g3_power": 0, "numerator": "3024", "denominator": "1"}], "degree_in_g2_cubed_over_g3_squared": 0}, {"n": 11, "terms": [{"g2_power": 1, "g3_power": 1, "numerator": "596160", "denominator": "1"}], "degree_in_g2_cubed_over_g3_squared": 0}]

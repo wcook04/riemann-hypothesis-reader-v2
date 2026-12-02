@@ -1,0 +1,18 @@
+{
+  "exact_rearrangement": true,
+  "rank_ratio_identity": true,
+  "paper_half_rank_coefficient": 7,
+  "formal_half_rank_coefficient": 8,
+  "full_rank_limit_before_index": 4,
+  "limiting_total_coefficient_after_index": 44,
+  "hypotheses": [
+    "n>0",
+    "D>0",
+    "n<=D",
+    "h>=0",
+    "E>=0",
+    "delta>=0",
+    "n>=D/2 for the half-rank bounds"
+  ],
+  "note": "Symbolic identity check. The hypotheses and inequality directions are justified in A.5."
+}

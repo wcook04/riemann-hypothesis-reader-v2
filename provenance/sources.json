@@ -1,0 +1,72 @@
+{
+  "published_outline": {
+    "title": "An outline of the shortened proof of the Riemann Hypothesis",
+    "author": "Michael O. Rubinstein",
+    "version": "1.5.6",
+    "pages": 48,
+    "deposit": "https://hexagonmath.org/2611.01258v2",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "files": {
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2611.01258v2",
+        "sha256": "db1f9fa83760716a9b9243a7f770fb2337f91711f2cebe487d0b3faa7fbf9cfc",
+        "bytes": 690367,
+        "local_file": "paper/rh-outline-v1.5.6.pdf"
+      },
+      "tex": {
+        "url": "https://hexagonmath.org/api/v1/works/2611.01258v2/source?path=rh-outline.tex",
+        "sha256": "c741f34f59a41e607d1dd0090f5c9efd954b90fb5e042665cc073368fdfdd7d5",
+        "bytes": 189633,
+        "local_file": "paper/rh-outline-v1.5.6.tex"
+      }
+    }
+  },
+  "reviewed_outline": {
+    "title": "An outline of the shortened proof of the Riemann Hypothesis",
+    "author": "Michael O. Rubinstein",
+    "version": "1.5.7",
+    "pages": 49,
+    "repository": "https://github.com/mrubinst/alpoge-claude-rh-explained",
+    "revision": "524b1d1d9d95a0e4b74055a0fff79d0b4d817edd",
+    "source_access": "author-hosted reference",
+    "files": {
+      "pdf": {
+        "url": "https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/524b1d1d9d95a0e4b74055a0fff79d0b4d817edd/rh-outline.pdf",
+        "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+        "bytes": 695740
+      },
+      "tex": {
+        "url": "https://raw.githubusercontent.com/mrubinst/alpoge-claude-rh-explained/524b1d1d9d95a0e4b74055a0fff79d0b4d817edd/rh-outline.tex",
+        "sha256": "6579266bc0626e2f9335274e5ca7630673100618ac49e16e1936f16025ecdb18",
+        "bytes": 191844
+      }
+    }
+  },
+  "proof": {
+    "title": "GRH for Dirichlet L-functions, in Lean 4",
+    "repository": "https://github.com/lsernau/grh-lean",
+    "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "edition": "grh",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2026 Anthropic, PBC",
+    "upstream_legal_files": {
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "local_file": "lean/LICENSE"
+      },
+      "NOTICE": {
+        "url": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/NOTICE",
+        "sha256": "addbc1704aa68328c99cae493118f6f18d8f3b83af8facdb9f150dce81e1a65c",
+        "local_file": "lean/NOTICE"
+      },
+      "ATTRIBUTION.md": {
+        "url": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/ATTRIBUTION.md",
+        "sha256": "b282f31534ec2ca1c500b4a87ba50282e442c49298e5fec97e444348d3f58d13",
+        "local_file": "lean/ATTRIBUTION.md"
+      }
+    },
+    "git_tree": "2e133df63d7f4da6b3059c4195324f8e9187ba73"
+  }
+}

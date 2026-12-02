@@ -1,0 +1,331 @@
+{
+  "schema": "round6-appendix-arithmetic/1",
+  "recurrence_agreement": {
+    "admissible_orders": 501,
+    "largest_order": 2001
+  },
+  "prime_certificates": {
+    "prior": {
+      "roots": [
+        4091,
+        12253,
+        15503691064220753,
+        12554781093092723
+      ],
+      "nodes": 32,
+      "certificate_sha256": "4e2bcd67c77b45e404f987eaba433604b584886afb66d05d6a764e65b4e1926d"
+    },
+    "new": {
+      "roots": [
+        362018359,
+        2075572333,
+        786277963901964499363,
+        100000007,
+        10000000019,
+        759486826966031641,
+        8101,
+        491594075114633
+      ],
+      "nodes": 42,
+      "certificate_sha256": "26be0f314cb32bec5df27184fe2244ff857b9514c678e158e7e63880578f5427"
+    }
+  },
+  "cases": [
+    {
+      "a": 5,
+      "determinant_sha256": "6e52fbea655ee1d0a21335373746f18c38795a2d14186964edacb51575c0c1bf",
+      "determinant_digits": 243,
+      "known_small_factors": {
+        "2": 216,
+        "3": 109,
+        "5": 51,
+        "7": 31,
+        "11": 17,
+        "13": 14,
+        "17": 8,
+        "19": 7,
+        "23": 5,
+        "29": 2,
+        "31": 1
+      },
+      "Q_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "Q_digits": 1,
+      "known_larger_factors": [],
+      "R_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "R_digits": 1,
+      "R_mod4": 1
+    },
+    {
+      "a": 101,
+      "determinant_sha256": "629431ed71a15d67397c5b39b5f2c94915de593ffafa9cd2a0a5120310526e8d",
+      "determinant_digits": 1456,
+      "known_small_factors": {
+        "2": 600,
+        "3": 398,
+        "5": 62,
+        "7": 143,
+        "11": 87,
+        "13": 14,
+        "17": 8,
+        "19": 48,
+        "23": 38,
+        "29": 2,
+        "31": 26,
+        "43": 17,
+        "47": 16,
+        "59": 11,
+        "67": 8,
+        "71": 8,
+        "79": 8,
+        "83": 8,
+        "103": 7,
+        "107": 7,
+        "127": 1
+      },
+      "Q_sha256": "5c9ac0f8868be95632803df077bac0bc5d964ae4f840186ca70bc16bde1ee540",
+      "Q_digits": 486,
+      "known_larger_factors": [
+        12253,
+        15503691064220753,
+        12554781093092723
+      ],
+      "R_sha256": "61da3f88c936a8efd7cbe9d657ed2ccc8fa82cf0c0489967566fbb6637589e35",
+      "R_digits": 450,
+      "R_mod4": 1
+    },
+    {
+      "a": 501,
+      "determinant_sha256": "5f525540af6eff66bfd038a6fad9136389d315475d248337e718444718e4d499",
+      "determinant_digits": 8539,
+      "known_small_factors": {
+        "2": 2200,
+        "3": 1598,
+        "5": 62,
+        "7": 611,
+        "11": 381,
+        "13": 14,
+        "17": 8,
+        "19": 216,
+        "23": 177,
+        "29": 2,
+        "31": 129,
+        "43": 92,
+        "47": 84,
+        "59": 64,
+        "67": 56,
+        "71": 56,
+        "79": 48,
+        "83": 48,
+        "103": 36,
+        "107": 32,
+        "127": 30,
+        "131": 26,
+        "139": 24,
+        "151": 24,
+        "163": 24,
+        "167": 24,
+        "179": 16,
+        "191": 16,
+        "199": 16,
+        "211": 16,
+        "223": 16,
+        "227": 16,
+        "239": 16,
+        "251": 15,
+        "263": 9,
+        "271": 8,
+        "283": 8,
+        "307": 8,
+        "311": 8,
+        "331": 8,
+        "347": 8,
+        "359": 8,
+        "367": 8,
+        "379": 8,
+        "383": 8,
+        "419": 8,
+        "431": 8,
+        "439": 8,
+        "443": 8,
+        "463": 8,
+        "467": 8,
+        "479": 8,
+        "487": 8,
+        "491": 8,
+        "499": 8,
+        "503": 7,
+        "523": 2
+      },
+      "Q_sha256": "529a252b884f69ada0e1a49d66994d5dd6c74795a8ebb3ed1291b2d15c823dfe",
+      "Q_digits": 3405,
+      "known_larger_factors": [
+        4091
+      ],
+      "R_sha256": "7d820fd4768595f7c7de12e294e790a5099952a870586aae218789c60fe8d92d",
+      "R_digits": 3401,
+      "R_mod4": 1
+    }
+  ],
+  "Cstarstar": {
+    "input_sha256": "2a22b7b468b54ab7cffd17507664692c37600fd753d8d2feb57a5bf264b05d54",
+    "digits": 2196,
+    "mod4": 1,
+    "composite_witness_base": 2,
+    "fermat_residue_sha256": "978b280d806cf6d5edbf32fc69fadef21d59428e16329e258018369b398e43fa",
+    "A2001_sha256": "359d0b2aaf65d3d27c6e7114f0100fe7e442de382d6cacf11eca8d8ad30972a8",
+    "forced_inert_count": 155
+  },
+  "new_factor": {
+    "primality": {
+      "n": "362018359",
+      "method": "trial_division_by_all_integers",
+      "bound_inclusive": 19026
+    },
+    "mod4": 3,
+    "exponent_in_R501": 1,
+    "exponent_in_full_determinant": 1,
+    "quotient_sha256": "81d4a6d76a7950530fb3ab28143568b0308780f17e629ecbcd2a3723aada9548",
+    "quotient_digits": 3392,
+    "quotient_mod4": 3,
+    "another_inert_factor_forced": true
+  },
+  "R501_additional_split_factor": {
+    "primality": {
+      "n": "2075572333",
+      "method": "trial_division_by_all_integers",
+      "bound_inclusive": 45558
+    },
+    "exponent": 1,
+    "mod4": 1,
+    "remaining_sha256": "0f5fe624287b8c01af9156c3b65de2e1d131258ff8d986366ca3b9ff56791918",
+    "remaining_digits": 3383,
+    "remaining_mod4": 3
+  },
+  "R501_second_split_factor": {
+    "prime": "759486826966031641",
+    "prime_certificate": "new_prime_certificates.json",
+    "exponent": 1,
+    "mod4": 1,
+    "remaining_sha256": "0de1e05483239d54f5a8874f7dc7834599fe4638bb9ac36d920705c7cce0f206",
+    "remaining_digits": 3365,
+    "remaining_mod4": 3
+  },
+  "least_inert_primes": [
+    {
+      "bound": 100000000,
+      "least_inert_prime": 100000007,
+      "primality": {
+        "n": "100000007",
+        "method": "trial_division_by_all_integers",
+        "bound_inclusive": 10000
+      },
+      "earlier_inert_candidates_and_divisors": [
+        [
+          100000003,
+          643
+        ]
+      ]
+    },
+    {
+      "bound": 10000000000,
+      "least_inert_prime": 10000000019,
+      "primality": {
+        "n": "10000000019",
+        "method": "trial_division_by_all_integers",
+        "bound_inclusive": 100000
+      },
+      "earlier_inert_candidates_and_divisors": [
+        [
+          10000000003,
+          7
+        ],
+        [
+          10000000007,
+          23
+        ],
+        [
+          10000000011,
+          3
+        ],
+        [
+          10000000015,
+          5
+        ]
+      ]
+    }
+  ],
+  "R501_inert_shares": {
+    "old_known_percentage": [
+      "51.58090034774508080134",
+      "51.58090034774508080135"
+    ],
+    "new_explicitly_known_percentage": [
+      "51.68113255594519606403",
+      "51.68113255594519606404"
+    ],
+    "new_factor_squared_log_contribution": [
+      "39.41441096794734494077",
+      "39.41441096794734494078"
+    ],
+    "forced_total_percentage_lower_bound": [
+      "51.77482141081776692175",
+      "51.77482141081776692176"
+    ],
+    "basis": "Remaining quotient is 3 mod 4; its every prime divisor exceeds 1e8. The latter exclusion is independently replayed in primorial_1e8.json.",
+    "log_det_squared": [
+      "39323.09950635410632438886",
+      "39323.09950635410632438887"
+    ]
+  },
+  "R101_new_factor": {
+    "prime": "786277963901964499363",
+    "prime_certificate": "new_prime_certificates.json",
+    "mod4": 3,
+    "exponent_in_R101": 1,
+    "exponent_in_full_determinant": 1,
+    "remaining_sha256": "ed136359502ffbcfd0c5c9a3b98e37a81b8ef964bc722641dff0f91bebf2b420",
+    "remaining_digits": 429,
+    "remaining_mod4": 3,
+    "another_distinct_inert_factor_forced": true
+  },
+  "R101_inert_shares": {
+    "old_known_percentage": [
+      "50.40134083784071832810",
+      "50.40134083784071832811"
+    ],
+    "new_explicitly_known_percentage": [
+      "51.83676111687931031235",
+      "51.83676111687931031236"
+    ],
+    "new_factor_squared_log_contribution": [
+      "96.22768409489206271857",
+      "96.22768409489206271858"
+    ],
+    "forced_total_percentage_lower_bound": [
+      "52.38632061304197222485",
+      "52.38632061304197222486"
+    ],
+    "basis": "The prime factor has exponent one; the remaining quotient is 3 mod 4 and each of its prime divisors exceeds 1e8.",
+    "log_det_squared": [
+      "6703.79856687986319239823",
+      "6703.79856687986319239824"
+    ]
+  },
+  "Cstarstar_share_dichotomy": {
+    "known_percentage": [
+      "51.65733638277071764137",
+      "51.65733638277071764138"
+    ],
+    "if_additional_inert_then_at_least": [
+      "52.04175709836721368655",
+      "52.04175709836721368656"
+    ],
+    "basis": "Uses the inherited exhaustive no-prime-factor certificate through 1e10; this script rechecks only the least inert prime above that bound."
+  },
+  "log_certificate": {
+    "bits": 192,
+    "terms": 100,
+    "tail_upper_bound_fixed_point_units": 1
+  },
+  "elapsed_seconds": 2.085104529000091
+}

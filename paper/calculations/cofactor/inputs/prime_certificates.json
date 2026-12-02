@@ -1,0 +1,412 @@
+{
+  "schema": "complete-lucas-primality-certificates/1",
+  "roots": [
+    4091,
+    12253,
+    15503691064220753,
+    12554781093092723
+  ],
+  "nodes": {
+    "2": {
+      "method": "trial_division",
+      "bound": 1
+    },
+    "5": {
+      "method": "trial_division",
+      "bound": 2
+    },
+    "409": {
+      "method": "trial_division",
+      "bound": 20
+    },
+    "4091": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          409,
+          1
+        ]
+      ]
+    },
+    "3": {
+      "method": "trial_division",
+      "bound": 1
+    },
+    "17": {
+      "method": "trial_division",
+      "bound": 4
+    },
+    "1021": {
+      "method": "complete_lucas",
+      "base": 10,
+      "n_minus_one_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    "12253": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1021,
+          1
+        ]
+      ]
+    },
+    "11": {
+      "method": "trial_division",
+      "bound": 3
+    },
+    "37": {
+      "method": "trial_division",
+      "bound": 6
+    },
+    "41": {
+      "method": "trial_division",
+      "bound": 6
+    },
+    "66749": {
+      "method": "complete_lucas",
+      "base": 3,
+      "n_minus_one_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ]
+    },
+    "133499": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          66749,
+          1
+        ]
+      ]
+    },
+    "211": {
+      "method": "trial_division",
+      "bound": 14
+    },
+    "7": {
+      "method": "trial_division",
+      "bound": 2
+    },
+    "31": {
+      "method": "trial_division",
+      "bound": 5
+    },
+    "1303": {
+      "method": "complete_lucas",
+      "base": 6,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          31,
+          1
+        ]
+      ]
+    },
+    "85999": {
+      "method": "complete_lucas",
+      "base": 3,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          1303,
+          1
+        ]
+      ]
+    },
+    "343997": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          85999,
+          1
+        ]
+      ]
+    },
+    "3629168351": {
+      "method": "complete_lucas",
+      "base": 14,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          211,
+          1
+        ],
+        [
+          343997,
+          1
+        ]
+      ]
+    },
+    "7258336703": {
+      "method": "complete_lucas",
+      "base": 5,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3629168351,
+          1
+        ]
+      ]
+    },
+    "15503691064220753": {
+      "method": "complete_lucas",
+      "base": 3,
+      "n_minus_one_factors": [
+        [
+          2,
+          4
+        ],
+        [
+          133499,
+          1
+        ],
+        [
+          7258336703,
+          1
+        ]
+      ]
+    },
+    "19": {
+      "method": "trial_division",
+      "bound": 4
+    },
+    "71": {
+      "method": "trial_division",
+      "bound": 8
+    },
+    "103": {
+      "method": "trial_division",
+      "bound": 10
+    },
+    "1217": {
+      "method": "complete_lucas",
+      "base": 3,
+      "n_minus_one_factors": [
+        [
+          2,
+          6
+        ],
+        [
+          19,
+          1
+        ]
+      ]
+    },
+    "752107": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          1217,
+          1
+        ]
+      ]
+    },
+    "3008429": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          2
+        ],
+        [
+          752107,
+          1
+        ]
+      ]
+    },
+    "54151723": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3008429,
+          1
+        ]
+      ]
+    },
+    "23068633999": {
+      "method": "complete_lucas",
+      "base": 11,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          54151723,
+          1
+        ]
+      ]
+    },
+    "968882627959": {
+      "method": "complete_lucas",
+      "base": 11,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          23068633999,
+          1
+        ]
+      ]
+    },
+    "12554781093092723": {
+      "method": "complete_lucas",
+      "base": 2,
+      "n_minus_one_factors": [
+        [
+          2,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          968882627959,
+          1
+        ]
+      ]
+    }
+  },
+  "generator": "sympy.factorint supplies candidate factors; all assertions are independently verified by verify_factor_ledger.py using exact modular arithmetic."
+}

@@ -1,0 +1,912 @@
+{
+  "schema": "rubinstein-r6-admissibility-cancellation/1",
+  "lean_revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "checks": "all exact assertions passed",
+  "necessary_bound": {
+    "parameters": {
+      "Q": 18480,
+      "d": 9239
+    },
+    "constantBound_lower_bound": 36964,
+    "log_log_b_lower_bound": 36964000000000000,
+    "log_x_lower_bound": 3696400000000000000,
+    "integer_statement": "x >= ceil(exp(100000000000000 * C(P))) >= ceil(exp(3696400000000000000))",
+    "log10_x_lower_bound_decimal_diagnostic": "1605326122907180055.72963293588333902619300909225267309498547",
+    "is_sufficient": false
+  },
+  "cancellation_constants": {
+    "coarse_paper": 127,
+    "coarse_formal": 128,
+    "retained_rank_b_ge_16": {
+      "numerator": 65,
+      "denominator": 1,
+      "decimal_approximation": "65"
+    },
+    "retained_rank_L_ge_45": {
+      "numerator": 39991,
+      "denominator": 891,
+      "decimal_approximation": "44.8832772166105499438832772166105499438832772166105499438833"
+    },
+    "completion_L_ge_40": {
+      "numerator": 42500,
+      "denominator": 999,
+      "decimal_approximation": "42.5425425425425425425425425425425425425425425425425425425425"
+    },
+    "new_sharp_translate_L_ge_35": {
+      "numerator": 827313631,
+      "denominator": 24007599,
+      "decimal_approximation": "34.4604902389447607817841342651549619768307526296153147176442"
+    },
+    "new_gap_to_35": {
+      "numerator": 12952334,
+      "denominator": 24007599,
+      "decimal_approximation": "0.539509761055239218215865734845038023169247370384685282355807"
+    },
+    "new_theta_lower_at_b_36": {
+      "numerator": 419899,
+      "denominator": 419904,
+      "decimal_approximation": "0.999988092516384697454656302392927907331199512269471117207743"
+    },
+    "limiting_coefficient": 34,
+    "limit_34_already_stated_in_base_closing_section": true,
+    "new_status": "paper deduction from the stated arithmetic estimates; no Lean elaboration asserted"
+  },
+  "class_number": {
+    "discriminant": -9239,
+    "prime_trial_division_verified": true,
+    "reduced_primitive_forms": [
+      [
+        1,
+        1,
+        2310
+      ],
+      [
+        2,
+        -1,
+        1155
+      ],
+      [
+        2,
+        1,
+        1155
+      ],
+      [
+        3,
+        -1,
+        770
+      ],
+      [
+        3,
+        1,
+        770
+      ],
+      [
+        4,
+        -3,
+        578
+      ],
+      [
+        4,
+        3,
+        578
+      ],
+      [
+        5,
+        -1,
+        462
+      ],
+      [
+        5,
+        1,
+        462
+      ],
+      [
+        6,
+        -5,
+        386
+      ],
+      [
+        6,
+        -1,
+        385
+      ],
+      [
+        6,
+        1,
+        385
+      ],
+      [
+        6,
+        5,
+        386
+      ],
+      [
+        7,
+        -1,
+        330
+      ],
+      [
+        7,
+        1,
+        330
+      ],
+      [
+        8,
+        -3,
+        289
+      ],
+      [
+        8,
+        3,
+        289
+      ],
+      [
+        9,
+        -7,
+        258
+      ],
+      [
+        9,
+        7,
+        258
+      ],
+      [
+        10,
+        -9,
+        233
+      ],
+      [
+        10,
+        -1,
+        231
+      ],
+      [
+        10,
+        1,
+        231
+      ],
+      [
+        10,
+        9,
+        233
+      ],
+      [
+        11,
+        -1,
+        210
+      ],
+      [
+        11,
+        1,
+        210
+      ],
+      [
+        12,
+        -11,
+        195
+      ],
+      [
+        12,
+        -5,
+        193
+      ],
+      [
+        12,
+        5,
+        193
+      ],
+      [
+        12,
+        11,
+        195
+      ],
+      [
+        13,
+        -11,
+        180
+      ],
+      [
+        13,
+        11,
+        180
+      ],
+      [
+        14,
+        -13,
+        168
+      ],
+      [
+        14,
+        -1,
+        165
+      ],
+      [
+        14,
+        1,
+        165
+      ],
+      [
+        14,
+        13,
+        168
+      ],
+      [
+        15,
+        -11,
+        156
+      ],
+      [
+        15,
+        -1,
+        154
+      ],
+      [
+        15,
+        1,
+        154
+      ],
+      [
+        15,
+        11,
+        156
+      ],
+      [
+        16,
+        -13,
+        147
+      ],
+      [
+        16,
+        13,
+        147
+      ],
+      [
+        17,
+        -3,
+        136
+      ],
+      [
+        17,
+        3,
+        136
+      ],
+      [
+        18,
+        -11,
+        130
+      ],
+      [
+        18,
+        -7,
+        129
+      ],
+      [
+        18,
+        7,
+        129
+      ],
+      [
+        18,
+        11,
+        130
+      ],
+      [
+        20,
+        -19,
+        120
+      ],
+      [
+        20,
+        -11,
+        117
+      ],
+      [
+        20,
+        11,
+        117
+      ],
+      [
+        20,
+        19,
+        120
+      ],
+      [
+        21,
+        -13,
+        112
+      ],
+      [
+        21,
+        -1,
+        110
+      ],
+      [
+        21,
+        1,
+        110
+      ],
+      [
+        21,
+        13,
+        112
+      ],
+      [
+        22,
+        -21,
+        110
+      ],
+      [
+        22,
+        -1,
+        105
+      ],
+      [
+        22,
+        1,
+        105
+      ],
+      [
+        22,
+        21,
+        110
+      ],
+      [
+        24,
+        -19,
+        100
+      ],
+      [
+        24,
+        -13,
+        98
+      ],
+      [
+        24,
+        13,
+        98
+      ],
+      [
+        24,
+        19,
+        100
+      ],
+      [
+        25,
+        -19,
+        96
+      ],
+      [
+        25,
+        19,
+        96
+      ],
+      [
+        26,
+        -15,
+        91
+      ],
+      [
+        26,
+        -11,
+        90
+      ],
+      [
+        26,
+        11,
+        90
+      ],
+      [
+        26,
+        15,
+        91
+      ],
+      [
+        27,
+        -7,
+        86
+      ],
+      [
+        27,
+        7,
+        86
+      ],
+      [
+        28,
+        -27,
+        89
+      ],
+      [
+        28,
+        -13,
+        84
+      ],
+      [
+        28,
+        13,
+        84
+      ],
+      [
+        28,
+        27,
+        89
+      ],
+      [
+        30,
+        -29,
+        84
+      ],
+      [
+        30,
+        -19,
+        80
+      ],
+      [
+        30,
+        -11,
+        78
+      ],
+      [
+        30,
+        -1,
+        77
+      ],
+      [
+        30,
+        1,
+        77
+      ],
+      [
+        30,
+        11,
+        78
+      ],
+      [
+        30,
+        19,
+        80
+      ],
+      [
+        30,
+        29,
+        84
+      ],
+      [
+        32,
+        -19,
+        75
+      ],
+      [
+        32,
+        19,
+        75
+      ],
+      [
+        33,
+        -23,
+        74
+      ],
+      [
+        33,
+        -1,
+        70
+      ],
+      [
+        33,
+        1,
+        70
+      ],
+      [
+        33,
+        23,
+        74
+      ],
+      [
+        34,
+        -31,
+        75
+      ],
+      [
+        34,
+        -3,
+        68
+      ],
+      [
+        34,
+        3,
+        68
+      ],
+      [
+        34,
+        31,
+        75
+      ],
+      [
+        35,
+        -29,
+        72
+      ],
+      [
+        35,
+        -1,
+        66
+      ],
+      [
+        35,
+        1,
+        66
+      ],
+      [
+        35,
+        29,
+        72
+      ],
+      [
+        36,
+        -29,
+        70
+      ],
+      [
+        36,
+        -11,
+        65
+      ],
+      [
+        36,
+        11,
+        65
+      ],
+      [
+        36,
+        29,
+        70
+      ],
+      [
+        37,
+        -23,
+        66
+      ],
+      [
+        37,
+        23,
+        66
+      ],
+      [
+        39,
+        -37,
+        68
+      ],
+      [
+        39,
+        -11,
+        60
+      ],
+      [
+        39,
+        11,
+        60
+      ],
+      [
+        39,
+        37,
+        68
+      ],
+      [
+        40,
+        -29,
+        63
+      ],
+      [
+        40,
+        -19,
+        60
+      ],
+      [
+        40,
+        19,
+        60
+      ],
+      [
+        40,
+        29,
+        63
+      ],
+      [
+        42,
+        -41,
+        65
+      ],
+      [
+        42,
+        -29,
+        60
+      ],
+      [
+        42,
+        -13,
+        56
+      ],
+      [
+        42,
+        -1,
+        55
+      ],
+      [
+        42,
+        1,
+        55
+      ],
+      [
+        42,
+        13,
+        56
+      ],
+      [
+        42,
+        29,
+        60
+      ],
+      [
+        42,
+        41,
+        65
+      ],
+      [
+        43,
+        -7,
+        54
+      ],
+      [
+        43,
+        7,
+        54
+      ],
+      [
+        44,
+        -43,
+        63
+      ],
+      [
+        44,
+        -21,
+        55
+      ],
+      [
+        44,
+        21,
+        55
+      ],
+      [
+        44,
+        43,
+        63
+      ],
+      [
+        45,
+        -29,
+        56
+      ],
+      [
+        45,
+        -11,
+        52
+      ],
+      [
+        45,
+        11,
+        52
+      ],
+      [
+        45,
+        29,
+        56
+      ],
+      [
+        48,
+        -19,
+        50
+      ],
+      [
+        48,
+        -13,
+        49
+      ],
+      [
+        48,
+        13,
+        49
+      ],
+      [
+        48,
+        19,
+        50
+      ],
+      [
+        50,
+        -31,
+        51
+      ],
+      [
+        50,
+        31,
+        51
+      ],
+      [
+        51,
+        -37,
+        52
+      ],
+      [
+        51,
+        37,
+        52
+      ],
+      [
+        53,
+        -47,
+        54
+      ],
+      [
+        53,
+        47,
+        54
+      ]
+    ],
+    "reduced_form_count": 139,
+    "quadratic_character_weighted_sum": -1284221,
+    "negative_sum_divided_by_d": 139
+  },
+  "canonical_scale_epsilon_1_over_200": {
+    "alpha": "1/1200",
+    "n": 20283522336001,
+    "prime_window_exponent": 20283522336008,
+    "M": 170736720,
+    "known_scale_log_x_floor": 44356800000000000000,
+    "sufficient_conditional_statement": "log x >= max(1200000000000000*C(P), 1200*log(W0))",
+    "W0_meaning": "a valid eventual threshold for exists_prime_modEq_one_log_mem(M,n+7)",
+    "certified_full_numerical_threshold": false,
+    "verified_known_logarithm_bounds": {
+      "2e6*y0": "log < 78",
+      "2h+2": "log < 9",
+      "n+1": "log < 42",
+      "(5184*y0)^n": "log < 72*n < 10^12*Cmin",
+      "7776*y0*n*2^n": "log < 111+n < 10^12*Cmin"
+    }
+  },
+  "missing_for_numeric_full_threshold": [
+    "a numerical bound for the existentially chosen vacuumBoundConst entering C(P)",
+    "a numerical prime-window threshold W0 for the stated fixed modulus and exponent"
+  ],
+  "least_admissible_x_computed": false,
+  "source_evidence": [
+    {
+      "file": "src/proof/grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "sha256": "f64804a3908b3d29df7bda7d0a329430f8fd08861d2f015b818ad4446f6a6812",
+      "lines": [
+        46,
+        52
+      ],
+      "reason": "constantBound definition; all terms except Q+2d+6 are nonnegative",
+      "excerpt": "/-- A bound for the constants that depend on `q₀` and `d` only. It is the sum of the constant\n`P.vacuumBoundConst` in the bound for the conjugates of the integral vacuum, `2 d + 6`, `q₀`, the\nabsolute value of `chowlaSelbergConst d = γ - Re L'/L(1, χ_K)`, and `∑_w |log ‖Φ'(w)‖|`, where `w`\nruns over the complex roots of the cyclotomic polynomial `Φ` of order `q₀`. -/\ndef New.Parameters.constantBound (P : Parameters) : ℝ :=\n  P.vacuumBoundConst + (2 * P.d + 6) + (P.q₀ + |chowlaSelbergConst P.d| +\n    ∑ w ∈ primitiveRoots P.q₀ ℂ, |log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖|)"
+    },
+    {
+      "file": "src/proof/grh/src/New/Reduction/Data/AdmissibleData.lean",
+      "sha256": "f64804a3908b3d29df7bda7d0a329430f8fd08861d2f015b818ad4446f6a6812",
+      "lines": [
+        76,
+        165
+      ],
+      "reason": "all Data fields, including the five scale inequalities",
+      "excerpt": "with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/\nstructure New.Data (P : Parameters) where\n  /-- The length `x` of the prime sum, an integer. -/\n  natX : ℕ\n  /-- The second cut-off `x₁`, an integer. -/\n  natX₁ : ℕ\n  /-- The weight `b` at the `b`-places, an integer. -/\n  natB : ℕ\n  /-- The logarithm of `x`. -/\n  logX : ℝ\n  /-- The logarithm of `x₁`. -/\n  logX₁ : ℝ\n  /-- The logarithm of `b`. -/\n  logB : ℝ\n  /-- `logX = log x`. -/\n  exp_logX : exp logX = natX\n  /-- `logX₁ = log x₁`. -/\n  exp_logX₁ : exp logX₁ = natX₁\n  /-- `logB = log b`. -/\n  exp_logB : exp logB = natB\n  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`\n  only. -/\n  constantBound_le : 1e12 * P.constantBound ≤ log logB\n  /-- `(log b) ^ 100 ≤ x`. -/\n  mul_log_logB_le_logX : 100 * log logB ≤ logX\n  /-- `x ^ 10⁶ ≤ x₁`. -/\n  logX_le_logX₁ : 1e6 * logX ≤ logX₁\n  /-- `x₁ ^ 10⁶ ≤ b`. -/\n  logX₁_le_logB : 1e6 * logX₁ ≤ logB\n  /-- `(log x₁) ^ 6 ≤ log b`. -/\n  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB\n  /-- The number `m` of lifts in the chain. -/\n  m : ℕ\n  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/\n  r : ℕ\n  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/\n  towerExp : ℕ\n  /-- `m` lies in `[√x, 2 √x]`. -/\n  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))\n  /-- `r` lies in `[x⁵, 3 x⁵]`. -/\n  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))\n  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/\n  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22\n  /-- `r` is a power of `3` with positive exponent. -/\n  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)\n  /-- `s ≤ 32 log x`. -/\n  towerExp_le : towerExp ≤ 32 * logX\n  /-- `b` is a multiple of `q₁ x₁`. -/\n  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB\n  /-- The set `Φ_b` of `b`-places. -/\n  bPlaces : Finset (P.Φ towerExp)\n  /-- The `b`-places are `≡ -1` modulo `q₀`. -/\n  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,\n    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1\n  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`\n  modulo `q₀`. -/\n  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB\n  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/\n  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces\n  /-- The weight `κ(τ)` of a place. -/\n  weight : P.Φ towerExp → ℕ\n  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/\n  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁\n  /-- The two primes `p₀`, `p₁` of the principal level. -/\n  levelPrime : Fin 2 → ℕ\n  /-- `p₀` and `p₁` are prime. -/\n  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime\n  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/\n  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]\n  /-- `p₀ ≠ p₁`. -/\n  levelPrime_injective : levelPrime.Injective\n  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/\n  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)\n  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/\n  piMBar : 𝓞 P.K\n  /-- `piMBar` times its conjugate is `p₀ p₁`. -/\n  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1\n  /-- The level `N`. -/\n  N : ℕ\n  /-- `N` is prime. -/\n  N_prime : N.Prime\n  /-- `N ≡ 1` modulo `q₂²`. -/\n  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]\n  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/\n  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)\n    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)\n  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/\n  piN : 𝓞 (P.E towerExp)\n  /-- `π_N` times its conjugate is `N`. -/\n  piN_mul_star : piN * star piN = N"
+    },
+    {
+      "file": "src/proof/grh/src/New/Reduction/Data/Magnitudes.lean",
+      "sha256": "120452a90e8a30fddd7357c55ba6f0ffea0025c3087176e0a6a1b03bedeab874",
+      "lines": [
+        53,
+        72
+      ],
+      "reason": "proof explicitly records Q+(2d+6) <= constantBound",
+      "excerpt": "/-- The constant `P.constantBound`, which bounds the constants that depend only on the parameters\n`P` (a modulus `q₀ = P.q₀` and a prime `d = P.d`), is at least each of the four numbers `64`, `q₀`,\n`d` and the totient `φ q₀`. -/\nlemma le_constantBound :\n    64 ≤ P.constantBound ∧\n    P.q₀ ≤ P.constantBound ∧\n    P.d ≤ P.constantBound ∧\n    φ P.q₀ ≤ P.constantBound := by\n  have hq₀ : (0 : ℝ) ≤ P.q₀ := P.q₀.cast_nonneg\n  have hd : (64 : ℝ) < P.d := mod_cast P.sixty_four_lt_d\n  have hφ : (φ P.q₀ : ℝ) ≤ P.q₀ := mod_cast totient_le P.q₀\n  -- `P.constantBound` is `q₀ + 2 d + 6` plus nonnegative terms\n  have h_le : P.q₀ + (2 * P.d + 6) ≤ P.constantBound := by\n    have h_const : (0 : ℝ) ≤ P.vacuumBoundConst := P.vacuumBoundConst.cast_nonneg\n    have h_sum : 0 ≤ ∑ w ∈ primitiveRoots P.q₀ ℂ,\n        |Real.log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖| :=\n      sum_nonneg fun w _ ↦ abs_nonneg _\n    rw [Parameters.constantBound]\n    linarith [abs_nonneg (chowlaSelbergConst P.d)]\n  exact ⟨by linarith, by linarith, by linarith, by linarith⟩"
+    },
+    {
+      "file": "src/proof/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean",
+      "sha256": "e8fbde7252ff73616aef9600fa2ed838bcda94934d78bf04bc56bd72c83953c5",
+      "lines": [
+        277,
+        280
+      ],
+      "reason": "vacuumBoundConst is chosen from an existence proof",
+      "excerpt": "\n/-- The constant `C` in the bound `exp (C q₁²)` for the conjugates of the values of the integral\nvacuum of rank one, chosen from `exists_mul_vacElem_integral_bounded`; see `IsVacuumScale`. -/\ndef vacuumBoundConst (P : Parameters) : ℕ := P.exists_mul_vacElem_integral_bounded.choose"
+    },
+    {
+      "file": "src/proof/grh/src/New/Reduction/Data/Existence.lean",
+      "sha256": "a142ae33ef8c44860225149573b2411227cee66bd3dcca33b3c61d61d7cde125",
+      "lines": [
+        618,
+        676
+      ],
+      "reason": "IsLargeScale and existence of a suitable auxiliary exponent n",
+      "excerpt": "/-- `W` is a large scale for `y` with exponent `n`: `W` is small against `x = exp y` and large\nagainst the parameters, `n` and the multiples of `y` and `y ^ n` listed below; `n` is so large that\n`q₂² ≤ W ^ n` for `s ≤ 32 y` (`Parameters.q₂_sq_le`). -/\nstructure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop where\n  /-- `(e W ^ 6) ^ 100 ≤ x`. -/\n  log_W_le : 100 * (6 * log W + 1) ≤ y\n  /-- `log W` is large against `P.constantBound`, a bound for the constants that depend on `q₀` and\n  `d` only. -/\n  const_le : 1e12 * P.constantBound ≤ log W\n  /-- `W` is large against `y`. -/\n  mul_y_le_W : 2e6 * y ≤ W\n  /-- `W` is large against the class number of `K`. -/\n  classNumber_le : 2 * classNumber P.K + 2 ≤ W\n  /-- `n` is positive. -/\n  n_pos : 0 < n\n  /-- `n` is small against `W`. -/\n  add_one_le : n + 1 ≤ W\n  /-- `n log W` is large against `log q₂²`. -/\n  le_mul_log_W : 99 * P.q₀ * P.d * y ≤ n * log W\n  /-- Room for a set of Behrend's type. -/\n  pow_le : (5184 * y) ^ n ≤ W\n  /-- The loss in the size of that set. -/\n  mul_two_pow_le : 7776 * y * n * 2 ^ n ≤ W\n\n/-- For `0 < ε < 1 / 100` there is an `n` such that `W = x ^ (ε / 6)` is a large scale for\n`y = log x` with exponent `n` at every large integer `x`: `0 < n`, `100 (6 log W + 1) ≤ y`,\n`99 q₀ d y ≤ n log W`, and `W` is at least `2 · 10⁶ y`, `(5184 y) ^ n`, `7776 y n 2 ^ n`, `n + 1`,\n`2 h + 2` with `h` the class number of `K = P.K`, and `exp (10¹² c)`, where `c = P.constantBound`\nbounds the constants that depend on `q₀ = P.q₀` and `d = P.d` only. -/\nlemma Parameters.exists_eventually_isLargeScale (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∃ n : ℕ, ∀ᶠ x : ℕ in atTop, P.IsLargeScale n (log x) ((x : ℝ) ^ (ε / 6)) := by\n  have hε_six : 0 < ε / 6 := by positivity\n  obtain ⟨n, hn, hn_pos⟩ : ∃ n : ℕ, 99 * P.q₀ * P.d < n * (ε / 6) ∧ 0 < n := by\n    simpa [div_lt_iff₀ hε_six] using exists_nat_gt (99 * P.q₀ * P.d / (ε / 6) ⊔ 0)\n  have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=\n    (tendsto_rpow_atTop hε_six).comp tendsto_natCast_atTop_atTop\n  have h_pow_le (c : ℝ) (j : ℕ) : ∀ᶠ x : ℕ in atTop, c * log x ^ j ≤ (x : ℝ) ^ (ε / 6) := by\n    filter_upwards [tendsto_natCast_atTop_atTop.eventually\n      ((isLittleO_log_rpow_rpow_atTop j hε_six).const_mul_left c).eventuallyLE] with x hx\n    simpa [abs_of_nonneg (rpow_nonneg x.cast_nonneg _)] using (le_norm_self _).trans hx\n  use n\n  filter_upwards [eventually_gt_atTop 0, h_pow_le 2e6 1, h_pow_le (5184 ^ n) n,\n    h_pow_le (7776 * n * 2 ^ n) 1, hW.eventually_ge_atTop (exp (1e12 * P.constantBound)),\n    hW.eventually_ge_atTop (2 * classNumber P.K + 2), hW.eventually_ge_atTop (n + 1),\n    (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (100 / (1 - 100 * ε))]\n    with x hx h_large h_room h_count h_const h_classNumber hn_le\n      (h_small : 100 / (1 - 100 * ε) ≤ log x)\n  have h_log : log ((x : ℝ) ^ (ε / 6)) = ε / 6 * log x := log_rpow (mod_cast hx) _\n  exact\n    { log_W_le := by linarith only [h_log, (div_le_iff₀ (by linarith)).1 h_small]\n      const_le := (le_log_iff_exp_le (by positivity)).2 h_const\n      mul_y_le_W := by simpa only [pow_one] using h_large\n      classNumber_le := h_classNumber, n_pos := hn_pos, add_one_le := hn_le\n      le_mul_log_W := by grw [h_log, hn, mul_assoc]\n      pow_le := by rwa [mul_pow]\n      mul_two_pow_le := by linarith only [h_count] }\n\nnamespace Parameters.IsLargeScale"
+    },
+    {
+      "file": "src/proof/grh/src/New/Reduction/Data/Existence.lean",
+      "sha256": "a142ae33ef8c44860225149573b2411227cee66bd3dcca33b3c61d61d7cde125",
+      "lines": [
+        812,
+        924
+      ],
+      "reason": "constructing all admissible data from IsLargeScale and prime windows",
+      "excerpt": "/-- Let `W` be a large scale for `y = log x` with exponent `n`. Let the windows `[U, U + W]` with\n`W ≤ U ≤ W ^ (n + 7)` hold logarithms of primes `≡ 1` modulo the powers `(q₀ d) ^ k ≤ W ^ (n + 7)`,\n`k > 1`. Then admissible data exist at `x` and `W`: the least powers `m ≥ √x` of `2` and `r ≥ x⁵` of\n`3`; `s` with `2 ^ s = m ^ 22`; the least multiple `b > exp (W ^ 6)` of `P.q₁ s * ⌊exp W⌋`; a sparse\nset `T` of at least `towerDeg s / log b` infinite places of `E = P.E s` of class `-1` modulo `q₀`;\ndistinct primes `g 0`, `g 1` in `[b¹⁰, b¹¹]` and a prime `N` with `log N` in the interval of length\n`√(log b)` that starts at `P.logLevelMin`, all `≡ 1` modulo `(q₀ d) ^ (2 (s + 6))`; and integers `α`\nof `K = P.K = ℚ(√-d)` and `β` of `E` with `α ᾱ = g 0 * g 1` and `β β̄ = N`. -/\nlemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : ℕ} {W : ℝ}\n    (h_scale : P.IsLargeScale n (log x) W)\n    (h_window : ∀ k : ℕ, 1 < k → ((P.q₀ * P.d : ℕ) : ℝ) ^ k ≤ W ^ (n + 7) →\n      ∀ U ∈ Set.Icc W (W ^ (n + 7)), ∃ p : ℕ,\n        p.Prime ∧ p ≡ 1 [MOD (P.q₀ * P.d) ^ k] ∧ log p ∈ Set.Icc U (U + W)) :\n    ∃ (m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)),\n      P.IsAdmissibleData x W m r s b T g α N β := by\n  have hW_one : 1 ≤ W := h_scale.one_le\n  have hW_pos : 0 < W := by linarith\n  have hy : 100 ≤ log x := h_scale.hundred_le\n  have h_large : 2e6 * log x ≤ W := h_scale.mul_y_le_W\n  have hx_pos : (0 : ℝ) < x := by linarith [log_le_self x.cast_nonneg]\n  have hW_le : W ≤ exp (log x / 2) :=\n    (log_le_iff_le_exp hW_pos).1 (by linarith [log_nonneg hW_one, h_scale.log_W_le])\n  -- ranks and field; `W ≤ m ≤ 2 ^ s ≤ W ^ n` and `q₂ s ^ 2 ≤ W ^ n`\n  obtain ⟨m, r, s, hm, hr, -, hr_upper, ⟨e, hm_pow, hs_eq⟩, -, hs⟩ :=\n    exists_isLeast_two_pow_three_pow (y := log x) (by linarith)\n  have h_pow : 2 ^ s = m ^ 22 := by rw [hm_pow, hs_eq, pow_mul]\n  have h_two_pow : 2 ^ s ≤ W ^ n := h_scale.two_pow_le hs\n  have hm_le : m ≤ W ^ n :=\n    h_two_pow.trans' (mod_cast (Nat.le_self_pow (by norm_num) m).trans h_pow.ge)\n  have hm_lower : exp (log x / 2) ≤ m := hm.1.2\n  -- places\n  obtain ⟨T, h_class_T, h_card, h_sparse⟩ := P.exists_isSparse_of_ranks (by linarith) h_scale.n_pos\n    hm_lower hr_upper h_pow hs hW_le h_two_pow (by linarith) h_scale.pow_le h_scale.mul_two_pow_le\n  -- scales and weights\n  obtain ⟨b, hb, hb_eq, hL, -⟩ := h_scale.exists_isLeast_dvd_log_log_mem_Icc hs\n  set L : ℝ := log b\n  have hL_sq : W ^ 2 ≤ L := (pow_le_pow_right₀ hW_one (by norm_num)).trans hL.1\n  have hL_large : 2e8 * W ≤ L := by nlinarith only [hL_sq, h_large, hy]\n  have hm_mul : L ≤ m * L := le_mul_of_one_le_left (by linarith) (by linarith)\n  have hx_le : x ≤ ⌊exp W⌋₊ := Nat.le_floor ((log_le_iff_le_exp hx_pos).1 (by linarith))\n  have hb_ge : ⌊exp W⌋₊ ≤ b :=\n    Nat.le_of_dvd (mod_cast (exp_pos L).trans_eq hb_eq) (dvd_of_mul_left_dvd hb.1.1)\n  let κ (τ : P.Φ s) : ℕ := if τ ∈ T then b else x * b / ⌊exp W⌋₊\n  have hκ (τ : P.Φ s) : (κ τ : ℝ) ∈ Set.Icc 1 (exp L) := by\n    simpa [hb_eq] using ite_mul_div_mem_Icc (mod_cast hx_pos) hx_le hb_ge (τ ∈ T)\n  -- primes and level, from windows that start in `[L, 24 m L] ⊆ [W, W ^ (n + 7)]`\n  replace h_window (U : ℝ) (h_lower : L ≤ U) (h_upper : U ≤ 24 * m * L) :\n      ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W) := by\n    have h_top : 24 * L ≤ W ^ 7 := by\n      nlinarith only [hL.2, one_le_pow₀ (n := 6) hW_one, h_large, hy]\n    have h_modulus : (P.q₂ s ^ 2 : ℕ) ≤ W ^ (n + 7) :=\n      (h_scale.q₂_sq_le hs).trans (pow_le_pow_right₀ hW_one (n.le_add_right 7))\n    rw [Parameters.q₂, ← pow_mul] at h_modulus ⊢\n    refine h_window _ (by omega) (mod_cast h_modulus) U ⟨by linarith, ?_⟩\n    calc U ≤ m * (24 * L) := by linarith\n      _ ≤ W ^ (n + 7) := by grw [hm_le, h_top, pow_add]\n  have h_classNumber_le : (2 * classNumber P.K + 2) * W ≤ L := by\n    grw [h_scale.classNumber_le, ← sq, hL_sq]\n  obtain ⟨p₀, p₁, α, h_ne, hp₀, hp₁, h_norm⟩ := P.exists_prime_pair_norm s hW_pos h_classNumber_le\n    fun U hU ↦ h_window U (by linarith [hU.1]) (by linarith [hU.2])\n  have hg : ∀ i : Fin 2, P.IsPrincipalLevelPrime s L (![p₀, p₁] i) :=\n    Fin.forall_fin_two.2 ⟨hp₀, hp₁⟩\n  have hm_two : 2 ≤ m := mod_cast (by linarith : (2 : ℝ) ≤ m)\n  obtain ⟨N, β, hN, hN_mod, hN_log, hβ⟩ := P.exists_prime_log_mem_Icc_mul_star_eq hm_two\n    (by linarith) hL_sq hκ (hp₀.mul_mem_Icc hp₁) (h_scale.q₁_mul_d_le_exp hs hL.1)\n    fun U hU ↦ h_window U (hm_mul.trans hU.1) hU.2\n  exact ⟨m, r, s, b, T, ![p₀, p₁], α, N, β,\n    { isLeast_m := by simpa [exp_half, exp_log hx_pos] using hm\n      isLeast_r := by simpa [exp_five_mul_log hx_pos] using hr\n      two_pow_eq := h_pow, isLeast_b := hb\n      placeClass_eq_neg_one := h_class_T, towerDeg_le := by grw [h_card, hL.1]\n      sparse := h_sparse\n      levelPrime_prime i := (hg i).prime, levelPrime_modEq_one i := (hg i).modEq_one\n      levelPrime_injective := Matrix.injective_pair_iff_ne.2 h_ne\n      levelPrime_mem i := by simpa only [hb_eq] using (hg i).mem_Icc\n      α_mul_star := h_norm\n      N_prime := hN, N_modEq_one := hN_mod, log_N_mem := hN_log, β_mul_star := hβ }⟩\n\n/-- **Existence of the data.** A term `D : Data P` consists of integer scales `x`, `x₁`, `b` with\n`(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁` and `x₁ ^ 10⁶ ≤ b`, ranks `m`, `r`, the exponent `s` with\n`2 ^ s = m ^ 22`, a large sparse set of infinite places of `E = K(ζ_{q₁})`, and primes `p₀ ≠ p₁`,\n`N` of prescribed size and residue with `p₀ p₁ = α ᾱ` in `K = P.K` and `N = β β̄` in `E`. For\n`0 < ε < 1 / 100` such a `D` exists at every large integer `x`, with `x₁ = ⌊exp (x ^ (ε / 6))⌋` and\n`b` the least multiple of `q₁ x₁` that exceeds `exp (x ^ ε)`; `m` is the least power of `2` with\n`m ≥ √x` and `r` the least power of `3` with `r ≥ x⁵`. Then `x ^ (ε / 6) - 1 ≤ log x₁` and\n`x ^ ε ≤ log b ≤ x ^ ε + 1`. -/\ntheorem eventually_exists_data (P : Parameters) {ε : ℝ} (hε : 0 < ε) (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop, ∃ D : Data P,\n      D.natX = x ∧\n      D.natX₁ = ⌊exp ((x : ℝ) ^ (ε / 6))⌋₊ ∧\n      IsLeast {b : ℕ | D.q₁ * D.natX₁ ∣ b ∧ exp ((x : ℝ) ^ ε) < b} D.natB ∧\n      IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ √x ≤ n} D.m ∧\n      IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ (x : ℝ) ^ 5 ≤ n} D.r ∧\n      (x : ℝ) ^ (ε / 6) - 1 ≤ D.logX₁ ∧\n      D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1) := by\n  obtain ⟨n, h_scale⟩ := P.exists_eventually_isLargeScale hε hε_lt\n  have h_four : 4 ∣ P.q₀ * P.d := Dvd.dvd.mul_right (.trans (by norm_num) P.dvd_q₀) P.d\n  have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=\n    (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop\n  filter_upwards [h_scale, hW.eventually (exists_prime_modEq_one_log_mem _ (n + 7) h_four),\n    eventually_exists_data_of_isAdmissibleData P hε hε_lt] with x hx h_window h_data\n  -- admissible data exist, and they are the fields of the data `D`\n  obtain ⟨m, r, s, b, T, g, α, N, β, h_adm⟩ := hx.exists_isAdmissibleData h_window\n  obtain ⟨D, h_fields, h_logX₁, h_logB⟩ := h_data m r s b T g α N β h_adm\n  obtain rfl : D.m = m := h_fields.m_eq\n  obtain rfl : D.r = r := h_fields.r_eq\n  obtain rfl : D.natB = b := h_fields.natB_eq\n  obtain rfl : D.towerExp = s := h_fields.towerExp_eq\n  have h_natB : IsLeast {b : ℕ | D.q₁ * D.natX₁ ∣ b ∧ exp ((x : ℝ) ^ ε) < b} D.natB := by\n    simpa only [h_fields.natX₁_eq, rpow_div_six_pow_six] using h_adm.isLeast_b\n  exact ⟨D, h_fields.natX_eq, h_fields.natX₁_eq, h_natB, h_adm.isLeast_m, h_adm.isLeast_r, h_logX₁,\n    h_logB⟩\n"
+    },
+    {
+      "file": "src/proof/grh/src/Lib/Analytic/Primes.lean",
+      "sha256": "3b9a0d19a223f0048fd27d65810f0f42bed30149aa636c0df43d9e08fc34d58c",
+      "lines": [
+        132,
+        175
+      ],
+      "reason": "eventual bound near one; real characters descend to the fixed modulus M^2",
+      "excerpt": "\n/-- For `4 ∣ M` and `A` fixed, for all large `X` the following holds for every `k > 1`, every\nDirichlet character `χ` mod `M ^ k` with `M ^ k ≤ X ^ A`, and every `s` with `|s - 1| ≤ 1 / X`:\n`entireL χ s ≠ 0` and `|logDeriv (entireL χ) s| ≤ X`. Here `entireL χ` is the entire function equal\nto `L(s, χ)` for non-principal `χ`, and to the continuation of `(s - 1) L(s, χ)` for principal `χ`.\nNo exceptional zero can occur, because the real characters come from the fixed modulus `M ^ 2`. -/\nlemma New.eventually_norm_logDeriv_entireL_le_near_one (A : ℕ) {M : ℕ} [NeZero M] (hM : 4 ∣ M) :\n    ∀ᶠ X : ℝ in atTop, ∀ k : ℕ, 1 < k → ∀ (χ : DirichletCharacter ℂ (M ^ k)) (s : ℂ),\n      (M : ℝ) ^ k ≤ X ^ A → ‖s - 1‖ ≤ X⁻¹ → entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ X := by\n  -- Apply the zero-free region with `l = (A + 1) log X`, for which `e ^ l = X ^ (A + 1)`.\n  have h_log : Tendsto (fun X : ℝ ↦ (A + 1 : ℕ) * X.log) atTop atTop :=\n    tendsto_log_atTop.const_mul_atTop (by positivity)\n  have h_inv : Tendsto (fun X : ℝ ↦ 1 / ((A + 1 : ℕ) * X.log)) atTop (𝓝 0) :=\n    tendsto_const_nhds.div_atTop h_log\n  have h_small : (fun X : ℝ ↦ 2 * ((A + 1 : ℕ) * X.log) ^ 25) =o[atTop] id := by\n    simpa only [mul_pow, ← mul_assoc] using\n      (isLittleO_pow_log_id_atTop (n := 25)).const_mul_left (2 * ((A + 1 : ℕ) : ℝ) ^ 25)\n  filter_upwards [h_log.eventually_ge_atTop (10 ^ 10), h_small.eventuallyLE, eventually_ge_atTop 2,\n    h_inv.eventually (eventually_all.2 fun χ₀ : DirichletCharacter ℂ (M ^ 2) ↦\n      eventually_le_norm_regularL χ₀)] with X hl h_pow hX h_near k hk χ s hq hs\n  set l : ℝ := (A + 1 : ℕ) * X.log with l_def\n  have hX_pos : 0 < X := by linarith\n  have hl_pow : 0 < l ^ 25 := pow_pos (by linarith) 25\n  replace h_pow : 2 * l ^ 25 ≤ X := (le_abs_self _).trans (h_pow.trans_eq (abs_of_pos hX_pos))\n  have h_exp : rexp l = X ^ A * X := by\n    rw [l_def, Real.exp_nat_mul, Real.exp_log hX_pos, pow_succ]\n  have h_one : 1 ≤ X ^ A := one_le_pow₀ (by linarith)\n  have h_re_lower : 1 - 1 / l ^ 25 ≤ s.re := by\n    have h_inv_le : X⁻¹ ≤ 1 / l ^ 25 := by\n      simpa using inv_anti₀ hl_pow (show l ^ 25 ≤ X by linarith)\n    have h_re : |s.re - 1| ≤ X⁻¹ := by simpa using (abs_re_le_norm (s - 1)).trans hs\n    linarith [abs_le.1 h_re]\n  have h_norm : ‖s‖ ≤ 2 := by\n    linarith [norm_le_norm_sub_add s 1, norm_one (α := ℂ),\n      inv_le_one_of_one_le₀ (show 1 ≤ X by linarith)]\n  have h_level : ((M ^ k : ℕ) : ℝ) ≤ rexp l := by push_cast; nlinarith\n  have h_not_small : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖regularL χ z‖ := fun hχ ↦ by\n    obtain ⟨χ₀, h_eq⟩ := exists_regularL_eq_of_sq_eq_one hM hk hχ\n    simpa only [h_eq] using h_near χ₀\n  exact (norm_logDeriv_entireL_le χ hl h_level h_not_small h_re_lower (by nlinarith)).imp_right\n    fun h_le ↦ h_le.trans h_pow\n\n/-- If `log n * (σ - re z) ≤ E`, then moving the `n`-th term of the Dirichlet series of `a` from\n`1 + z` to the real point `1 + σ` costs at most the factor `exp E`. -/"
+    },
+    {
+      "file": "src/proof/grh/src/Lib/Analytic/Primes.lean",
+      "sha256": "3b9a0d19a223f0048fd27d65810f0f42bed30149aa636c0df43d9e08fc34d58c",
+      "lines": [
+        385,
+        412
+      ],
+      "reason": "prime-window theorem and its unspecified eventual threshold",
+      "excerpt": "\n/-- Let `4 ∣ M` and let `A` be fixed. For all large `W` there is a prime `p ≡ 1` mod `M ^ k` with\n`U ≤ log p ≤ U + W`, whenever `1 < k`, `M ^ k ≤ W ^ A` and `W ≤ U ≤ W ^ A`. This is a consequence\nof the Siegel–Walfisz theorem, proved here directly by Newman's contour method. -/\ntheorem New.exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] (hM : 4 ∣ M) :\n    ∀ᶠ W : ℝ in atTop, ∀ k : ℕ, 1 < k → (M : ℝ) ^ k ≤ W ^ A → ∀ U : ℝ, U ∈ Set.Icc W (W ^ A) →\n      ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD M ^ k] ∧ Real.log p ∈ Set.Icc U (U + W) := by\n  -- Write `W = X ^ 2`, `q = M ^ k`. Let `F z / z` be the Dirichlet series of `Λ` on `1 mod q` at\n  -- `1 + z`, and `P` its part with `n < e ^ U`. If the window has no prime, `F z - z P z` over\n  -- `exp (2 - U z - X (1 + X z)² / 4)` is at most `3 U` on `‖z‖ = 1 / X`, yet of size\n  -- `e ^ (X / 4 - 2) / φ(q)` at `0`.\n  let b (n : ℕ) : ℂ := ↑(if n.Prime then 0 else vonMangoldt n : ℝ)\n  obtain ⟨C, hC⟩ : Summable fun n ↦ ‖term b (1 + -4⁻¹) n‖ := summable_vonMangoldt_not_prime\n  -- Take `X` large: `q, U ≤ X ^ (2 * A)`, so `3 * U * q ≤ 3 * X ^ (4 * A) < e ^ (X / 4 - 2)`.\n  -- The substitution `W = X ^ 2` turns \"for large `W`\" into \"for large `X = √W`\".\n  rw [← comap_sqrt_atTop, eventually_comap]\n  filter_upwards [eventually_norm_logDeriv_entireL_le_near_one (2 * A) hM,\n    (tendsto_exp_mul_div_rpow_atTop ↑(4 * A) 4⁻¹ (by simp)).eventually_gt_atTop (.exp 2 * 3),\n    eventually_ge_atTop 200, eventually_ge_atTop C, eventually_gt_atTop 0] with\n    X h_free h_exp hX200 hXC hX W hW k hk hq U ⟨hWU, hU⟩\n  obtain rfl : W = X ^ 2 := by rw [← hW, sq_sqrt (sqrt_pos.1 (hX.trans_eq hW.symm)).le]\n  have hU_pos : 0 < U := (pow_pos hX 2).trans_le hWU\n  set q : ℕ := M ^ k\n  simp only [← pow_mul, rpow_natCast, ← natCast_eq_natCast_iff, Nat.cast_one,\n    Set.mem_Icc] at hq hU h_exp ⊢\n  have hq_cast : (q : ℝ) ≤ X ^ (2 * A) := by simpa [q] using hq\n  let a (n : ℕ) : ℂ := residueClass (1 : ZMod q) n\n  let F (z : ℂ) : ℂ :="
+    },
+    {
+      "file": "split/sec-thmA.tex",
+      "sha256": "c14a0b540694ffe8281038fa89e92510373bf111ee4df8a345d84dc6715efc6e",
+      "lines": [
+        20,
+        32
+      ],
+      "reason": "short forms and index for any translate set",
+      "excerpt": "\\begin{theorem}[A: short forms; \\status{from the Lean}]\\label{thm:A}\n\\emph{(a)} The $\\varphi\\in S_\\Z$ with\n\\begin{equation}\n \\bigl\\|\\Theta_1(g\\mathfrak p\\varphi)\\bigr\\|_\\sigma^2\\ \\le\\ \\exp\\bigl(h_{\\mathrm{main}}-m\\cdot\\mathrm{rem}+fa(\\log b)^4\\bigr)\\qquad\\text{for all }g\\in G\\text{ and all }\\sigma\n\\end{equation}\nspan $S$. \\emph{(b)} For every finite set $T\\subset G$ and every finite family $y_1,\\dots,y_n$ with $y_i\\in\\bigcup_{g\\in T}g\\mathfrak p(S_\\Z)$, the index is at most $|T|\\cdot\\dim S\\cdot2fa(\\log b)^3$.\n\\end{theorem}\n\\status{from the Lean: \\nolinkurl{New.Data.span_short_integralRamified_eq_top} and \\nolinkurl{New.Data.indexLe_normalizedPoincare}}.\n\nThe spanning collection in (a) is chosen before $g$ and $\\sigma$. Consequently, a basis selected later from its translated images retains the size bound at every conjugate. Part~(b) applies to that basis because each member has an integral preimage. Its index is the logarithmic local determinant cost defined in Section~\\ref{sec:abc}: for each field isomorphism $\\iota:\\C\\to\\overline{\\Q}_\\ell$ one integral carrying matrix is fixed before any twist is chosen, and it makes the family integral at $\\iota$ for every twist allowed at $\\ell$.\n\n\\subsection*{Where $h_{\\mathrm{main}}-m\\cdot\\mathrm{rem}$ comes from}\nPut $\\mathcal E_0=fa(\\log b)^3$, so that $\\mathcal E=\\mathcal E_0\\log b$. The proof first chooses short integral forms, then estimates their lifts."
+    },
+    {
+      "file": "split/sec-thmB.tex",
+      "sha256": "e1f8f585e66b0def701631eb2763c680470a0b0e256862f8628cafafc71ee253",
+      "lines": [
+        131,
+        175
+      ],
+      "reason": "sharp retained rank and translate budget",
+      "excerpt": "\\begin{corollary}[A sharper rank bound; \\status{proved here}]\\label{cor:B-sharp-rank}\nFor $b\\ge3$, the same translate budget admits a set $T$ whose ramified images span at least\n\\[\n \\left(1-\\frac{20}{b^4}\\right)D\n\\]\ndimensions. The set may be chosen with\n\\[\n |T|D_X\\le2D\\bigl(1+\\log(2b^4-38)\\bigr)\n \\le5D\\log(1+2b^2).\n\\]\n\\end{corollary}\n\\begin{proof}\nRetain the two errors $9b^{-4}$ and $5b^{-4}$ in the moment and near-isometry estimates. Put $e=b^{-4}$ and let $t=1-\\dim F/D$ be the missing share. The same mean estimate and the arithmetic--geometric mean inequality give a translate for which\n\\[\n \\|\\mathrm{pr}_FgP\\|_{\\mathrm{HS}}^2\n \\le D_X\\sqrt{(1-t)(1+9e)}\n \\le D_X\\left(1-\\frac t2+\\frac{9e}2\\right).\n\\]\nThe near-isometry loss is $5eD_X$, so this translate adds at least\n\\[\n \\frac{D_X}{2}(t-19e)\n\\]\ndimensions. Set $\\rho=D_X/(2D)$. The kernel bound in item~(1) gives $D\\ge(1-5e)D_X$, and $b\\ge3$ therefore implies $0<\\rho<1$. As long as $t>39e/2$, the increment is positive, so every chosen translate is new, and the next missing share satisfies\n\\[\n t_{\\mathrm{next}}-19e\\le(1-\\rho)(t-19e).\n\\]\nStarting at $t=1$, after at most\n\\[\n J=\\left\\lceil\\frac{\\log(2b^4-38)}{\\rho}\\right\\rceil\n\\]\nchoices the missing share is at most\n\\[\n 19e+(1-19e)e^{-\\rho J}\\le19e+\\frac{1-19e}{2(b^4-19)}=\\frac{39}{2}e,\n\\]\nsince $2b^4-38=2b^4(1-19e)$. If that threshold is reached sooner, stop there. The ceiling gives\n\\[\n |T|D_X\\le2D\\bigl(\\log(2b^4-38)+\\rho\\bigr)\n \\le2D\\bigl(1+\\log(2b^4-38)\\bigr).\n\\]\nThe displayed translate budget follows from $\\log(2b^4-38)\\le\\log2+4\\log b$, $\\log(1+2b^2)\\ge\\log2+2\\log b$ and $2\\le3\\log2$. Restriction to $S$ loses at most\n\\[\n b^{-8}|T|D_X\\le2Db^{-8}\\bigl(1+\\log2+4\\log b\\bigr)\\le(8b-4)Db^{-8}\\le\\frac12Db^{-4},\n\\]\nwhere the last two inequalities use $1+\\log2\\le2$, $\\log b\\le b-1$ and $8b-4\\le b^4/2$ for $b\\ge3$. Adding this to the full-source loss $\\tfrac{39}{2}Db^{-4}$ proves the claim.\n\\end{proof}"
+    },
+    {
+      "file": "split/sec-thmC.tex",
+      "sha256": "bd83a3d21ccf4890b753bc76d7249a20ef715b38beedd4c018dcd148c5d678dc",
+      "lines": [
+        179,
+        206
+      ],
+      "reason": "completion retaining the selected rank",
+      "excerpt": "\\begin{proposition}[Completion with the rank retained; \\status{proved here}]\\label{prop:C-rank-sensitive}\nKeep the admissible data, and put $B_{\\mathrm{aux}}=2x_1^2b^2$.\nIf $y_1,\\ldots,y_n$ are any independent target forms of covolume at most $c$\nand index at most $\\delta$, then\n\\[\n c+2\\delta\\ge\n D(h-\\mathcal E-b)-(D-n)(B_{\\mathrm{aux}}+b).\n\\]\n\\status{deduced from the displayed bounds}\n\\end{proposition}\n\\begin{proof}\nThe spanning family of auxiliary forms completes every independent family to a\nbasis. The twist family, the inverse chain determinant bound and the carrying\nmatrices are chosen with the same hypotheses as above. The rank assumption\n$n\\ge(1-4/b^2)D$ was used only to replace the completion cost by $Db$.\nRetaining $n'=D-n$ in the product-formula inequality gives the assertion.\n\\end{proof}\n\nIn particular, the strengthened translate bound\n$n\\ge(1-20/b^4)D$ of Corollary~\\ref{cor:B-sharp-rank} gives\n\\[\n c+2\\delta\\ge\n D\\left(h-\\mathcal E-b-\\frac{40x_1^2}{b^2}-\\frac{20}{b^3}\\right).\n\\]\nThis records the benefit of the smaller missing dimension: the auxiliary\narchimedean allowance $2x_1^2b^2$ is paid for only $20D/b^4$ added forms.\n\nThe arithmetic inputs include Galois representations for automorphic forms on unitary groups \\cite{shin,CH}, class field theory and Euler systems over cyclotomic fields. The published existence theorems concern cohomological conjugate self-dual cuspidal representations of $\\mathrm{GL}_n$ over CM fields \\cite[Theorem~1.2]{shin}, \\cite[Theorem~3.2.3]{CH}; Shin assumes slight regularity in even rank, which Chenevier and Harris remove. Their use for unitary eigensystems also requires transfer and matched normalisations. The formal construction uses Shimura varieties and $p$-adic Hodge theory. It fixes a representation before choosing an $\\ell$-adic accuracy. For every positive accuracy and every nonempty open subset $V$ of the Galois group, there is a nonempty open $O\\subset V$ such that, outside finitely many places of prime norm, every geometric Frobenius representative in $O$ has characteristic-polynomial coefficients within that accuracy of the Hecke coefficients. Both $O$ and the finite exceptional set may depend on the accuracy and on $V$. Chebotarev density and continuity turn these approximations into exact coefficient limits, and hence trace identities. The local compatibility at spherical places supplies the unramified or crystalline and Hodge--Tate conditions required in the Selmer argument \\status{from the Lean}."
+    },
+    {
+      "file": "split/sec-det.tex",
+      "sha256": "5546ab69b67c7b4a84f692cc72d1e85e4ee47641736ad57ff11f1954b6fb7fa9",
+      "lines": [
+        663,
+        694
+      ],
+      "reason": "lower bound retaining the two Db terms",
+      "excerpt": "The three numerical allowances come from Section~\\ref{sec:thmC}\n\\status{from the Lean: \\nolinkurl{New.Data.integral_forms_long}}.\nThe chain allowance retains its sign. Since $n'\\le4D/b^2$,\n\\[\n n'(2x_1^2b^2+b)\\le D(8x_1^2+4/b)\\le Db.\n\\]\nThe second inequality follows from $b\\ge16x_1^2$ and $b^2\\ge8$, both implied by the admissible scale conditions. Hence the more precise conclusion is\n\\[\n D(h-\\mathcal E-2b)\\le c+2\\delta.\n\\]\n\\status{deduced from the intermediate inequalities in the proof of\n\\nolinkurl{New.Data.integral_forms_long}}\nUsing $b\\le\\mathcal E$ gives (H3). This identifies its three error allowances:\none $D\\mathcal E$ from the chain comparison, one $Db$ in that comparison,\nand one $Db$ for completion and auxiliary denominators.\n\nRetaining the smaller terms also quantifies the last absorption. Write\n$L=\\log b$ and $\\rho=n/D$. Substitution of the same $c$ as in (H2) gives\n\\[\n \\frac{m\\,\\mathrm{rem}}{\\mathcal E}\n \\le 1+\\frac{1+20\\log(1+2b^2)/L+2b/\\mathcal E}{\\rho}\n \\le 1+\n \\frac{41+20\\log(2+b^{-2})/L+2/(fxL^4)}{1-4/b^2}.\n\\]\nWe used $(n-D)h\\le0$, $a=xb$, and the stated index bound. The last\ncoefficient is $42+o(1)$ as $b\\to\\infty$. For $L\\ge40$ and $f,x\\ge1$,\nwe have $b\\ge64$, $\\rho\\ge999/1000$, $\\log(2+b^{-2})<1$ and\n$2/(fxL^4)<1/1000$. Thus the coefficient is at most\n$1+(41+1/2+1/1000)/(999/1000)=42500/999<43$.\nIt follows that $L\\ge43$ suffices for this final absorption into $faL^5$,\nonce all other admissibility conditions hold\n\\status{deduced from the displayed bounds}. Section~\\ref{sec:abc} uses the sufficient coarser form (H3). The sharper retained-rank estimate of Corollary~\\ref{cor:B-sharp-rank} makes the completion term $n'(B_{\\mathrm{aux}}+B_{\\mathrm{denom}})$ smaller still; the limiting coefficient remains $42$, since it comes from the two allowances $\\mathcal E$ and the index term $20\\log(1+2b^2)/\\log b\\to40$."
+    },
+    {
+      "file": "split/sec-abc.tex",
+      "sha256": "5490607ccfb05cec0d62ee34c4333f448a5fbb15b7aaf866775aaa3a1109d894",
+      "lines": [
+        133,
+        229
+      ],
+      "reason": "the coarse, formal and retained-rank routes",
+      "excerpt": "For a family $y_1,\\dots,y_n$ of target forms, the two quantities are as follows.\n\\begin{itemize}[leftmargin=2em]\n\\item \\emph{Covolume.} It has logarithmic squared covolume at most $c$ if $H_\\sigma\\le e^c$ for every automorphism $\\sigma$ of $\\C$, where $H_\\sigma$ is the Gram determinant \\eqref{eq:Hsigma} of the conjugated untwisted lifts $\\sigma v_i$, $v_i=\\Theta_1y_i$. This is the convention called ``covolume'' below; it contains no extra factor $1/2$. Equation~\\eqref{eq:CSdet} gives $|\\sigma(H)|\\le e^c$ for every conjugate of the fixed determinant $H$. The exponential form also includes a dependent family whose Gram determinant is zero. \\status{from the Lean: \\texttt{CovolumeLe}}\n\\item \\emph{Index.} It has index at most $\\delta$ if there are numbers $\\delta_\\ell\\ge0$, chosen once for all finite embeddings and twists, with\n\\[\n \\sum_{\\ell\\in F}\\delta_\\ell\\log\\ell\\le\\delta\n \\qquad\\text{for every finite set $F$ of primes},\n\\]\nand the following property. For every prime $\\ell$ and every field isomorphism $\\iota:\\C\\simeq\\overline{\\Q_\\ell}$ (a finite embedding above $\\ell$), there is a matrix $U_\\iota$ with $\\iota$-integral entries and determinant valuation at most $\\delta_\\ell$, normalised by $v_\\ell(\\ell)=1$, which carries the family into vectors whose lifts $\\Theta_\\xi$ are integral at $\\iota$ for every allowed $m$-fold twist of conductor prime to $\\ell$. The matrix is chosen before the twist. Thus its cost is uniform at all embeddings above $\\ell$, and the displayed sum is one global budget. \\status{from the Lean: \\texttt{IndexLe}}\n\\end{itemize}\nThe factor $2\\delta$ in Theorem~C comes from the two slots of the hermitian pairing. At $\\iota$, choose a permitted twist and use both $U_\\iota$ and $U_{\\iota\\circ\\mathrm{conj}}$ for that same twist. Their determinant valuations contribute at most $2\\delta_\\ell$. This follows from the twist-uniform index condition and uses no equality between the two local valuations. Summing gives $2\\delta$; the local determinant estimate is \\status{from the Lean: \\texttt{norm\\_pow\\_mul\\_det\\_gram\\_le}}.\nThree theorems supply the comparison \\status{from the Lean}; their precise forms and proofs are in Sections~\\ref{sec:thmA}--\\ref{sec:thmC}:\n\\begin{itemize}[leftmargin=2.5em]\n\\item[(A)] \\emph{Short forms.} (a) The integral source forms whose lifts, after every translation $g\\in G$ and at every conjugate, have squared length at most\n\\begin{equation}\n e^{\\,h-m\\cdot\\mathrm{rem}+fa(\\log b)^4}\n\\end{equation}\nspan the source space $S$. (b) The target forms obtained from integral source forms by a set $T$ of translations have index at most $|T|\\cdot\\dim S\\cdot2fa(\\log b)^3$.\n\\item[(B)] \\emph{Enough forms.} Finitely many translates of their images span at least $(1-4/b^2)D$ dimensions of the $D$-dimensional target space.\n\\item[(C)] \\emph{Integral forms are long.} If $n\\ge(1-4/b^2)D$ independent target forms have index at most $\\delta$ and covolume at most $c$, then\n\\begin{equation}\n D\\bigl(h-3fa(\\log b)^4\\bigr)\\le c+2\\delta.\n\\end{equation}\n\n\\end{itemize}\n\\subsection*{The cancellation}\nWrite $L=\\log b$ and $\\mathcal E=faL^4$. Theorem~\\ref{thm:B} gives $D>0$ and a set $T$ with $|T|\\dim S\\le5D\\log(1+2b^2)$. Its translated images span a subspace of dimension $n\\ge(1-4/b^2)D$.\n\nUse the set of integral source forms supplied by (A), whose length bound holds simultaneously for every translate and every conjugate. If $\\mathcal S$ denotes this set, linearity gives\n\\[\n \\operatorname{span}_{\\C}\\!\\bigcup_{g\\in T}g\\mathfrak p(\\mathcal S)\n =\\sum_{g\\in T}g\\mathfrak p\\bigl(\\operatorname{span}_{\\C}\\mathcal S\\bigr)\n =\\sum_{g\\in T}g\\mathfrak p(S).\n\\]\nChoose $n$ independent forms from the union on the left. Each has an integral preimage in $\\mathcal S$ and retains the simultaneous length bound. Theorem A(b) therefore applies to this same family and gives\n\\[\n \\delta\\le2|T|\\dim S\\,faL^3\\le10D\\log(1+2b^2)\\,faL^3.\n\\]\nEach untwisted lift has squared length at most $\\exp(h-m\\cdot\\mathrm{rem}+\\mathcal E)$ at every conjugate. Hadamard's inequality therefore gives the logarithmic covolume bound\n\\begin{equation}\n c=n\\bigl(h-m\\cdot\\mathrm{rem}+\\mathcal E\\bigr),\n\\end{equation}\nand (C) gives the lower bound\n\\begin{equation}\n D(h-3\\mathcal E)\\le c+2\\delta,\\qquad\\text{where }\\Bigl(1-\\frac4{b^2}\\Bigr)D\\le n\\le D,\\quad \\delta\\le10D\\log(1+2b^2)fa(\\log b)^3.\n\\end{equation}\nCombining,\n\\begin{equation}\n n\\cdot m\\cdot\\mathrm{rem}\\ \\le\\ (n-D)\\,h+(3D+n)\\,\\mathcal E+2\\delta .\n\\end{equation}\nThe term $(n-D)h$ is nonpositive because $n\\le D$ and $h\\ge0$. After dropping it, divide by $n$. For $b\\ge3$ the rank bound gives $n\\ge D/2>0$, and hence\n\\begin{equation}\n \\begin{aligned}\n m\\cdot\\mathrm{rem}\n &\\le\\Bigl(1+\\frac{3D}{n}\\Bigr)\\mathcal E+\\frac{2\\delta}{n}\n \\le7\\mathcal E+\\frac{4\\delta}{D}\\\\\n &\\le7faL^4+40\\log(1+2b^2)\\,faL^3.\n \\end{aligned}\n\\end{equation}\nThe constant $7$ is $1+3\\cdot2$, and the constant $4$ comes from $2\\delta/n\\le4\\delta/D$. Also $1+2b^2\\le b^3$ for $b\\ge3$, so the last expression is at most $(7+120)faL^4=127faL^4$. For $L\\ge127$ this is at most $faL^5$, giving\n\\begin{equation}\\tag{M}\n m\\cdot\\mathrm{rem}\\ \\le\\ f\\,a\\,(\\log b)^5\n\\end{equation}\n\\status{(A), (B), (C) from the Lean; deduction proved here; \\texttt{star\\_inequality}}. These are sufficient thresholds for this last absorption; the construction has already required $x$ to be large enough for its other conditions.\n\nThe formal deduction first replaces $n(h+\\mathcal E)$ by $D(h+\\mathcal E)$. It therefore obtains the slightly larger intermediate allowance $8\\mathcal E+4\\delta/D$, which is at most $128faL^4$ and gives the same (M). The hypothesis $n\\ge(1-4/b^2)D$ is used in Theorem C to pay for completing the family to a basis. Once that theorem is available, the division above uses only $n\\ge D/2$.\n\nRetaining the rank fraction gives a smaller allowance with the same sign\ncondition on $h$. Put\n\\[\n I=10\\log(1+2b^2)faL^3,\\qquad \\theta=n/D\\ge1-4/b^2.\n\\]\nThe index bound is $\\delta\\le DI$. Since\n$\\log(1+2b^2)=2L+\\log(2+b^{-2})$, division of the comparison gives\n\\[\n \\begin{aligned}\n m\\,\\mathrm{rem}\n &\\le\\left(1+\\frac3\\theta\\right)\\mathcal E+\\frac{2I}\\theta\\\\\n &=\\left(1+\\frac{43+20\\log(2+b^{-2})/L}{\\theta}\\right)\\mathcal E.\n \\end{aligned}\n\\]\nFor $L\\ge45$, $b=e^L\\ge1+L\\ge46$, so\n$\\theta\\ge1-4/46^2\\ge99/100$. Also $b\\ge2$ gives\n$2+b^{-2}\\le9/4<e$, hence $\\log(2+b^{-2})<1$. Therefore\n\\[\n m\\,\\mathrm{rem}\\le\n \\left(1+\\left(43+\\frac{20}{45}\\right)\\frac{100}{99}\\right)faL^4\n =\\frac{39991}{891}faL^4<45faL^4\\le faL^5.\n\\]\nThis proves (M) already for $L\\ge45$, subject to the other admissibility\nconditions. The bound $h\\ge0$ suffices throughout. The coefficient in the\npreceding display before the estimates tends to $44$ as $b\\to\\infty$.\nThe earlier allowance $65\\mathcal E$ follows from $I\\le30\\mathcal E$ and\n$\\theta\\ge63/64$ when $b\\ge16$. Keeping the two terms $Db$ inside\nTheorem~C gives the coefficient $42500/999<43$ of\nSection~\\ref{sec:det} for $L\\ge40$; that refinement uses the more detailed\nlower bound there."
+    }
+  ]
+}

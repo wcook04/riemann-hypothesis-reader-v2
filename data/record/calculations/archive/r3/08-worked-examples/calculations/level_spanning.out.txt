@@ -1,0 +1,32 @@
+STEP 12: level window; b=2^32, k=3, f=4, m=2
+log kappa_bar=16 log 2; G0=330 log 2; lambda=122 log 2
+lambda=84.563956028313; width sqrt(log b)=4.709640090062; upper endpoint=89.273596118375
+f*k*log(b)/4 = 66.542129333755
+N=2^127-1: Lucas-Lehmer prime; in_window=True; delta=3.465735902800; bracket/a=391.628157016369; log moment inflation=41.588830833597
+N=2^521-1: Lucas-Lehmer prime; in_window=False; delta=276.565725043418; bracket/a=118.528167875751; log moment inflation=3318.788700521018
+Scope: the N-dependent factor is isolated; the remaining formal data and moment estimates are separate inputs.
+
+STEP 12: rational normalisation
+prime=5 gain=17/3 error=2/3 floor(gain-error)=5
+prime=7 gain=13/4 error=3/5 floor(gain-error)=2
+prime=13 gain=0 error=3/2 floor(gain-error)=-2
+c_B = 169/153125 raw scalar = 5359375/13 normalised scalar = 455
+squared-length multiplier = 28561/23447265625 ; log change = -13.618222290716
+
+STEP 13: exact cyclic permutation model
+D=20, d_X=2; squared Hilbert-Schmidt correlations by g: [2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+sum correlations = 4 = d_X^2; exact normalised moment equality
+greedy translates: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18] span dimension: 20 |T|*d_X: 20
+
+STEP 13: geometric recurrence and uniform stopped guarantee
+b=10, D=10^10, d_X=10^8, dim S=d_X-1; q = 249/250
+first step reaching 2/b^2: 977
+missing share before/after = 0.020003882805 / 0.019923867274
+restriction loses at most 977 dimensions.
+Displayed exact recurrence: integer rank lower bound = 9800760351
+Conditional contraction can stop earlier at share 2/b^2.
+Uniform stopped guarantee: D*(1-2/b^2)-977 = 9799999023
+required rank >= 9600000000
+|T|*dim S <= 97699999023 ; 5D log(1+2b^2) = 265165245402.953796
+Scope: exact geometric sequence and the uniform guarantee from conditional contraction; not a realised automorphic family.
+All assertions passed.

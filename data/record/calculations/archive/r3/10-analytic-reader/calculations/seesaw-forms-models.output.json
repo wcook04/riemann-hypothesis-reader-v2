@@ -1,0 +1,63 @@
+{
+  "ramified_averages": {
+    "N_in_this_model": 5,
+    "one_place_dimension": 4,
+    "zero_average_dimension": 3,
+    "two_place_dimension": 16,
+    "two_zero_averages_dimension": 9,
+    "squared_norm_of_(I-T)e0": "2",
+    "operator_bound_per_place": "||(I-T)v||^2 <= 4 ||v||^2"
+  },
+  "one_congruence_cost": {
+    "matrix": [
+      [
+        "5",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "determinant": "5",
+    "transformed_vector": [
+      "10",
+      "5"
+    ],
+    "valuation_cost": 1
+  },
+  "cyclic_orbit_moment": {
+    "source_dimension": 1,
+    "target_dimension": 4,
+    "group_order": 4,
+    "unnormalised_moment": "1",
+    "orbit_sum_is_identity": true,
+    "invariant_line_projected_moment": "1/4"
+  },
+  "projection_before_or_after_summing": {
+    "unprojected_terms": [
+      "289/256",
+      "225/256"
+    ],
+    "projected_terms": [
+      "1",
+      "1"
+    ],
+    "unprojected_total": "257/128",
+    "projected_total": "2",
+    "orbit_sum_identity_verified": true,
+    "compression_identity_verified": true
+  },
+  "greedy_contraction_illustration": {
+    "target_dimension": 1000,
+    "source_dimension": 20,
+    "b": 10,
+    "missing_fraction_multiplier": "124/125",
+    "stopping_threshold": "1/50",
+    "steps_sufficient_in_recurrence": 488,
+    "missing_fraction_after_steps": 0.019847052168048124,
+    "steps_times_source_dimension": 9760,
+    "theorem_budget_approx": 26516.524540295377,
+    "scope": "abstract recurrence only; these numbers are not admissible data for the paper"
+  }
+}

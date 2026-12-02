@@ -1,0 +1,63 @@
+/* The Library guide panel uses a short lead, a source measure and a quiet
+   audience line. Retain the surrounding reader's native modal and type scale. */
+.reader-guide {
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reader-guide > h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font: 500 var(--fs-h3, 1.4rem)/1.3 var(--font-serif);
+}
+.reader-guide h4 {
+  margin: 1.2rem 0 0.35rem;
+  font: 600 1.05rem/1.35 var(--font-serif);
+}
+.reader-guide p {
+  max-width: var(--evidence-measure, 65ch);
+  margin: 0.4rem 0 0.9rem;
+  line-height: var(--evidence-lh, 1.5);
+}
+.guide-panel__lead {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.guide-panel__who,
+.guide-links small {
+  color: var(--ink-2);
+  font: 400 var(--fs-sm, 0.85rem)/1.5 var(--font-sans);
+}
+.guide-panel__text {
+  max-width: var(--evidence-measure, 65ch);
+  font-size: var(--evidence-fs, 1rem);
+}
+.guide-fold {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+}
+.guide-fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.guide-links {
+  list-style: none;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+}
+.guide-links li {
+  padding: 0.27rem 0;
+}
+.guide-links small {
+  display: block;
+  font-size: 0.77rem;
+}
+.guide-back,
+.guide-read {
+  display: inline-block;
+  margin-top: 0.9rem;
+}
+.reader-guide .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
