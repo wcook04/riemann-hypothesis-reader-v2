@@ -109,7 +109,9 @@ def validate(root, base_rows):
                "expansions": {"labels": set(exp_labels), "citations": fbib}}
     backend.verify_rows((rows, layer, exps), sections, offsets, tex, decls, targets, backend.original_pages(root))
     for row in rows["ties"]:
-        proof.check_range(row["lean_name"], decls[row["lean_name"]]["path"], row["lines"])
+        name = row["lean_name"]
+        declaration = decls[name]
+        proof.check_range(declaration.get("qualified_name", name), declaration["path"], row["lines"])
     for row in rows["literature_ties"]:
         backend.check(row["relation"] in RELATIONS, f"{row['id']}: unknown literature relation")
     anchors = {r["anchor_id"] for r in backend.read(data / "record/annotations.json")["annotations"]}
