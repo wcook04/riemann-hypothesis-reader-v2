@@ -110,11 +110,23 @@ try {
   await page.waitForFunction(
     () => document.querySelector("#paper").scrollTop > 1000,
   );
-  const place = await paper.evaluate((el) => el.scrollTop);
   const header = await page.locator(".masthead").boundingBox();
   assert.ok(header.y >= 0 && header.y < 2);
-  await dock.evaluate((el) => (el.scrollTop = 100));
-  assert.equal(await paper.evaluate((el) => el.scrollTop), place);
+  const positions = await dock.evaluate(async (el) => {
+    const paper = document.getElementById("paper");
+    const heading = paper.querySelector('[data-manuscript-part="sec-sum"]');
+    const offset = paper.scrollTop;
+    const top = heading.getBoundingClientRect().top;
+    el.scrollTop = 100;
+    const immediateOffset = paper.scrollTop;
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    // Browser scroll anchoring may compensate for a late font or formula.
+    // The printed line must stay at the same spot in the viewport.
+    return { offset, immediateOffset, top, after: heading.getBoundingClientRect().top };
+  });
+  assert.equal(positions.immediateOffset, positions.offset);
+  assert.ok(Math.abs(positions.after - positions.top) <= 1, JSON.stringify(positions));
   await page.keyboard.press("3");
   await page.getByRole("tab", { name: "Sources", selected: true }).waitFor();
   await page.keyboard.press("2");
@@ -172,7 +184,9 @@ try {
   await snapshot("expanded-desktop");
   // An explicit return to a *selected* expansion also retains where the reader
   // had scrolled after the selection was centred, including its local note.
-  await evidence.locator(".dock-reading").waitFor();
+  await evidence.locator("[data-inline-line]").first().waitFor();
+  await evidence.locator(".lg__subject").waitFor();
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => {
     const region = document.querySelector(".right-rail .dock-reading");
     return region && region.scrollHeight > region.clientHeight + 2;
