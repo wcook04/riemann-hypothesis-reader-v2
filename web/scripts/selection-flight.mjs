@@ -61,7 +61,15 @@ async function setup(reducedMotion = "no-preference", pause = false) {
     { pause },
   );
   await page.goto(base.href);
-  await page.locator(first).waitFor();
+  const index = await page.request.get(new URL("data/reader.json", base).href);
+  assert.ok(index.ok());
+  const { sections } = await index.json();
+  // Exercise hover on the stable manuscript. Startup is tested independently.
+  await page.waitForFunction(
+    (count) => document.querySelectorAll("#paper [data-document]").length >= count,
+    sections.length,
+  );
+  await page.evaluate(() => document.fonts.ready);
   await page.locator(first).scrollIntoViewIfNeeded();
   return page;
 }
@@ -98,13 +106,18 @@ try {
     () => window.flights.length && !document.querySelector(".selection-flight"),
   );
   const flight = await page.evaluate(() => window.flights[0]);
-  assert.match(flight.text, /Lean/);
   assert.ok(flight.framesSeen >= 2);
   assert.ok(
     Math.hypot(...flight.frames.at(-1).map((x, i) => x - flight.frames[0][i])) >
       50,
   );
   const title = visibleRecord.locator(".dock-reading .record-line strong");
+  assert.equal(await title.textContent(), "Dirichlet L-functions");
+  assert.equal(flight.text, await title.textContent());
+  assert.match(
+    await visibleRecord.locator(".dock-reading .record-kind").textContent(),
+    /Lean/,
+  );
   assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
   if (shots)
     await page.screenshot({
