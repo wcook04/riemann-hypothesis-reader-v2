@@ -209,7 +209,8 @@
     "grh/src/New/UpperBound/Size/ShortColumns.lean": "7ce9646f50453e778268733ce602becd805493c6",
     "grh/src/Statements.lean": "1cd1bce93344065936b2b392b23306254e0785ef"
   },
-  "declarations_sha256": "672016f67bb7439333cfbf20cba2dd7d62f655d4d9f2e28d2765372c1e38690f",
+  "declarations_sha256": "b0b6af739140551953abe95781c14dc496a82e82681c4b1e4c16ab6dc16bfa93",
+  "declarations_v2_0_0_sha256": "672016f67bb7439333cfbf20cba2dd7d62f655d4d9f2e28d2765372c1e38690f",
   "calculation_index_sha256": "c246ef91c281805a52d86e19cfede532638ace43f24954e2bf47aee4b4a0693e",
   "calculation_files": {
     "data/original/witnesses.json": "9d058578b73b642b48816cefaf431a9396d9db3df3b5c22a41bccae82e49c986",
