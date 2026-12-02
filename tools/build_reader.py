@@ -323,6 +323,41 @@ def printed_numbers(text, section_num, labels):
     return iter(displays), iter(statements)
 
 
+AUTHOR_DISPLAY = re.compile(
+    r"\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}|\\\[(.*?)\\\]|(?<!\\)\$\$(.*?)\$\$",
+    re.DOTALL,
+)
+
+
+def bind_formula_sources(html, tex, first_line):
+    """Bind each native display to its own authored TeX before any HTML marker substitution."""
+    # Preserve source offsets while ignoring delimiters in TeX comments.
+    source_text = re.sub(r"(?<!\\)%[^\n]*", lambda m: " " * len(m[0]), tex)
+    matches = iter(AUTHOR_DISPLAY.finditer(source_text))
+
+    def bind(element):
+        m = next(matches, None)
+        check(m is not None, "rendered display has no authored formula")
+        env = m[1] or ("brackets" if m[3] is not None else "dollars")
+        body = next(x for x in m.groups()[1:] if x is not None)
+        labels = LABEL.findall(body)
+        source = LABEL.sub("", body).strip()
+        if env.rstrip("*") in ("align", "gather"):
+            source = r"\begin{" + env + "}\n" + source + "\n" + r"\end{" + env + "}"
+        start, end = tex_lines(tex, m.start(), m.end(), first_line)
+        attrs = (
+            f' data-source-tex="{attr(source)}" data-source-environment="{attr(env)}"'
+            f' data-source-lines="{start}-{end}"'
+        )
+        if labels:
+            attrs += f' data-source-labels="{attr(" ".join(labels))}"'
+        return element[0] + attrs
+
+    html = re.sub(r'<math display="block"', bind, html)
+    check(next(matches, None) is None, "authored formula has no rendered display")
+    return html
+
+
 def nav_title(text):
     # These titles are plain text except for a handful of paper symbols.
     return re.sub(r"\$([^$]+)\$", lambda m: m.group(1), text).replace(r"\chi", "χ").replace(r"\Delta", "Δ")
@@ -643,6 +678,7 @@ def build(root, out):
         nested = by_section[ident]
         anchors, inserts = anchor_map(ident, texts[ident], located, nested, offsets[ident])
         html = render.document(texts[ident], inserts, "expansions" if ident in exps else "short", ident)
+        html = bind_formula_sources(html, texts[ident], offsets[ident])
         for aid, anchor in anchors.items():
             for rid in anchor["records"]:
                 row_locations[rid]["anchor"] = aid

@@ -285,7 +285,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkOperator.lean#L230-L235",
     "title": "Frobenius congruence for oriented embeddings",
     "summary": "If $p$ is inert in $K$, $e$ is odd, $\\mathfrak l\\ne\\overline{\\mathfrak l}$ and $\\tau'=(-p^e)\\tau$ with both induced places in $\\{\\mathfrak l,\\overline{\\mathfrak l}\\}$, the embeddings $\\iota_\\tau,\\iota_{\\tau'}$ oriented towards $\\mathfrak l$ satisfy $\\iota_{\\tau'}(x)\\equiv\\iota_\\tau(x)^{p^e}\\pmod{p\\mathcal O_\\iota}$ for every $x\\in\\mathcal O_{E,\\mathfrak l}$, with $\\mathcal O_\\iota$ the induced valuation ring in $\\mathbb C$.",
-    "statement": "lemma dvd_letterEmbedding_sub_pow {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]\n    [PadicPlace p] {l : FinPlace D.E} (h_inert : chiK P.d p = -1) (hl : l.IsSplit) {e : ℕ}\n    (he : Odd e) {σ σ' : D.Φ} (h_next : σ' = D.placeOfInt (-p ^ e) * σ)\n    (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)\n    (hσ' : inducedPlace σ' = l ∨ inducedPlace σ' = star l) (x : l.valuationSubringAtPrime D.E) :\n    (p : embValRing) ∣ letterEmbedding σ' hσ' x - letterEmbedding σ hσ x ^ p ^ e := by"
+    "statement": "lemma dvd_letterEmbedding_sub_pow {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]\n    [PadicPlace p] {l : FinPlace D.E} (h_inert : chiK P.d p = -1) (hl : l.IsSplit) {e : ℕ}\n    (he : Odd e) {σ σ' : D.Φ} (h_next : σ' = D.placeOfInt (-p ^ e) * σ)\n    (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)\n    (hσ' : inducedPlace σ' = l ∨ inducedPlace σ' = star l) (x : l.valuationSubringAtPrime D.E) :\n    (p : embValRing) ∣ letterEmbedding σ' hσ' x - letterEmbedding σ hσ x ^ p ^ e := by",
+    "qualified_name": "New.Data.dvd_letterEmbedding_sub_pow"
   },
   "partnerExponents_of_inert": {
     "catalogue_key": "CM.exponents",
@@ -297,7 +298,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/FormalGroup/PrimeNotation.lean#L192-L193",
     "title": "The odd partner exponents",
     "summary": "If $d$ is prime and $\\chi_d(p)=-1$, the partner exponents are $I_p^\\circ=\\{1,3,5,\\ldots\\}$.",
-    "statement": "lemma partnerExponents_of_inert {d p : ℕ} [Fact d.Prime] (h_inert : chiK d p = -1) :\n    partnerExponents d p = {e : ℕ | Odd e} := by"
+    "statement": "lemma partnerExponents_of_inert {d p : ℕ} [Fact d.Prime] (h_inert : chiK d p = -1) :\n    partnerExponents d p = {e : ℕ | Odd e} := by",
+    "qualified_name": "New.partnerExponents_of_inert"
   },
   "New.Parameters.E": {
     "catalogue_key": "CM.field",
@@ -321,7 +323,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L755-L757",
     "title": "Odd Frobenius powers on algebraic integers",
     "summary": "For an inert prime $p$, every odd $n$ and every $y\\in\\mathcal O_E$ satisfy $y^{p^n}\\equiv g_{-p^n}(\\overline y)\\pmod{p\\mathcal O_E}$, where $g_a$ fixes $K$ and sends $\\zeta_q$ to $\\zeta_q^a$.",
-    "statement": "lemma natCast_dvd_pow_sub_galOfPlaceInt_star (hp_inert : chiK P.d p = -1) {n : ℕ} (hn : Odd n)\n    (y : 𝓞 (P.E s)) :\n    (p : 𝓞 (P.E s)) ∣ y ^ p ^ n - galOfPlaceInt (P.placeOfInt s (-p ^ n)) (star y) := by"
+    "statement": "lemma natCast_dvd_pow_sub_galOfPlaceInt_star (hp_inert : chiK P.d p = -1) {n : ℕ} (hn : Odd n)\n    (y : 𝓞 (P.E s)) :\n    (p : 𝓞 (P.E s)) ∣ y ^ p ^ n - galOfPlaceInt (P.placeOfInt s (-p ^ n)) (star y) := by",
+    "qualified_name": "New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star"
   },
   "New.kronecker_limit": {
     "catalogue_key": "CM.kronecker",
@@ -369,7 +372,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L204-L204",
     "title": "The normalised period constant",
     "summary": "The period constant is $\\Omega=e^{C_d}\\,2\\pi/\\operatorname{rd}_E$, where $C_d=\\gamma-\\Re(L'/L)(1,\\chi_d)$ and $\\operatorname{rd}_E=|\\operatorname{disc}E|^{1/[E:\\mathbb Q]}$.",
-    "statement": "def bigOmega : ℝ := Real.exp (chowlaSelbergConst P.d) * (2 * Real.pi / rootDiscr (P.E s))"
+    "statement": "def bigOmega : ℝ := Real.exp (chowlaSelbergConst P.d) * (2 * Real.pi / rootDiscr (P.E s))",
+    "qualified_name": "New.Parameters.bigOmega"
   },
   "CMLattice.chowla_selberg": {
     "catalogue_key": "CM.period",
@@ -381,7 +385,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/ChowlaSelberg.lean#L696-L702",
     "title": "The areas of all conjugate CM lattices",
     "summary": "For a normalised CM lattice with prime $d\\equiv7\\pmod8$, there is one $u\\in\\mathbb C$ with $|\\iota_p(u)|_p=1$ at every finite place such that $A_{\\Lambda^\\sigma}|\\sigma(u)|^2=2\\pi^2e^{C_d}/\\sqrt d$ for every $\\sigma\\in\\operatorname{Aut}(\\mathbb C/K)$.",
-    "statement": "lemma CMLattice.chowla_selberg (C : CMLattice d) :\n    ∃ u : ℂ,\n      -- `u` has norm one at every `p`-adic place\n      (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], ‖ιₚ u‖ = 1) ∧\n      -- the area of every conjugate lattice\n      ∀ σ : Gal(ℂ/QuadField d),\n        (C.galConjugate σ).area * ‖σ u‖ ^ 2 = π * rexp (chowlaSelbergConst d) * (2 * π / √d) := by"
+    "statement": "lemma CMLattice.chowla_selberg (C : CMLattice d) :\n    ∃ u : ℂ,\n      -- `u` has norm one at every `p`-adic place\n      (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], ‖ιₚ u‖ = 1) ∧\n      -- the area of every conjugate lattice\n      ∀ σ : Gal(ℂ/QuadField d),\n        (C.galConjugate σ).area * ‖σ u‖ ^ 2 = π * rexp (chowlaSelbergConst d) * (2 * π / √d) := by",
+    "qualified_name": "New.CMLattice.chowla_selberg"
   },
   "chiK_eq_one_of_dvd": {
     "catalogue_key": "CM.splitting",
@@ -393,7 +398,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L144-L144",
     "title": "Every prime in the modulus splits",
     "summary": "For the prescribed cyclotomic order $q$, every prime $p\\mid q$ satisfies $\\chi_d(p)=1$ and therefore splits in $K=\\mathbb Q(\\sqrt{-d})$.",
-    "statement": "lemma chiK_eq_one_of_dvd {p s : ℕ} (hp : p.Prime) (hp_dvd : p ∣ P.q₁ s) : chiK P.d p = 1 := by"
+    "statement": "lemma chiK_eq_one_of_dvd {p s : ℕ} (hp : p.Prime) (hp_dvd : p ∣ P.q₁ s) : chiK P.d p = 1 := by",
+    "qualified_name": "New.Parameters.chiK_eq_one_of_dvd"
   },
   "CMLattice.θ": {
     "catalogue_key": "CM.theta",
@@ -405,7 +411,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean#L738-L738",
     "title": "The normalised CM theta function",
     "summary": "For a marked CM lattice of area $A$ and distinguished point $t_0$ of order two, $\\theta(z)=e^{-\\pi z\\overline{t_0}/A}\\sigma(z+t_0)/\\sigma(t_0)$ is the twisted translate of its normalised sigma function.",
-    "statement": "def θ (z : ℂ) : ℂ := C.twistedTranslate 1 C.t C.σ z / C.twistedTranslate 1 C.t C.σ 0"
+    "statement": "def θ (z : ℂ) : ℂ := C.twistedTranslate 1 C.t C.σ z / C.twistedTranslate 1 C.t C.σ 0",
+    "qualified_name": "New.CMLattice.θ"
   },
   "exists_rescale_theta_eq_mul_expSubst": {
     "catalogue_key": "CM.thetaScale",
@@ -417,7 +424,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Exponent.lean#L240-L243",
     "title": "An integral factor after rescaling theta",
     "summary": "For prime $d\\equiv7\\pmod8$, a normalised CM lattice, any prime $p$ and $0\\ne\\varpi$ with $v_p(\\varpi)\\ge\\rho_p$, there is integral $W$ with $\\theta(\\varpi z)=W\\exp((\\varpi^{p+1}/p)\\Xi_\\varpi)$, where $\\Xi_\\varpi(z)=-(p/\\varpi^{p+1})g^\\flat(\\varpi z)$ and $g^\\flat$ selects the degrees $p+1\\bmod(q_p-1)$ of $-\\log\\theta$.",
-    "statement": "lemma exists_rescale_theta_eq_mul_expSubst {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)\n    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :\n    ∃ W : (valRingCp p)⟦X⟧, rescale ϖ (taylorVia ιₚ C.θ) =\n      seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • C.exponentSeries ϖ) := by"
+    "statement": "lemma exists_rescale_theta_eq_mul_expSubst {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)\n    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :\n    ∃ W : (valRingCp p)⟦X⟧, rescale ϖ (taylorVia ιₚ C.θ) =\n      seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • C.exponentSeries ϖ) := by",
+    "qualified_name": "New.CMLattice.exists_rescale_theta_eq_mul_expSubst"
   },
   "galOfPlace_placeOfInt_zeta": {
     "catalogue_key": "CM.zetaAction",
@@ -429,7 +437,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L424-L425",
     "title": "The cyclotomic Galois action",
     "summary": "For every integer $\\nu$ prime to the fixed modulus $Q$, the corresponding automorphism $g_\\nu\\in\\operatorname{Gal}(E/K)$ satisfies $g_\\nu(\\zeta_q)=\\zeta_q^\\nu$.",
-    "statement": "lemma galOfPlace_placeOfInt_zeta {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :\n    P.galOfPlace s (P.placeOfInt s ν) (P.ζ s) = P.ζ s ^ ν := by"
+    "statement": "lemma galOfPlace_placeOfInt_zeta {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :\n    P.galOfPlace s (P.placeOfInt s ν) (P.ζ s) = P.ζ s ^ ν := by",
+    "qualified_name": "New.Parameters.galOfPlace_placeOfInt_zeta"
   },
   "New.Data.lowerChainAtLevel_injective": {
     "catalogue_key": "ChainNorms.lowerChainAtLevel_injective",
@@ -609,7 +618,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean#L37-L42",
     "title": "Nonvanishing from bounds for every twist",
     "summary": "For $q_0>0$ with $8\\mid q_0$, $d_0\\equiv7\\pmod8$, $(d_0,q_0)=1$ and $\\beta>1/2$, if, for each prime $d\\equiv d_0\\pmod{q_0}$, $R_{d,q_0}(y)\\le y^{\\beta-1}$ eventually as $y\\to\\infty$, then $L(\\rho,\\psi)\\ne0$ for every $\\psi\\bmod q_0$ and every $\\rho\\ne1$ with $\\operatorname{Re}\\rho>\\beta$.",
-    "statement": "theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}\n    (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)\n    (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →\n      ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))\n    (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :\n    ψ.LFunction ρ ≠ 0 := by"
+    "statement": "theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}\n    (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)\n    (h_bound : ∀ d : Primes, (d : ℕ) ≡ d₀ [MOD q₀] →\n      ∀ᶠ x : ℝ in atTop, primeRemainder d q₀ x ≤ x ^ (β - 1))\n    (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) :\n    ψ.LFunction ρ ≠ 0 := by",
+    "qualified_name": "New.LFunction_ne_zero_of_primeRemainder_le"
   },
   "Data": {
     "catalogue_key": "Data.parameters",
@@ -621,7 +631,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L77-L77",
     "title": "Admissible scales, places and levels",
     "summary": "An admissible datum for fixed $q_0,d$ consists of scales $x,x_1,b$, ranks $m,r$, the field $E=K(\\zeta_{q_1})$, a sparse set $\\Phi_b$, its weights and primes $p_0,p_1,N$ with norm generators, subject to the stated size, congruence and divisibility conditions, including $\\sqrt{x}\\le m\\le2\\sqrt{x}$, $x^5\\le r\\le3x^5$ and $q_1x_1\\mid b$.",
-    "statement": "structure New.Data (P : Parameters) where"
+    "statement": "structure New.Data (P : Parameters) where",
+    "qualified_name": "New.Data"
   },
   "New.mostFrobenii": {
     "catalogue_key": "Defs.mostFrobenii",
@@ -1269,7 +1280,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L59-L65",
     "title": "Auxiliary forms span the target",
     "summary": "For some $e\\in\\mathbb Z$ and nonzero scalars $\\gamma(\\xi)$ with $\\gamma(1)=1$ and $|\\gamma(\\xi)|=(\\mathrm NQ(\\xi))^{e/2}\\prod_{0\\le i,j<m}T_{ij}(\\xi)$, the target space is spanned by forms $y$ whose lifts $\\gamma(\\xi)\\Theta_\\xi y$ are integral away from $Q(\\xi)$ and satisfy $\\|\\Theta_1y\\|_\\sigma^2\\le\\exp(2x_1^2b^2)$ for every $\\sigma$, where $T_{ij}$ are the grid-turn Hecke-value ratios.",
-    "statement": "theorem exists_span_isAuxiliaryForm_eq_top :\n    ∃ (e : ℤ) (γ : D.MFoldTwist → ℂ),\n      (∀ ϑ : D.MFoldTwist, γ ϑ ≠ 0) ∧\n      γ 1 = 1 ∧\n      (∀ ϑ : D.MFoldTwist, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n        ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧\n      span ℂ {y : D.targetForms | D.IsAuxiliaryForm γ y} = ⊤ := by"
+    "statement": "theorem exists_span_isAuxiliaryForm_eq_top :\n    ∃ (e : ℤ) (γ : D.MFoldTwist → ℂ),\n      (∀ ϑ : D.MFoldTwist, γ ϑ ≠ 0) ∧\n      γ 1 = 1 ∧\n      (∀ ϑ : D.MFoldTwist, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n        ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧\n      span ℂ {y : D.targetForms | D.IsAuxiliaryForm γ y} = ⊤ := by",
+    "qualified_name": "New.Data.exists_span_isAuxiliaryForm_eq_top"
   },
   "DescentPair.normalizedDescent": {
     "catalogue_key": "Forms.blockDescent",
@@ -1281,7 +1293,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/AuxiliaryPair.lean#L371-L371",
     "title": "Descent as a weighted class sum",
     "summary": "For the descent pair $(W,V)$, the normalised descent of an algebraic form $F$ on $V$ is $\\theta F(g)=\\sum_{[h]}\\mathcal J(g,h)(F(h))/|\\Gamma_h|$, where $\\mathcal J$ is its conjugate theta kernel and the sum runs over level classes on $V$ with stabilisers $\\Gamma_h$.",
-    "statement": "def normalizedDescent : O.FormV →ₗ[ℂ] G E O.signs → ℂ where"
+    "statement": "def normalizedDescent : O.FormV →ₗ[ℂ] G E O.signs → ℂ where",
+    "qualified_name": "New.DescentPair.normalizedDescent"
   },
   "chainDeterminant": {
     "catalogue_key": "Forms.chain",
@@ -1293,7 +1306,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean#L103-L103",
     "title": "Squared volume of the full chain",
     "summary": "For an $m$-fold twist $\\xi$, $Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)$ is the squared volume of the chain $\\Theta_\\xi$ on the whole target space of good forms on $Y_0$.",
-    "statement": "def chainDeterminant (ϑ : D.MFoldTwist) : ℂ := ((D.Θ ϑ).normDet : ℂ) ^ 2"
+    "statement": "def chainDeterminant (ϑ : D.MFoldTwist) : ℂ := ((D.Θ ϑ).normDet : ℂ) ^ 2",
+    "qualified_name": "New.Data.chainDeterminant"
   },
   "exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant": {
     "catalogue_key": "Forms.chainDet",
@@ -1305,7 +1319,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/NormOfChain.lean#L352-L357",
     "title": "Chain volume through comparison lifts",
     "summary": "There are constants $C>0$ and $e\\in\\mathbb Z$, independent of the $m$-fold twist $\\xi$, such that $Z(\\xi)=[C(\\mathrm NQ(\\xi))^{e/2}\\prod_{1\\le i<j\\le m}R_{ij}(\\xi)]^D\\prod_{j=1}^mZ_j(\\xi^j)$, where $D$ is the target dimension, $Z_j$ is the volume of the $j$-th comparison lift and $R_{ij}$ is its exchange ratio for the quotient of the two lift characters.",
-    "statement": "lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :\n    ∃ (C : ℝ) (e : ℤ), 0 < C ∧ ∀ ϑ : D.MFoldTwist,\n      D.chainDeterminant ϑ =\n        ((C * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n            ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ) : ℝ) : ℂ) ^ D.targetDim *\n          ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j := by"
+    "statement": "lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :\n    ∃ (C : ℝ) (e : ℤ), 0 < C ∧ ∀ ϑ : D.MFoldTwist,\n      D.chainDeterminant ϑ =\n        ((C * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *\n            ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ) : ℝ) : ℂ) ^ D.targetDim *\n          ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j := by",
+    "qualified_name": "New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant"
   },
   "compositeLift": {
     "catalogue_key": "Forms.composite",
@@ -1317,7 +1332,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L992-L993",
     "title": "The composite lift through the definite chain",
     "summary": "For a tame character $\\xi$, finitely supported coefficients $\\Psi$ and a source form $\\varphi$, $\\mathcal L_{\\xi,\\Psi}\\varphi$ is the chain of $m$ theta lifts through $X_0,\\ldots,X_m$ with the glued tensor of $\\Psi$ as datum, followed by the normalised restriction to $Y_m$.",
-    "statement": "noncomputable def compositeLift (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ) (φ : D.SourceForm) :\n    AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) :="
+    "statement": "noncomputable def compositeLift (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ) (φ : D.SourceForm) :\n    AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) :=",
+    "qualified_name": "New.Data.compositeLift"
   },
   "enough_forms": {
     "catalogue_key": "Forms.enough",
@@ -1329,7 +1345,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L448-L452",
     "title": "Theorem B: a nearly full span",
     "summary": "For admissible data, the target dimension $D$ is positive and some $T\\subseteq G$ satisfies $|T|\\dim S\\le5D\\log(1+2b^2)$ and $\\dim\\sum_{g\\in T}g\\mathfrak p(S)\\ge(1-4/b^2)D$, where $S$ is the ramified source space.",
-    "statement": "theorem enough_forms :\n    0 < D.targetDim ∧\n    ∃ t : Finset D.chosenGL,\n      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧\n      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range) :="
+    "statement": "theorem enough_forms :\n    0 < D.targetDim ∧\n    ∃ t : Finset D.chosenGL,\n      #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧\n      (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range) :=",
+    "qualified_name": "New.Data.enough_forms"
   },
   "card_Y_m": {
     "catalogue_key": "Forms.finalRank",
@@ -1341,7 +1358,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L661-L661",
     "title": "Rank of the terminal definite space",
     "summary": "The final Hermitian space has $\\dim_E Y_m=k+m(t+1)-1=\\dim_E X_m-1$.",
-    "statement": "lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :="
+    "statement": "lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :=",
+    "qualified_name": "New.Data.card_Y_m"
   },
   "heightLe_chainDeterminant_one_div": {
     "catalogue_key": "Forms.heightRatio",
@@ -1353,7 +1371,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L180-L185",
     "title": "Height of the inverse chain ratio",
     "summary": "For local $m$-fold twists $\\xi_\\iota$ of modulus prime to their residue primes, if all inverse ramified-pair $L$-ratios at $\\xi_\\iota^{\\pm j}$ have family height at most $x_1$ for $1\\le j\\le m$, bounds $D[fa(\\log b)^4/m-ku]$ for the heights of all $Z_j(1)/Z_j(\\xi_\\iota^j)$ imply a height bound $D[b+fa(\\log b)^4-h_{\\mathrm{main}}]$ for $Z(1)/Z(\\xi_\\iota)$, where $u=h_{\\mathrm{main}}/(mk)$.",
-    "statement": "lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasSmallRatios θ)\n    (h_single : ∀ j ∈ Icc 1 D.m,\n      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))\n        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j) :\n    HeightLe (D.targetDim * (D.b + D.f * D.a * D.logB ^ 4 - D.mainAmount))\n      fun ι : PrimePadicIso ↦ D.chainDeterminant (1 : D.MFoldTwist) / D.chainDeterminant (θ ι) := by"
+    "statement": "lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasSmallRatios θ)\n    (h_single : ∀ j ∈ Icc 1 D.m,\n      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))\n        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j) :\n    HeightLe (D.targetDim * (D.b + D.f * D.a * D.logB ^ 4 - D.mainAmount))\n      fun ι : PrimePadicIso ↦ D.chainDeterminant (1 : D.MFoldTwist) / D.chainDeterminant (θ ι) := by",
+    "qualified_name": "New.Data.heightLe_chainDeterminant_one_div"
   },
   "indexLe_normalizedPoincare": {
     "catalogue_key": "Forms.index",
@@ -1365,7 +1384,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L373-L375",
     "title": "Theorem A(b): index of selected translates",
     "summary": "For admissible data and finite $T\\subseteq G$, every finite family $y_i\\in\\bigcup_{g\\in T}g\\mathfrak p(S_{\\mathbb Z})$ has logarithmic index at most $2|T|(\\dim S)fa(\\log b)^3$ in the twisted target lattice, where $S_{\\mathbb Z}$ consists of ramified source forms integral at every finite embedding.",
-    "statement": "theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}\n    (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :\n    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)) := by"
+    "statement": "theorem indexLe_normalizedPoincare (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.targetForms}\n    (hy : ∀ i : Fin n, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :\n    D.targetLattice.IndexLe y (#t * finrank ℂ D.ramifiedSourceForms * (2 * D.errorUnit)) := by",
+    "qualified_name": "New.Data.indexLe_normalizedPoincare"
   },
   "integral_forms_long": {
     "catalogue_key": "Forms.long",
@@ -1377,7 +1397,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217",
     "title": "Theorem C: integral forms are long",
     "summary": "If $n\\ge(1-4/b^2)D$ independent target forms have index at most $\\delta$ and covolume at most $c$, then $D[h_{\\mathrm{main}}-3fa(\\log b)^4]\\le c+2\\delta$, with $D$ the target dimension.",
-    "statement": "theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}\n    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by"
+    "statement": "theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}\n    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by",
+    "qualified_name": "New.Data.integral_forms_long"
   },
   "normalizedPoincare": {
     "catalogue_key": "Forms.poincare",
@@ -1389,7 +1410,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L185-L185",
     "title": "The normalised Poincaré map",
     "summary": "The translate $g\\mathfrak p:S\\to T$ is $c_Bc_{\\mathrm{ss}}^{-1}|G|e_0g\\mathcal P$, with $S$ the ramified source space, $T$ the target space, $c_B>0$ the rational divisibility normalisation and $c_{\\mathrm{ss}}\\ne0$ the fixed seesaw scalar.",
-    "statement": "def normalizedPoincare (s : D.chosenGL) : D.ramifiedSourceForms →ₗ[ℂ] D.targetForms :="
+    "statement": "def normalizedPoincare (s : D.chosenGL) : D.ramifiedSourceForms →ₗ[ℂ] D.targetForms :=",
+    "qualified_name": "New.Data.normalizedPoincare"
   },
   "span_short_integralRamified_eq_top": {
     "catalogue_key": "Forms.short",
@@ -1401,7 +1423,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254-L257",
     "title": "Source forms with short lifts span",
     "summary": "For admissible data, the ramified source space $S$ is spanned by forms $\\varphi$ integral at every finite embedding for which $\\|\\Theta_1(g\\mathfrak p\\varphi)\\|_\\sigma^2\\le\\exp(h_{\\mathrm{main}}-m\\operatorname{rem}+fa(\\log b)^4)$ holds simultaneously for every $g\\in G$ and $\\sigma\\in\\operatorname{Aut}(\\mathbb C)$.",
-    "statement": "theorem span_short_integralRamified_eq_top :\n    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤\n        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤ := by"
+    "statement": "theorem span_short_integralRamified_eq_top :\n    span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n      (D.Θ 1 (D.normalizedPoincare s φ)).normSqAt σ ≤\n        exp (D.mainAmount - D.m * D.totalRemainder + D.f * D.a * D.logB ^ 4)} = ⊤ := by",
+    "qualified_name": "New.Data.span_short_integralRamified_eq_top"
   },
   "spaceY": {
     "catalogue_key": "Forms.targetSpace",
@@ -1413,7 +1436,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean#L244-L244",
     "title": "The Hermitian spaces of the lower chain",
     "summary": "For $j<m$, the chosen space $Y_j$ has Gram matrix $I_{n_j}\\oplus H_{m-1-j}$ and the prescribed lattice, where $n_j=k+j(t+1)$ and $H_s$ is antidiagonal with entries $1$ except for a central entry $-N$ when $s$ is odd, while $Y_j$ is standard for $j\\ge m$.",
-    "statement": "def spaceY : Space D.E (D.Y j) (D.signsY j) :="
+    "statement": "def spaceY : Space D.E (D.Y j) (D.signsY j) :=",
+    "qualified_name": "New.Data.spaceY"
   },
   "New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one": {
     "catalogue_key": "FrobeniusCongruence.norm_coeff_taylorVia_translatedX_eq_one",
@@ -1713,7 +1737,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/JetExponent.lean#L417-L425",
     "title": "Local prime sums against partner gains",
     "summary": "For $j<m$, a nonsplit prime $p<x_1$ and a set $S$ of removed long rows, $\\mathbf1_{\\Phi_a}(\\tau)s_p(a,\\tau)+ks_p(\\kappa(\\tau),\\tau)+\\nu_p\\mathbf1_{\\Phi_a\\cap S}(\\tau)a/x_1\\le\\nu_p[\\sum_eT_e+\\sum_{e\\text{ colliding}}a/p^e+2x^{60}\\lceil\\log_p\\lceil x_1\\rceil\\rceil]+\\gamma_p[c_j(\\tau)+a\\mathbf1_{\\Phi_a\\cap S}(\\tau)]$, where $s_p$ is the local prime sum, $T_e$ the remaining-diagram partner term, $c_j$ the low-column count, $\\nu_p=v_p(\\pi_p)$ and $\\gamma_p=\\nu_p\\sum_{e\\in I_p}p^{-e}$.",
-    "statement": "lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (hj : j < D.m) (hp : D.IsSmallNonsplit p)\n    (S : Finset D.Φ) (τ : D.Φ) :\n    (if τ ∈ D.aPlaces then D.localPrimeSum p D.a τ else 0) +\n        D.k * D.localPrimeSum p (D.weight τ) τ +\n        piPrimeValuation P.d p * (if τ ∈ D.aPlaces ∩ S then D.a / D.x₁ else 0) ≤\n      piPrimeValuation P.d p * ((∑' e : ℕ, partnerTerm p j S τ e) +\n          (∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) +\n          clog p ⌈D.x₁⌉₊ * (2 * D.x ^ 60)) +\n        gammaPrime P.d p * (D.lowColumns j τ + if τ ∈ D.aPlaces ∩ S then (D.a : ℝ) else 0) := by"
+    "statement": "lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (hj : j < D.m) (hp : D.IsSmallNonsplit p)\n    (S : Finset D.Φ) (τ : D.Φ) :\n    (if τ ∈ D.aPlaces then D.localPrimeSum p D.a τ else 0) +\n        D.k * D.localPrimeSum p (D.weight τ) τ +\n        piPrimeValuation P.d p * (if τ ∈ D.aPlaces ∩ S then D.a / D.x₁ else 0) ≤\n      piPrimeValuation P.d p * ((∑' e : ℕ, partnerTerm p j S τ e) +\n          (∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) +\n          clog p ⌈D.x₁⌉₊ * (2 * D.x ^ 60)) +\n        gammaPrime P.d p * (D.lowColumns j τ + if τ ∈ D.aPlaces ∩ S then (D.a : ℝ) else 0) := by",
+    "qualified_name": "New.Data.localPrimeSum_add_le_mul_tsum_partnerTerm_add"
   },
   "New.schurGrowthExponent": {
     "catalogue_key": "JetConjugatesAndBounds.schurGrowthExponent",
@@ -1881,7 +1906,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/Landau.lean#L217-L220",
     "title": "Residues vanish right of the bound",
     "summary": "If measurable $E$ satisfies $|E(v)|\\le Ce^v$ for $v\\ge0$, its transform $\\int_0^\\infty E(v)e^{(1-s)v}\\,dv$ continues meromorphically to $\\mathbb C$ with at most simple poles in $\\operatorname{Re}s>0$ and residues $r(s)$, and $\\beta>0$, $\\operatorname{Re}r(u)\\ge0$ for real $u>\\beta$ and eventually $E(v)\\le e^{(\\beta-1)v}$, then $r(\\rho)=0$ whenever $\\operatorname{Re}\\rho>\\beta$.",
-    "statement": "lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)\n    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))\n    {ρ : ℂ} (hρ : β < ρ.re) :\n    r ρ = 0 := by"
+    "statement": "lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)\n    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))\n    {ρ : ℂ} (hρ : β < ρ.re) :\n    r ρ = 0 := by",
+    "qualified_name": "New.IsPolar.landau"
   },
   "New.mem_integrableExpSet_of_summable_taylor": {
     "catalogue_key": "Landau.mem_integrableExpSet_of_summable_taylor",
@@ -1905,7 +1931,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L537-L539",
     "title": "Conjugated pairing as a class sum",
     "summary": "For forms $\\varphi,\\psi$ of the same level, character and weight, $\\langle\\varphi,\\psi\\rangle_\\sigma=\\sigma^{-1}\\!\\left(\\sum_L|\\Gamma_L|^{-1}\\overline{\\sigma\\varphi(L)}^{\\,t}C\\,\\sigma\\psi(L)\\right)$, where $C$ is the integral Gram matrix of the weight and $\\Gamma_L$ is the level-preserving stabiliser of the class $L$.",
-    "statement": "lemma LevelForm.innerAt_eq_stdClassSum :\n    innerAt σ φ φ' =\n      σ⁻¹ (stdClassSum (levelOf S.placeAt H) fun g : Gf E n ↦ gramForm (σ ∘ φ g) (σ ∘ φ' g)) := by"
+    "statement": "lemma LevelForm.innerAt_eq_stdClassSum :\n    innerAt σ φ φ' =\n      σ⁻¹ (stdClassSum (levelOf S.placeAt H) fun g : Gf E n ↦ gramForm (σ ∘ φ g) (σ ∘ φ' g)) := by",
+    "qualified_name": "New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum"
   },
   "classSum": {
     "catalogue_key": "Lattice.classSum",
@@ -1917,19 +1944,21 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Hecke/Basic.lean#L132-L132",
     "title": "Class sum with stabiliser weights",
     "summary": "For chosen representatives $g_c$ of $\\Gamma\\backslash G/K$, the class sum is $\\sum_c|\\Gamma\\cap g_cKg_c^{-1}|^{-1}f(g_c)$, with infinite stabilisers assigned weight $0$ and infinitely many nonzero weighted terms assigned total $0$.",
-    "statement": "def classSum [Module ℚ W] (Γ K : Subgroup G) (f : G → W) : W :="
+    "statement": "def classSum [Module ℚ W] (Γ K : Subgroup G) (f : G → W) : W :=",
+    "qualified_name": "New.classSum"
   },
   "CovolumeLe.sumElim": {
     "catalogue_key": "Lattice.fischer",
     "path": "grh/src/New/Reduction/Lattices/TwistedLattice.lean",
     "lines": [
-      207,
-      208
+      330,
+      332
     ],
-    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L207-L208",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L330-L332",
     "title": "Covolume after adjoining short vectors",
     "summary": "If a family $y$ has covolume at most $c$ and $n$ further vectors satisfy $\\|\\Theta_1z_i\\|_\\sigma^2\\le e^h$ for every $i$ and every automorphism $\\sigma$, the combined family $(y,z)$ has covolume at most $c+nh$.",
-    "statement": "lemma IndexLe.sumElim {y : S → V} {y' : S' → V} {δ δ' : ℝ} (hy : L.IndexLe y δ)\n    (hy' : L.IndexLe y' δ') : L.IndexLe (Sum.elim y y') (δ + δ') := by"
+    "statement": "lemma CovolumeLe.sumElim {y : S → V} {n : ℕ} {z : Fin n → V} {c h : ℝ} (hy : L.CovolumeLe y c)\n    (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp h) :\n    L.CovolumeLe (Sum.elim y z) (c + n * h) := by",
+    "qualified_name": "New.TwistedLattice.CovolumeLe.sumElim"
   },
   "CovolumeLe.norm_map_det_gram_le": {
     "catalogue_key": "Lattice.gram",
@@ -1941,7 +1970,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L294-L295",
     "title": "Conjugates of the Gram determinant",
     "summary": "If $y$ has covolume at most $c$, then $|\\sigma H|\\le e^c$ for every automorphism $\\sigma$ of $\\mathbb C$, where $H=\\det\\operatorname{Gram}(\\Theta_1y)$ is the scalar untwisted Gram determinant.",
-    "statement": "lemma CovolumeLe.norm_map_det_gram_le {y : S → V} {c : ℝ} (hy : L.CovolumeLe y c) (σ : ℂ ≃+* ℂ) :\n    ‖σ (gram ℂ (L.lift 1 ∘ y)).det‖ ≤ exp c := by"
+    "statement": "lemma CovolumeLe.norm_map_det_gram_le {y : S → V} {c : ℝ} (hy : L.CovolumeLe y c) (σ : ℂ ≃+* ℂ) :\n    ‖σ (gram ℂ (L.lift 1 ∘ y)).det‖ ≤ exp c := by",
+    "qualified_name": "New.TwistedLattice.CovolumeLe.norm_map_det_gram_le"
   },
   "covolume_add_index_nonneg": {
     "catalogue_key": "Lattice.product",
@@ -1953,7 +1983,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L477-L488",
     "title": "Product formula for a completed family",
     "summary": "For a twisted lattice with injective lifts and a basis $(y_1,\\ldots,y_n,z_1,\\ldots,z_{n^{\\prime}})$, covolume and index bounds $c,\\delta$ for $y$, a conjugate squared-norm bound $e^{B_s}$ for the untwisted lifts of $z$, scalars $\\gamma(\\xi)\\ne0$ for every $\\xi$ with $\\gamma(\\xi)\\Theta_\\xi z_i$ integral at every place allowing $\\xi$, and family-height bounds $B_d,B_v$ for $|\\gamma(\\xi_\\iota)|^{-2}$ and $Z(1)/Z(\\xi_\\iota)$ at allowed local twists imply $0\\le c+2\\delta+n^{\\prime}(B_s+B_d)+B_v$.",
-    "statement": "theorem covolume_add_index_nonneg {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}\n    (h_inj : ∀ ξ : T, Function.Injective (L.lift ξ))\n    (h_indep : LinearIndependent ℂ (Sum.elim y z)) (h_card : finrank ℂ V = n + n')\n    {θ : PrimePadicIso → T} (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι))\n    {c δ b_volume b_short b_denom : ℝ} (hc : L.CovolumeLe y c) (hδ : L.IndexLe y δ)\n    {γ : T → ℂ} (hγ_ne : ∀ ξ : T, γ ξ ≠ 0)\n    (hz_int : ∀ (i : Fin n') (ι : PrimePadicIso) (ξ : T), L.IsAllowed ι.prime ξ →\n      γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)\n    (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp b_short)\n    (hγ : HeightLe b_denom fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹)\n    (hZ : HeightLe b_volume fun ι : PrimePadicIso ↦ L.volume 1 / L.volume (θ ι)) :\n    0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume := by"
+    "statement": "theorem covolume_add_index_nonneg {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}\n    (h_inj : ∀ ξ : T, Function.Injective (L.lift ξ))\n    (h_indep : LinearIndependent ℂ (Sum.elim y z)) (h_card : finrank ℂ V = n + n')\n    {θ : PrimePadicIso → T} (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι))\n    {c δ b_volume b_short b_denom : ℝ} (hc : L.CovolumeLe y c) (hδ : L.IndexLe y δ)\n    {γ : T → ℂ} (hγ_ne : ∀ ξ : T, γ ξ ≠ 0)\n    (hz_int : ∀ (i : Fin n') (ι : PrimePadicIso) (ξ : T), L.IsAllowed ι.prime ξ →\n      γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)\n    (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp b_short)\n    (hγ : HeightLe b_denom fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹)\n    (hZ : HeightLe b_volume fun ι : PrimePadicIso ↦ L.volume 1 / L.volume (θ ι)) :\n    0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume := by",
+    "qualified_name": "New.TwistedLattice.covolume_add_index_nonneg"
   },
   "covolumeLe_of_normSqAt_le": {
     "catalogue_key": "Lattice.upper",
@@ -1965,7 +1996,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean#L317-L319",
     "title": "Covolume from squared lengths",
     "summary": "If $n$ vectors satisfy $\\|\\Theta_1z_i\\|_\\sigma^2\\le e^h$ for every $i$ and every automorphism $\\sigma$ of $\\mathbb C$, their covolume is at most $nh$.",
-    "statement": "lemma covolumeLe_of_normSqAt_le {n : ℕ} {z : Fin n → V} {h : ℝ}\n    (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp h) :\n    L.CovolumeLe z (n * h) :="
+    "statement": "lemma covolumeLe_of_normSqAt_le {n : ℕ} {z : Fin n → V} {h : ℝ}\n    (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp h) :\n    L.CovolumeLe z (n * h) :=",
+    "qualified_name": "New.TwistedLattice.covolumeLe_of_normSqAt_le"
   },
   "New.Data.MFoldTwist": {
     "catalogue_key": "LevelAndTwists.MFoldTwist",
@@ -2421,7 +2453,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Main.lean#L47-L47",
     "title": "From Dirichlet nonvanishing to zeta zeros",
     "summary": "Assuming $L(s,\\chi)\\ne0$ for every Dirichlet character when $\\operatorname{Re}s>1/2$ and $(\\chi\\ne1\\ \\text{or}\\ s\\ne1)$, every zero $s$ of $\\zeta$ outside $\\{1,-2,-4,-6,\\ldots\\}$ has $\\operatorname{Re}s=1/2$.",
-    "statement": "lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine := by"
+    "statement": "lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine := by",
+    "qualified_name": "New.zeta_zeros_on_line"
   },
   "New.Data.embeddingToward": {
     "catalogue_key": "MarkOperator.embeddingToward",
@@ -2505,7 +2538,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/PolynomialVectors.lean#L168-L169",
     "title": "The Hermitian Fischer formula in Fock space",
     "summary": "For complex polynomials $P,Q$ in finitely many variables and every choice of Fock signs, their polynomial vectors satisfy $\\langle v_P,v_Q\\rangle=\\overline P(\\partial)Q(0)$, where the bar conjugates the coefficients of $P$.",
-    "statement": "lemma fockInner_polyVector (P Q : MvPolynomial ι ℂ) :\n    fockInner P (polyVector ε Q) = fockPairing ℂ (MvPolynomial.map conj P) Q := by"
+    "statement": "lemma fockInner_polyVector (P Q : MvPolynomial ι ℂ) :\n    fockInner P (polyVector ε Q) = fockPairing ℂ (MvPolynomial.map conj P) Q := by",
+    "qualified_name": "New.Fock.fockInner_polyVector"
   },
   "sqrt_weylNormSq_schurJet_le_of_isVacuumCombination": {
     "catalogue_key": "Norm.jet",
@@ -2517,7 +2551,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean#L876-L888",
     "title": "Norm bound for a Schur theta jet",
     "summary": "For a compatible lift weight of ranks $r<r^{\\prime}$, $L\\ge1$ and a finite combination of vacuum translates whose coefficient mass is at most $B$ at every conjugate, the theta jet $J$ at scale $c\\,s_{\\mathrm{jet}}$, after any finite adelic pair action, satisfies $\\|Jv\\|_\\sigma\\le B(2L+2)^{|\\Phi|rr^{\\prime}}\\exp(C_P(qrr^{\\prime}+1)^2+w)\\|v\\|_\\sigma$, where $w$ is the Schur growth exponent at $\\log(|\\sigma c|^2/\\Omega)$, $q$ is the cyclotomic modulus and $C_P$ is the fixed parameter constant.",
-    "statement": "lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination\n    {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}\n    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}\n    [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ']\n    {B : ℝ} {f : 𝒮 ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n'))}\n    (hf : P.IsVacuumCombination ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) B f)\n    {σ : ℂ ≃+* ℂ} {c : ℂ} (g : Gf (P.E s) n) (h : Gf (P.E s) n') (L : ℕ+)\n    {κ : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ} (hκ : IsLiftWeight n n' κ eb e) (ξ : WeylIndex n κ → ℂ) :\n    √(weylNormSq (σ ∘ (schurJet κ\n        (jetSeries ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) (c * P.jetScale s)\n          (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h) f)) *ᵥ ξ))) ≤\n      P.jetSizeBound s n n' B L (schurGrowthExponent n n' κ L (log (‖σ c‖ ^ 2 / P.bigOmega s))) *\n        √(weylNormSq (σ ∘ ξ)) := by"
+    "statement": "lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination\n    {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}\n    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}\n    [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ']\n    {B : ℝ} {f : 𝒮 ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n'))}\n    (hf : P.IsVacuumCombination ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) B f)\n    {σ : ℂ ≃+* ℂ} {c : ℂ} (g : Gf (P.E s) n) (h : Gf (P.E s) n') (L : ℕ+)\n    {κ : P.Φ s → ℕ → ℕ} {e : P.Φ s → ℤ} (hκ : IsLiftWeight n n' κ eb e) (ξ : WeylIndex n κ → ℂ) :\n    √(weylNormSq (σ ∘ (schurJet κ\n        (jetSeries ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) (c * P.jetScale s)\n          (pairWeil (stdSpace (P.E s) n) (stdSpace (P.E s) n') a b ((1, g), 1, h) f)) *ᵥ ξ))) ≤\n      P.jetSizeBound s n n' B L (schurGrowthExponent n n' κ L (log (‖σ c‖ ^ 2 / P.bigOmega s))) *\n        √(weylNormSq (σ ∘ ξ)) := by",
+    "qualified_name": "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"
   },
   "fockInner_polyVector_monomial": {
     "catalogue_key": "Norm.monomial",
@@ -2529,7 +2564,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Fock/PolynomialVectors.lean#L186-L189",
     "title": "Orthogonal monomials with factorial squared norms",
     "summary": "For multi-indices $\\mu,\\nu$ on a finite variable set and every choice of Fock signs, $\\langle v_{z^\\mu},v_{z^\\nu}\\rangle=\\delta_{\\mu\\nu}\\prod_i\\mu_i!$.",
-    "statement": "lemma fockInner_polyVector_monomial {ι : Type} [Fintype ι] [DecidableEq ι] (ε : ι → ℤˣ)\n    (μ μ' : ι →₀ ℕ) :\n    fockInner (polyVector ε (monomial μ 1)) (polyVector ε (monomial μ' 1)) =\n      if μ = μ' then ∏ i ∈ μ.support, ((μ i)! : ℂ) else 0 := by"
+    "statement": "lemma fockInner_polyVector_monomial {ι : Type} [Fintype ι] [DecidableEq ι] (ε : ι → ℤˣ)\n    (μ μ' : ι →₀ ℕ) :\n    fockInner (polyVector ε (monomial μ 1)) (polyVector ε (monomial μ' 1)) =\n      if μ = μ' then ∏ i ∈ μ.support, ((μ i)! : ℂ) else 0 := by",
+    "qualified_name": "New.Fock.fockInner_polyVector_monomial"
   },
   "New.Data.chainDeterminant_pos": {
     "catalogue_key": "NormOfChain.chainDeterminant_pos",
@@ -2733,7 +2769,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L234-L234",
     "title": "A coarse bound for the prime level",
     "summary": "For admissible data, the auxiliary prime $N$ satisfies $m\\log b\\le\\log N\\le30m\\log b$.",
-    "statement": "lemma log_N_mem_Icc : Real.log D.N ∈ Icc (D.m * D.logB) (30 * D.m * D.logB) := by"
+    "statement": "lemma log_N_mem_Icc : Real.log D.N ∈ Icc (D.m * D.logB) (30 * D.m * D.logB) := by",
+    "qualified_name": "New.Data.log_N_mem_Icc"
   },
   "New.Data.inner_poincareAt": {
     "catalogue_key": "PoincareMap.inner_poincareAt",
@@ -2829,7 +2866,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L293-L295",
     "title": "The transform of the centred remainder",
     "summary": "For an odd prime $d$ coprime to $q>0$ and $\\operatorname{Re}s>2$, $\\int_0^\\infty R_q(e^v)e^{(1-s)v}\\,dv=(G_q(s)/s-c_q)/(s-1)$, where $c_q=\\operatorname{Re}G_q(1)$.",
-    "statement": "lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : 2 < s.re) :\n    ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (Real.exp v) * Complex.exp ((1 - s) * v) =\n      (logDerivMean d q s / s - re (logDerivMean d q 1)) / (s - 1) := by"
+    "statement": "lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : 2 < s.re) :\n    ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (Real.exp v) * Complex.exp ((1 - s) * v) =\n      (logDerivMean d q s / s - re (logDerivMean d q 1)) / (s - 1) := by",
+    "qualified_name": "New.integral_primeRemainder"
   },
   "New.isPolar_primeRemainder": {
     "catalogue_key": "PrimeError.isPolar_primeRemainder",
@@ -2889,7 +2927,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L56-L56",
     "title": "The regularised logarithmic-derivative mean",
     "summary": "For a prime $d$ and $q>0$, $G_q(s)=\\varphi(q)^{-1}\\bigl(\\sum_{\\psi\\bmod q}(E_{\\psi\\chi_d}^{\\prime}/E_{\\psi\\chi_d}-E_\\psi^{\\prime}/E_\\psi)(s)-1\\bigr)$, where $E_\\chi=L(\\cdot,\\chi)$ for nonprincipal $\\chi$ and $E_1$ is the entire continuation of $(s-1)L(s,1)$.",
-    "statement": "def logDerivMean [NeZero q] (s : ℂ) : ℂ :="
+    "statement": "def logDerivMean [NeZero q] (s : ℂ) : ℂ :=",
+    "qualified_name": "New.logDerivMean"
   },
   "re_logDerivMean_one": {
     "catalogue_key": "PrimeError.mean",
@@ -2901,7 +2940,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L166-L166",
     "title": "The centring constant at modulus one",
     "summary": "For a prime $d$ and modulus $1$, $c_1=\\operatorname{Re}G_1(1)=-1-C_d$, where $C_d=\\gamma-\\operatorname{Re}(E_{\\chi_d}^{\\prime}/E_{\\chi_d})(1)$ is the Chowla–Selberg constant and $E_{\\chi_d}$ is the regularised quadratic $L$-function.",
-    "statement": "lemma re_logDerivMean_one : (logDerivMean d 1 1).re = -1 - chowlaSelbergConst d := by"
+    "statement": "lemma re_logDerivMean_one : (logDerivMean d 1 1).re = -1 - chowlaSelbergConst d := by",
+    "qualified_name": "New.re_logDerivMean_one"
   },
   "New.ofReal_re_logDerivMean_one": {
     "catalogue_key": "PrimeError.ofReal_re_logDerivMean_one",
@@ -2937,7 +2977,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L217-L218",
     "title": "Every logarithmic saving at fixed modulus",
     "summary": "For a fixed odd prime $d$ coprime to a fixed modulus $q>0$ and every integer $B\\ge0$, $|R_q(y)|\\le(\\log y)^{-B}$ for all sufficiently large real $y$.",
-    "statement": "theorem eventually_abs_primeRemainder_le (hd : d ≠ 2) (h_cop : q.Coprime d) (B : ℕ) :\n    ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ 1 / y.log ^ B := by"
+    "statement": "theorem eventually_abs_primeRemainder_le (hd : d ≠ 2) (h_cop : q.Coprime d) (B : ℕ) :\n    ∀ᶠ y : ℝ in atTop, |primeRemainder d q y| ≤ 1 / y.log ^ B := by",
+    "qualified_name": "New.eventually_abs_primeRemainder_le"
   },
   "primeRemainder_eq_sum_posPart": {
     "catalogue_key": "PrimeError.posPart",
@@ -2949,7 +2990,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L198-L201",
     "title": "The remainder as a finite ramp sum",
     "summary": "For a prime $d$, $q>0$, $z>0$ and an integer $A\\ge\\lfloor z\\rfloor$, $R_q(z)=\\sum_{n=1}^{A}\\lambda_q(n)(1/n-1/z)_+-\\log z/\\varphi(q)-c_q$, where $c_q=\\operatorname{Re}G_q(1)$.",
-    "statement": "lemma primeRemainder_eq_sum_posPart {A : ℕ} {z : ℝ} (hz_pos : 0 < z) (hz_le : ⌊z⌋₊ ≤ A) :\n    primeRemainder d q z = ∑ n ∈ Icc 1 A,\n      lambdaKResidueClass d q n * (1 / n - 1 / z)⁺ - z.log / φ q -\n      re (logDerivMean d q 1) := by"
+    "statement": "lemma primeRemainder_eq_sum_posPart {A : ℕ} {z : ℝ} (hz_pos : 0 < z) (hz_le : ⌊z⌋₊ ≤ A) :\n    primeRemainder d q z = ∑ n ∈ Icc 1 A,\n      lambdaKResidueClass d q n * (1 / n - 1 / z)⁺ - z.log / φ q -\n      re (logDerivMean d q 1) := by",
+    "qualified_name": "New.primeRemainder_eq_sum_posPart"
   },
   "New.primeRemainder_eq_sum": {
     "catalogue_key": "PrimeError.primeRemainder_eq_sum",
@@ -2985,7 +3027,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L65-L65",
     "title": "The centred prime remainder",
     "summary": "For a prime $d$, $q>0$ and $y>0$, the remainder is $R_q(y)=S_{q,0}(y)-S_{q,1}(y)-\\log y/\\varphi(q)-c_q$, where $S_{q,r}(y)=y^{-r}\\sum_{1\\le n\\le\\lfloor y\\rfloor}\\lambda_q(n)n^{r-1}$ and $c_q=\\operatorname{Re}G_q(1)$.",
-    "statement": "def primeRemainder [NeZero q] (x : ℝ) : ℝ :="
+    "statement": "def primeRemainder [NeZero q] (x : ℝ) : ℝ :=",
+    "qualified_name": "New.primeRemainder"
   },
   "tendsto_logDerivMean_residue": {
     "catalogue_key": "PrimeError.residue",
@@ -2997,7 +3040,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L387-L391",
     "title": "Residues from differences of zero orders",
     "summary": "For a prime $d$, $q>0$, any $\\kappa\\in\\mathbb C$ and $\\rho\\notin\\{0,1\\}$, $\\lim_{s\\to\\rho}(s-\\rho)(G_q(s)/s-\\kappa)/(s-1)=\\sum_{\\psi\\bmod q}(\\operatorname{ord}_\\rho E_\\psi-\\operatorname{ord}_\\rho E_{\\psi\\chi_d})/(\\varphi(q)\\rho(1-\\rho))$, where $E_\\chi$ is the entire regularisation of $L(s,\\chi)$.",
-    "statement": "lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (hρ₁ : ρ ≠ 1) :\n    Tendsto (fun z : ℂ ↦ (z - ρ) * ((logDerivMean d q z / z - κ) / (z - 1))) (𝓝[≠] ρ)\n      (𝓝 ((∑ ψ : DirichletCharacter ℂ q,\n        (analyticOrderNatAt (entireL ψ) ρ - analyticOrderNatAt (entireL (quadTwist ψ d)) ρ : ℂ)) /\n        φ q / (ρ * (1 - ρ)))) := by"
+    "statement": "lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (hρ₁ : ρ ≠ 1) :\n    Tendsto (fun z : ℂ ↦ (z - ρ) * ((logDerivMean d q z / z - κ) / (z - 1))) (𝓝[≠] ρ)\n      (𝓝 ((∑ ψ : DirichletCharacter ℂ q,\n        (analyticOrderNatAt (entireL ψ) ρ - analyticOrderNatAt (entireL (quadTwist ψ d)) ρ : ℂ)) /\n        φ q / (ρ * (1 - ρ)))) := by",
+    "qualified_name": "New.tendsto_logDerivMean_residue"
   },
   "LSeries_lambdaKResidueClass_eq_add_logDerivMean": {
     "catalogue_key": "PrimeError.series",
@@ -3009,7 +3053,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean#L263-L266",
     "title": "The Dirichlet series and its pole term",
     "summary": "For an odd prime $d$ coprime to $q>0$ and $\\operatorname{Re}s>1$, $\\sum_{n\\ge1}\\lambda_q(n)n^{-s}=s/(\\varphi(q)(s-1))+G_q(s)$.",
-    "statement": "lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}\n    (hs : 1 < s.re) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      s / (φ q * (s - 1)) + logDerivMean d q s := by"
+    "statement": "lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}\n    (hs : 1 < s.re) :\n    LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s =\n      s / (φ q * (s - 1)) + logDerivMean d q s := by",
+    "qualified_name": "New.LSeries_lambdaKResidueClass_eq_add_logDerivMean"
   },
   "New.sum_vonMangoldt_div_le": {
     "catalogue_key": "PrimeError.sum_vonMangoldt_div_le",
@@ -3033,7 +3078,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L233-L234",
     "title": "The centred remainder tends to zero",
     "summary": "For a fixed odd prime $d$ coprime to a fixed modulus $q>0$, the centred remainder satisfies $R_q(y)\\to0$ as $y\\to\\infty$.",
-    "statement": "theorem tendsto_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) :\n    Tendsto (primeRemainder d q) atTop (𝓝 0) := by"
+    "statement": "theorem tendsto_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) :\n    Tendsto (primeRemainder d q) atTop (𝓝 0) := by",
+    "qualified_name": "New.tendsto_primeRemainder"
   },
   "New.tendsto_sub_mul_logDerivMean": {
     "catalogue_key": "PrimeError.tendsto_sub_mul_logDerivMean",
@@ -3465,7 +3511,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L62-L62",
     "title": "The common main amount",
     "summary": "The common main amount is $h_{\\mathrm{main}}=mk\\sum_{\\tau\\in\\Phi}\\bigl(s_\\infty(\\kappa(\\tau))-s_{\\mathrm{fin}}(\\kappa(\\tau),\\tau)\\bigr)$, where $m$ is the chain length and $k=r+1-m$ is the source rank.",
-    "statement": "def mainAmount : ℝ := D.m * D.k * D.directionAmount"
+    "statement": "def mainAmount : ℝ := D.m * D.k * D.directionAmount",
+    "qualified_name": "New.Data.mainAmount"
   },
   "directionAmount": {
     "catalogue_key": "Reduction.direction",
@@ -3477,7 +3524,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L264-L264",
     "title": "The contribution of one direction",
     "summary": "The amount assigned to one direction is $u=\\sum_{\\tau\\in\\Phi}\\bigl(s_\\infty(\\kappa(\\tau))-s_{\\mathrm{fin}}(\\kappa(\\tau),\\tau)\\bigr)$, summed over the infinite places of $E$.",
-    "statement": "def directionAmount : ℝ := ∑ σ : D.Φ, (D.jetSize (D.weight σ) - D.primeSum (D.weight σ) σ)"
+    "statement": "def directionAmount : ℝ := ∑ σ : D.Φ, (D.jetSize (D.weight σ) - D.primeSum (D.weight σ) σ)",
+    "qualified_name": "New.Data.directionAmount"
   },
   "Data.primeRemainder_le": {
     "catalogue_key": "Reduction.divide",
@@ -3489,7 +3537,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33-L35",
     "title": "The remainder after division by the chain length",
     "summary": "For admissible data, $R_{q_0}(x)\\le\\varphi(q_0)(\\log b)^6/m+|R_{q_0}(x_1)|+(\\log b)|R_1(x_1)|$.",
-    "statement": "lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :\n    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +\n      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁| := by"
+    "statement": "lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :\n    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +\n      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁| := by",
+    "qualified_name": "New.Data.primeRemainder_le"
   },
   "grh": {
     "catalogue_key": "Reduction.grh",
@@ -3501,7 +3550,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L239",
     "title": "Nonvanishing for every Dirichlet character",
     "summary": "For every modulus $N>0$ and Dirichlet character $\\chi\\bmod N$, $L(s,\\chi)\\ne0$ whenever $\\operatorname{Re}s>1/2$ and $(\\chi\\ne1\\ \\text{or}\\ s\\ne1)$.",
-    "statement": "theorem grh : DirichletLNonvanishingRightOfHalf := by"
+    "statement": "theorem grh : DirichletLNonvanishingRightOfHalf := by",
+    "qualified_name": "New.grh"
   },
   "eventually_primeRemainder_natCast_le": {
     "catalogue_key": "Reduction.integerBound",
@@ -3513,7 +3563,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L125-L128",
     "title": "The one-sided estimate at integers",
     "summary": "For fixed admissible parameters and $0<\\varepsilon<1/100$, $R_{q_0}(x)\\le(64\\varphi(q_0)+3)x^{-1/2+6\\varepsilon}$ for all sufficiently large integers $x$.",
-    "statement": "lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop,\n      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε) := by"
+    "statement": "lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop,\n      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε) := by",
+    "qualified_name": "New.eventually_primeRemainder_natCast_le"
   },
   "New.Data.jetSize": {
     "catalogue_key": "Reduction.jetSize",
@@ -3537,7 +3588,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88",
     "title": "The main remainder inequality",
     "summary": "For every admissible datum, the total remainder satisfies $m\\operatorname{rem}\\le fa(\\log b)^5$.",
-    "statement": "theorem star_inequality {P : Parameters} (D : Data P) :\n    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by"
+    "statement": "theorem star_inequality {P : Parameters} (D : Data P) :\n    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by",
+    "qualified_name": "New.star_inequality"
   },
   "eventually_primeRemainder_le_rpow": {
     "catalogue_key": "Reduction.oneSided",
@@ -3549,7 +3601,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202",
     "title": "The one-sided estimate at real cutoffs",
     "summary": "For $q_0>0$ divisible by $18480$, every prime $d\\equiv q_0/2-1\\pmod{q_0}$ and every $\\varepsilon>0$, $R_{q_0}(y)\\le y^{-1/2+\\varepsilon}$ for all sufficiently large real $y$, with the threshold allowed to depend on $q_0,d,\\varepsilon$.",
-    "statement": "theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}\n    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by"
+    "statement": "theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}\n    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by",
+    "qualified_name": "New.eventually_primeRemainder_le_rpow"
   },
   "primeSum": {
     "catalogue_key": "Reduction.primeSum",
@@ -3561,7 +3614,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/AdmissibleData.lean#L251-L251",
     "title": "The finite prime sum at a place",
     "summary": "The local sum is $s_{\\mathrm{fin}}(y,\\sigma)=\\sum_{n=1}^{a}\\Lambda(n)(1-\\chi_d(n))(y/n-\\kappa(-n\\sigma))_+$, with $-n\\sigma$ interpreted as $\\sigma$ when $n$ is not a unit modulo $q_1$.",
-    "statement": "def primeSum (y : ℝ) (σ : D.Φ) : ℝ :="
+    "statement": "def primeSum (y : ℝ) (σ : D.Φ) : ℝ :=",
+    "qualified_name": "New.Data.primeSum"
   },
   "lambdaKResidueClass_mul_posPart_le_ite": {
     "catalogue_key": "Reduction.ramp",
@@ -3573,7 +3627,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L187-L190",
     "title": "A common cutoff for the weighted ramps",
     "summary": "For admissible data, $0\\le y\\le a$, $n\\ge1$ and any place $\\sigma$, $\\Lambda(n)(1-\\chi_d(n))(y/n-\\kappa(\\sigma))_+\\le2y\\Lambda(n)\\mathbf1_{n\\le\\lfloor x_1\\rfloor}/n$.",
-    "statement": "lemma lambdaKResidueClass_mul_posPart_le_ite {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (σ : D.Φ) {n : ℕ}\n    (hn : 0 < n) :\n    lambdaKResidueClass P.d 1 n * (y / n - D.weight σ : ℝ)⁺ ≤\n      if n ∈ Ioc 0 ⌊D.x₁⌋₊ then 2 * y * (ArithmeticFunction.vonMangoldt n / n) else 0 := by"
+    "statement": "lemma lambdaKResidueClass_mul_posPart_le_ite {y : ℝ} (hy : 0 ≤ y) (hya : y ≤ D.a) (σ : D.Φ) {n : ℕ}\n    (hn : 0 < n) :\n    lambdaKResidueClass P.d 1 n * (y / n - D.weight σ : ℝ)⁺ ≤\n      if n ∈ Ioc 0 ⌊D.x₁⌋₊ then 2 * y * (ArithmeticFunction.vonMangoldt n / n) else 0 := by",
+    "qualified_name": "New.Data.lambdaKResidueClass_mul_posPart_le_ite"
   },
   "totalRemainder": {
     "catalogue_key": "Reduction.remainder",
@@ -3585,7 +3640,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L73-L73",
     "title": "The total centred remainder",
     "summary": "The total remainder is $\\operatorname{rem}=\\sum_{\\tau\\in\\Phi_a}\\bigl(s_{\\mathrm{fin}}(a,\\tau)-s_{\\mathrm{main}}\\bigr)$.",
-    "statement": "def totalRemainder : ℝ := ∑ τ ∈ D.aPlaces, (D.primeSum D.a τ - D.mainPrimeSum)"
+    "statement": "def totalRemainder : ℝ := ∑ τ ∈ D.aPlaces, (D.primeSum D.a τ - D.mainPrimeSum)",
+    "qualified_name": "New.Data.totalRemainder"
   },
   "totalRemainder_eq": {
     "catalogue_key": "Reduction.twoScales",
@@ -3597,7 +3653,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177-L180",
     "title": "The identity relating the two cutoffs",
     "summary": "For admissible data, $\\operatorname{rem}=a\\bigl(|\\Phi_b|(R_{q_0}(x)-R_{q_0}(x_1))+|\\Phi_a|R_1(x_1)\\bigr)$.",
-    "statement": "lemma totalRemainder_eq :\n    D.totalRemainder =\n      D.a * (#D.bPlaces * (primeRemainder P.d P.q₀ D.x - primeRemainder P.d P.q₀ D.x₁) +\n        #D.aPlaces * primeRemainder P.d 1 D.x₁) := by"
+    "statement": "lemma totalRemainder_eq :\n    D.totalRemainder =\n      D.a * (#D.bPlaces * (primeRemainder P.d P.q₀ D.x - primeRemainder P.d P.q₀ D.x₁) +\n        #D.aPlaces * primeRemainder P.d 1 D.x₁) := by",
+    "qualified_name": "New.Data.totalRemainder_eq"
   },
   "New.IsResolution": {
     "catalogue_key": "Resolution.IsResolution",
@@ -3753,7 +3810,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/SeesawIdentity.lean#L624-L628",
     "title": "One seesaw scalar for every twist",
     "summary": "For fixed admissible data, a linear functional $t$ on source-form values and an archimedean point $g_\\infty$, there is $c_{\\mathrm{ss}}\\ne0$ such that every twist $\\xi$ admits one chain datum $\\Psi_\\xi$ satisfying $\\Theta_\\xi(\\mathcal P_{g_\\infty,t}\\varphi)=c_{\\mathrm{ss}}\\mathcal L_{\\xi,\\Psi_\\xi}\\varphi$ for every ramified source form $\\varphi$.",
-    "statement": "theorem seesaw_identity {P : Parameters} {D : Data P}\n    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :\n    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧\n      ∀ φ : D.ramifiedSourceForms,\n        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by"
+    "statement": "theorem seesaw_identity {P : Parameters} {D : Data P}\n    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :\n    ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧\n      ∀ φ : D.ramifiedSourceForms,\n        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by",
+    "qualified_name": "New.Data.seesaw_identity"
   },
   "New.Selmer.HasDivisibleSelmerLengthLe": {
     "catalogue_key": "SelmerHypotheses.HasDivisibleSelmerLengthLe",
@@ -3999,13 +4057,13 @@
     "catalogue_key": "ShortColumns.span_isShort_eq_top",
     "path": "grh/src/New/UpperBound/Size/ShortColumns.lean",
     "lines": [
-      369,
-      374
+      981,
+      982
     ],
-    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L369-L374",
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L981-L982",
     "title": "Short forms before ramification",
     "summary": "Integral source forms with all conjugate squared norms at most $e^{\\mathcal E_0}/4^f$ span the full source space.",
-    "statement": "lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]\n    (free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥)\n    {N M : ℕ} [NeZero N] (hN_diff : ↑N ∈ differentIdeal ℤ (𝓞 E))\n    (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M) {B : ℝ}\n    (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :\n    span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.val} = ⊤ := by"
+    "statement": "lemma span_isShort_eq_top {P : Parameters} (D : Data P) :\n    span ℂ {φ : D.SourceForm | IsShort (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ := by"
   },
   "New.Data.span_isShort_ramifiedSourceForms_eq_top": {
     "catalogue_key": "ShortColumns.span_isShort_ramifiedSourceForms_eq_top",
@@ -4101,7 +4159,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean#L567-L570",
     "title": "Second moment from unfolded amplitudes",
     "summary": "For admissible filling data over a CM field with Weil data, a map $P$ into a finite-dimensional Hermitian space satisfying the unfolded amplitude identities for a unitary action $\\rho$ of the residue group $G$ obeys $\\sum_{g\\in G}\\|P^*\\rho(g)P\\|_{\\mathrm{HS}}^2\\le(1+9b^{-4})d_X^2/(\\deg\\,\\operatorname{mass}(E,r))$, where $d_X$ is the source dimension and $\\deg$ the product of the local Bessel degrees.",
-    "statement": "theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)\n    (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) :\n    ∑ s : S.ResidueGL, hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P) ^ 2 ≤\n      (1 + 9 / S.b ^ 4) * S.mainSecondMoment := by"
+    "statement": "theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)\n    (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) :\n    ∑ s : S.ResidueGL, hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P) ^ 2 ≤\n      (1 + 9 / S.b ^ 4) * S.mainSecondMoment := by",
+    "qualified_name": "New.Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le"
   },
   "New.isSpread_of_second_moment": {
     "catalogue_key": "Spanning.oneTranslate",
@@ -4449,7 +4508,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L796-L800",
     "title": "One prime works for every character",
     "summary": "For $N>0$, $\\beta>1/2$, fixed $H\\in\\mathbb R$ and a unit class $a\\bmod N$ whose primes are all $7\\pmod8$ and coprime to $N$, there is one prime $d\\equiv a\\pmod N$ such that every $L(s,\\xi\\chi_d)$ with $\\xi\\bmod N$ is nonzero throughout $\\operatorname{Re}s\\ge\\beta$, $|\\operatorname{Im}s|\\le H$.",
-    "statement": "lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}\n    (hβ : 1 / 2 < β) (ha : IsUnit a)\n    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :\n    ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),\n      β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0 := by"
+    "statement": "lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}\n    (hβ : 1 / 2 < β) (ha : IsUnit a)\n    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :\n    ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),\n      β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0 := by",
+    "qualified_name": "New.exists_entireL_quadTwist_ne_zero"
   },
   "zero_density_quadTwist": {
     "catalogue_key": "Twist.density",
@@ -4461,7 +4521,8 @@
     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L732-L735",
     "title": "A density bound for the whole twist family",
     "summary": "For fixed $N>0$, $\\delta>0$, $H\\in\\mathbb R$ and a class $a\\bmod N$ whose primes are all $7\\pmod8$ and coprime to $N$, the number of primes $d\\le X$ in that class for which some $L(s,\\xi\\chi_d)$, $\\xi\\bmod N$, vanishes in $\\operatorname{Re}s\\ge1/2+9\\delta$, $|\\operatorname{Im}s|\\le H$ is $O(X^{1-\\delta/2})$.",
-    "statement": "lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {a : ZMod N}\n    (h_class : ∀ d : ℕ, d.Prime → (d : ZMod N) = a → d % 8 = 7 ∧ N.Coprime d) :\n    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]\n      fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2) := by"
+    "statement": "lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {a : ZMod N}\n    (h_class : ∀ d : ℕ, d.Prime → (d : ZMod N) = a → d % 8 = 7 ∧ N.Coprime d) :\n    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]\n      fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2) := by",
+    "qualified_name": "New.zero_density_quadTwist"
   },
   "New.TwistedLattice.CovolumeLe": {
     "catalogue_key": "TwistedLattice.CovolumeLe",

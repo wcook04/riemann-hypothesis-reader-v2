@@ -38,7 +38,8 @@ def check_source_views(site, index):
     data = site / "data"
     library = read(data / "lean/index.json")
     declarations = library["declarations"]
-    assert set(read(data / "declarations.json")) <= declarations.keys()
+    citations = read(data / "declarations.json")
+    assert citations.keys() <= declarations.keys()
     assert all(name in declarations for name in library["aliases"].values())
     counted_notes = set()
     for module in set(declarations.values()):
@@ -46,6 +47,12 @@ def check_source_views(site, index):
         assert bundle["name"] == module
         for name, decl in bundle["declarations"].items():
             assert declarations[name] == module
+            cited = citations.get(name, {})
+            if qualified := cited.get("qualified_name"):
+                original = bundle["declarations"][qualified]
+                assert decl["declarationLines"] == original["declarationLines"], (module, name)
+                for key in ("notes", "short", "original", "uses", "usedBy", "trails"):
+                    assert decl[key] == original[key], (module, name, key)
             counted_notes.update(note["id"] for note in decl["notes"])
             assert all(link["name"] in declarations for link in decl["uses"] + decl["usedBy"])
     assert counted_notes == read(data / "record/outline.json")["lean_notes"].keys()
@@ -74,10 +81,43 @@ def check_source_views(site, index):
     print(f"Checked {len(ids)} question destinations and {len(counted_notes)} annotated Lean line ranges.")
 
 
+def context_destinations(data):
+    graphs = {}
+    for kind, filename in (("argument", "argument-graph"), ("proof", "proof-map"), ("evidence", "evidence-graph")):
+        graph = read(data / "record" / (filename + ".json"))
+        graphs[kind] = {node["id"] for node in graph.get("nodes", [])} | {
+            edge[end] for edge in graph["edges"] for end in ("from", "to")
+        }
+    return (graphs, read(data / "original/anchors.json")["pdf_marks"]["marks"],
+            read(data / "lean/index.json")["declarations"])
+
+
+def check_context(site, doc, index, destinations):
+    graphs, original_marks, lean_names = destinations
+    owner = doc["id"]
+    context = read(site / "data/context" / (owner + ".json"))
+    assert context["owner"] == owner and context["anchors"].keys() == doc["anchors"].keys(), owner
+    expansions = {row["id"] for row in index["expansions"]}
+    for anchor, groups in context["anchors"].items():
+        mark = doc["anchors"][anchor]
+        selections = set(mark["records"] + mark["expansions"])
+        assert groups.keys() == {"notes", "lean", "maps", "original", "expansions", "sources"}, (owner, anchor)
+        for items in groups.values():
+            for item in items:
+                assert item["records"] and set(item["records"]) <= selections, (owner, anchor, item)
+                assert item["basis"] in ("exact", "surrounding", "section") and item["via"], (owner, anchor)
+        assert all(row["id"] in doc["records"] for row in groups["notes"]), (owner, anchor)
+        assert all(row["name"] in lean_names for row in groups["lean"]), (owner, anchor)
+        assert all(row["id"] in graphs[row["kind"]] for row in groups["maps"]), (owner, anchor)
+        assert all(row["id"] in original_marks for row in groups["original"]), (owner, anchor)
+        assert all(row["id"] in expansions for row in groups["expansions"]), (owner, anchor)
+
+
 def check(site):
     index = read(site / "data/reader.json")
     owners = {(kind, row["id"]) for kind, group in (("section", "sections"), ("expansion", "expansions"))
               for row in index[group]}
+    destinations = context_destinations(site / "data")
     locations = {}
     opened = Counter()
     formulas = 0
@@ -86,6 +126,7 @@ def check(site):
             doc = read(site / item["file"])
             owner = doc["id"]
             assert owner == item["id"], item["file"]
+            check_context(site, doc, index, destinations)
             markup = Markup()
             markup.feed(doc["html"])
             assert markup.marks == Counter(doc["anchors"].keys()), f"{owner}: controls differ from the data"

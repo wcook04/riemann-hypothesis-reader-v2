@@ -129,7 +129,7 @@ class PinnedDeclarations(unittest.TestCase):
             root = Path(tmp)
             (root / "src").mkdir()
             (root / "src/Example.lean").write_text(
-                "/-- The main bound. -/\ntheorem main : True := by\n  trivial\n"
+                "/-- The main bound. -/\ntheorem Example.main : True := by\n  trivial\n"
             )
             sources = LeanSources(root)
             sources.check_range("Example.main", "grh/src/Example.lean", [1, 3])
@@ -145,6 +145,26 @@ class PinnedDeclarations(unittest.TestCase):
                 verify_direct_links("paper", link.replace("Example.main", "Example.other"), decls, sources)
             with self.assertRaisesRegex(ValueError, "malformed"):
                 verify_direct_links("paper", link.replace("-L3", "-3"), decls, sources)
+
+    def test_namespaces_distinguish_identical_headers_and_ignore_documentation(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            statement = "lemma span_eq_top : True := by"
+            lines = [
+                "namespace New", statement, "  trivial", "namespace Data", "section Estimates",
+                "/-- The following is an example, /- not code -/:", statement, "-/",
+                statement, "  trivial", "end Estimates", "end Data", "end New",
+            ]
+            (root / "src/Spans.lean").write_text("\n".join(lines))
+            source = LeanSources(root)
+            source.check_range("New.span_eq_top", "grh/src/Spans.lean", [2, 3], statement)
+            source.check_range("New.Data.span_eq_top", "grh/src/Spans.lean", [6, 10], statement)
+            with self.assertRaisesRegex(ValueError, "statement differs"):
+                source.check_range("New.Data.span_eq_top", "grh/src/Spans.lean", [6, 10], "lemma span_eq_top")
+            for bounds in ([2, 3], [6, 8]):
+                with self.subTest(bounds=bounds), self.assertRaisesRegex(ValueError, "missing from"):
+                    source.check_range("New.Data.span_eq_top", "grh/src/Spans.lean", bounds, statement)
 
 
 if __name__ == "__main__":

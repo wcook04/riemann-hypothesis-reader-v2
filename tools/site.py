@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from build_certificate_view import build_certificate_view
 from build_comparison_links import build_comparison_links
 from build_lean_view import build_lean_view
+from build_passage_context import build_passage_context
 from build_questions import build_questions
 from build_search import build_search
 
@@ -63,6 +64,7 @@ def main() -> None:
         shutil.copyfile(ROOT / "data/original/anchors.json", original / "anchors.json")
         index = json.loads((site / "data/reader.json").read_text())
         copy_documents(index, site)
+        build_passage_context(ROOT, site)
         build_lean_view(ROOT, site)
         build_questions(ROOT, site)
         build_search(ROOT, site)

@@ -152,12 +152,75 @@ def verify_rows(data, sections, offsets, source, decls, numbers, pages):
     return nested
 
 
+LEAN_IDENT = r"(?:«[^»]+»|[\w']+)(?:\.(?:«[^»]+»|[\w']+))*"
+LEAN_SCOPE = re.compile(
+    rf"(?:(?:noncomputable|public|meta|private)\s+)*(namespace|section|end|mutual)(?:\s+({LEAN_IDENT}))?"
+)
+LEAN_DECL = re.compile(
+    r"(?:@\[[^\n]*?\]\s*)*(?:(?:noncomputable|protected|private|partial|unsafe|public)\s+)*"
+    rf"(?:theorem|lemma|def|abbrev|axiom|instance|structure|class|opaque|inductive)\s+({LEAN_IDENT})"
+)
+
+
+def declaration_lines(lines):
+    """Read command names and their enclosing namespaces in the pinned Lean sources."""
+    scopes = []
+    locations = {}
+    depth = 0
+    string = False
+    for number, line in enumerate(lines, 1):
+        # Comments may be nested and documentation may contain verbatim Lean commands.
+        code = []
+        i = 0
+        while i < len(line):
+            pair = line[i:i + 2]
+            if depth:
+                if pair in {"/-", "-/"}:
+                    depth += 1 if pair == "/-" else -1
+                    i += 1
+            elif string:
+                if line[i] == '"':
+                    string = False
+                elif line[i] == "\\":
+                    i += 1
+            elif pair == "--":
+                break
+            elif pair == "/-":
+                depth = 1
+                code.append(" ")
+                i += 1
+            elif line[i] == '"':
+                string = True
+                code.append(" ")
+            else:
+                code.append(line[i])
+            i += 1
+        command = "".join(code).strip()
+        scope = LEAN_SCOPE.fullmatch(command)
+        if scope:
+            kind, name = scope.groups()
+            parts = (name or "").replace("«", "").replace("»", "").split(".")
+            if kind == "end":
+                del scopes[-len(parts):]
+            else:
+                scopes.extend(parts if kind == "namespace" else [""] * len(parts))
+        declaration = LEAN_DECL.match(command)
+        if declaration:
+            written = declaration[1].replace("«", "").replace("»", "")
+            qualified = written.removeprefix("_root_.") if written.startswith("_root_.") else ".".join(
+                part for part in (*scopes, written) if part
+            )
+            locations[qualified] = number
+    return locations
+
+
 class LeanSources:
     """Resolve statement and proof ranges from the redistributable pinned Lean project."""
 
     def __init__(self, root):
         self.root = root
         self.modules = {}
+        self.declarations = {}
 
     def lines(self, module):
         check(
@@ -172,15 +235,14 @@ class LeanSources:
         text = self.lines(module)
         a, b = lines
         check(1 <= a <= b <= len(text), f"{name}: out-of-file Lean lines {a}–{b}")
-        excerpt = "\n".join(text[a - 1 : b])
-        short = name.rsplit(".", 1)[-1]
-        keyword = r"\b(?:theorem|lemma|def|abbrev|axiom|instance|structure|class|opaque|inductive)\s+"
-        check(
-            re.search(keyword + r"(?:[\w'.]+\.)?" + re.escape(short) + r"(?![\w'])", excerpt),
-            f"{name}: missing from Lean source lines {a}–{b}",
-        )
-        if statement:
-            check(statement.strip() in excerpt, f"{name}: statement differs from bundled Lean source")
+        if module not in self.declarations:
+            self.declarations[module] = declaration_lines(text)
+        start = self.declarations[module].get(name)
+        check(start is not None and a <= start <= b, f"{name}: missing from Lean source lines {a}–{b}")
+        if statement is not None:
+            count = len(statement.strip().splitlines())
+            excerpt = "\n".join(text[start - 1 : min(b, start - 1 + count)]).strip()
+            check(count and excerpt == statement.strip(), f"{name}: statement differs from bundled Lean source")
 
 
 def verify_direct_links(owner, text, decls, source):
@@ -206,7 +268,7 @@ def verify_direct_links(owner, text, decls, source):
             check(len(candidates) == 1, f"{owner}: incorrect declaration for {name} at {path}:{a}–{b}")
         check(candidates, f"{owner}: unregistered Lean address {path}:{a}–{b}")
         for name in candidates:
-            source.check_range(name, path, [a, b])
+            source.check_range(decls[name].get("qualified_name", name), path, [a, b])
     return len(hits)
 
 
@@ -315,9 +377,13 @@ def verify_sources(root, numbers):
         )
     source = LeanSources(root / "lean")
     for name, dec in decls.items():
-        source.check_range(name, dec["path"], dec["lines"], dec["statement"])
+        qualified = dec.get("qualified_name", name)
+        check(qualified == name or qualified.endswith("." + name), f"{name}: incorrect qualified alias")
+        source.check_range(qualified, dec["path"], dec["lines"], dec["statement"])
     for row in rows["ties"]:
-        source.check_range(row["lean_name"], decls[row["lean_name"]]["path"], row["lines"])
+        name = row["lean_name"]
+        dec = decls[name]
+        source.check_range(dec.get("qualified_name", name), dec["path"], row["lines"])
     labels = numbers["short"]["labels"] | numbers["expansions"]["labels"]
     bib = numbers["short"]["citations"] | numbers["expansions"]["citations"]
     direct = 0

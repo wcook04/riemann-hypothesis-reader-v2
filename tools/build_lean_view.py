@@ -30,10 +30,12 @@ def build_lean_view(root: Path, site: Path):
     if revision != original["revision"]:
         raise ValueError("Original and current Lean pins disagree")
     aliases = {}
+    published_ranges = {}
     for module, entries in original["modules"].items():
         for entry in entries:
             key, name = entry["id"], entry["name"]
             aliases[key] = name
+            published_ranges[name] = (module, entry["lines"])
             if name not in registry:
                 source, _ = outline["declarations"][key]
                 registry[name] = {"path": "grh/src/" + source, "lines": entry["lines"],
@@ -54,6 +56,12 @@ def build_lean_view(root: Path, site: Path):
             raise ValueError(f"Bad source location for {name}")
         entry = {"lines": [lo, hi], "title": rec.get("title"), "summary": rec.get("summary"),
                  "notes": [], "short": [], "original": [], "uses": [], "usedBy": [], "trails": []}
+        qualified = rec.get("qualified_name", name)
+        if qualified in published_ranges:
+            module, (first, last) = published_ranges[qualified]
+            if module != key or not 1 <= first <= lo <= hi <= last <= len(doc["source"].splitlines()):
+                raise ValueError(f"Declaration and citation disagree for {name}: {module} {first}–{last}, {key} {lo}–{hi}")
+            entry["declarationLines"] = [first, last]
         doc["declarations"][name] = entry
         by_name[name] = entry
         pointers[name] = key
@@ -105,12 +113,25 @@ def build_lean_view(root: Path, site: Path):
                 step["next"] = aliases[ordered[position + 1]]
                 step["references"] = [{"line": e["line"], "name": e["spelling"]} for e in edges]
             by_name[current]["trails"].append(step)
+    # The short and original editions sometimes cite the same declaration under
+    # different spellings. Keep each citation's own selected lines while sharing
+    # its verified notes, incoming links, outgoing links and reading trails.
+    for name, rec in registry.items():
+        qualified = rec.get("qualified_name")
+        if not qualified or qualified == name:
+            continue
+        short, full = by_name[name], by_name[qualified]
+        if pointers[name] != pointers[qualified] or short["lines"][0] != full["lines"][0]:
+            raise ValueError(f"Aliases resolve to different declarations: {name}, {qualified}")
+        for field in ("notes", "short", "original", "uses", "usedBy", "trails"):
+            shared = short[field] + [item for item in full[field] if item not in short[field]]
+            short[field] = full[field] = shared
     target = site / "data/lean"
     for key, doc in modules.items():
         write(target / "modules" / (key + ".json"), doc)
     write(target / "index.json", {"revision": revision, "declarations": pointers, "aliases": aliases})
     return {"declarations": len(pointers), "modules": len(modules), "line_notes": len(outline["lean_notes"]),
-            "short_ties": len(rows["ties"]), "original_ties": sum(len(v["original"]) for v in by_name.values())}
+            "short_ties": len(rows["ties"]), "original_ties": len({tie["id"] for v in by_name.values() for tie in v["original"]})}
 
 
 if __name__ == "__main__":
