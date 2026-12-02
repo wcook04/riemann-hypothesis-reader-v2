@@ -72,14 +72,17 @@ const steps: Step[] = [
   },
   {
     at: read,
-    target: first(
-      '[data-document="sec-list"] button[data-anchor="at-01-t001"]',
-    ),
+    target: first('[data-document="sec-list"] math[data-topic-anchor="at-01-t001"]'),
     title: "Select a marked passage",
-    body: "The mark beside the Dirichlet nonvanishing formula opens its comparison with Lean. The selected passage stays in the paper.",
-    yours: "Select an underlined phrase or its mark.",
+    body: "Select the Dirichlet nonvanishing formula to open its comparison with Lean. The selected passage stays in the paper.",
+    yours: "Select a marked formula or underlined phrase.",
     sides,
-    show: choose,
+    show(el) {
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      // Quiet reading removes pointer actions on coloured phrases.
+      if (!location.hash.includes("at-01-t001"))
+        visible('[data-document="sec-list"] button[data-anchor="at-01-t001"]')?.click();
+    },
   },
   {
     at: chosen,

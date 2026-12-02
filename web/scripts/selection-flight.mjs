@@ -47,7 +47,8 @@ async function setup(reducedMotion = "no-preference", pause = false) {
               flight.frames.push([x, y]);
               flight.framesSeen++;
               if (pause && flight.framesSeen === 1) {
-                animation.currentTime = animation.effect.getTiming().duration / 2;
+                animation.currentTime =
+                  animation.effect.getTiming().duration / 2;
               } else if (pause && flight.framesSeen === 2) {
                 flight.paused = true;
               }
@@ -67,9 +68,17 @@ async function setup(reducedMotion = "no-preference", pause = false) {
 try {
   const page = await setup("no-preference", Boolean(shots));
   await page.locator(first).hover();
-  const visibleRecord = page.getByRole("tabpanel").locator('[data-record="01-t001"]');
-  await visibleRecord.getByRole("region",{name:"Passage annotation"}).first().waitFor();
-  assert.ok(!new URL(page.url()).hash.includes("anchor="), "hover previews the manuscript without pinning it");
+  const visibleRecord = page
+    .getByRole("tabpanel")
+    .locator('[data-record="01-t001"]');
+  await visibleRecord
+    .getByRole("region", { name: "Passage annotation" })
+    .first()
+    .waitFor();
+  assert.ok(
+    !new URL(page.url()).hash.includes("anchor="),
+    "hover previews the manuscript without pinning it",
+  );
   assert.equal(
     await page.evaluate(() => window.flights.length),
     0,
@@ -95,7 +104,7 @@ try {
     Math.hypot(...flight.frames.at(-1).map((x, i) => x - flight.frames[0][i])) >
       50,
   );
-  const title = visibleRecord.locator('.dock-reading .record-line strong');
+  const title = visibleRecord.locator(".dock-reading .record-line strong");
   assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
   if (shots)
     await page.screenshot({
@@ -104,10 +113,32 @@ try {
   await page.close();
 
   const rapid = await setup();
+  // Warm the real record, then use keyboard activation for the second pick.
+  // Waiting for a moving pointer target to stabilize can itself exceed 600ms.
+  await rapid.locator(first).hover();
+  await rapid.locator('[data-record="01-t001"]').first().waitFor();
+  await rapid.evaluate(() => {
+    window.activationTimes = [];
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (event.target.closest?.("button[data-anchor]"))
+          window.activationTimes.push(performance.now());
+      },
+      true,
+    );
+  });
   await rapid.locator(first).click();
-  await rapid.locator('[data-record="01-t001"]').waitFor();
-  await rapid.locator(second).click();
-  await rapid.locator('[data-record="01-n021"]').waitFor();
+  await rapid.waitForFunction(() => window.flights.length === 1);
+  await rapid.locator(second).evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus({ preventScroll: true });
+  });
+  await rapid.keyboard.press("Enter");
+  await rapid.locator('[data-record="01-n021"]').first().waitFor();
+  const times = await rapid.evaluate(() => window.activationTimes);
+  assert.equal(times.length, 2);
+  assert.ok(times[1] - times[0] < 600, "the selections must actually be rapid");
   assert.equal(
     await rapid.evaluate(() => window.flights.length),
     1,
@@ -119,7 +150,8 @@ try {
     const quiet = await setup(mode === "reduce" ? "reduce" : "no-preference");
     if (mode === "clipped")
       await quiet.addStyleTag({
-        content: ".dock-reading .record-line strong { transform: translateY(-200vh); }",
+        content:
+          ".dock-reading .record-line strong { transform: translateY(-200vh); }",
       });
     await quiet.locator(first).click();
     await quiet.locator('[data-record="01-t001"]').waitFor();

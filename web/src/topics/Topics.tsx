@@ -1,5 +1,6 @@
 import type { Page } from "../api";
 import { topicFor, type Topic, type TopicData } from "./useTopics";
+import { installStatementTicks } from "./statementTicks";
 import "./topics.css";
 
 // The labelled swatch row comes from Frontier Essay Reader's Contents & topics.
@@ -88,6 +89,13 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
   const math = new Map<Element, Paint>();
   const controls = new Map<string, HTMLButtonElement>();
   const paintedWords: HTMLSpanElement[] = [];
+  const starts = new Map(
+    Array.from(
+      el.querySelectorAll<HTMLElement>("[data-topic-start]"),
+      (node) => [node.dataset.topicStart!, node],
+    ),
+  );
+
   for (const mark of el.querySelectorAll<HTMLButtonElement>(
     "button[data-anchor]",
   )) {
@@ -104,7 +112,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
     mark.dataset.tone = String(topic.tone);
     mark.dataset.topic = topic.id;
     let range: Range | undefined;
-    const start = el.querySelector(`[data-topic-start="${CSS.escape(key)}"]`);
+    const start = starts.get(key);
     if (
       start &&
       start.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -166,6 +174,15 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
     formula.classList.add("topic-formula");
     label(formula, span.topic, span.key);
   }
+  const marked = [...paintedWords, ...math.keys()];
+  // Keep an explicit mark whenever an overlap or structural-only anchor has
+  // no surviving printed span. Expansion-only and combined controls stay intact.
+  for (const word of marked) {
+    const key = word.getAttribute("data-topic-anchor")!;
+    if (!page.anchors[key].expansions.length)
+      controls.get(key)!.dataset.phraseMark = "";
+  }
+  const clearTicks = installStatementTicks(el, marked);
   const pick = (event: MouseEvent) => {
     if (
       event.defaultPrevented ||
@@ -187,6 +204,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
   el.addEventListener("click", pick);
   return () => {
     el.removeEventListener("click", pick);
+    clearTicks();
     const parents = new Set<ParentNode>();
     for (const words of paintedWords) {
       if (words.parentNode) parents.add(words.parentNode);
@@ -199,6 +217,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
         formula.removeAttribute(attr);
     }
     for (const mark of controls.values()) {
+      delete mark.dataset.phraseMark;
       delete mark.dataset.topic;
       delete mark.dataset.tone;
     }
