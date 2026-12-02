@@ -340,6 +340,15 @@
 .m-proof-overview[data-compact] .map-canvas {
   height: clamp(255px, 38dvh, 390px);
 }
+/* Under a passage the dock measures the room left below the annotation and
+   Lean source (`--overview-room`); the canvas grows into it only until the
+   whole graph reaches its readable fitted scale (`--canvas-fit-height`). */
+.passage-dock .m-proof-overview[data-compact] .map-canvas {
+  height: max(
+    min(255px, var(--canvas-fit-height, 255px)),
+    min(var(--canvas-fit-height, 390px), var(--overview-room, 46dvh))
+  );
+}
 
 @media (max-width: 839px) {
   .m-proof-overview:not([data-compact]) .map-canvas {

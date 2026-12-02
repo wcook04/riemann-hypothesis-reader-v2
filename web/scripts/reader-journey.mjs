@@ -195,6 +195,39 @@ try {
     (top) => Math.abs(document.getElementById("paper").scrollTop - top) < 4,
     returnPosition,
   );
+  await page.goto(base.href + "#/read/sec-list");
+  const detail = paper.locator('button[data-anchor="at-intro-gram"]');
+  await detail.scrollIntoViewIfNeeded();
+  await detail.click();
+  await page.mouse.move(5, 10);
+  const marginExpansion = page.locator(".rail-expansion");
+  await marginExpansion.locator('[data-document="intro-gram"]').waitFor();
+  const connector = page.locator(".expansion-tether");
+  await connector.waitFor();
+  assert.equal(await detail.getAttribute("aria-expanded"), "true");
+  assert.equal(await paper.locator("[data-expansion]").count(), 0);
+  await page.waitForFunction(() => {
+    const pane = document.getElementById("desktop-companion");
+    const map = pane?.querySelector(".summary .m-proof-overview .map-canvas");
+    return map && map.getBoundingClientRect().bottom <= pane.getBoundingClientRect().bottom;
+  });
+  const sourceLine = await connector.locator("path").first().evaluate((line) => {
+    const point = line.getPointAtLength(0);
+    const mark = document.querySelector('button[data-anchor="at-intro-gram"]')
+      .getBoundingClientRect();
+    return Math.hypot(point.x - mark.right, point.y - mark.bottom);
+  });
+  assert.ok(sourceLine < 2, "The connector starts at the source marker");
+  await paper.evaluate((el) => (el.scrollTop = 0));
+  await connector.waitFor({ state: "hidden" });
+  await marginExpansion.getByRole("button", { name: "Source in paper" }).click();
+  await connector.waitFor();
+  assert.ok(await detail.evaluate((el) => el === document.activeElement));
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  await snapshot("expansion-beside-paper");
+  await marginExpansion.getByRole("button", { name: "Close expansion" }).click();
+  await marginExpansion.waitFor({ state: "detached" });
+  assert.ok(await detail.evaluate((el) => el === document.activeElement));
   const sample = index.sections.find((s) => s.id === "sec-landau");
   const data = await readFile(sample.file);
   const expInfo = index.expansions.find(
@@ -228,9 +261,15 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(
     (count) =>
-      document.querySelectorAll("#paper [data-document]").length >= count + 1,
+      document.querySelectorAll("#paper [data-document]").length >= count,
     index.sections.length,
   );
+  await marginExpansion.locator('[data-document="' + exp.id + '"]').waitFor();
+  const expansionPlace = await marginExpansion.evaluate((el) => {
+    el.scrollTop = Math.min(80, el.scrollHeight - el.clientHeight);
+    return el.scrollTop;
+  });
+  assert.ok(expansionPlace > 15, "The expansion has independent reading room");
   const anchoredPlace = await paper.evaluate((el) => el.scrollTop);
   const column = await paper.boundingBox();
   await page.mouse.move(column.x + 10, column.y + column.height * 0.55);
@@ -263,6 +302,13 @@ try {
           ?.scrollTop ?? -500) - expected,
       ) < 3,
     sourcePlace,
+  );
+  await page.waitForFunction(
+    (expected) =>
+      Math.abs(
+        (document.querySelector(".rail-expansion")?.scrollTop ?? -500) - expected,
+      ) < 3,
+    expansionPlace,
   );
   assert.ok(
     (
@@ -332,6 +378,8 @@ try {
   await page.reload();
   const inline = page.locator('.insert--evidence [data-record="' + rid + '"]');
   await inline.waitFor();
+  assert.equal(await marginExpansion.count(), 0);
+  await paper.locator('[data-expansion="' + exp.id + '"]').waitFor();
   await inline.scrollIntoViewIfNeeded();
   await snapshot("nested-evidence-mobile");
   await page.getByRole("tab", { name: "Compare" }).click();
@@ -463,7 +511,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, exact history restoration, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
+    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, linked side-by-side expansions, exact history restoration, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
   );
 } catch (error) {
   console.error(

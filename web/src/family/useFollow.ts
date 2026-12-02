@@ -17,7 +17,12 @@ function pick(el: Element | null): PassagePick | null {
 function same(a: PassagePick | null, b: PassagePick | null) {
   return a?.owner === b?.owner && a?.anchor === b?.anchor;
 }
-export function useFollow(page?: Page, expPage?: Page, enabled = true) {
+export function useFollow(
+  page?: Page,
+  expPage?: Page,
+  enabled = true,
+  followReadingLine = true,
+) {
   const [point, setPoint] = useState<PassagePick | null>(null);
   const [follow, setFollow] = useState<PassagePick | null>(null);
   const dwell = useRef(0);
@@ -29,7 +34,7 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
     // Locate the last visible source marker at or above the family's reading line.
     function onLine() {
       frame = 0;
-      if (!root?.offsetParent) return;
+      if (!followReadingLine || !root?.offsetParent) return;
       const marks = Array.from(
         root.querySelectorAll<HTMLElement>("button.reader-anchor"),
       );
@@ -104,6 +109,6 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
       window.removeEventListener("resize", onScroll);
       document.removeEventListener("pointerover", over);
     };
-  }, [ready, expPage, enabled]);
-  return enabled ? (point ?? follow) : null;
+  }, [ready, expPage, enabled, followReadingLine]);
+  return enabled ? (point ?? (followReadingLine ? follow : null)) : null;
 }

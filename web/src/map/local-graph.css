@@ -204,14 +204,33 @@
   padding: 0.4rem 0.65rem;
   font: var(--fs-sm) / 1.4 var(--font-sans);
 }
+/* Every sentence the caption can show sits in one cell, after the essay reader's .dock__explain
+   (frontier-essay-reader read.css). The cell is as tall as the longest, up to three lines;
+   longer descriptions scroll, so the height is the same whichever card is pointed at. */
 .local-map__note {
+  display: grid;
   padding: 0.55rem 0.7rem;
   margin: 0;
+  color: var(--ink-2);
   font-size: 0.92rem;
   line-height: 1.36;
+  text-wrap: pretty;
   border-top: 1px solid var(--rule);
-  max-height: 8rem;
-  overflow: auto;
+}
+.local-map__note > p {
+  grid-area: 1 / 1;
+  max-height: 3lh;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+}
+.local-map__note > p[data-on] {
+  visibility: visible;
+}
+.local-map__note strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .local-map .lg__label {
   white-space: normal;

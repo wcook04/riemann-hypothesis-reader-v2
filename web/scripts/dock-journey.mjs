@@ -11,6 +11,59 @@ const origin = new URL(
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || undefined,
 });
+async function stablePreview(page, dock, id) {
+  const selector = '.lg__card[data-claim="' + id + '"]';
+  const card = dock.locator(selector);
+  const lit = dock.locator(selector + "[data-lit]");
+  await card.scrollIntoViewIfNeeded();
+  const box = await card.boundingBox();
+  assert.ok(box, "The linked card is painted");
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const snapshot = () => card.evaluate((node, { x, y }) => {
+    const canvas = node.closest(".lg");
+    const bounds = canvas.getBoundingClientRect();
+    return {
+      y: bounds.y,
+      height: bounds.height,
+      transform: canvas.querySelector(".lg__world").style.transform,
+      hit: document.elementFromPoint(x, y)?.closest(".lg__card")?.dataset.claim,
+    };
+  }, { x, y });
+  const idle = await snapshot();
+  assert.equal(idle.hit, id);
+  await page.mouse.move(x, y);
+  await lit.waitFor();
+  const caption = dock.locator(".local-map__note > p[data-on]:not(.local-map__rest)");
+  await caption.waitFor();
+  assert.ok((await caption.innerText()).length > (await card.innerText()).length + 4);
+  const samples = await card.evaluate(async (node, { x, y }) => {
+    const canvas = node.closest(".lg");
+    const world = canvas.querySelector(".lg__world");
+    const rows = [];
+    const start = performance.now();
+    do {
+      await new Promise(requestAnimationFrame);
+      const bounds = canvas.getBoundingClientRect();
+      rows.push({
+        y: bounds.y,
+        height: bounds.height,
+        transform: world.style.transform,
+        hit: document.elementFromPoint(x, y)?.closest(".lg__card")?.dataset.claim,
+      });
+    } while (performance.now() - start < 550);
+    return rows;
+  }, { x, y });
+  assert.ok(samples.length >= 2);
+  for (const sample of samples) assert.deepEqual(sample, idle, id);
+  assert.notEqual(await card.getAttribute("data-lit"), null);
+  await page.mouse.move(5, 10);
+  await lit.waitFor({ state: "detached" });
+  await card.evaluate((node) => node.focus({ preventScroll: true }));
+  assert.notEqual(await card.getAttribute("data-lit"), null);
+  assert.deepEqual(await snapshot(), idle, "Keyboard focus keeps the graph still");
+  await card.blur();
+}
 try {
   for (const [width, height] of [
     [1440, 900],
@@ -108,6 +161,7 @@ try {
       );
       assert.ok(measurements.canvasHeight < 175, JSON.stringify(measurements));
     }
+    if (width === 1366) await stablePreview(page, selected, "thm:criterion");
     if (!phone) {
       const canScroll = await selected
         .locator(".inline-lean__source")
@@ -230,6 +284,7 @@ try {
         stats.canvas > measurements.canvasHeight,
         "Graph height must respond to its own content",
       );
+      if (width === 1366) await stablePreview(page, dense, "anchor:step:15");
       if (shots)
         await page.screenshot({ path: join(shots, `after-busy-${width}.png`) });
       console.log(

@@ -165,8 +165,8 @@ body {
   padding-top: 4px;
 }
 .title-page h1 {
-  font: 400 clamp(31px, 2.8vw, 47px) / 1.11 var(--font-serif);
-  letter-spacing: -0.026em;
+  font: 500 clamp(31px, 2.8vw, 47px) / 1.11 var(--font-serif);
+  letter-spacing: -0.018em;
   margin: 0 0 16px;
   text-wrap: pretty;
   max-width: 34ch;
@@ -204,11 +204,14 @@ body {
 .prose h1,
 .prose h2 {
   font-size: clamp(27px, 2vw, 34px);
+  font-weight: 500;
 }
-.prose .reading-subject {
+.prose .reading-subject,
+.prose .expansion-source {
   position: relative;
 }
-.prose .reading-subject:before {
+.prose .reading-subject:before,
+.prose .expansion-source:before {
   content: "";
   position: absolute;
   left: -0.66em;
@@ -1235,5 +1238,79 @@ body:has(.paper-workspace:not([hidden])) {
 @media (max-width: 839px) {
   .modal.dock-sheet--map {
     height: min(88dvh, 760px);
+  }
+}
+
+/* An expansion beside the paper. It takes the upper part of the reading
+   margin with its own scrollport; the passage companion keeps the lower part,
+   so the numbered tabs and a nested record still answer below it. */
+.right-rail[data-expansion-side] > .rail-expansion {
+  flex: 3 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.right-rail[data-expansion-side] > .pane-scroll {
+  flex: 2 1 0;
+  container-type: size;
+}
+/* Leave room for the overview title and camera controls inside the split. */
+.right-rail[data-expansion-side] .summary .m-proof-overview .map-canvas {
+  height: min(var(--canvas-fit-height, 390px), max(168px, calc(100cqh - 6.25rem)));
+}
+.rail-expansion .expansion {
+  margin: 0;
+  min-height: 100%;
+  border-left-width: 3px;
+}
+.rail-expansion .exp-head {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  margin: -14px calc(-1 * clamp(12px, 2vw, 25px)) 0;
+  padding: 10px clamp(12px, 2vw, 25px) 6px;
+  background: var(--panel);
+}
+.rail-expansion .exp-source {
+  margin-left: auto;
+  margin-right: 6px;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  color: var(--link);
+  font: 600 13px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.prose .expansion-source:before {
+  background: var(--link);
+}
+/* The line from the + Detail to the expansion beside the paper. It is drawn
+   over the page but never receives a pointer, so paper controls stay live. */
+.expansion-tether {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+.expansion-tether__wire {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+.expansion-tether__head {
+  fill: var(--link);
+  opacity: 0.7;
+}
+@media print {
+  .expansion-tether {
+    display: none;
   }
 }

@@ -49,7 +49,9 @@ export function GraphCanvas({
     world = useRef<HTMLDivElement>(null),
     measurer = useRef<HTMLDivElement>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 }),
-    anim = useRef<number | null>(null);
+    anim = useRef<number | null>(null),
+    // A reader's own pan or zoom survives later resizes until Fit is pressed.
+    held = useRef(false);
   const [measured, setScene] = useState<
     ReturnType<typeof buildScene> & { model: CanvasModel }
   >();
@@ -130,6 +132,7 @@ export function GraphCanvas({
   const fit = useCallback(
     (animate: boolean) => {
       const s = sceneRef.current;
+      held.current = false;
       if (s)
         moveTo(
           fitBounds(s.bounds, viewport(), { min: K_MIN, max: FIT_MAX }),
@@ -142,6 +145,7 @@ export function GraphCanvas({
   const zoomBy = useCallback(
     (factor: number, px?: number, py?: number) => {
       stop();
+      held.current = true;
       const v = view.current;
       const vp = viewport();
       const x0 = px ?? vp.width / 2;
@@ -161,6 +165,7 @@ export function GraphCanvas({
   const panBy = useCallback(
     (dx: number, dy: number) => {
       stop();
+      held.current = true;
       const v = view.current;
       apply(clamp({ ...v, x: v.x + dx, y: v.y + dy }));
     },
@@ -204,17 +209,34 @@ export function GraphCanvas({
     [clamp, moveTo, viewport],
   );
   const focus = model.overview ? "" : selected;
+  const lastFocus = useRef(focus);
   useLayoutEffect(() => {
     if (!scene) return;
+    if (lastFocus.current !== focus) {
+      lastFocus.current = focus;
+      held.current = false;
+    }
     const resize = () => {
-      if (model.overview) fit(false);
+      const el = canvas.current!;
+      // The height at which the whole scene reaches its readable fitted scale
+      // for this width. It depends only on width, so a host may size the
+      // canvas from it without feeding back into this observer.
+      const { bounds } = scene;
+      const bw = bounds.x1 - bounds.x0,
+        bh = bounds.y1 - bounds.y0;
+      if (bw > 0 && bh > 0) {
+        const k = Math.min(FIT_MAX, Math.max(K_MIN, (el.clientWidth - 20) / bw));
+        el.style.setProperty("--canvas-fit-height", Math.ceil(bh * k + 24) + "px");
+      }
+      if (held.current) apply(clamp(view.current));
+      else if (model.overview) fit(false);
       else center(focus, false);
     };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas.current!);
     return () => observer.disconnect();
-  }, [scene, model.overview, focus, fit, center]);
+  }, [scene, model.overview, focus, fit, center, apply, clamp]);
   useEffect(() => stop, []);
   const drag = useRef<{
     x: number;
@@ -276,6 +298,7 @@ export function GraphCanvas({
     if (!d.far && Math.hypot(dx, dy) < 5) return;
     if (!d.far) {
       d.far = true;
+      held.current = true;
       canvas.current!.setPointerCapture(e.pointerId);
       canvas.current!.classList.add("is-panning");
     }

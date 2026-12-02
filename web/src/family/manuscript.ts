@@ -223,12 +223,13 @@ export function visitSection(id: string) {
 }
 
 // Fragment navigation keeps the document itself mounted. Remember each history
-// entry's two independent scrollports, including opaque browser Back/Forward.
+// entry's independent scrollports, including opaque browser Back/Forward.
 type ReadingPlace = {
   hash: string;
   paper: number;
   dock: number;
   annotation: number;
+  expansion?: number;
 };
 export function captureReadingPlace(hash = location.hash): ReadingPlace {
   const dock = document.querySelector<HTMLElement>("[data-reader-scroll=dock]");
@@ -240,12 +241,14 @@ export function captureReadingPlace(hash = location.hash): ReadingPlace {
     paper: readingOffset(),
     dock: dock?.scrollTop ?? 0,
     annotation: annotation?.scrollTop ?? 0,
+    expansion: document.querySelector("[data-reader-scroll=expansion]")?.scrollTop ?? 0,
   };
 }
 export function restoreReadingPlace(place: ReadingPlace) {
   let frame = 0,
     stopped = false;
   const started = performance.now();
+  const expansionTop = place.expansion ?? 0;
   // Returning can remount the lazy annotation and reflow a preceding equation.
   // Keep the exact offset while those are laid out. Fresh input takes priority.
   function restore() {
@@ -268,10 +271,16 @@ export function restoreReadingPlace(place: ReadingPlace) {
       Math.abs(annotation.scrollTop - place.annotation) > 1
     )
       annotation.scrollTop = place.annotation;
+    const expansion = document.querySelector<HTMLElement>(
+      "[data-reader-scroll=expansion]",
+    );
+    if (expansion && Math.abs(expansion.scrollTop - expansionTop) > 1)
+      expansion.scrollTop = expansionTop;
     const elapsed = performance.now() - started;
     if (
       elapsed < 450 ||
-      (place.annotation > 0 && !annotation && elapsed < 1800)
+      (elapsed < 1800 &&
+        ((place.annotation > 0 && !annotation) || (expansionTop > 0 && !expansion)))
     )
       frame = requestAnimationFrame(restore);
   }
@@ -314,6 +323,7 @@ export function useReadingHistory(ready: boolean) {
         !(target instanceof HTMLElement) ||
         (target !== paper &&
           target.dataset.readerScroll !== "dock" &&
+          target.dataset.readerScroll !== "expansion" &&
           !target.classList.contains("inline-lean__source"))
       )
         return;

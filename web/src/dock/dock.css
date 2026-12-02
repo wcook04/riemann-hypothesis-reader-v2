@@ -396,4 +396,7 @@
   .passage-dock .inline-lean__source {
     max-block-size: min(46dvh, 26rem);
   }
+  .passage-dock[data-fitted-source] .inline-lean__source:not([data-single-line]) {
+    max-block-size: min(46dvh, max(2.5rem, var(--dock-source-height)));
+  }
 }

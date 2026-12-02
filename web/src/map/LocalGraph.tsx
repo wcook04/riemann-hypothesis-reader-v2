@@ -22,7 +22,6 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
@@ -49,8 +48,7 @@ const direction: Record<string, [string, string]> = {
 import "./local-graph.css";
 
 interface Props {
-  nodes: readonly ClaimNode[];
-  edges: readonly Edge[];
+  model: ReturnType<typeof graphModel>;
   /** The claim in the middle. */
   subject: string;
   /** The claims of the sentence in hand, while another claim is in the middle: their cards are marked as the way back. */
@@ -65,7 +63,7 @@ interface Props {
   renderNote?(text: string): React.ReactNode;
 }
 
-interface Group {
+export interface Group {
   key: string;
   label: string;
   side: "before" | "after" | "beside";
@@ -92,9 +90,96 @@ const MARGIN = 12;
 const PAD = 14;
 /** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */
 
+/** The groups around the subject, as the drawing lays them out. Shared with the caption under the
+    drawing (Neighborhood), which reserves one line per card it can show. */
+export function graphModel(
+  nodes: readonly ClaimNode[],
+  edges: readonly Edge[],
+  subject: string,
+) {
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const groups = new Map<string, Group>();
+  for (const edge of edges) {
+    const side =
+      edge.to === subject
+        ? "before"
+        : edge.from === subject
+          ? "after"
+          : undefined;
+    if (!side) continue;
+    const id = side === "before" ? edge.from : edge.to;
+    const node = byId.get(id);
+    if (!node) continue;
+    const rel = relation(edge);
+    const verdict = edge.fidelity
+      ? {
+          same: "same statement",
+          input: "input",
+          part: "partial",
+          different: "different",
+          weaker: "weaker",
+          stronger: "stronger",
+          background: "background",
+        }[edge.fidelity] || edge.fidelity
+      : "";
+    const key = side + ":" + rel + ":" + verdict;
+    const names = direction[rel] || [rel + " in", rel + " out"];
+    const label =
+      names[side === "before" ? 0 : 1] + (verdict ? " · " + verdict : "");
+    if (!groups.has(key)) groups.set(key, { key, label, side, rows: [] });
+    const rows = groups.get(key)!.rows;
+    const why =
+      edge.reads_as || edge.how || edge.note || edge.why || edge.label || rel;
+    const previous = rows.find((r) => r.node.id === id);
+    if (!previous) rows.push({ node, why });
+    else if (previous.why !== why) previous.why += " " + why;
+  }
+  // The Library focus graph leaves named groups in the canvas and opens the
+  // members of a large group beside it. Keep two previews and a named group
+  // for the remaining categories so a many-way comparison still fits.
+  const sideGroups = (side: Group["side"]) => {
+    const list = [...groups.values()].filter((g) => g.side === side);
+    if (list.length <= 3) return list;
+    const [first, second, ...others] = list;
+    return [
+      first,
+      second,
+      {
+        key: side + ":others",
+        side,
+        label:
+          side === "before" ? "Other incoming links" : "Other outgoing links",
+        rows: others.flatMap((g) =>
+          g.rows.map((r) => ({ ...r, why: g.label + " · " + r.why })),
+        ),
+      },
+    ];
+  };
+  return {
+    center: byId.get(subject),
+    before: sideGroups("before"),
+    after: sideGroups("after"),
+    beside: undefined as Group | undefined,
+  };
+}
+
+/** How many claims a group shows: one when its side has more than five, else three. */
+export function shownIn(groups: readonly Group[], g: Group) {
+  return groups
+    .filter((other) => other.side === g.side)
+    .reduce((n, other) => n + other.rows.length, 0) > 5
+    ? 1
+    : 3;
+}
+
+/** Every card a pointer or the keyboard can reach, with the sentence it says under the drawing. */
+export function shownRows(model: ReturnType<typeof graphModel>) {
+  const groups = [...model.before, ...model.after];
+  return groups.flatMap((g) => g.rows.slice(0, shownIn(groups, g)));
+}
+
 export function LocalGraph({
-  nodes,
-  edges,
+  model,
   subject,
   home,
   moreHref,
@@ -114,73 +199,11 @@ export function LocalGraph({
   } | null>(null);
   const [listed, setListed] = useState<string | null>(null);
   const [hot, setHot] = useState<string | null>(null);
-
-  const model = useMemo(() => {
-    const byId = new Map(nodes.map((node) => [node.id, node]));
-    const groups = new Map<string, Group>();
-    for (const edge of edges) {
-      const side =
-        edge.to === subject
-          ? "before"
-          : edge.from === subject
-            ? "after"
-            : undefined;
-      if (!side) continue;
-      const id = side === "before" ? edge.from : edge.to;
-      const node = byId.get(id);
-      if (!node) continue;
-      const rel = relation(edge);
-      const verdict = edge.fidelity
-        ? {
-            same: "same statement",
-            input: "input",
-            part: "partial",
-            different: "different",
-            weaker: "weaker",
-            stronger: "stronger",
-            background: "background",
-          }[edge.fidelity] || edge.fidelity
-        : "";
-      const key = side + ":" + rel + ":" + verdict;
-      const names = direction[rel] || [rel + " in", rel + " out"];
-      const label =
-        names[side === "before" ? 0 : 1] + (verdict ? " · " + verdict : "");
-      if (!groups.has(key)) groups.set(key, { key, label, side, rows: [] });
-      const rows = groups.get(key)!.rows;
-      const why =
-        edge.reads_as || edge.how || edge.note || edge.why || edge.label || rel;
-      const previous = rows.find((r) => r.node.id === id);
-      if (!previous) rows.push({ node, why });
-      else if (previous.why !== why) previous.why += " " + why;
-    }
-    // The Library focus graph leaves named groups in the canvas and opens the
-    // members of a large group beside it. Keep two previews and a named group
-    // for the remaining categories so a many-way comparison still fits.
-    const sideGroups = (side: Group["side"]) => {
-      const list = [...groups.values()].filter((g) => g.side === side);
-      if (list.length <= 3) return list;
-      const [first, second, ...others] = list;
-      return [
-        first,
-        second,
-        {
-          key: side + ":others",
-          side,
-          label:
-            side === "before" ? "Other incoming links" : "Other outgoing links",
-          rows: others.flatMap((g) =>
-            g.rows.map((r) => ({ ...r, why: g.label + " · " + r.why })),
-          ),
-        },
-      ];
-    };
-    return {
-      center: byId.get(subject),
-      before: sideGroups("before"),
-      after: sideGroups("after"),
-      beside: undefined as Group | undefined,
-    };
-  }, [nodes, edges, subject]);
+  // The parent's callbacks are read when called, not when the fit is made: a parent that passes a
+  // new function on each render (a hover re-renders it) must not make a new fit, which would re-run
+  // the layout effect and re-frame the drawing under a stationary pointer.
+  const told = useRef({ onHeight, onNote });
+  told.current = { onHeight, onNote };
 
   const apply = useCallback(() => {
     const { x, y, k } = cam.current;
@@ -250,7 +273,7 @@ export function LocalGraph({
     }
     w.style.width = `${Math.round(wide / k)}px`;
     const drawing = Math.ceil(w.offsetHeight * k);
-    onHeight?.(
+    told.current.onHeight?.(
       2 * MARGIN + (need || drawing),
       2 * MARGIN + (minimum || drawing),
     );
@@ -274,7 +297,7 @@ export function LocalGraph({
       : (s.clientHeight - w.offsetHeight * k) / 2;
     cam.current = { k, x: wide / 2 - ((left + right) / 2) * k, y };
     apply();
-  }, [apply, onHeight]);
+  }, [apply]);
 
   // Measure the boxes and draw one line per group.
   const measure = useCallback(() => {
@@ -396,7 +419,9 @@ export function LocalGraph({
     const py = cy ?? s.clientHeight / 2;
     auto.current = false;
     if (world.current)
-      onHeight?.(2 * MARGIN + Math.ceil(world.current.offsetHeight * next));
+      told.current.onHeight?.(
+        2 * MARGIN + Math.ceil(world.current.offsetHeight * next),
+      );
     stage.current?.setAttribute("data-moved", "");
     cam.current = {
       k: next,
@@ -494,7 +519,7 @@ export function LocalGraph({
 
   const point = (node: ClaimNode | null, why?: string) => {
     setHot(node?.id ?? null);
-    onNote?.(
+    told.current.onNote?.(
       node ? { id: node.id, title: node.title, text: why ?? node.text } : null,
     );
   };
@@ -529,12 +554,7 @@ export function LocalGraph({
   );
   const groups = [...model.before, ...model.after];
   const selectedGroup = groups.find((g) => g.key === listed);
-  const limit = (g: Group) =>
-    groups
-      .filter((other) => other.side === g.side)
-      .reduce((n, other) => n + other.rows.length, 0) > 5
-      ? 1
-      : 3;
+  const limit = (g: Group) => shownIn(groups, g);
   const group = (g: Group) => (
     <div
       key={g.key}

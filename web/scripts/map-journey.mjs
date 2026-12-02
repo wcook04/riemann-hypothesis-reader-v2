@@ -139,6 +139,30 @@ try {
   await page.goto(base.href + "#/read/sec-list?anchor=at-intro-analytic");
   await page.locator(".dock-graph").getByRole("region", { name: "Proof overview" })
     .locator('[data-proof-node="goal:rh"][aria-current="location"]').waitFor();
+  const fallback = page.locator(".dock-graph").getByRole("region", { name: "Proof overview" });
+  const measureFallback = () => fallback.locator(".map-canvas").evaluate(async (canvas) => {
+    for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+    const shape = canvas.getBoundingClientRect();
+    return {
+      height: shape.height,
+      scale: new DOMMatrixReadOnly(canvas.querySelector(".dm-world").style.transform).a,
+      fitted: Array.from(canvas.querySelectorAll(".map-card")).filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top >= shape.top - 1 && r.bottom <= shape.bottom + 1 &&
+          r.left >= shape.left - 1 && r.right <= shape.right + 1;
+      }).length,
+    };
+  });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const tight = await measureFallback();
+  await page.setViewportSize({ width: 2560, height: 1236 });
+  const tall = await measureFallback();
+  assert.equal(tight.fitted, 14);
+  assert.equal(tall.fitted, 14);
+  assert.ok(tall.height >= 500 && tall.height > tight.height + 100, JSON.stringify({ tight, tall }));
+  assert.ok(tall.scale > tight.scale + 0.10, JSON.stringify({ tight, tall }));
+  await shot("large-fallback-overview");
+  await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto(base.href + "#/read/begin");
   await overview.locator(".overview-location").getByText("References").waitFor();
   assert.equal(await overview.locator('[aria-current="location"]').count(), 0);

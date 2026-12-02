@@ -185,14 +185,19 @@ export function PassageDock({
         scope.current?.querySelector(".record-line strong") ?? null,
       );
   }, [preview, route.anchor, route.record, tab]);
-  // Keep the written annotation and the whole fitted graph around a source
-  // scroller. The source takes the remaining height without growing the rail.
+  // Keep the written annotation, then the Lean source, then the graph in
+  // reading order. The Lean source asks for the height its code can use; the
+  // graph keeps every local card fitted and takes the rest, and a proof
+  // overview fallback grows into unused room only until it reads at its
+  // fitted scale. Every input is measured independently of the heights set
+  // here, so the observers settle after one pass.
   useLayoutEffect(() => {
     const root = scope.current;
     const host = root?.closest<HTMLElement>(".pane-scroll");
     const reading = root?.querySelector<HTMLElement>(".dock-reading");
     const graph = root?.querySelector<HTMLElement>(".dock-graph");
     if (!root || !host || !graph || !reading || tab !== "context") return;
+    const watched = new Set<Element>();
     const measure = () => {
       const available = host.clientHeight;
       if (!available) return;
@@ -202,29 +207,44 @@ export function PassageDock({
       const sourceHeight = source?.getBoundingClientRect().height ?? 0;
       const written = readBounds.height - sourceHeight;
       const gap = Math.max(0, mapBounds.top - readBounds.bottom);
-      const canvas = graph.querySelector<HTMLElement>(".lg");
-      const controls = canvas ? mapBounds.height - canvas.offsetHeight : 0;
       const sourceFloor = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-      root.style.setProperty(
-        "--passage-map-limit",
-        Math.max(86, Math.floor(available - written - gap - controls - sourceFloor)) + "px",
-      );
+      const sourceNeed = source
+        ? Math.max(sourceFloor, source.scrollHeight + source.offsetHeight - source.clientHeight)
+        : 0;
+      const canvas =
+        graph.querySelector<HTMLElement>(".lg") ??
+        graph.querySelector<HTMLElement>(".m-proof-overview .map-canvas");
+      const controls = canvas ? mapBounds.height - canvas.offsetHeight : 0;
+      const room = Math.floor(available - written - gap - controls - sourceNeed);
+      root.style.setProperty("--passage-map-limit", Math.max(86, room) + "px");
+      root.style.setProperty("--overview-room", Math.max(0, room) + "px");
       root.style.setProperty(
         "--dock-source-height",
         Math.floor(available - written - gap - mapBounds.height) + "px",
       );
       root.toggleAttribute("data-fitted-source", true);
+      for (const el of [source?.firstElementChild, canvas])
+        if (el && !watched.has(el)) {
+          watched.add(el);
+          observer.observe(el);
+        }
     };
     const observer = new ResizeObserver(measure);
     observer.observe(host);
     observer.observe(reading);
     observer.observe(graph);
+    // A declaration of another length can replace the source without
+    // resizing its clamped box.
+    const mutations = new MutationObserver(measure);
+    mutations.observe(reading, { childList: true, subtree: true });
     measure();
     return () => {
       observer.disconnect();
+      mutations.disconnect();
       root.removeAttribute("data-fitted-source");
       root.style.removeProperty("--dock-source-height");
       root.style.removeProperty("--passage-map-limit");
+      root.style.removeProperty("--overview-room");
     };
   }, [tab]);
   const id = current?.id;

@@ -28,7 +28,13 @@ import {
 } from "./navigation";
 import { Contents } from "./Contents";
 import { EvidencePane, Editions, SourceLinks, kindName } from "./Evidence";
-import { Paper, Insertion, marker } from "./Paper";
+import {
+  Paper,
+  Insertion,
+  ExpansionTether,
+  marker,
+  revealMarker,
+} from "./Paper";
 import { Modal } from "./Modal";
 import { OutGlyph } from "./glyphs";
 import { tour, useTour } from "./tour/tourState";
@@ -73,6 +79,10 @@ const scrollToTarget = (el: HTMLElement | null | undefined) => {
     el.focus({ preventScroll: true });
   }
 };
+// The narrowest reading margin that still sets an expansion at a readable
+// measure (about 46 characters of the reader's serif with its padding).
+// The paper keeps its own reading measure beside it.
+const sideMinimum = { margin: 440, paper: 600 };
 const popoverClosed = (r: Route): Route => ({
   ...r,
   panel: undefined,
@@ -293,6 +303,7 @@ function ExpansionBody({
   error,
   index,
   onClose,
+  onSource,
   children,
 }: {
   exp: Expansion;
@@ -300,10 +311,13 @@ function ExpansionBody({
   error?: string;
   index: Index;
   onClose(): void;
+  /** Beside the paper: return the reader to the + Detail it came from. */
+  onSource?(): void;
   children?: ReactNode;
 }) {
   return (
     <section
+      id={"expansion-" + exp.id}
       data-expansion={exp.id}
       className="expansion"
       tabIndex={-1}
@@ -311,6 +325,16 @@ function ExpansionBody({
     >
       <div className="exp-head">
         <span className="small-heading">Expansion · {exp.kind}</span>
+        {onSource && (
+          <button
+            type="button"
+            className="exp-source"
+            onClick={onSource}
+            title="Show where this expansion belongs in the paper"
+          >
+            <span aria-hidden="true">←</span> Source in paper
+          </button>
+        )}
         <button
           onClick={onClose}
           aria-label="Close expansion"
@@ -367,7 +391,9 @@ function ExpansionBody({
             <OutGlyph />
           </a>
         )}
-        <button onClick={onClose}>Back to passage ↑</button>
+        <button onClick={onClose}>
+          {onSource ? "Close · back to passage" : "Back to passage ↑"}
+        </button>
       </footer>
     </section>
   );
@@ -421,6 +447,28 @@ function Reader({
     );
   const small = useMedia("(max-width: 839px)");
   const wide = useMedia("(min-width: 1200px)");
+  // An expansion opens beside the paper when the reading margin can hold a
+  // column of reading measure; otherwise it stays inline at its passage.
+  const railRef = useRef<HTMLElement>(null);
+  const sidePanel = useRef<HTMLDivElement>(null);
+  const [roomBeside, setRoomBeside] = useState(false);
+  useLayoutEffect(() => {
+    const rail = railRef.current;
+    const paper = paperRef.current;
+    if (small || !rail || !paper) return setRoomBeside(false);
+    const measure = () =>
+      setRoomBeside(
+        rail.getBoundingClientRect().width >= sideMinimum.margin &&
+          paper.getBoundingClientRect().width >= sideMinimum.paper,
+      );
+    const resize = new ResizeObserver(measure);
+    resize.observe(rail);
+    resize.observe(paper);
+    measure();
+    return () => resize.disconnect();
+  }, [small]);
+  const side = !small && roomBeside;
+  const sideExpansion = side && !!exp && !!expAnchor;
   const [contentsOpen, setContentsOpen] = useState(true);
   const contentsRail = wide && contentsOpen;
   const [holdOverview, setHoldOverview] = useState(false);
@@ -428,6 +476,7 @@ function Reader({
     page,
     expPage,
     active && !anchorId && !holdOverview && route.format !== "pdf",
+    !sideExpansion,
   );
   const autoPage =
     autoPick?.owner === expPage?.id
@@ -486,8 +535,30 @@ function Reader({
   function closeExpansion() {
     const p = page;
     const a = expAnchor;
+    const beside = side;
     navigate({ section: route.section });
-    if (p && a) requestAnimationFrame(() => scrollToTarget(marker(p.id, a)));
+    if (p && a)
+      requestAnimationFrame(() =>
+        (beside ? revealMarker : scrollToTarget)(marker(p.id, a)),
+      );
+  }
+  // The passage an expansion beside the paper belongs to keeps the reading
+  // margin's bar, and its + Detail names the panel it controls.
+  useLayoutEffect(() => {
+    if (!side || !page || !expAnchor || !exp) return;
+    const mark = marker(page.id, expAnchor);
+    const block = mark?.closest("p,li,blockquote");
+    mark?.setAttribute("aria-expanded", "true");
+    mark?.setAttribute("aria-controls", "expansion-" + exp.id);
+    block?.classList.add("expansion-source");
+    return () => {
+      mark?.removeAttribute("aria-expanded");
+      mark?.removeAttribute("aria-controls");
+      block?.classList.remove("expansion-source");
+    };
+  }, [side, page, expAnchor, exp]);
+  function showSource() {
+    if (page && expAnchor) revealMarker(marker(page.id, expAnchor));
   }
   function selectRecord(id: string, anchor: string) {
     if (!id) return;
@@ -532,7 +603,7 @@ function Reader({
     // Wait for the inline insertion's layout effect before visiting a descendant.
     const frame = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (cancelled) return;
+        if (cancelled || savedReadingPlace()) return;
         if (route.label) {
           const root = document.querySelector(
             `[data-document="${CSS.escape(route.owner ?? exp?.id ?? page.id)}"]`,
@@ -550,9 +621,25 @@ function Reader({
           const el = marker(owner.id, anchorId);
           if (el) {
             const r = el.getBoundingClientRect();
-            if (r.top < 90 || r.bottom > innerHeight - 90)
+            const panel = side && nested ? sidePanel.current : null;
+            if (panel) {
+              const view = panel.getBoundingClientRect();
+              if (r.top < view.top + 60 || r.bottom > view.bottom - 30)
+                panel.scrollTop +=
+                  (r.top + r.bottom - view.top - view.bottom) / 2;
+            } else if (r.top < 90 || r.bottom > innerHeight - 90) {
               el.scrollIntoView({ block: "center" });
+            }
           }
+          // A record inside an expansion beside the paper is answered in the
+          // margin; the paper still shows the passage the expansion belongs to.
+          const source =
+            side && nested && expAnchor && marker(page.id, expAnchor);
+          if (source) revealMarker(source, false);
+        } else if (exp && side) {
+          sidePanel.current?.scrollTo({ top: 0 });
+          const source = expAnchor && marker(page.id, expAnchor);
+          if (source) revealMarker(source, false);
         } else if (exp) {
           const el = document.querySelector<HTMLElement>("[data-expansion]");
           if (el) el.scrollIntoView({ block: "start" });
@@ -732,7 +819,10 @@ function Reader({
       const g = source?.anchors[key];
       if (!g) return;
       if (g.expansions.length === 1 && !g.records.length) {
-        openExpansion(g.expansions[0]);
+        // Beside the paper, the + Detail that opened an expansion closes it.
+        if (side && g.expansions[0] === exp?.id && key === expAnchor)
+          closeExpansion();
+        else openExpansion(g.expansions[0]);
         return;
       }
       captureSelection(mark, key);
@@ -1092,7 +1182,7 @@ function Reader({
                   label={route.label}
                 />
               )}
-              {exp && page && expAnchor && (
+              {exp && page && expAnchor && !side && (
                 <Insertion page={page} anchor={expAnchor} kind="expansion">
                   <ExpansionBody
                     exp={exp}
@@ -1135,8 +1225,36 @@ function Reader({
           )}
         </article>
         {!small && (
-          <aside className="right-rail" aria-label="Reading margin">
+          <aside
+            ref={railRef}
+            className="right-rail"
+            aria-label="Reading margin"
+            data-expansion-side={sideExpansion ? "" : undefined}
+          >
             <PaperSplit />
+            {side && exp && page && expAnchor && (
+              <>
+                <div
+                  ref={sidePanel}
+                  className="rail-expansion"
+                  data-reader-scroll="expansion"
+                >
+                  <ExpansionBody
+                    exp={exp}
+                    page={expPage}
+                    error={expFile?.error}
+                    index={index}
+                    onClose={closeExpansion}
+                    onSource={showSource}
+                  />
+                </div>
+                <ExpansionTether
+                  owner={page.id}
+                  anchor={expAnchor}
+                  panel={sidePanel}
+                />
+              </>
+            )}
             <div
               className="pane-scroll"
               id="desktop-companion"
