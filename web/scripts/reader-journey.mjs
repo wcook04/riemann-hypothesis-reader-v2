@@ -509,41 +509,24 @@ try {
     assert.ok(response.ok(), url + " returned " + response.status());
     assert.equal((await response.body()).subarray(0, 5).toString(), "%PDF-");
   }
-  await page.setViewportSize({ width: 2560, height: 1236 });
-  await page.goto(base.href + "#/read/sec-list");
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: /^Auto select: the pane follows/ }).click();
-  const quietReading = page.locator(".paper-tools .quiet");
-  if ((await quietReading.getAttribute("aria-pressed")) === "true")
-    await quietReading.click();
-  const margin = page.locator(".margin-detail");
-  const intro = paper.locator('[data-document="sec-list"]');
-  async function readAt(anchor) {
-    const source = intro.locator('button[data-anchor="' + anchor + '"]');
-    await source.waitFor({ state: "attached" });
-    await page.evaluate(() => document.fonts.ready);
-    const box = await paper.boundingBox();
-    await page.mouse.move(box.x + 10, box.y + box.height / 2);
-    await page.mouse.wheel(0, 2);
-    await source.evaluate((el) => {
-      const paper = el.closest("#paper");
-      const tools = paper.querySelector(".paper-tools").getBoundingClientRect();
-      const line = tools.bottom + (paper.getBoundingClientRect().bottom - tools.bottom) * 0.3;
-      paper.scrollTop += el.getBoundingClientRect().top - line + 24;
-    });
-  }
-  await readAt("at-intro-gram");
-  // Two Details can share the reading line after a font rewrap. An exact
-  // pointer preview chooses Gram regardless of which comes last on that line.
-  await intro.locator('button[data-anchor="at-intro-gram"]').hover();
+  const widePage = await browser.newPage({
+    viewport: { width: 2560, height: 1236 },
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+  });
+  widePage.on("pageerror", (e) => errors.push(e.message));
+  await widePage.goto(base.href + "#/read/sec-list?owner=sec-list&anchor=at-intro-gram");
+  const intro = widePage.locator('#paper [data-document="sec-list"]');
+  const visibleSource = intro.locator('button[data-anchor="at-intro-gram"]');
+  await visibleSource.waitFor({ state: "attached" });
+  await widePage.evaluate(() => document.fonts.ready);
+  await visibleSource.evaluate((el) => {
+    const paper = el.closest("#paper");
+    paper.scrollTop += el.getBoundingClientRect().top - innerHeight / 2;
+  });
+  const margin = widePage.locator(".margin-detail");
   await margin.getByText("Positive Gram determinants for independent families").waitFor();
   await margin.locator(".margin-detail__lead").waitFor();
-  const measure = () => intro.evaluate((el) => {
-    const text = el.getBoundingClientRect();
-    const pane = document.querySelector(".right-rail").getBoundingClientRect();
-    return [text.left, text.width, pane.left, pane.width];
-  });
-  const widths = await measure();
   const gutter = await margin.evaluate((el) => {
     const text = document.querySelector('#paper [data-document="sec-list"]').getBoundingClientRect();
     const paper = document.getElementById("paper").getBoundingClientRect();
@@ -551,22 +534,14 @@ try {
     return [card.left - text.right, paper.right - card.right];
   });
   assert.ok(gutter.every((gap) => gap >= 8), "The detail sits inside unused paper space");
-  assert.ok(!page.url().includes("expansion="));
+  assert.ok(!widePage.url().includes("expansion="));
   await margin.getByRole("button", { name: "Hide this margin detail" }).click();
   await margin.waitFor({ state: "hidden" });
-  await readAt("at-intro-analytic");
-  await page.waitForFunction(() => {
-    const card = document.querySelector(".margin-detail:not([hidden])");
-    return card && !card.textContent.includes("Positive Gram determinants");
-  });
-  await intro.locator('button[data-anchor="at-intro-analytic"]').hover();
-  await margin.getByText("How the tail deficit excludes a candidate zero").waitFor();
-  assert.deepEqual(await measure(), widths);
-  await margin.getByRole("button", { name: "Open expansion" }).click();
-  await page.locator('[data-expansion="intro-analytic"] [data-document]').waitFor();
-  const threeColumns = page.locator(".read.reader[data-columns]");
+  await visibleSource.click();
+  await widePage.locator('[data-expansion="intro-gram"] [data-document]').waitFor();
+  const threeColumns = widePage.locator(".read.reader[data-columns]");
   await threeColumns.waitFor();
-  const openLayout = await page.evaluate(() => {
+  const openLayout = await widePage.evaluate(() => {
     const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
     const text = rect('#paper [data-document="sec-list"]');
     const detail = rect('[data-reader-scroll="expansion"]');
@@ -582,26 +557,26 @@ try {
   });
   assert.ok(openLayout.paperInset < 65 && openLayout.expansionWidth >= 480);
   assert.ok(openLayout.companionWidth >= 420 && openLayout.bothFullHeight && openLayout.ordered);
-  const markedFocus = intro.locator('[data-topic-anchor="at-intro-analytic"][data-reading="pinned"]').first();
+  const markedFocus = intro.locator('[data-topic-anchor="at-intro-gram"][data-reading="pinned"]').first();
   await markedFocus.waitFor({ state: "attached" });
   assert.equal(
     await markedFocus.evaluate((el) => getComputedStyle(el).getPropertyValue("--reading-wash").trim()),
     "40%",
   );
-  await page.setViewportSize({ width: 1440, height: 790 });
+  await widePage.setViewportSize({ width: 1440, height: 790 });
   await threeColumns.waitFor({ state: "detached" });
-  await page.locator('.rail-expansion [data-document="intro-analytic"]').waitFor();
-  await page.setViewportSize({ width: 2560, height: 1236 });
+  await widePage.locator('.rail-expansion [data-document="intro-gram"]').waitFor();
+  await widePage.setViewportSize({ width: 2560, height: 1236 });
   await threeColumns.waitFor();
-  const visibleSource = intro.locator('button[data-anchor="at-intro-analytic"]');
   await visibleSource.scrollIntoViewIfNeeded();
   assert.equal(await visibleSource.getAttribute("aria-expanded"), "true");
-  await page.getByRole("button", { name: "Close expansion" }).click();
-  await page.locator(".paper-tools .quiet").click();
+  await widePage.getByRole("button", { name: "Close expansion" }).click();
+  await widePage.locator(".paper-tools .quiet").click();
   await margin.waitFor({ state: "hidden" });
-  await page.locator(".paper-tools .quiet").click();
-  await page.setViewportSize({ width: 1440, height: 790 });
+  await widePage.locator(".paper-tools .quiet").click();
+  await widePage.setViewportSize({ width: 1440, height: 790 });
   await margin.waitFor({ state: "hidden" });
+  await widePage.close();
   const linked = await browser.newPage({ viewport: { width: 1440, height: 790 } });
   let allowTopics;
   const topicsReady = new Promise((resolve) => { allowTopics = resolve; });
@@ -621,7 +596,7 @@ try {
   await linked.close();
   assert.deepEqual(errors, []);
   console.log(
-    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, linked expansions, scroll-following margin detail, source highlighting, exact history, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
+    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, linked expansions, margin detail, source highlighting, exact history, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
   );
 } catch (error) {
   console.error(

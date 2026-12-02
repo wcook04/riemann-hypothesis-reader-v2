@@ -37,18 +37,11 @@ function nearestDetail(
   top: number,
   bottom: number,
 ): Spot | null {
-  const visible = (mark: HTMLElement | null) => {
-    const r = mark?.getBoundingClientRect();
-    return r && r.height && r.bottom >= top + 8 && r.top <= bottom - 40
-      ? r
-      : null;
-  };
-  if (
-    pick &&
-    pages[pick.owner]?.anchors[pick.anchor]?.expansions.length &&
-    visible(marker(pick.owner, pick.anchor))
-  )
-    return pick;
+  if (pick && pages[pick.owner]?.anchors[pick.anchor]?.expansions.length) {
+    const mark = marker(pick.owner, pick.anchor)?.getBoundingClientRect();
+    if (mark && mark.height && mark.top >= top && mark.bottom <= bottom)
+      return pick;
+  }
   if (pinned) return null;
   const owner = visibleSection(paper);
   if (!owner || !pages[owner]) return null;
@@ -65,8 +58,8 @@ function nearestDetail(
   for (const mark of part.querySelectorAll<HTMLElement>(
     "button.reader-anchor.has-expansion",
   )) {
-    const r = visible(mark);
-    if (!r) continue;
+    const r = mark.getBoundingClientRect();
+    if (!r.height || r.bottom < top + 8 || r.top > bottom - 40) continue;
     if (r.top <= line) above = mark;
     else if (!below) below = mark;
   }
