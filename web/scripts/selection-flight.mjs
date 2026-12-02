@@ -69,11 +69,20 @@ async function setup(reducedMotion = "no-preference", pause = false) {
     (count) => document.querySelectorAll("#paper [data-document]").length >= count,
     sections.length,
   );
+  await page
+    .locator('#paper [data-topic-anchor="at-01-t001"]')
+    .first()
+    .waitFor({ state: "attached" });
   await page.evaluate(() => document.fonts.ready);
+  // Pointer input stops the reader's automatic initial landing. Let the real
+  // paper scroll finish before starting the hover dwell.
+  const paper = await page.locator("#paper").boundingBox();
+  await page.mouse.click(paper.x + 3, paper.y + 150);
   await page.locator(first).evaluate((mark) =>
     mark.scrollIntoView({ block: "center", behavior: "instant" }),
   );
   await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
     await new Promise(requestAnimationFrame);
     await new Promise(requestAnimationFrame);
   });
