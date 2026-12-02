@@ -1,0 +1,364 @@
+/* Frontier's Context pane: notes scroll locally while the connected graph stays below them.
+   The RH reader's PassageAnnotation and RecordDock supply the paper type and source links. */
+.passage-dock {
+  --dock-gutter: clamp(14px, 1.5vw, 23px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.right-rail .record.passage-dock {
+  margin: 0;
+}
+.passage-dock :is(.dock-reading, .dock-tab-content, .dock-secondary) {
+  padding: 0 var(--dock-gutter);
+  min-width: 0;
+}
+.passage-dock .dock-reading:focus-visible {
+  outline: 1px solid var(--rule-strong);
+  outline-offset: -1px;
+}
+.passage-dock .passage-annotation {
+  margin: 0;
+  padding: 8px 0 12px;
+}
+.passage-dock .passage-annotation__text {
+  color: var(--ink);
+  font: 400 var(--fs-read) / var(--lh-read) var(--font-serif);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.passage-dock .passage-annotation__text .evidence-copy,
+.passage-dock .passage-annotation__text .evidence-copy p {
+  margin: 0.4em 0 0;
+  color: inherit;
+  font: inherit;
+}
+.passage-dock .record-line {
+  gap: 5px 10px;
+  margin: 0 0 7px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.passage-dock .record-line strong {
+  font: 600 var(--fs-ui) / 1.35 var(--font-sans);
+}
+.passage-dock .dock-lean {
+  margin: 0 0 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.dock-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  flex-wrap: wrap;
+  margin: 0 0 7px;
+  font-family: var(--font-sans);
+}
+.dock-heading h3,
+.dock-heading strong {
+  margin: 0;
+  font: 600 var(--fs-ui) / 1.35 var(--font-sans);
+  color: var(--ink);
+}
+.dock-scope,
+.dock-pick {
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+  color: var(--ink-2);
+}
+.dock-pick {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0 0 6px;
+}
+.dock-pick select {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.dock-graph:empty {
+  display: none;
+}
+.dock-graph .m-preview {
+  margin-block: 0;
+}
+.dock-secondary {
+  margin-block: 12px;
+}
+.passage-dock .dock-section {
+  margin: 1rem 0;
+}
+.passage-dock .dock-section h3 {
+  margin: 0 0 0.3rem;
+}
+.dock-list {
+  padding-left: 1.2rem;
+}
+.dock-list li {
+  margin-bottom: 0.3rem;
+}
+.dock-list li span {
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+  color: var(--ink-2);
+  margin-inline-start: 0.55rem;
+}
+.passage-dock .exp-link {
+  margin: 0;
+}
+.passage-dock .lean-page__also,
+.passage-dock .lean-crumbs {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem 0.7rem;
+  flex-wrap: wrap;
+  margin: 0 0 0.75rem;
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+}
+.passage-dock .lean-page__also button,
+.passage-dock .lean-crumbs a {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.passage-dock .lean-page__also button[aria-pressed="true"] {
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration-color: var(--tone, var(--ink));
+}
+.lean-crumbs a:hover,
+.lean-page__also button:hover {
+  color: var(--ink);
+}
+.passage-dock .asks {
+  margin: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.passage-dock .ask {
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.passage-dock .ask__q {
+  display: grid;
+  grid-template-columns: 0.9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 var(--fs-base) / 1.35 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.ask__q::-webkit-details-marker {
+  display: none;
+}
+.ask__mark {
+  position: relative;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--ink-3);
+}
+.ask__mark::before,
+.ask__mark::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.75px) 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 140ms ease-out;
+}
+.ask__mark::after {
+  transform: rotate(90deg);
+}
+.ask[open] .ask__mark::after {
+  transform: rotate(0);
+}
+.ask[open] .ask__text {
+  font-weight: 600;
+}
+.ask__q:hover .ask__text {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ask__a {
+  padding: 0 0.1rem 0.75rem 1.45rem;
+  text-wrap: pretty;
+}
+.snote__head {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.dock-assessment {
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+@media (min-width: 951px) {
+  .right-rail .passage-dock:has(.dock-graph .m-preview) > .dock-reading {
+    --shade: color-mix(in oklab, var(--ink) 12%, transparent);
+    min-height: 9rem;
+    max-height: var(--dock-reading-height, 48dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    background:
+      linear-gradient(var(--surface) 40%, transparent) top / 100% 16px no-repeat
+        local,
+      linear-gradient(transparent, var(--surface) 60%) bottom / 100% 16px
+        no-repeat local,
+      linear-gradient(var(--shade), transparent) top / 100% 5px no-repeat scroll,
+      linear-gradient(transparent, var(--shade)) bottom / 100% 5px no-repeat
+        scroll;
+  }
+}
+@media (max-width: 950px) {
+  .passage-dock {
+    --dock-gutter: 0px;
+  }
+  .passage-dock .dock-reading {
+    overflow: visible;
+  }
+  .passage-dock .dock-graph {
+    margin-top: 0.8rem;
+  }
+  .passage-dock .ask__q {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask__mark::after {
+    transition: none;
+  }
+}
+.passage-dock .dock-subject {
+  margin: 2px 0 6px;
+  font: 600 clamp(19px, 1.5vw, 23px) / 1.2 var(--font-serif);
+  letter-spacing: -0.016em;
+}
+.passage-dock .inline-lean__source {
+  background: color-mix(
+    in oklab,
+    var(--surface) 82%,
+    var(--tone, var(--amber))
+  );
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--tone, var(--amber));
+  border-radius: 3px;
+  padding: 5px 3px;
+}
+.passage-dock .inline-lean__heading span {
+  display: none;
+}
+.passage-dock .inline-lean__heading {
+  margin: 0 0 0.4rem;
+}
+.passage-dock .inline-lean__source .lean-view__note {
+  background: var(--surface);
+}
+.passage-pane:has(.dock-subject) {
+  position: relative;
+}
+.passage-pane:has(.dock-subject) > .evidence-heading {
+  position: absolute;
+  inset: 1px 8px auto auto;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: var(--surface);
+}
+.passage-pane:has(.dock-subject) > .evidence-heading h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.passage-dock .dock-subject {
+  padding-right: 2.8rem;
+  margin-top: 0.75rem;
+}
+.dock-provenance {
+  border-top: 1px solid var(--rule);
+  padding: 0.6rem 0;
+}
+.dock-provenance summary {
+  font: 500 var(--fs-ui) / 1.4 var(--font-sans);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+/* The selected words already establish an exact attachment. Reserve a visible label for wider scopes. */
+.dock-heading .dock-scope[data-scope="exact"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.passage-dock .dock-lean .dock-heading {
+  margin-bottom: 3px;
+}
+.passage-dock .passage-annotation {
+  padding-top: 3px;
+  padding-bottom: 8px;
+}
+.passage-dock .dock-subject {
+  margin-bottom: 3px;
+}
+.dock-more {
+  position: relative;
+}
+.dock-more__full[data-measure] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.dock-more .more__head {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: 600 var(--fs-sm) / 1.35 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.dock-more .more__head:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.dock-more .more__head svg {
+  transition: transform var(--t-hover) var(--ease-out);
+}
+.dock-more[data-open] .more__head svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-more .more__head svg {
+    transition: none;
+  }
+}

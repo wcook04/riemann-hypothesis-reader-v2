@@ -29,7 +29,12 @@ try {
     await page.locator('.record[data-record="01-t001"]:visible').waitFor();
     assert.equal(await page.locator(".evidence-panel:visible .primer-context-link").count(), 0);
     await open("#/read/sec-landau?anchor=at-02-n002&record=02-n002");
-    await page.locator('.evidence-panel:visible .primer-context-link[href*="analytic-landau"]').waitFor();
+    await page.locator('.record[data-record="02-n002"]:visible').waitFor();
+    await page.keyboard.press("1");
+    const context = page.getByRole("tabpanel", {name:"context for the passage"});
+    await context.locator('[data-record="02-n002"] .primer-context-link[href*="analytic-landau"]').click();
+    await page.locator(".reader-guide").getByRole("heading", {name:"How an upper bound removes zeros",exact:true}).waitFor();
+    assert.match(new URL(page.url()).hash, /record=02-n002/);
     await open("#/read/sec-landau?panel=guide");
     const guide = page.locator(".reader-guide");
     await guide

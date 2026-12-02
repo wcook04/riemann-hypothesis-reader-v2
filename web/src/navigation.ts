@@ -3,6 +3,7 @@ import type { Index, Location } from "./api";
 export type Route = {
   section: string;
   format?: string;
+  pane?: string;
   expansion?: string;
   anchor?: string;
   record?: string;
@@ -25,6 +26,7 @@ export function readRoute(hash: string): Route {
   const next: Route = { section };
   for (const key of [
     "format",
+    "pane",
     "expansion",
     "owner",
     "anchor",

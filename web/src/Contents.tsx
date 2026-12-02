@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTopics, topicProps } from "./topics/useTopics";
 import { TopicsLegend } from "./topics/Topics";
 import type { Index } from "./api";
+import { visitSection } from "./family/manuscript";
 import { href, type Route } from "./navigation";
 
 export function Contents({ index, route }: { index: Index; route: Route }) {
@@ -35,6 +36,16 @@ export function Contents({ index, route }: { index: Index; route: Route }) {
             <a
               aria-current={s.id === route.section ? "page" : undefined}
               href={href({ section: s.id })}
+              onClick={(event) => {
+                if (
+                  s.id === route.section &&
+                  !event.ctrlKey &&
+                  !event.metaKey &&
+                  !event.altKey &&
+                  !event.shiftKey
+                )
+                  requestAnimationFrame(() => visitSection(s.id));
+              }}
             >
               <span className="toc-no">{s.number ?? "·"}</span>
               <span className="topic-title">{s.title}</span>

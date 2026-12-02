@@ -18,67 +18,153 @@ type Step = {
   title: string;
   body: string;
   yours: ReactNode;
+  prepare?: (el: HTMLElement) => void;
   show?: (el: HTMLElement) => void;
   sides: Side[];
 };
-function visible(selector: string) {
+// Prefer the active reader sheet on a phone. Its tab strip has the same IDs
+// as the strip in the paper behind it.
+function tourHost() {
   return (
-    Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
-      (el) =>
-        el.getClientRects().length > 0 &&
-        !el.closest("[hidden]") &&
-        el.getBoundingClientRect().height > 0,
-    ) || null
+    Array.from(document.querySelectorAll<HTMLDialogElement>("dialog[open]"))
+      .filter((el) => el.getClientRects().length && !el.closest("[hidden]"))
+      .at(-1) ?? document.body
   );
 }
-function first(selector: string) {
-  return () => visible(selector);
+function visible(selector: string) {
+  return (
+    Array.from(tourHost().querySelectorAll<HTMLElement>(selector)).find(
+      (el) =>
+        el.getClientRects().length &&
+        !el.closest("[hidden]") &&
+        el.getBoundingClientRect().height > 0,
+    ) ?? null
+  );
 }
-const read = "#/read/sec-landau";
-const chosen = read + "?owner=sec-landau&anchor=at-02-n002&record=02-n002";
-const passage = first(
-  '[data-document="sec-landau"] button[data-anchor="at-02-n002"]',
-);
-const source = "#/read/sec-list?lean=riemannHypothesis&leanLine=5";
+const first = (selector: string) => () => visible(selector);
+const read = "#/read/sec-list";
+const chosen = read + "?owner=sec-list&anchor=at-01-t001&record=01-t001";
+const context = chosen + "&pane=context";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dockTab = (id: string) =>
+  first('[role="tab"][data-dock-tab="' + id + '"]');
+const paperScroll = first('[data-reader-scroll="paper"]');
+const sides: Side[] = ["left", "below", "above", "right"];
+const choose = (el: HTMLElement) => el.click();
+let selectedNeighbour = "";
 const steps: Step[] = [
   {
     at: read,
-    target: passage,
-    title: "Read a marked passage",
-    body: "The mark beside Landau’s lemma opens an explanation and its comparison with Lean.",
-    yours: "Select another mark in the paper.",
-    sides: ["below", "above", "right"],
-    show() {
-      tour.navigate(chosen);
+    target: paperScroll,
+    title: "Scroll the paper",
+    body: "Watch the introduction move inside its own pane. The tools above it stay in reach.",
+    yours: "Scroll further into the introduction, or back to the abstract.",
+    sides: ["right", "above", "below"],
+    prepare(el) {
+      el.scrollTo({ top: 0, behavior: "instant" });
     },
+    show(el) {
+      el.scrollTo({
+        top: Math.round(el.clientHeight * 0.72),
+        behavior: reduced() ? "instant" : "smooth",
+      });
+    },
+  },
+  {
+    at: read,
+    target: first(
+      '[data-document="sec-list"] button[data-anchor="at-01-t001"]',
+    ),
+    title: "Select a marked passage",
+    body: "The mark beside the Dirichlet nonvanishing formula opens its comparison with Lean. The selected passage stays in the paper.",
+    yours: "Select an underlined phrase or its mark.",
+    sides,
+    show: choose,
   },
   {
     at: chosen,
     target: first('[data-reader-step="next"]'),
-    title: "Step through marked passages",
-    body: "The arrows move to the neighboring mark and open its evidence. Watch the selected passage change.",
+    title: "Step to the next passage",
+    body: "The right arrow moves the selection to the next marked passage and opens its evidence.",
     yours: (
       <>
-        Use <kbd className="kbd">←</kbd> or <kbd className="kbd">→</kbd> to take
-        another step.
+        Use <kbd className="kbd">←</kbd> or <kbd className="kbd">→</kbd> to
+        follow another passage.
       </>
     ),
-    sides: ["below", "above", "left"],
+    sides,
+    show: choose,
+  },
+  {
+    at: chosen,
+    target: dockTab("context"),
+    title: "Open 1 · Context",
+    body: "Context brings the annotation, its Lean source and its local proof map into one pane.",
+    yours: "Use the numbered tabs to keep the paper at the same passage.",
+    sides,
+    show: choose,
+  },
+  {
+    at: context,
+    target: first('[data-dock-layer="lean"] [data-inline-line].is-active'),
+    title: "Read the Lean beside the annotation",
+    body: "The highlighted Lean source appears below the annotation. Its declaration identifies the formal result being compared with the paper.",
+    yours: "Open the annotated source to read the surrounding declarations.",
+    sides,
+  },
+  {
+    at: context,
+    target() {
+      const graph = visible('[data-dock-layer="map"] .lg');
+      if (!graph) return null;
+      return (
+        (selectedNeighbour &&
+          graph.querySelector<HTMLElement>(
+            '.lg__subject[data-claim="' + CSS.escape(selectedNeighbour) + '"]',
+          )) ||
+        graph.querySelector<HTMLElement>(
+          ".lg__card[data-claim]:not(.lg__subject)",
+        )
+      );
+    },
+    title: "Follow a connection below the source",
+    body: "Select a neighboring result to move it to the center. Its arrows now connect that result to its own inputs and consequences.",
+    yours: "Choose another result to trace a different connection.",
+    sides,
+    prepare() {
+      selectedNeighbour = "";
+    },
     show(el) {
+      selectedNeighbour = el.dataset.claim ?? "";
       el.click();
     },
   },
   {
-    at: "#/read/sec-thmB?owner=sec-thmB&anchor=at-05-n017&record=05-n017",
-    target: first('[data-record="05-n017"] details.question > summary'),
-    title: "Open a further question",
-    body: "At this step in Theorem B, a question asks why the codimension is multiplied by the number of translates. The answer opens beneath it.",
-    yours: "Select the question to fold its answer away.",
-    sides: ["left", "below", "above"],
-    show(el) {
-      if (!el.closest("details")?.open) el.click();
-    },
+    at: context,
+    target: dockTab("map"),
+    title: "Open 2 · Map",
+    body: "The Map tab gives the proof diagram its own pane while the paper stays open.",
+    yours: "Follow an arrow to a neighboring result.",
+    sides,
+    show: choose,
+  },
+  {
+    at: chosen + "&pane=map",
+    target: dockTab("sources"),
+    title: "Open 3 · Sources",
+    body: "Sources collects the references for this passage. The selected text stays in the paper while the pane changes.",
+    yours: "Open a reference to inspect the cited source.",
+    sides,
+    show: choose,
+  },
+  {
+    at: chosen + "&pane=sources",
+    target: dockTab("compare"),
+    title: "Open 4 · Compare",
+    body: "Compare connects the selected passage to the other edition and its recorded comparison.",
+    yours: "Follow an edition link to read the passage in context.",
+    sides,
+    show: choose,
   },
   {
     at: "#questions?section=sec-landau",
@@ -86,48 +172,14 @@ const steps: Step[] = [
       location.hash.includes("sign-is-needed")
         ? visible(".q-answer h2,.q-answer h3")
         : visible('.q-index a[href*="sign-is-needed"]'),
-    title: "Find questions about a section",
-    body: "The questions for Landau’s lemma include a worked example of what happens when the density changes sign.",
+    title: "Read a question and its answer",
+    body: "What does nonnegativity force at the convergence boundary? The answer works through two densities and links back to Landau’s lemma.",
     yours:
-      "Follow the passage link beneath the answer to see the question in context.",
-    sides: ["right", "above", "below"],
-    show() {
-      const link = visible('.q-index a[href*="sign-is-needed"]');
-      if (link) {
-        tap(link);
-        tour.navigate(link.getAttribute("href")!);
-      }
-    },
-  },
-  {
-    at: "#map/argument/thm%3Acriterion",
-    target: () => visible(".m-selected .m-diagram [data-map-focus]"),
-    title: "Follow an argument on the map",
-    body: "The center names the selected result. An input leads to Landau’s lemma and the results that use it.",
-    yours: "Select a neighboring result to trace its connections.",
-    sides: ["above", "below", "left", "right"],
-    show() {
-      const edge = visible(
-        '.m-selected .m-node[href="#map/argument/lem%3Alandau"]',
-      );
-      if (edge) {
-        tap(edge);
-        tour.navigate(edge.getAttribute("href")!);
-      }
-    },
-  },
-  {
-    at: source,
-    target: first('dialog.lean-view [data-lean-note="note:rh-wrapper"]'),
-    title: "Read the annotated Lean source",
-    body: "The annotation explains how the exported Riemann hypothesis theorem reaches the definition in Mathlib. Its line number gives you an address for this exact source.",
-    yours: "Select a line number to share that line.",
-    sides: ["right", "above", "below", "left"],
-    show() {
-      const line = visible(
-        'dialog.lean-view [data-lean-line="5"] .lean-view__line-number',
-      );
-      if (line) tap(line);
+      "Follow the passage link under the answer, or choose another question.",
+    sides,
+    show(el) {
+      const href = el.getAttribute("href");
+      if (href) tour.navigate(href);
     },
   },
 ];
@@ -186,14 +238,14 @@ export default function Tour() {
       if (!found) setAwaiting(true);
     }, 1800);
     function seek() {
-      const modal = document.querySelector("dialog[open].lean-view");
-      setHost(modal ?? document.body);
+      setHost(tourHost());
       const el = step.target();
       if (!el) return;
       if (!found) {
         found = true;
         setAwaiting(false);
-        scrollToTarget(el);
+        step.prepare?.(el);
+        if (el !== paperScroll()) scrollToTarget(el);
         setTravelling(true);
         timers.push(
           window.setTimeout(() => setTravelling(false), reduced() ? 0 : 480),
@@ -206,7 +258,7 @@ export default function Tour() {
             () => {
               const now = step.target();
               if (now) {
-                tap(now);
+                if (step.show && now !== paperScroll()) tap(now);
                 step.show?.(now);
               }
             },

@@ -23,7 +23,9 @@ export function PassageSteps({ current, count, onPick, disabled }: Props) {
     const selection = route.anchor
       ? { owner: route.owner ?? route.section, anchor: route.anchor }
       : current;
-    const selected = selection ? marker(selection.owner, selection.anchor) : null;
+    const selected = selection
+      ? marker(selection.owner, selection.anchor)
+      : null;
     const index = selected ? marks.indexOf(selected) : -1;
     const rank =
       index < 0
@@ -53,16 +55,16 @@ export function PassageSteps({ current, count, onPick, disabled }: Props) {
         e.target instanceof Element &&
         !e.target.closest(".passage-steps,button.reader-anchor") &&
         e.target.closest(
-          "input,textarea,select,button,a,summary,[contenteditable],[role=separator],[role=slider],.wide-formula,.m-diagram",
+          "input,textarea,select,button,a,summary,[contenteditable],[role=separator],[role=slider],[role=tablist],.wide-formula,.m-diagram,.lg,.map-canvas",
         )
       )
         return;
       if (
-        (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+        ["ArrowLeft", "ArrowRight", "j", "k"].includes(e.key) &&
         document.getElementById("paper")?.offsetParent
       ) {
         e.preventDefault();
-        step(e.key === "ArrowRight" ? 1 : -1);
+        step(e.key === "ArrowRight" || e.key === "j" ? 1 : -1);
       }
     };
     window.addEventListener("keydown", key);

@@ -57,15 +57,7 @@ jobs:
           python -m http.server 8770 --bind 127.0.0.1 --directory ../build/site > /tmp/reader-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
-          npm run test:browser -- http://127.0.0.1:8770/
-          node scripts/certificates-journey.mjs http://127.0.0.1:8770/
-          node scripts/comparisons-journey.mjs http://127.0.0.1:8770/
-          node scripts/guide-journey.mjs http://127.0.0.1:8770/
-          node scripts/map-journey.mjs http://127.0.0.1:8770/
-          node scripts/questions-journey.mjs http://127.0.0.1:8770/
-          node scripts/lean-journey.mjs http://127.0.0.1:8770/
-          node scripts/tour-journey.mjs http://127.0.0.1:8770/
-          node scripts/selection-flight.mjs http://127.0.0.1:8770/
+          npm run test:browser:all -- http://127.0.0.1:8770/
       - name: Package the static site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

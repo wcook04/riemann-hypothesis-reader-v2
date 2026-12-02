@@ -40,7 +40,13 @@ try {
   const rail = page.getByRole("region", { name: "Passage evidence" });
   for (const [id, title] of cases) {
     await visit("sec-density", passage);
-    const disclosure = rail.locator(".comparison-links");
+    await rail.locator('[data-record="02-n048"]').waitFor();
+    if (id === cases[0][0]) {
+      assert.deepEqual(await (await openComparison(rail.locator(".comparison-links"))).allTextContents(), cases.map(([, name]) => name));
+    }
+    await page.keyboard.press("4");
+    const compare = page.getByRole("tabpanel", {name:"compare for the passage"});
+    const disclosure = compare.locator('[data-record="02-n048"] .comparison-links');
     const links = await openComparison(disclosure);
     assert.deepEqual(await links.allTextContents(), cases.map(([, name]) => name));
     const link = disclosure.getByRole("link", { name: title, exact: true });
@@ -70,6 +76,10 @@ try {
   await visit("sec-density", { anchor: "at-02-t047", record: "02-t047", label: "thm:choice" });
   await rail.locator('[data-record="02-t047"]').waitFor();
   assert.equal(await rail.locator(".comparison-links").count(), 0, "unlabeled selected phrase wins over a stale route label");
+  await page.getByRole("tab", {name:"Compare",exact:true}).click();
+  const selected = page.getByRole("tabpanel", {name:"compare for the passage"}).locator('[data-record="02-t047"]');
+  await selected.waitFor();
+  assert.equal(await selected.locator(".comparison-links").count(), 0, "the comparison tab also respects the selected phrase");
   await visit("sec-list", { label: "thm:intro-grh" });
   await page.locator('[id="loc-thm:intro-grh"]').waitFor({ state: "attached" });
   assert.equal(await page.locator('[data-document="sec-list"] .comparison-links').count(), 0);

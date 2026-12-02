@@ -1,9 +1,8 @@
-/** Exercise all three public maps on the built project URL. */
+/** Browser journeys for the three record graphs on a built release URL. */
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
-
 const base = new URL(process.argv[2] || "http://127.0.0.1:8000/");
 const output = process.env.READER_SCREENSHOTS;
 if (output) await mkdir(output, { recursive: true });
@@ -15,9 +14,17 @@ const page = await browser.newPage({
   colorScheme: "light",
 });
 const errors = [];
-page.on("pageerror", (error) => errors.push(error.message));
+page.on("pageerror", (e) => errors.push(e.message));
 async function shot(name) {
   if (output) await page.screenshot({ path: path.join(output, name + ".png") });
+}
+async function getData(file) {
+  return (
+    await page.request.get(new URL("data/" + file + ".json", base).href)
+  ).json();
+}
+async function capturedWorld(container) {
+  return container.locator(".dm-world").evaluate((n) => n.style.transform);
 }
 try {
   await page.goto(base.href);
@@ -25,24 +32,20 @@ try {
     name: "Proof overview",
     exact: true,
   });
-  await overview.locator("[data-proof-node]").first().waitFor();
-  assert.equal(await overview.locator("[data-proof-node]").count(), 14);
-  await overview
-    .locator("svg path.m-wire")
-    .first()
-    .waitFor({ state: "attached" });
-  await overview.getByRole("button", { name: "Enlarge proof map" }).click();
-  await overview.getByRole("button", { name: "Fit", exact: true }).click();
+  if (!(await overview.count())) {
+    const mapTab = page.getByRole("tab", { name: /map/i });
+    if (await mapTab.count()) await mapTab.click();
+  }
   const criterion = overview.locator(
     '[data-proof-node="thm:criterion"][data-tone]',
   );
   await criterion.waitFor();
-  const palette = await (
-    await page.request.get(new URL("data/topics.json", base).href)
-  ).json();
-  const stored = palette.topics.find(
-    (t) => t.id === palette.by.argument["thm:criterion"][0],
-  );
+  assert.equal(await overview.locator("[data-proof-node]").count(), 14);
+  assert((await overview.locator(".dm-edge .wire-head").count()) > 0);
+  const color = await getData("topics"),
+    stored = color.topics.find(
+      (t) => t.id === color.by.argument["thm:criterion"][0],
+    );
   const cssTone = () =>
     criterion.evaluate((n) =>
       getComputedStyle(n).getPropertyValue("--tone").trim(),
@@ -52,10 +55,18 @@ try {
   assert.equal(await cssTone(), stored.dark);
   await shot("opening-dark");
   await page.emulateMedia({ colorScheme: "light" });
+  const before = await capturedWorld(overview);
+  await overview.getByRole("button", { name: "Zoom in", exact: true }).click();
+  assert.notEqual(await capturedWorld(overview), before);
+  await overview.getByRole("button", { name: "Fit", exact: true }).click();
+  await page.waitForTimeout(720);
+  await overview.locator(".dm-edge").first().focus();
+  await page.keyboard.press("Enter");
+  await overview.locator(".dm-trace a").first().waitFor();
   await shot("opening-proof-map");
-  await overview.locator('[data-proof-node="thm:criterion"]').click();
+  await criterion.click();
   await page.locator(".m-selected h2").waitFor();
-  for (const [name, tab, source, start] of [
+  for (const [kind, tab, file, start] of [
     ["argument", "Argument", "argument-graph", "thm:criterion"],
     ["proof", "Proof map", "proof-map", "thm:criterion"],
     ["evidence", "Evidence", "evidence-graph", "anchor:thm:criterion"],
@@ -64,61 +75,162 @@ try {
       .getByRole("navigation", { name: "Proof maps" })
       .getByRole("link", { name: tab, exact: true })
       .click();
-    const data = await (
-      await page.request.get(
-        new URL("data/record/" + source + ".json", base).href,
-      )
-    ).json();
-    const nodes = new Set([
-      ...(data.nodes || []).map((n) => n.id),
-      ...data.edges.flatMap((e) => [e.from, e.to]),
-    ]);
-    const links = data.edges.filter((e) => e.from === start || e.to === start);
-    await page.waitForFunction(
-      (n) => document.querySelectorAll(".m-edge").length === n,
-      links.length,
-    );
+    const raw = await getData("record/" + file),
+      ids = new Set([
+        ...(raw.nodes || []).map((n) => n.id),
+        ...raw.edges.flatMap((e) => [e.from, e.to]),
+      ]);
     await page.waitForFunction(
       (n) => document.querySelectorAll(".m-index ul a").length === n,
-      nodes.size,
+      ids.size,
     );
-    await page.locator(".m-edge summary").first().click();
-    await page.locator(".m-edge[open] .m-open").waitFor();
-    await page
-      .locator(".m-wires .m-wire")
-      .first()
-      .waitFor({ state: "attached" });
-    await shot(name + "-focus");
+    assert.equal(
+      await page.locator(".m-edge").count(),
+      raw.edges.filter((e) => e.from === start || e.to === start).length,
+    );
+    const lg = page.locator(".m-selected .lg");
+    await lg.locator(".wire-head").first().waitFor({ state: "attached" });
+    const localCam = await lg
+      .locator(".lg__world")
+      .evaluate((n) => n.style.transform);
+    await lg.getByRole("button", { name: "Zoom in", exact: true }).click();
+    assert.notEqual(
+      await lg.locator(".lg__world").evaluate((n) => n.style.transform),
+      localCam,
+    );
+    await lg.getByRole("button", { name: "Fit", exact: true }).click();
+    await shot(kind + "-focus");
     await page.getByRole("button", { name: "Whole map", exact: true }).click();
-    const plot = page.locator(".m-whole");
-    await plot.locator("svg a").first().waitFor({ state: "attached" });
-    assert.equal(await plot.locator("svg a").count(), nodes.size);
-    await plot.getByLabel("All connections").check();
-    assert.equal(await plot.locator("line").count(), data.edges.length);
-    const next = plot.locator("svg a").nth(1),
-      hash = await next.getAttribute("href");
-    await next.click();
-    await page.waitForURL((url) => url.hash === hash);
-    await page.goBack();
-    await page.locator(".m-node.m-focus").waitFor();
+    const whole = page.locator(".m-whole");
+    const plot = whole.locator(".map-canvas");
+    await plot.locator(".map-card").first().waitFor({ state: "attached" });
+    assert.equal(await plot.locator(".map-card").count(), ids.size);
+    const incident = raw.edges.filter(
+      (e) => e.to === start || e.from === start,
+    );
+    assert.equal(await plot.locator(".dm-edge").count(), incident.length);
+    await whole.getByLabel("All connections").check();
+    await page.waitForFunction(
+      (n) => document.querySelectorAll(".m-whole .dm-edge").length === n,
+      raw.edges.length,
+    );
+    await whole.getByLabel("All connections").uncheck();
+    await plot.locator(".dm-edge").first().focus();
+    await page.keyboard.press("Enter");
+    await whole
+      .getByRole("complementary", { name: "Selected connection" })
+      .waitFor();
+    await whole
+      .getByRole("searchbox", { name: "Find on this map" })
+      .fill("Landau");
+    await whole.locator(".dm-results button").first().click();
+    await whole.locator(".m-over-caption").getByRole("link").waitFor();
+    await shot(kind + "-whole");
+    await whole.getByRole("link", { name: "Open selected step" }).click();
+    await page.locator(".lg__subject").waitFor();
+    assert.match(page.url(), /#map\//);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base.href + "#map/evidence/anchor%3Athm%3Acriterion");
-  await page.locator(".m-selected h2").waitFor();
-  await page.getByRole("button", { name: /Find a node/ }).click();
-  await page.getByRole("searchbox", { name: "Find a node" }).fill("Landau");
-  const hit = page.locator(".m-index ul a").first();
-  await hit.click();
-  await page.locator(".m-index:not(.m-index-show)").waitFor();
-  assert.ok(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth + 1,
-    ),
-  );
-  await shot("map-mobile");
+  for (const kind of ["argument", "proof", "evidence"]) {
+    await page.goto(base.href + "#map/" + kind);
+    const graph = page.locator(".m-selected .lg");
+    await page
+      .locator('.m-tabs a[aria-current="page"][href="#map/' + kind + '"]')
+      .waitFor();
+    await graph
+      .locator(
+        '.lg__subject[data-claim="' +
+          (kind === "evidence" ? "anchor:thm:criterion" : "thm:criterion") +
+          '"]',
+      )
+      .waitFor();
+    const peer = graph.locator(".lg__card:not(.lg__subject)").first();
+    await peer.click();
+    await page.waitForFunction(
+      (k) => location.hash.startsWith("#map/" + k + "/"),
+      kind,
+    );
+    await page.getByRole("button", { name: "Whole map", exact: true }).click();
+    const plot = page.locator(".m-whole .map-canvas");
+    await plot.locator(".map-card").first().waitFor({ state: "attached" });
+    await plot.focus();
+    await page.keyboard.press("+");
+    await page.keyboard.press("ArrowLeft");
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await shot(kind + "-phone");
+  }
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
+    const sparseURL =
+      base.href +
+      "#/read/sec-landau?owner=sec-landau&anchor=at-02-n002&record=02-n002";
+    await page.goto(sparseURL);
+    const sparse = page.locator(".m-preview .lg").first();
+    await sparse.locator(".lg__subject").waitFor();
+    await sparse.locator(".lg__edge").first().waitFor({ state: "attached" });
+    const measure = (canvas) => canvas.evaluate((el) => el.clientHeight);
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector(".m-preview .local-map")
+          ?.style.getPropertyValue("--passage-map-height") !== "0px",
+    );
+    const sparseHeight = await measure(sparse);
+    assert.equal(await sparse.locator(".lg__card").count(), 3);
+    assert(
+      sparseHeight >= 85 && sparseHeight <= 145,
+      "Landau canvas " + sparseHeight + "px at " + width,
+    );
+    await shot("landau-fit-" + width);
+    await page.goto(
+      base.href + "#/read/sec-list?anchor=at-01-t001&record=01-t001",
+    );
+    const inline = page
+      .getByRole("region", { name: "Passage map", exact: true })
+      .first();
+    const subject = inline.locator(".lg__subject");
+    await subject.waitFor();
+    assert.equal(
+      await subject.getAttribute("data-claim"),
+      "lean:Main.dirichlet",
+    );
+    assert.equal(await inline.getAttribute("data-map-via"), "selected-tie");
+    const line = inline.locator(".lg__edge").first();
+    await line.focus();
+    await page.keyboard.press("Enter");
+    const details = inline.getByRole("region", { name: "Connection details" });
+    await details.waitFor();
+    await details.getByRole("button", { name: "Close", exact: true }).click();
+    await inline.locator(".lg__card:not(.lg__subject)").first().click();
+    await inline.getByRole("button", { name: "Back to passage" }).click();
+    assert.equal(
+      await subject.getAttribute("data-claim"),
+      "lean:Main.dirichlet",
+    );
+    const busyHeight = await measure(inline.locator(".lg"));
+    assert(
+      busyHeight > sparseHeight + 50,
+      "The busier graph must be granted additional space",
+    );
+    await inline.scrollIntoViewIfNeeded();
+    await shot("inline-" + width);
+    const selectedPaper = page.url();
+    await inline.locator(".lg__card:not(.lg__subject)").first().click();
+    await inline.getByRole("link", { name: "Explore this step" }).click();
+    await page.locator(".m-selected h2").waitFor();
+    await page.getByRole("button", { name: "Back to paper" }).click();
+    await page.waitForURL(selectedPaper);
+    await inline
+      .locator('.lg__subject[data-claim="lean:Main.dirichlet"]')
+      .waitFor();
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "Whole proof preview, all three graphs, every plotted node and edge, search, mobile, source connections and history passed.",
+    "Donor proof overview, focused and whole canvases for all three graphs, every node and relation, camera, edge inspection, colours, local navigation and mobile passed.",
   );
 } finally {
   await browser.close();

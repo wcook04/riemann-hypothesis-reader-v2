@@ -16,6 +16,7 @@ try {
     phone: { width: 390, height: 844 },
   })) {
     const page = await browser.newPage({ viewport, colorScheme: "light" });
+    page.setDefaultTimeout(20000);
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto(
@@ -95,6 +96,78 @@ try {
       .waitFor();
     await dialog.getByRole("button", { name: "Close Annotated Lean" }).click();
     assert.match(new URL(page.url()).hash, /record=01-t001/);
+    await page.goto(new URL("#/read/sec-list?record=01-t003", base).href);
+    const dock = page.locator(".inline-lean").filter({ visible: true }).first();
+    await dock.locator('[data-lean-note="note:rh-wrapper"]').waitFor();
+    const inlineLine = dock.locator('[data-inline-line="5"]');
+    const about = dock.locator("details.inline-lean__about");
+    assert.equal(await about.getAttribute("open"), null);
+    await about.locator("summary").click();
+    assert.match(await about.locator("p").innerText(), /Every zero/);
+    await about.locator("summary").click();
+    assert.equal(
+      await inlineLine.locator("code").textContent(),
+      "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh",
+    );
+    assert.ok(
+      await inlineLine.evaluate((el) =>
+        Boolean(
+          el.parentElement
+            .querySelector("[data-lean-note]")
+            .compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      ),
+    );
+    await inlineLine
+      .getByRole("link", { name: "New.grh", exact: true })
+      .click();
+    await page
+      .locator('.inline-lean[data-inline-lean="New.grh"]')
+      .filter({ visible: true })
+      .waitFor();
+    assert.ok((await dock.locator("[data-inline-line]").count()) <= 7);
+    assert.equal(await page.locator("dialog.lean-view[open]").count(), 0);
+    await dock
+      .getByRole("button", { name: /Back to riemannHypothesis/ })
+      .click();
+    await dock.locator('[data-inline-line="5"]').waitFor();
+    if (screenshots)
+      await dock.screenshot({
+        path: path.join(screenshots, `inline-lean-${size}.png`),
+      });
+    await dock.getByRole("link", { name: "Read annotated Lean" }).click();
+    await dialog.locator('[data-lean-note="note:rh-wrapper"]').waitFor();
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    assert.match(new URL(page.url()).hash, /record=01-t003/);
+    await page.goto(new URL("#/read/sec-list?record=01-t010", base).href);
+    await dock.locator('[data-inline-line="317"].is-active').waitFor();
+    const cited = await dock
+      .locator(".is-cited")
+      .evaluateAll((lines) =>
+        lines.map((line) => Number(line.dataset.inlineLine)),
+      );
+    assert.deepEqual(cited, [317, 318, 319, 320]);
+    const pinned = dock.getByRole("link", { name: /Lean source ·/ });
+    assert.match(
+      await pinned.getAttribute("href"),
+      /TwistedLattice\.lean#L317-L320$/,
+    );
+    await dock.getByRole("button", { name: "Select source line 319" }).click();
+    assert.match(
+      await pinned.getAttribute("href"),
+      /TwistedLattice\.lean#L319$/,
+    );
+    await page.goto(
+      new URL("#/read/sec-list?lean=New.gaussianMellin_eq&leanLine=186", base)
+        .href,
+    );
+    await dialog.locator('[data-lean-line="186"].is-active').waitFor();
+    assert.equal(await dialog.locator('[data-lean-line="193"]').count(), 0);
+    await dialog.getByRole("button", { name: "Show full declaration" }).click();
+    await dialog.locator('[data-lean-line="193"]').waitFor();
+    await dialog.getByRole("button", { name: "Show cited excerpt" }).click();
+    assert.equal(await dialog.locator('[data-lean-line="193"]').count(), 0);
     assert.deepEqual(errors, []);
     await page.close();
     console.log("Passed annotated Lean journey at " + size + " size");

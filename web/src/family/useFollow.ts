@@ -20,9 +20,10 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
   const [point, setPoint] = useState<PassagePick | null>(null);
   const [follow, setFollow] = useState<PassagePick | null>(null);
   const dwell = useRef(0);
+  const ready = !!page;
   useEffect(() => {
     const root = document.getElementById("paper");
-    if (!root || !page || !enabled) return;
+    if (!root || !ready || !enabled) return;
     let frame = 0;
     // Locate the last visible source marker at or above the family's reading line.
     function onLine() {
@@ -30,9 +31,10 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
       if (!root?.offsetParent) return;
       const marks = Array.from(
         root.querySelectorAll<HTMLElement>("button.reader-anchor"),
-      ).filter((el) => el.getClientRects().length);
+      );
       const top =
-        document.querySelector<HTMLElement>(".topbar")?.offsetHeight ?? 45;
+        root.querySelector(".paper-tools")?.getBoundingClientRect().bottom ??
+        root.getBoundingClientRect().top;
       const y = top + (innerHeight - top) * 0.3;
       let lo = 0,
         hi = marks.length - 1,
@@ -85,16 +87,16 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
     };
     setPoint(null);
     onLine();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     document.addEventListener("pointerover", over, { passive: true });
     return () => {
       clearTimeout(dwell.current);
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
+      root.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       document.removeEventListener("pointerover", over);
     };
-  }, [page, expPage, enabled]);
+  }, [ready, expPage, enabled]);
   return enabled ? (point ?? follow) : null;
 }

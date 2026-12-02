@@ -51,6 +51,12 @@ try {
   await page.goto(base.href + "#/read/sec-density?anchor=at-02-n057&record=02-n057");
   await page.locator('.evidence-panel details[data-calculation="twists"] summary').first().click();
   await page.locator('.evidence-panel details[data-calculation="twists"][open]').first().waitFor();
+  await page.keyboard.press("3");
+  const source = page.getByRole("tabpanel", {name:"sources for the passage"});
+  const sourceCard = source.locator('[data-record="02-n057"] details[data-calculation="twists"]');
+  await sourceCard.locator("summary").click();
+  assert.ok((await sourceCard.innerText()).includes(receipt.independent_rectangle_replay.boxes.toLocaleString("en-US")));
+  assert.ok((await sourceCard.getByText("Verification code").getAttribute("href")).endsWith(catalog.cards.twists.source));
   await page.setViewportSize({ width: 375, height: 812 });
   const theta = await expansion("sec-cm", "cm-theta-valuations", "theta");
   assert.ok((await theta.innerText()).includes(receipt.exact_examples.theta_undetermined.toLocaleString("en-US")));

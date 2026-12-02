@@ -60,20 +60,31 @@ try {
 
     await page.goto(new URL(short, base).href);
     await page.locator(".q-copy math").first().waitFor();
+    const shortAnswer = await page.locator(".q-copy").innerText();
     await page.locator(".q-passage").click();
     await page.waitForURL((u) => u.hash.includes("record=01-n002"));
     await page
       .locator('.record[data-record="01-n002"]:visible')
       .first()
       .waitFor();
-    await page.locator('.q-links:visible a[href*="01-n002"]').first().click();
+    await page.getByRole("tab", { name: "Context", exact: true }).click();
+    const context = page.getByRole("tabpanel", { name: "context for the passage" });
+    const mark = context.locator('[data-record="01-n002"]');
+    const question = mark.getByRole("region", {name: "Questions on this annotation"}).locator("details").first();
+    await question.locator("summary").click();
+    assert.equal(await question.locator(".ask__a").innerText(), shortAnswer);
+    await mark.locator('.q-links a[href*="01-n002"]').first().click();
     await page.waitForURL((u) => u.hash.startsWith(short));
     await page.locator(".q-answer").waitFor();
+    assert.equal(await page.locator("dialog.dock-sheet[open]").count(), 0, "leaving the companion releases the phone's modal focus");
 
     await page.goto(new URL("#questions", base).href);
-    await page
-      .getByRole("searchbox", { name: "Search questions and answers" })
-      .fill("signed density");
+    const [answerIndex] = await Promise.all([
+      page.waitForResponse((response) => response.url().endsWith("question-search.json")),
+      page.getByRole("searchbox", { name: "Search questions and answers" }).fill("signed density"),
+    ]);
+    assert.ok(answerIndex.ok());
+    await page.waitForFunction(() => !document.querySelector(".q-count")?.textContent.includes("Searching answers"));
     await first.waitFor();
     assert.ok(requests.some((url) => url.endsWith("question-search.json")));
     await page

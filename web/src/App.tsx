@@ -43,6 +43,16 @@ import { Header } from "./Header";
 import { ModeSwitch } from "./family/ModeSwitch";
 import { PaperSplit } from "./family/PaperSplit";
 import { useFollow } from "./family/useFollow";
+import { PaneTabs, paneTabs, selectedPane, type Pane } from "./family/PaneTabs";
+import {
+  useReadingHistory,
+  savedReadingPlace,
+  useManuscript,
+  visibleSection,
+  visitSection,
+  captureReadingPlace,
+  restoreReadingPlace,
+} from "./family/manuscript";
 import { MapInset } from "./MapInset";
 
 const Tour = lazy(() => import("./tour/Tour"));
@@ -79,22 +89,126 @@ function useSmall() {
   }, []);
   return small;
 }
+function DockMode({
+  manual,
+  auto,
+  hold,
+}: {
+  manual: boolean;
+  auto(): void;
+  hold(): void;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const [compact, setCompact] = useState(false);
+  useLayoutEffect(() => {
+    const rail = host.current?.closest("aside");
+    if (!rail) return;
+    const resize = () => setCompact(rail.clientWidth <= 485);
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, []);
+  const mode = <ModeSwitch manual={manual} onManual={hold} onAuto={auto} />;
+  return (
+    <div ref={host}>
+      {compact ? (
+        <details
+          className="dock-mode-menu"
+          onClick={(event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.closest("button")
+            )
+              event.currentTarget.open = false;
+          }}
+        >
+          <summary
+            aria-label="Passage selection mode"
+            title="Passage selection mode"
+          >
+            {manual ? "Manual" : "Auto"} <span aria-hidden="true">⌄</span>
+          </summary>
+          {mode}
+        </details>
+      ) : (
+        mode
+      )}
+    </div>
+  );
+}
 function Summary({
   index,
   section,
   exps,
   onExpand,
   route,
+  page,
+  pane,
 }: {
   index: Index;
   section: Section;
   exps: Expansion[];
+  page?: Page;
+  pane: Pane;
   onExpand(id: string): void;
   route: Route;
 }) {
+  if (pane === "map")
+    return (
+      <section className="summary">
+        <MapInset
+          owner={route.owner || route.expansion || route.section}
+          anchor={route.anchor}
+          record={route.record}
+          section={route.section}
+          label={route.label}
+        />
+        <a className="all-passages" href="#map">
+          Explore all proof maps →
+        </a>
+      </section>
+    );
+  if (pane === "sources" || pane === "compare") {
+    const ties = Object.values(page?.records ?? {}).filter(
+      (row) => row.kind === "ties" || row.kind === "literature_ties",
+    );
+    return (
+      <section className="summary section-evidence">
+        <h2>
+          {pane === "sources" ? "Sources" : "Comparisons"} in this section
+        </h2>
+        {ties.length === 0 ? (
+          <p>This section has no marked comparisons.</p>
+        ) : (
+          <ul>
+            {ties.map((row) => (
+              <li key={row.id}>
+                <a href={href({ section: section.id, record: row.id, pane })}>
+                  {row.lean_name || row.ref || row.reference || row.id}
+                </a>
+                <small>{kindName[row.kind]}</small>
+              </li>
+            ))}
+          </ul>
+        )}
+        {pane === "sources" ? (
+          <Editions index={index} section={section.id} />
+        ) : (
+          <a href="#archive/comparisons">Comparisons across editions →</a>
+        )}
+      </section>
+    );
+  }
   return (
     <section className="summary">
-      <MapInset section={route.section} label={route.label} />
+      <MapInset
+        owner={route.owner || route.expansion || route.section}
+        anchor={route.anchor}
+        record={route.record}
+        section={route.section}
+        label={route.label}
+      />
       {exps.length > 0 && (
         <>
           <h3 className="small-heading">Expansions in this section</h3>
@@ -278,16 +392,28 @@ function ExpansionBody({
     </section>
   );
 }
-function Reader({ index, route }: { index: Index; route: Route }) {
-  const first = index.sections.find((s) => s.id === "front");
+function Reader({
+  index,
+  route,
+  onReadingSection,
+  active,
+}: {
+  index: Index;
+  route: Route;
+  onReadingSection(id: string): void;
+  active: boolean;
+}) {
+  const manuscript = useManuscript(index);
+  useReadingHistory(!!manuscript);
+  const paperRef = useRef<HTMLElement>(null);
+  const settlingSection = useRef(false);
+  const scrolledSection = useRef<string | undefined>(undefined);
   const entry = index.sections.find((s) => s.id === route.section);
-  const isFront = entry?.id === "front";
-  const section = isFront
-    ? (index.sections.find((s) => s.id === "sec-list") ?? index.sections[1])
-    : entry;
-  const abstract = useFile<Page>(isFront ? first?.file : undefined);
-  const sectionFile = useFile<Page>(section?.file);
-  const page = sectionFile?.value;
+  const isFront = route.section === "front";
+  const section = isFront ? index.sections[1] : entry;
+  const page = section && manuscript?.pages[section.id];
+  const abstract = manuscript?.pages.front;
+  const pane = selectedPane(route.pane);
   const exp = index.expansions.find(
     (e) => e.id === route.expansion && e.section === section?.id,
   );
@@ -313,15 +439,18 @@ function Reader({ index, route }: { index: Index; route: Route }) {
   const autoPick = useFollow(
     page,
     expPage,
-    !small && !anchorId && !holdOverview && route.format !== "pdf",
+    active && !anchorId && !holdOverview && route.format !== "pdf",
   );
-  const autoPage = autoPick?.owner === expPage?.id ? expPage : page;
+  const autoPage =
+    autoPick?.owner === expPage?.id
+      ? expPage
+      : autoPick && manuscript?.pages[autoPick.owner];
   const autoGroup = autoPick && autoPage?.anchors[autoPick.anchor];
   const autoRoute: Route | undefined =
     autoPick && autoGroup && section
       ? {
-          section: section.id,
-          expansion: exp?.id,
+          section: autoPick.owner === expPage?.id ? section.id : autoPick.owner,
+          expansion: autoPick.owner === expPage?.id ? exp?.id : undefined,
           owner: autoPick.owner,
           anchor: autoPick.anchor,
           record: autoGroup.records[0],
@@ -341,9 +470,6 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       localStorage.setItem("rhv2-quiet", String(next));
     } catch {}
   }
-  const sectionIndex = index.sections.findIndex((s) => s.id === section?.id);
-  const previous = index.sections[sectionIndex - 1],
-    next = index.sections[sectionIndex + 1];
   const activePanel = [
     "editions",
     "guide",
@@ -450,16 +576,124 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       cancelAnimationFrame(frame);
     };
   }, [page, expPage, route.label, anchorId, owner, exp, activePanel]);
-  useEffect(() => {
+  // Programmatic navigation lands at a section title; passive reading updates
+  // the address in place without moving the manuscript or adding history.
+  useLayoutEffect(() => {
     if (
-      !route.panel &&
-      !route.expansion &&
-      !route.anchor &&
-      !route.label &&
-      !route.record
+      !active ||
+      !manuscript ||
+      route.format === "pdf" ||
+      route.anchor ||
+      route.record ||
+      route.label ||
+      route.expansion ||
+      route.panel
     )
-      window.scrollTo(0, 0);
-  }, [route.section]); // changing only the margin leaves the paper where it was
+      return;
+    if (scrolledSection.current === route.section) {
+      scrolledSection.current = undefined;
+      return;
+    }
+    const paper = paperRef.current;
+    if (!paper) return;
+    let preserve = true;
+    settlingSection.current = true;
+    const release = () => {
+      preserve = false;
+      settlingSection.current = false;
+    };
+    const land = () => {
+      if (preserve && !savedReadingPlace()) visitSection(route.section);
+    };
+    land();
+    // Math and webfonts in preceding sections can move a recent destination.
+    // The donor keeps it on the reading line until the layout settles or the
+    // reader starts to scroll, whichever happens first.
+    const frame = requestAnimationFrame(land);
+    document.fonts.ready.then(land);
+    const timer = window.setTimeout(() => {
+      land();
+      release();
+    }, 450);
+    for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
+      paper.addEventListener(name, release, { passive: true });
+    return () => {
+      release();
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
+        paper.removeEventListener(name, release);
+    };
+  }, [active, manuscript, route.section, route.format]);
+  useEffect(() => {
+    const paper = paperRef.current;
+    if (!paper || !manuscript) return;
+    let frame = 0;
+    function followSection() {
+      frame = 0;
+      const address = readRoute(location.hash);
+      if (
+        !paper?.offsetParent ||
+        settlingSection.current ||
+        address.section !== route.section ||
+        (location.hash && !location.hash.startsWith("#/read/")) ||
+        address.anchor ||
+        address.record ||
+        address.expansion ||
+        address.label ||
+        address.panel ||
+        address.format ||
+        tour.running() ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      const id = visibleSection(paper);
+      if (id && id !== route.section) {
+        scrolledSection.current = id;
+        onReadingSection(id);
+      }
+    }
+    const moved = () => {
+      if (!frame) frame = requestAnimationFrame(followSection);
+    };
+    paper.addEventListener("scroll", moved, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      paper.removeEventListener("scroll", moved);
+    };
+  }, [route, manuscript, onReadingSection]);
+  function changePane(next: Pane) {
+    const current =
+      route.anchor || !autoRoute ? route : { ...autoRoute, panel: route.panel };
+    navigate({ ...current, pane: next });
+  }
+  useEffect(() => {
+    const onNumber = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        !paperRef.current?.offsetParent ||
+        tour.running() ||
+        !(event.key >= "1" && event.key <= "4" && event.key.length === 1)
+      )
+        return;
+      const modal = document.querySelector("dialog[open]:not(.dock-sheet)");
+      if (
+        modal ||
+        (event.target instanceof Element &&
+          event.target.closest(
+            "input,textarea,select,[contenteditable],[role=slider],.m-diagram,.lg,.map-canvas,.lean-view__source",
+          ))
+      )
+        return;
+      event.preventDefault();
+      changePane(paneTabs[Number(event.key) - 1][0]);
+    };
+    window.addEventListener("keydown", onNumber);
+    return () => window.removeEventListener("keydown", onNumber);
+  });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
@@ -505,7 +739,7 @@ function Reader({ index, route }: { index: Index; route: Route }) {
     const mark = element?.closest<HTMLElement>("[data-anchor]");
     const doc = mark?.closest<HTMLElement>("[data-document]")?.dataset.document;
     if (mark && doc) {
-      const source = doc === expPage?.id ? expPage : page;
+      const source = doc === expPage?.id ? expPage : manuscript?.pages[doc];
       const key = mark.dataset.anchor!;
       const g = source?.anchors[key];
       if (!g) return;
@@ -515,8 +749,9 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       }
       captureSelection(mark, key);
       navigate({
-        section: section!.id,
-        expansion: route.expansion,
+        section: doc === expPage?.id ? section!.id : doc,
+        expansion: doc === expPage?.id ? route.expansion : undefined,
+        pane: route.pane,
         owner: doc,
         anchor: key,
         record: g.records[0],
@@ -558,10 +793,16 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       words.forEach((el) => el.removeAttribute("data-reading"));
     };
   }, [autoPick, anchorId, owner]);
+  useEffect(() => {
+    const place = savedReadingPlace();
+    if (!place || !manuscript || (exp && !expPage)) return;
+    if (active) return restoreReadingPlace(place);
+  }, [active, route, manuscript, exp, expPage]);
   const openModal = (panel: string) => navigate({ ...route, panel });
   const selected = group && owner && (
     <EvidencePane
       index={index}
+      tab={pane}
       route={{ ...route, anchor: anchorId }}
       page={owner}
       group={group}
@@ -573,6 +814,7 @@ function Reader({ index, route }: { index: Index; route: Route }) {
   const autoPanel = autoRoute && autoGroup && autoPage && (
     <EvidencePane
       index={index}
+      tab={pane}
       route={autoRoute}
       page={autoPage}
       group={autoGroup}
@@ -583,6 +825,21 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       onPin={() => navigate(autoRoute)}
     />
   );
+  const mobileDock = small && !!route.pane && !activePanel;
+  const dockBody =
+    selected ||
+    autoPanel ||
+    (section && (
+      <Summary
+        index={index}
+        section={section}
+        page={page}
+        pane={pane}
+        exps={index.expansions.filter((e) => e.section === section.id)}
+        onExpand={openExpansion}
+        route={route}
+      />
+    ));
   return (
     <>
       <a
@@ -597,88 +854,106 @@ function Reader({ index, route }: { index: Index; route: Route }) {
       </a>
       <main
         className="read reader reader--follow"
+        data-mobile-dock={mobileDock ? "" : undefined}
         data-quiet={quiet ? "" : undefined}
         onClick={follow}
       >
         <article
           className="paper-column reader__paper"
           id="paper"
+          ref={paperRef}
+          data-reader-scroll="paper"
+          aria-label="Manuscript"
           tabIndex={-1}
         >
-          <div className="paper-toolbar">
-            <button
-              className="mobile-contents"
-              aria-label="Contents and topics"
-              onClick={() => openModal("contents")}
-            >
-              Contents<span className="toolbar-extra">&nbsp;and topics</span>
-            </button>
-            <div className="edition-controls" aria-label="Paper format">
-              <a
-                href={href({ ...route, format: undefined })}
-                aria-current={route.format !== "pdf" ? "page" : undefined}
+          <div className="paper-tools">
+            <div className="paper-toolbar">
+              <button
+                className="mobile-contents"
+                aria-label="Contents and topics"
+                onClick={() => openModal("contents")}
               >
-                Text
-              </a>
-              <a
-                href={href({
-                  ...route,
-                  format: "pdf",
-                  anchor: undefined,
-                  record: undefined,
-                  expansion: undefined,
-                })}
-                aria-current={route.format === "pdf" ? "page" : undefined}
+                Contents<span className="toolbar-extra">&nbsp;and topics</span>
+              </button>
+              <div className="edition-controls" aria-label="Paper format">
+                <a
+                  href={href({ ...route, format: undefined })}
+                  aria-current={route.format !== "pdf" ? "page" : undefined}
+                >
+                  Text
+                </a>
+                <a
+                  href={href({
+                    ...route,
+                    format: "pdf",
+                    anchor: undefined,
+                    record: undefined,
+                    expansion: undefined,
+                  })}
+                  aria-current={route.format === "pdf" ? "page" : undefined}
+                >
+                  PDF
+                </a>
+              </div>
+              {entry?.pages && (
+                <a
+                  className="pages"
+                  href={pdfPage(index.documents.short, entry.pages)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={"Short-edition PDF, " + entry.pages}
+                >
+                  {entry.pages
+                    .replace("pages ", "pp. ")
+                    .replace("page ", "p. ")
+                    .replace(" to ", "–")}{" "}
+                  ↗
+                </a>
+              )}
+              <PassageSteps
+                current={
+                  owner && anchorId
+                    ? { owner: owner.id, anchor: anchorId }
+                    : autoPick
+                }
+                count={
+                  Object.keys(page?.anchors ?? {}).length +
+                  Object.keys(expPage?.anchors ?? {}).length
+                }
+                disabled={!section || !!activePanel || route.format === "pdf"}
+                onPick={(pick) => {
+                  if (!section) return;
+                  const target =
+                    pick.owner === expPage?.id
+                      ? expPage
+                      : manuscript?.pages[pick.owner];
+                  navigate({
+                    section:
+                      pick.owner === expPage?.id ? section.id : pick.owner,
+                    expansion: pick.owner === expPage?.id ? exp?.id : undefined,
+                    pane: route.pane,
+                    owner: pick.owner,
+                    anchor: pick.anchor,
+                    record: target?.anchors[pick.anchor]?.records[0],
+                  });
+                }}
+              />
+              <button
+                aria-pressed={quiet}
+                className="quiet"
+                onClick={toggleQuiet}
               >
-                PDF
-              </a>
+                <span className="toggle" aria-hidden="true" />
+                Quiet<span className="toolbar-extra"> reading</span>
+              </button>
             </div>
-            {entry?.pages && (
-              <a
-                className="pages"
-                href={pdfPage(index.documents.short, entry.pages)}
-                target="_blank"
-                rel="noopener"
-                aria-label={"Short-edition PDF, " + entry.pages}
-              >
-                {entry.pages
-                  .replace("pages ", "pp. ")
-                  .replace("page ", "p. ")
-                  .replace(" to ", "–")}{" "}
-                ↗
-              </a>
+            {small && (
+              <PaneTabs
+                pane={pane}
+                onChange={changePane}
+                panelId="mobile-companion"
+              />
             )}
-            <PassageSteps
-              current={
-                owner && anchorId
-                  ? { owner: owner.id, anchor: anchorId }
-                  : autoPick
-              }
-              count={
-                Object.keys(page?.anchors ?? {}).length +
-                Object.keys(expPage?.anchors ?? {}).length
-              }
-              disabled={!section || !!activePanel || route.format === "pdf"}
-              onPick={(pick) => {
-                if (!section) return;
-                const target = pick.owner === expPage?.id ? expPage : page;
-                navigate({
-                  section: section.id,
-                  expansion: exp?.id,
-                  owner: pick.owner,
-                  anchor: pick.anchor,
-                  record: target?.anchors[pick.anchor]?.records[0],
-                });
-              }}
-            />
-            <button
-              aria-pressed={quiet}
-              className="quiet"
-              onClick={toggleQuiet}
-            >
-              <span className="toggle" aria-hidden="true" />
-              Quiet<span className="toolbar-extra"> reading</span>
-            </button>
           </div>
           {route.format === "pdf" ? (
             <div className="pdf-sheet">
@@ -704,23 +979,10 @@ function Reader({ index, route }: { index: Index; route: Route }) {
             </>
           ) : (
             <>
-              {isFront && (
-                <p className="reader-how">
-                  <span className="how-pointer">
-                    Auto select follows the paper as you scroll. Hover over a
-                    marked passage to read its notes. Click to hold the
-                    comparison in Manual.
-                  </span>
-                  <span className="how-touch">
-                    Tap a marked passage to read its notes, compare the formal
-                    statement, or open a derivation.
-                  </span>{" "}
-                  <button className="tour-invite" onClick={tour.start}>
-                    Show me around →
-                  </button>
-                </p>
-              )}
-              {isFront && (
+              <section
+                data-manuscript-part="front"
+                aria-label="Title and abstract"
+              >
                 <header className="title-page">
                   <h1>{index.title}</h1>
                   <p className="byline">
@@ -733,25 +995,62 @@ function Reader({ index, route }: { index: Index; route: Route }) {
                       What has been verified? <OutGlyph />
                     </a>
                   </p>
+                  <ul className="howto" aria-label="How to move around">
+                    <li>
+                      <button
+                        type="button"
+                        className="control howto__tour"
+                        onClick={tour.start}
+                      >
+                        <span className="howto__mark" aria-hidden="true">
+                          ?
+                        </span>{" "}
+                        Show me around
+                      </button>
+                    </li>
+                    <li className="howto__desk">
+                      <kbd>←</kbd> <kbd>→</kbd> move between passages
+                    </li>
+                    <li>
+                      <b>Select</b> a passage to hold its notes
+                    </li>
+                    <li className="howto__desk">
+                      <kbd>1</kbd>–<kbd>4</kbd> change pane
+                    </li>
+                    <li className="howto__desk">
+                      <kbd>/</kbd> search
+                    </li>
+                    <li className="howto__desk">
+                      <kbd>Esc</kbd> follow reading
+                    </li>
+                  </ul>
                   <div className="abstract">
                     <h2>Abstract</h2>
-                    {abstract?.value ? (
-                      <Paper page={abstract.value} index={index} />
+                    {abstract ? (
+                      <Paper page={abstract} index={index} />
                     ) : (
                       <p role="status">
-                        {abstract?.error ?? "Opening the abstract…"}
+                        {manuscript?.errors.front ?? "Opening the abstract…"}
                       </p>
                     )}
                   </div>
                 </header>
-              )}
-              {page ? (
-                <Paper page={page} index={index} />
-              ) : (
-                <p role="status">
-                  {sectionFile?.error ?? "Opening the paper…"}
-                </p>
-              )}
+              </section>
+              {manuscript &&
+                index.sections.slice(1).map((part) => (
+                  <section
+                    className="manuscript-part"
+                    data-manuscript-part={part.id}
+                    key={part.id}
+                    aria-label={part.title}
+                  >
+                    {manuscript.pages[part.id] ? (
+                      <Paper page={manuscript.pages[part.id]} index={index} />
+                    ) : (
+                      <p role="status">{manuscript.errors[part.id]}</p>
+                    )}
+                  </section>
+                ))}
               {route.label && !anchorId && !activePanel && page && (
                 <ComparisonLinks
                   inPaper
@@ -768,71 +1067,91 @@ function Reader({ index, route }: { index: Index; route: Route }) {
                     index={index}
                     onClose={closeExpansion}
                   >
-                    {small && nested && selected && expPage && anchorId && (
-                      <Insertion
-                        page={expPage}
-                        anchor={anchorId}
-                        kind="evidence"
-                      >
-                        {selected}
-                      </Insertion>
-                    )}
+                    {small &&
+                      !mobileDock &&
+                      nested &&
+                      selected &&
+                      expPage &&
+                      anchorId && (
+                        <Insertion
+                          page={expPage}
+                          anchor={anchorId}
+                          kind="evidence"
+                        >
+                          {selected}
+                        </Insertion>
+                      )}
                   </ExpansionBody>
                 </Insertion>
               )}
-              {small && !nested && selected && owner && anchorId && (
-                <Insertion page={owner} anchor={anchorId} kind="evidence">
-                  {selected}
-                </Insertion>
-              )}
-              <nav className="section-walk" aria-label="Adjacent sections">
-                {!isFront && previous && (
-                  <a href={href({ section: previous.id })}>
-                    <small>← Previous</small>
-                    {previous.title}
-                  </a>
+              {small &&
+                !mobileDock &&
+                !nested &&
+                selected &&
+                owner &&
+                anchorId && (
+                  <Insertion page={owner} anchor={anchorId} kind="evidence">
+                    {selected}
+                  </Insertion>
                 )}
-                {next && (
-                  <a className="next" href={href({ section: next.id })}>
-                    <small>Next section →</small>
-                    {next.title}
-                  </a>
-                )}
-              </nav>
+              <footer className="site-footer">
+                <SourceLinks />
+              </footer>
             </>
           )}
         </article>
-        <aside className="right-rail" aria-label="Reading margin">
-          <PaperSplit />
-          <div className="map-pane__bar">
-            <ModeSwitch
-              manual={!!anchorId || holdOverview}
-              onManual={setManual}
-              onAuto={setAuto}
-            />
-            <a href="#map">Whole map ↗</a>
-          </div>
-          <div className="pane-scroll">
-            {selected ||
-              autoPanel ||
-              (section && (
-                <Summary
-                  index={index}
-                  section={section}
-                  exps={index.expansions.filter(
-                    (e) => e.section === section.id,
-                  )}
-                  onExpand={openExpansion}
-                  route={route}
-                />
-              ))}
-          </div>
-        </aside>
+        {!small && (
+          <aside className="right-rail" aria-label="Reading margin">
+            <PaperSplit />
+            <div className="map-pane__bar dock-controls">
+              <PaneTabs
+                pane={pane}
+                onChange={changePane}
+                panelId="desktop-companion"
+              />
+              <DockMode
+                manual={!!anchorId || holdOverview}
+                auto={setAuto}
+                hold={setManual}
+              />
+            </div>
+            <div
+              className="pane-scroll"
+              id="desktop-companion"
+              data-reader-scroll="dock"
+              role="tabpanel"
+              aria-label={pane + " for the passage"}
+            >
+              {dockBody}
+            </div>
+          </aside>
+        )}
       </main>
-      <footer className="site-footer">
-        <span>Rubinstein reader · RH v2</span>
-        <SourceLinks />
-      </footer>
+      {mobileDock && (
+        <Modal
+          title="Passage companion"
+          placement="sheet"
+          className="dock-sheet"
+          onClose={() => {
+            if (!tour.running()) navigate({ ...route, pane: undefined });
+          }}
+        >
+          <PaneTabs
+            pane={pane}
+            onChange={changePane}
+            panelId="mobile-companion"
+          />
+          <div
+            id="mobile-companion"
+            className="pane-scroll"
+            data-reader-scroll="dock"
+            role="tabpanel"
+            aria-label={pane + " for the passage"}
+          >
+            {dockBody}
+          </div>
+        </Modal>
+      )}
       {activePanel && (
         <Modal
           title={
@@ -893,8 +1212,12 @@ function currentView(hash: string): "map" | "archive" | "questions" | "paper" {
 export function App() {
   const state = useFile<Index>("./data/reader.json");
   const [view, setView] = useState(() => currentView(location.hash));
-  const last = useRef({ route: readRoute(location.hash), offset: 0 });
+  const last = useRef({
+    route: readRoute(location.hash),
+    place: captureReadingPlace(),
+  });
   const [route, setRoute] = useState(last.current.route);
+  const returning = useRef(false);
   const [searchAt, setSearchAt] = useState<string | null>(null);
   const tourState = useTour();
   useEffect(() => {
@@ -913,27 +1236,29 @@ export function App() {
       if (nextView !== "paper" && oldView === "paper") {
         last.current = {
           route: popoverClosed(readRoute(new URL(event.oldURL).hash)),
-          offset: window.scrollY,
+          place: captureReadingPlace(new URL(event.oldURL).hash),
         };
         window.scrollTo(0, 0);
       }
       setView(nextView);
-      setSearchAt((openedAt) => openedAt === location.hash ? openedAt : null);
+      setSearchAt((openedAt) => (openedAt === location.hash ? openedAt : null));
       if (nextView === "paper") {
         const next = readRoute(location.hash);
-        setRoute(next);
         if (
           oldView !== "paper" &&
-          next.section === last.current.route.section &&
-          !next.anchor &&
-          !next.record &&
-          !next.label
-        )
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() =>
-              window.scrollTo(0, last.current.offset),
-            ),
+          returning.current &&
+          href(next) === href(last.current.route)
+        ) {
+          history.replaceState(
+            {
+              ...history.state,
+              rhReading: { ...last.current.place, hash: location.hash },
+            },
+            "",
           );
+        }
+        setRoute(next);
+        returning.current = false;
       } else if (oldView !== nextView) window.scrollTo(0, 0);
     };
     function shortcut(e: KeyboardEvent) {
@@ -942,7 +1267,7 @@ export function App() {
         !e.ctrlKey &&
         !e.metaKey &&
         !e.altKey &&
-        !document.querySelector("dialog[open]") &&
+        !document.querySelector("dialog[open]:not(.dock-sheet)") &&
         !(
           e.target instanceof Element &&
           e.target.closest("input,select,textarea,[contenteditable]")
@@ -953,7 +1278,18 @@ export function App() {
         return;
       }
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      const editable =
+        e.target instanceof Element &&
+        e.target.closest("input,select,textarea,[contenteditable]");
+      if (
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") ||
+        (e.key === "/" &&
+          !editable &&
+          !e.altKey &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !document.querySelector("dialog[open]"))
+      ) {
         e.preventDefault();
         setSearchAt(location.hash);
       }
@@ -966,19 +1302,29 @@ export function App() {
     };
   }, []);
   const paper = view === "paper";
-  const back = () => navigate(last.current.route);
+  const back = () => {
+    returning.current = true;
+    navigate(last.current.route);
+  };
   return (
     <>
       <Header
+        onReturn={back}
         route={paper ? route : last.current.route}
         view={view}
         onSearch={() => setSearchAt(location.hash)}
       />
       {state?.value ? (
-        <div hidden={!paper}>
+        <div className="paper-workspace" hidden={!paper}>
           <Reader
+            active={paper}
             index={state.value}
-            route={paper ? route : popoverClosed(route)}
+            onReadingSection={(id) => {
+              const next = { ...readRoute(location.hash), section: id };
+              history.replaceState(history.state, "", href(next));
+              setRoute(next);
+            }}
+            route={paper ? route : { ...popoverClosed(route), pane: undefined }}
           />
         </div>
       ) : (

@@ -48,7 +48,6 @@
 }
 .m-index label,
 .m-kicker,
-.m-node small,
 .m-count,
 .m-edge small,
 .m-evidence-tag,
@@ -133,71 +132,6 @@
   border-radius: 3px;
   padding: 0.1rem;
 }
-.m-diagram-wrap {
-  container-type: inline-size;
-}
-.m-diagram {
-  --map-vertical: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 0.95fr 1fr;
-  align-items: center;
-  gap: clamp(22px, 5%, 84px);
-  padding: 1.1rem 0.9rem;
-  background: var(--panel);
-  border-block: 1px solid var(--rule);
-}
-.m-wires {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  color: var(--strong-rule);
-}
-.m-wires marker path {
-  fill: var(--muted);
-}
-.m-wire {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.35;
-}
-.m-column {
-  display: grid;
-  align-content: center;
-  gap: 0.45rem;
-  min-width: 0;
-}
-.m-node {
-  z-index: 1;
-  display: block;
-  border: 1px solid var(--strong-rule);
-  border-radius: 4px;
-  padding: 0.4rem 0.58rem;
-  background: var(--paper);
-  text-decoration: none;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  font: 500 1.05rem/1.16 var(--serif);
-}
-.m-node:hover,
-.m-node:focus-visible {
-  background: var(--wash);
-  border-color: var(--amber);
-}
-.m-node small {
-  display: block;
-  font-weight: 500;
-  font-size: 0.76rem;
-  margin: 0 0 0.2rem;
-}
-.m-focus {
-  background: var(--wash);
-  border-color: var(--amber);
-  border-left-width: 3px;
-}
 .m-more,
 .m-empty,
 .m-swap {
@@ -265,39 +199,6 @@
 }
 .m-preview h3 {
   margin: 0 0 0.5rem;
-}
-.m-preview .m-diagram {
-  background: transparent;
-  border: 0;
-  padding: 0.4rem;
-}
-.m-compact .m-node {
-  font-size: 0.98rem;
-}
-@container (max-width:490px) {
-  .m-diagram {
-    --map-vertical: 1;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.8rem;
-  }
-  .m-column {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .m-node.m-focus {
-    justify-self: center;
-    max-width: 88%;
-  }
-  .m-column:empty {
-    display: none;
-  }
-  .m-column > .m-node:only-child {
-    grid-column: 1/-1;
-    justify-self: center;
-    max-width: 90%;
-  }
-  .m-compact .m-diagram {
-    gap: 1.15rem;
-  }
 }
 @media (max-width: 780px) {
   .m-layout {
@@ -367,44 +268,6 @@
   color: var(--ink);
   background: var(--paper);
 }
-.m-viewport {
-  overflow: auto;
-  border-block: 1px solid var(--rule);
-  background: var(--panel);
-}
-.m-viewport svg {
-  display: block;
-  max-width: none;
-  aspect-ratio: auto;
-}
-.m-band-label {
-  fill: var(--muted);
-  font: 11px var(--sans);
-}
-.m-over-edge {
-  stroke: var(--strong-rule);
-  stroke-opacity: 0.28;
-  stroke-width: 0.7;
-}
-.m-over-edge.m-lit {
-  stroke: var(--link);
-  stroke-opacity: 0.9;
-  stroke-width: 1.3;
-}
-.m-dot {
-  fill: var(--tint);
-  stroke: var(--muted);
-  stroke-width: 1;
-}
-.m-dot.near {
-  fill: var(--green-ink);
-  stroke: var(--link);
-}
-.m-dot.selected {
-  fill: var(--wash);
-  stroke: var(--amber);
-  stroke-width: 2.4;
-}
 .m-other {
   border-top: 1px solid var(--rule);
   padding-top: 0.75rem;
@@ -435,86 +298,6 @@
   font: 600 0.95rem var(--sans);
   margin: 0;
 }
-.m-camera {
-  display: flex;
-  gap: 0.3rem;
-  align-items: center;
-}
-.m-camera button,
-.m-camera a {
-  min-width: 1.8rem;
-  min-height: 1.85rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  line-height: 1.65;
-  text-align: center;
-  font-size: 0.85rem;
-  text-decoration: none;
-}
-.m-camera button:disabled {
-  opacity: 0.4;
-}
-.m-proof-viewport {
-  overflow: auto;
-  max-height: 68vh;
-}
-.m-proof-world {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.7rem;
-  justify-content: center;
-  padding: 1.3rem 0.65rem;
-  min-width: 300px;
-  background: var(--surround);
-}
-.m-proof-layer {
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 0.4rem;
-}
-.m-proof-node {
-  z-index: 1;
-  display: block;
-  max-width: 10.2rem;
-  min-width: 0;
-  padding: 0.35rem 0.46rem 0.33rem;
-  text-align: center;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--tone, var(--strong-rule));
-  border-radius: 4px;
-  box-shadow: 0 1px 2px #0001;
-  font: 500 0.96rem/1.15 var(--serif);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.m-proof-node.is-goal {
-  padding: 0.55rem 0.85rem;
-  font-size: 1.13rem;
-  font-weight: 600;
-}
-.m-proof-node small {
-  display: block;
-  font: 600 0.68rem/1.3 var(--sans);
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.2rem;
-}
-.m-proof-node:hover,
-.m-proof-node:focus-visible {
-  background: var(--wash);
-  border-color: var(--amber);
-}
-.m-proof-world .m-wire {
-  stroke-width: 1.4;
-}
-.m-proof-world .m-wire.via {
-  stroke-dasharray: 4 2;
-}
 .m-traces {
   margin: 0;
   padding: 0.6rem 0.85rem;
@@ -531,55 +314,6 @@
 .m-traces li {
   margin: 0.5rem 0;
 }
-.m-node[data-tone],
 .m-index li a[data-tone] {
   border-left: 3px solid var(--tone);
-}
-.m-node.m-focus[data-tone] {
-  box-shadow: 0 0 0 1px var(--amber);
-}
-.m-dot[data-tone] {
-  fill: var(--tone);
-}
-.m-dot.near {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.m-dot.selected {
-  stroke: var(--amber);
-  stroke-width: 3;
-}
-
-/* The paper-family canvas and raised cards use the original reader's theme
-   values. Zoom changes the label size along with the distance between cards. */
-.m-proof-world {
-  gap: 1.65em;
-  background: var(--ground, var(--surround));
-}
-.m-proof-node {
-  max-width: 10.2em;
-  font-size: 0.96em;
-  background: var(--raised, var(--paper));
-  border-top-color: var(--card-border, var(--rule));
-  border-right-color: var(--card-border, var(--rule));
-  border-bottom-color: var(--card-border, var(--rule));
-  box-shadow: var(--card-shadow);
-}
-.m-proof-node.is-goal {
-  font-size: 1.13em;
-}
-.m-proof-world .m-wire {
-  stroke: var(--rel-supports, var(--muted));
-}
-.m-proof-viewport {
-  background: var(--ground, var(--surround));
-}
-.m-diagram,
-.m-viewport {
-  background: var(--ground, var(--surround));
-}
-
-.m-proof-channel {
-  flex: 0 0 0.35rem;
-  align-self: stretch;
 }

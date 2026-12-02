@@ -1,0 +1,305 @@
+/* The small graph under the notes. A canvas that pans and zooms and never scrolls (after the
+   Library's map/focus-graph.css). It reads left to right: what backs the claim, the claim, what
+   it leads to. A card is a title; a group's heading names the relation. */
+
+.lg {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--ground);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.lg.is-panning {
+  cursor: grabbing;
+}
+
+.lg__world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: fit-content(38%) auto fit-content(38%);
+  column-gap: 32px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 14px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.lg__world[data-shape="before"],
+.lg__world[data-shape="after"] {
+  grid-template-columns: fit-content(56%) auto;
+}
+
+.lg__world[data-shape="after"] {
+  grid-template-columns: auto fit-content(56%);
+}
+
+.lg__world[data-shape="lone"] {
+  grid-template-columns: auto;
+}
+
+.lg__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The claim in the middle and the group under it are one width, so a line into or out of the claim
+   never crosses the group. */
+.lg__col--mid {
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* A group: the relation in words over the claims that stand in it. */
+.lg__group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 6px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--radius-card) + 3px);
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+}
+
+.lg__label {
+  margin: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.lg__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* The claims a group has no room for are on the whole map. */
+.lg__more {
+  margin: 0 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.16em;
+  white-space: nowrap;
+}
+
+.lg__more:hover {
+  color: var(--ink);
+}
+
+/* A card is as wide as its title when its column has the room, so the title is on one line. */
+.lg__card {
+  min-width: 6.5rem;
+  max-width: 21rem;
+  padding: 0.34rem 0.6rem 0.38rem 0.8rem;
+}
+
+.lg__card .claim__title {
+  font-size: 0.875rem;
+  line-height: 1.22;
+}
+
+.lg__subject {
+  max-width: 21rem;
+  padding: 0.5rem 0.75rem 0.55rem 0.95rem;
+}
+
+.lg__subject .claim__title {
+  font-size: 0.9375rem;
+}
+
+/* The claim of the sentence in hand, while another claim is in the middle: the way back. */
+.lg__card[data-home] {
+  outline: 1.5px dashed var(--lit-line);
+  outline-offset: 1px;
+}
+
+.lg__wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lg__tools {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+/* The zoom tools stay out of the drawing until the reader has moved it and may want Fit, or the
+   keyboard is on them. Dragging, the wheel and a pinch need no button. */
+.lg__tools:focus-within,
+.lg[data-moved] .lg__tools {
+  opacity: 1;
+}
+
+.lg:not([data-moved]) .lg__tools:not(:focus-within) {
+  pointer-events: none;
+}
+
+.lg__tool {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-ui);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lg__tool:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+
+.lg__tool--word {
+  font-size: var(--fs-sm);
+}
+.local-map {
+  border-block: 1px solid var(--rule);
+}
+.local-map .lg {
+  height: clamp(230px, 40vh, 440px);
+}
+.local-map .lg__tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+.local-map .lg:not([data-moved]) .lg__tools:not(:focus-within) {
+  pointer-events: auto;
+}
+.local-map__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  font: var(--fs-sm)/1.4 var(--font-sans);
+}
+.local-map__note {
+  padding: 0.55rem 0.7rem;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.36;
+  border-top: 1px solid var(--rule);
+  max-height: 8rem;
+  overflow: auto;
+}
+.local-map .lg__label {
+  white-space: normal;
+}
+.lg__edge {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.lg__edge .dm-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+}
+.lg__edge:hover .wire,
+.lg__edge:focus-visible .wire {
+  stroke: var(--lit-line);
+}
+.lg__detail {
+  padding: 0.5rem 0.65rem;
+  border-top: 1px solid var(--rule);
+  max-height: 14rem;
+  overflow: auto;
+  font: var(--fs-ui)/1.4 var(--font-sans);
+}
+.lg__detail header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lg__detail ul {
+  padding-left: 1rem;
+  margin: 0.4rem 0;
+}
+.lg__detail li + li {
+  margin-top: 0.7rem;
+}
+.lg__detail li button,
+.lg__more {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--ink);
+}
+.lg__detail li p {
+  margin: 0.2rem 0;
+}
+.local-map--margin .lg {
+  height: clamp(86px, var(--passage-map-height, 120px), min(54vh, 490px));
+}
+.m-preview .small-heading {
+  font: 600 var(--fs-xs, 0.75rem)/1.4 var(--font-sans);
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  letter-spacing: 0.045em;
+}
+/* Preserve a readable column width when the mobile sheet is narrow. The
+   essay camera can then try a wider world and fit it, before breaking words. */
+.local-map {
+  container-type: inline-size;
+}
+.local-map .claim {
+  font-family: var(--font-sans);
+}
+@container (max-width:500px) {
+  .lg__world {
+    column-gap: 16px;
+  }
+  .lg__col {
+    min-width: 7.75rem;
+  }
+  .lg__card .claim__title {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+.local-map--margin .lg__tools {
+  opacity: 0;
+}
+.local-map--margin .lg:hover .lg__tools,
+.local-map--margin .lg:focus-within .lg__tools,
+.local-map--margin .lg[data-moved] .lg__tools {
+  opacity: 1;
+}
+@media (hover: none) {
+  .local-map--margin .lg__tools {
+    opacity: 1;
+  }
+}

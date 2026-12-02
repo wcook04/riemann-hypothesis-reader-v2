@@ -1,123 +1,31 @@
 import {
-  Fragment,
   useCallback,
   useEffect,
   useMemo,
   useState,
   useSyncExternalStore,
 } from "react";
-import { useFile } from "../api";
 import { Modal } from "../Modal";
 import MathSnippet from "../search/MathSnippet";
 import { href } from "../navigation";
 import { address } from "../archive/model";
 import { closeLeanHref, leanHref, leanLocation, trailHref } from "./route";
-import { tokenize, tokenLines, type TokenLine } from "./tokenize";
+import { tokenize, tokenLines } from "./tokenize";
+import {
+  LeanCode,
+  Prose,
+  ReadingNote,
+  useLeanSource,
+  type Module,
+  type Tie,
+} from "./sourceParts";
 import "./lean.css";
-
-interface SourceIndex {
-  revision: string;
-  declarations: Record<string, string>;
-  aliases: Record<string, string>;
-}
-interface LineNote {
-  id: string;
-  title: string;
-  text: string;
-  paper: string;
-  lines: [number, number];
-}
-interface Tie {
-  id: string;
-  section: string;
-  expansion?: string;
-  quote: string;
-  note: string;
-  verdict: string;
-  lines: [number, number];
-}
-interface Original {
-  id: string;
-  anchor_id: string;
-  phrase?: string;
-  explanation: string;
-  fidelity: string;
-  role: string;
-}
-interface Hop {
-  name: string;
-  line: number;
-}
-interface Trail {
-  id: string;
-  title: string;
-  passage: string;
-  step: number;
-  total: number;
-  previous?: string;
-  next?: string;
-  references?: { line: number; name: string }[];
-}
-interface Decl {
-  lines: [number, number];
-  title?: string;
-  summary?: string;
-  notes: LineNote[];
-  short: Tie[];
-  original: Original[];
-  uses: Hop[];
-  usedBy: Hop[];
-  trails: Trail[];
-}
-interface Ref {
-  line: number;
-  start: number;
-  end: number;
-  name: string;
-}
-interface Module {
-  name: string;
-  path: string;
-  source: string;
-  declarations: Record<string, Decl>;
-  references: Ref[];
-}
 
 function subscribe(fn: () => void) {
   window.addEventListener("hashchange", fn);
   return () => window.removeEventListener("hashchange", fn);
 }
 const getHash = () => window.location.hash;
-
-function Prose({ value }: { value: string }) {
-  // Prose retains each author's labels; only recorded cross-references become links.
-  return (
-    <>
-      {value.split(/(\[[^\]\n]*\]\(#[^)]+\)|`[^`]+`)/gu).map((part, i) => {
-        const link = part.match(/^\[([^\]]*)\]\(#(lean|mark|ref):(.+)\)$/u);
-        if (link) {
-          const dest =
-            link[2] === "lean"
-              ? leanHref(link[3])
-              : link[2] === "mark"
-                ? address("notes", link[3])
-                : "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#nameddest=cite." +
-                  encodeURIComponent(link[3]);
-          return (
-            <a key={i} href={dest}>
-              <MathSnippet value={link[1]} />
-            </a>
-          );
-        }
-        return part.startsWith("`") ? (
-          <code key={i}>{part.slice(1, -1)}</code>
-        ) : (
-          <MathSnippet key={i} value={part} />
-        );
-      })}
-    </>
-  );
-}
 
 function ShortLink({ row }: { row: Tie }) {
   return (
@@ -131,69 +39,6 @@ function ShortLink({ row }: { row: Tie }) {
     >
       <MathSnippet value={row.quote} />
     </a>
-  );
-}
-
-function LeanCode({
-  line,
-  refs,
-  indent,
-}: {
-  line: TokenLine;
-  refs: Ref[];
-  indent: string;
-}) {
-  let column = line.indent;
-  return (
-    <code>
-      {indent}
-      {line.pieces.map(({ token, text }, i) => {
-        const start = column,
-          end = start + text.length;
-        column = end;
-        const cuts = new Set([start, end]);
-        for (const ref of refs)
-          if (ref.start < end && ref.end > start) {
-            cuts.add(Math.max(start, ref.start));
-            cuts.add(Math.min(end, ref.end));
-          }
-        const points = [...cuts].sort((a, b) => a - b);
-        return (
-          <span key={i} className={"lean-t lean-t--" + token.kind}>
-            {points.slice(0, -1).map((pos, j) => {
-              const end = points[j + 1],
-                ref = refs.find((r) => r.start <= pos && end <= r.end);
-              const piece = text.slice(pos - start, end - start);
-              return ref ? (
-                <a href={leanHref(ref.name)} key={j} title={"Open " + ref.name}>
-                  {piece}
-                </a>
-              ) : (
-                <Fragment key={j}>{piece}</Fragment>
-              );
-            })}
-          </span>
-        );
-      })}
-    </code>
-  );
-}
-
-function ReadingNote({ note }: { note: LineNote }) {
-  return (
-    <aside className="lean-view__note" data-lean-note={note.id}>
-      <div className="lean-view__eyebrow">
-        Reading note ·{" "}
-        {note.lines[0] === note.lines[1]
-          ? "line " + note.lines[0]
-          : "lines " + note.lines.join("–")}
-      </div>
-      <strong>{note.title}</strong>
-      <p>
-        <Prose value={note.text} />
-      </p>
-      <a href={address("notes", note.paper)}>Passage in the original outline</a>
-    </aside>
   );
 }
 
@@ -217,6 +62,11 @@ function SourceBody({
   const max = sourceLines.length;
   const focused = focus && focus <= max ? focus : decl.lines[0];
   const [all, setAll] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const fullSpan = decl.declarationLines ?? decl.lines;
+  const hasLongerDeclaration =
+    fullSpan[0] < decl.lines[0] || fullSpan[1] > decl.lines[1];
+  const span = expanded ? fullSpan : decl.lines;
   const [input, setInput] = useState("");
   const [invalid, setInvalid] = useState(false);
   const allNotes = Object.values(mod.declarations).flatMap((d) => d.notes);
@@ -224,15 +74,13 @@ function SourceBody({
     ? 1
     : Math.max(
         1,
-        Math.min(focused, decl.lines[0], ...decl.notes.map((n) => n.lines[0])) -
-          2,
+        Math.min(focused, span[0], ...decl.notes.map((n) => n.lines[0])) - 2,
       );
   const stop = all
     ? max
     : Math.min(
         max,
-        Math.max(focused, decl.lines[1], ...decl.notes.map((n) => n.lines[1])) +
-          2,
+        Math.max(focused, span[1], ...decl.notes.map((n) => n.lines[1])) + 2,
       );
   const annotations = allNotes.filter(
     (n) => n.lines[0] >= start && n.lines[0] <= stop,
@@ -297,6 +145,11 @@ function SourceBody({
         </p>
       </header>
       <div className="lean-view__toolbar">
+        {!all && hasLongerDeclaration && (
+          <button type="button" onClick={() => setExpanded(!expanded)}>
+            {expanded ? "Show cited excerpt" : "Show full declaration"}
+          </button>
+        )}
         <button type="button" onClick={() => setAll(!all)}>
           {all ? "Show declaration" : "Show whole file"}
         </button>
@@ -514,18 +367,7 @@ function SourceBody({
 export default function LeanSourceLayer() {
   const hash = useSyncExternalStore(subscribe, getHash);
   const { name: input, line } = leanLocation(hash);
-  const index = useFile<SourceIndex>(
-    input ? "./data/lean/index.json" : undefined,
-  );
-  const names = index?.value;
-  const name =
-    input && (names?.declarations[input] ? input : names?.aliases[input]);
-  const module = name && names?.declarations[name];
-  const data = useFile<Module>(
-    module
-      ? "./data/lean/modules/" + encodeURIComponent(module) + ".json"
-      : undefined,
-  );
+  const { name, mod, revision, error } = useLeanSource(input);
   const close = useCallback(() => {
     window.location.replace(closeLeanHref(window.location.hash));
   }, []);
@@ -537,22 +379,16 @@ export default function LeanSourceLayer() {
       className="lean-view"
       onClose={close}
     >
-      {data?.value && name && names ? (
+      {mod && name && revision ? (
         <SourceBody
           key={name}
           name={name}
           focus={line}
-          mod={data.value}
-          revision={names.revision}
+          mod={mod}
+          revision={revision}
         />
       ) : (
-        <p role="status">
-          {data?.error ||
-            index?.error ||
-            (names && !name
-              ? "This declaration is outside the reader’s Lean index."
-              : "Opening the pinned source…")}
-        </p>
+        <p role="status">{error || "Opening the pinned source…"}</p>
       )}
     </Modal>
   );

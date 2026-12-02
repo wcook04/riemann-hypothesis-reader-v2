@@ -76,14 +76,74 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page
     .getByRole("region", { name: "Proof overview" })
-    .getByRole("link", { name: "Explore the argument map" })
+    .getByRole("link", { name: /Whole map|Explore the argument map/ })
     .waitFor();
   await contrast();
+  await page.getByRole("button", { name: "More" }).click();
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await contrast();
+  await page.getByRole("button", { name: "More" }).click();
   await page.getByRole("button", { name: "Use light theme" }).click();
   await contrast();
   await snapshot("opening-desktop");
+  const paper = page.locator("#paper"),
+    dock = page.locator("[data-reader-scroll=dock]");
+  const viewMenu = page.getByRole("tablist", { name: "Passage views" });
+  assert.equal(await viewMenu.getByRole("tab").count(), 4);
+  await dock.evaluate((el) => (el.scrollTop = 120));
+  assert.ok((await dock.evaluate((el) => el.scrollTop)) > 65);
+  assert.equal(await paper.evaluate((el) => el.scrollTop), 0);
+  await page.mouse.move(180, 440);
+  await page.mouse.wheel(0, 145);
+  await page.waitForFunction(
+    () => document.getElementById("paper").scrollTop > 75,
+  );
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  await page.locator('[data-manuscript-part="sec-sum"]').evaluate((el) => {
+    const paper = el.closest("#paper"),
+      bar = paper.querySelector(".paper-tools");
+    paper.scrollTop +=
+      el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 4;
+  });
+  await page.waitForURL(/#\/read\/sec-sum$/);
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  await page.waitForFunction(
+    () => document.querySelector("#paper").scrollTop > 1000,
+  );
+  const place = await paper.evaluate((el) => el.scrollTop);
+  const header = await page.locator(".masthead").boundingBox();
+  assert.ok(header.y >= 0 && header.y < 2);
+  await dock.evaluate((el) => (el.scrollTop = 100));
+  assert.equal(await paper.evaluate((el) => el.scrollTop), place);
+  await page.keyboard.press("3");
+  await page.getByRole("tab", { name: "Sources", selected: true }).waitFor();
+  await page.keyboard.press("2");
+  await page.getByRole("tab", { name: "Map", selected: true }).waitFor();
+  await page.keyboard.press("4");
+  await page.getByRole("tab", { name: "Compare", selected: true }).waitFor();
+  await page.keyboard.press("1");
+  await page.getByRole("tab", { name: "Context", selected: true }).waitFor();
+  await page.keyboard.press("/");
+  await page
+    .getByRole("combobox", { name: "Search the paper, notes and maps" })
+    .waitFor();
+  await page.keyboard.press("Escape");
+  await page.goto(base.href + "#/read/sec-box");
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector("[data-manuscript-part=sec-box]")
+        .getBoundingClientRect().top < 170,
+  );
+  await paper.evaluate((el) => (el.scrollTop += 145));
+  const returnPosition = await paper.evaluate((el) => el.scrollTop);
+  await page.getByRole("link", { name: "Proof maps", exact: true }).click();
+  await page.waitForURL(/#map$/);
+  await page.goBack();
+  await page.waitForFunction(
+    (top) => Math.abs(document.getElementById("paper").scrollTop - top) < 4,
+    returnPosition,
+  );
   const sample = index.sections.find((s) => s.id === "sec-landau");
   const data = await readFile(sample.file);
   const expInfo = index.expansions.find(
@@ -110,6 +170,36 @@ try {
   const evidence = page.locator('.right-rail [data-record="' + rid + '"]');
   await evidence.waitFor();
   await snapshot("expanded-desktop");
+  // An explicit return to a *selected* expansion also retains where the reader
+  // had scrolled after the selection was centred, including its local note.
+  await evidence.locator(".dock-reading").waitFor();
+  await page.waitForFunction(() => {
+    const region = document.querySelector(".right-rail .dock-reading");
+    return region && region.scrollHeight > region.clientHeight + 2;
+  });
+  await paper.evaluate((el) => (el.scrollTop += 135));
+  await evidence.locator(".dock-reading").evaluate((el) => (el.scrollTop = 75));
+  const selectedPlace = await paper.evaluate((el) => el.scrollTop);
+  const annotationPlace = await evidence
+    .locator(".dock-reading")
+    .evaluate((el) => el.scrollTop);
+  assert.ok(annotationPlace > 0);
+  await page.getByRole("link", { name: "Proof maps", exact: true }).click();
+  await page.getByRole("button", { name: /Back to paper/ }).click();
+  await page.waitForURL(address);
+  await page.waitForFunction(
+    (expected) =>
+      Math.abs(document.getElementById("paper").scrollTop - expected) < 3,
+    selectedPlace,
+  );
+  await page.waitForFunction(
+    (expected) =>
+      Math.abs(
+        (document.querySelector(".right-rail .dock-reading")?.scrollTop ??
+          -500) - expected,
+      ) < 3,
+    annotationPlace,
+  );
   assert.ok(
     (
       await evidence
@@ -148,7 +238,10 @@ try {
       '.mode-switch__side[aria-label^="Auto select:"][aria-pressed="true"]',
     )
     .waitFor();
-  await page.locator(".prose .topic-phrase[data-topic-anchor]").first().hover();
+  await page
+    .locator('[data-document="sec-landau"] .topic-phrase[data-topic-anchor]')
+    .first()
+    .hover();
   await page.locator(".right-rail .evidence-panel").waitFor();
   await manual.click();
   await page
@@ -173,6 +266,14 @@ try {
   await inline.waitFor();
   await inline.scrollIntoViewIfNeeded();
   await snapshot("nested-evidence-mobile");
+  await page.getByRole("tab", { name: "Compare" }).click();
+  const sheet = page.getByRole("dialog", { name: "Passage companion" });
+  await sheet.getByRole("tab", { name: "Compare", selected: true }).waitFor();
+  await page.keyboard.press("3");
+  await sheet.getByRole("tab", { name: "Sources", selected: true }).waitFor();
+  await sheet.getByRole("button", { name: "Close Passage companion" }).click();
+  await sheet.waitFor({ state: "detached" });
+  await inline.waitFor();
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
@@ -256,7 +357,7 @@ try {
   });
   for (const name of ["Argument", "Proof map", "Evidence"]) {
     await mapNav.getByRole("link", { name, exact: true }).click();
-    await page.locator(".m-page .m-diagram").waitFor();
+    await page.locator(".m-page .lg, .m-page .map-canvas").first().waitFor();
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth),
       390,
@@ -294,8 +395,18 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Two-pane reading, topics, Auto/Manual, contrast, passage arrows, quiet mode, question browser, tour, annotated Lean, PDFs, search, maps and archive history passed.",
+    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, exact history restoration, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
   );
+} catch (error) {
+  console.error(
+    "Reader location at failure",
+    page.url(),
+    await page
+      .locator("dialog[open]")
+      .allTextContents()
+      .then((t) => t.map((s) => s.slice(0, 220))),
+  );
+  throw error;
 } finally {
   await browser.close();
 }

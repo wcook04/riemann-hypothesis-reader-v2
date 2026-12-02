@@ -1,5 +1,5 @@
 // The responsive disclosure follows the paired essay reader's More menu.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { front, href, type Route } from "./navigation";
 
 import { tour } from "./tour/tourState";
@@ -9,11 +9,25 @@ export function Header({
   route,
   view,
   onSearch,
+  onReturn,
 }: {
   route: Route;
   view: "paper" | "map" | "archive" | "questions";
   onSearch: () => void;
+  onReturn: () => void;
 }) {
+  function returnToPaper(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      view === "paper" ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    onReturn();
+  }
   const scheme = useScheme();
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -85,6 +99,7 @@ export function Header({
         <nav className="topbar__views" aria-label="Reader tools">
           <a
             className="topbar__view read-nav"
+            onClick={returnToPaper}
             href={href(route)}
             aria-current={view === "paper" ? "page" : undefined}
           >
@@ -98,19 +113,30 @@ export function Header({
           >
             Maps
           </a>
+          <a
+            className="topbar__view questions-nav"
+            href="#questions"
+            aria-current={view === "questions" ? "page" : undefined}
+          >
+            Questions
+          </a>
           <div
             className="nav-more"
             id="reader-more"
             data-open={open ? "" : undefined}
           >
             <a
-              className="topbar__view"
+              className="topbar__view questions-mobile"
               href="#questions"
               aria-current={view === "questions" ? "page" : undefined}
             >
               Questions
             </a>
-            {view !== "paper" && <a href={href(route)}>Paper</a>}
+            {view !== "paper" && (
+              <a href={href(route)} onClick={returnToPaper}>
+                Paper
+              </a>
+            )}
             <a
               href={href({ ...route, panel: "guide" })}
               aria-label="Reading guide"
@@ -164,6 +190,7 @@ export function Header({
             className="tour-help"
             data-tour="start"
             title="Guided tour (?)"
+            aria-keyshortcuts="?"
             aria-label="Show me around"
             onClick={() => {
               setOpen(false);
@@ -176,7 +203,7 @@ export function Header({
             className="header-search"
             aria-label="Search the reader"
             title="Search the reader (⌘/Ctrl K)"
-            aria-keyshortcuts="Control+k Meta+k"
+            aria-keyshortcuts="/ Control+k Meta+k"
             onClick={() => {
               setOpen(false);
               onSearch();

@@ -1,0 +1,119 @@
+/* From the paired essay reader: its card, title bar, connection and arrowhead rules. */
+:is(.local-map, .donor-map) .claim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0.45rem 0.6rem 0.5rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out),
+    opacity var(--t-state) var(--ease-out);
+}
+
+/* The topic's colour: a bar down the card's left edge. */
+:is(.local-map, .donor-map) .claim::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 5px;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  background: var(--tone, var(--ink-3));
+}
+
+:is(.local-map, .donor-map) .claim:hover,
+:is(.local-map, .donor-map) .claim[data-lit] {
+  border-color: var(--ink-3);
+  box-shadow: var(--card-shadow-lift);
+}
+
+:is(.local-map, .donor-map) .claim[data-selected] {
+  outline: 2px solid var(--lit-line);
+  outline-offset: 1px;
+  box-shadow:
+    var(--card-shadow-lift),
+    0 0 14px var(--lit-glow);
+}
+
+:is(.local-map, .donor-map) .claim[data-dimmed] {
+  opacity: 0.42;
+}
+
+:is(.local-map, .donor-map) .claim__lead {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1rem;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+}
+
+:is(.local-map, .donor-map) .claim__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+:is(.local-map, .donor-map) .claim__text {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* A relation between two claims is a line pattern and a word; hue belongs to topics.
+   Drawn lines: `.wire[data-rel]` on an SVG path. Samples in keys and lists: `.rel-line[data-rel]`. */
+:is(.local-map, .donor-map) .wire {
+  fill: none;
+  stroke: var(--rel-supports);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:is(.local-map, .donor-map) .wire[data-rel="qualifies"] {
+  stroke-dasharray: 6 4;
+}
+
+:is(.local-map, .donor-map) .wire[data-rel="illustrates"] {
+  stroke-dasharray: 0.1 4.5;
+  stroke-width: 2.2;
+}
+
+:is(.local-map, .donor-map) .wire[data-rel="addresses"] {
+  stroke-dasharray: 16 6;
+}
+
+:is(.local-map, .donor-map) .wire[data-rel="complements"] {
+  stroke-dasharray: 2.5 3;
+  stroke-width: 1.2;
+}
+
+:is(.local-map, .donor-map) .wire[data-lit] {
+  stroke: var(--lit-line);
+  stroke-width: 2.25;
+}
+
+:is(.local-map, .donor-map) .wire[data-dimmed] {
+  opacity: 0.3;
+}
+
+:is(.local-map, .donor-map) .wire-head {
+  fill: var(--rel-supports);
+}
+
+:is(.local-map, .donor-map) .wire-head[data-lit] {
+  fill: var(--lit-line);
+}

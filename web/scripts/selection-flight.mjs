@@ -37,13 +37,18 @@ async function setup(reducedMotion = "no-preference", pause = false) {
               text: node.textContent,
             };
             window.flights.push(flight);
+            if (pause) {
+              animation.pause();
+              animation.currentTime = 0;
+            }
             function frame() {
               if (!node.isConnected) return;
               const { x, y } = node.getBoundingClientRect();
               flight.frames.push([x, y]);
               flight.framesSeen++;
-              if (pause && !flight.paused && animation.currentTime > 100) {
-                animation.pause();
+              if (pause && flight.framesSeen === 1) {
+                animation.currentTime = animation.effect.getTiming().duration / 2;
+              } else if (pause && flight.framesSeen === 2) {
                 flight.paused = true;
               }
               requestAnimationFrame(frame);
@@ -62,7 +67,9 @@ async function setup(reducedMotion = "no-preference", pause = false) {
 try {
   const page = await setup("no-preference", Boolean(shots));
   await page.locator(first).hover();
-  await page.waitForTimeout(320);
+  const visibleRecord = page.getByRole("tabpanel").locator('[data-record="01-t001"]');
+  await visibleRecord.getByRole("region",{name:"Passage annotation"}).first().waitFor();
+  assert.ok(!new URL(page.url()).hash.includes("anchor="), "hover previews the manuscript without pinning it");
   assert.equal(
     await page.evaluate(() => window.flights.length),
     0,
@@ -88,7 +95,7 @@ try {
     Math.hypot(...flight.frames.at(-1).map((x, i) => x - flight.frames[0][i])) >
       50,
   );
-  const title = page.locator('[data-record="01-t001"] .record-line strong');
+  const title = visibleRecord.locator('.dock-reading .record-line strong');
   assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
   if (shots)
     await page.screenshot({
@@ -112,7 +119,7 @@ try {
     const quiet = await setup(mode === "reduce" ? "reduce" : "no-preference");
     if (mode === "clipped")
       await quiet.addStyleTag({
-        content: ".record-line strong { transform: translateY(-200vh); }",
+        content: ".dock-reading .record-line strong { transform: translateY(-200vh); }",
       });
     await quiet.locator(first).click();
     await quiet.locator('[data-record="01-t001"]').waitFor();

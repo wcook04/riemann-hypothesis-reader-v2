@@ -559,3 +559,439 @@ body {
 .mode-switch__side {
   transition: none;
 }
+
+/* Passage views and introduction instructions from Frontier's read/read.css. */
+/* The four views, as tabs: the open one carries the ink rule; one with nothing to show is greyed. */
+.tabs {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.tabs__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out);
+}
+
+.tabs__tab:first-child {
+  margin-left: -0.7rem;
+}
+
+.tabs__tab:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tabs__tab:disabled {
+  color: color-mix(in oklab, var(--ink-3) 55%, transparent);
+  cursor: default;
+}
+
+/* How to move around: each key and what it does, run on as one line that wraps. */
+.howto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.35rem;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  list-style: none;
+}
+
+.howto li {
+  white-space: nowrap;
+}
+
+.howto b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.howto__term {
+  border-bottom: 1px dotted currentColor;
+}
+
+/* A screen with no pointer or keyboard is told only what a touch does. */
+@media (hover: none) {
+  .howto__desk {
+    display: none;
+  }
+}
+
+/* The way into the tour, until it has been taken: the one amber-edged button on the page. */
+.howto__tour {
+  min-height: 28px;
+  padding: 0 0.7rem 0 0.45rem;
+  border-color: var(--lit-line);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.howto__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--lit-line);
+  color: var(--ground);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Native manuscript and companion scrollports. Keep each one's controls outside
+   its scrolling edge, as in the Library's reader strip and Frontier's pane. */
+body:has(.paper-workspace:not([hidden])) {
+  height: 100dvh;
+  overflow: hidden;
+}
+#root:has(.paper-workspace:not([hidden])) {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+#root:has(.paper-workspace:not([hidden])) > .masthead {
+  position: relative;
+  top: auto;
+  flex: none;
+}
+.paper-workspace:not([hidden]) {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+.paper-workspace .read.reader {
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+.paper-workspace .paper-column.reader__paper {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-top: 65px;
+}
+.paper-workspace .paper-tools {
+  position: sticky;
+  top: 0;
+  background: var(--ground);
+  z-index: 5;
+}
+.paper-workspace .right-rail {
+  position: relative;
+  top: auto;
+  height: 100%;
+  min-height: 0;
+}
+.pane-scroll {
+  overscroll-behavior: contain;
+}
+.reader-tabs kbd,
+.howto kbd {
+  display: inline-grid;
+  min-width: 1.23em;
+  place-items: center;
+  padding: 0 0.2em;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 0.8em/1.28 var(--font-mono);
+}
+.reader-tabs .tabs__tab {
+  align-items: center;
+  transition: none;
+}
+.reader-tabs .tabs__tab[aria-selected="true"] kbd {
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+.title-page {
+  margin-top: clamp(22px, 2.5vw, 48px);
+}
+.title-page .howto {
+  margin: 15px 0 22px;
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+  gap: 6px 13px;
+}
+.title-page .howto__tour {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  border: 1px solid var(--lit-line);
+  border-radius: var(--radius-s);
+}
+.manuscript-part + .manuscript-part {
+  padding-top: 1.65rem;
+}
+[data-manuscript-part] {
+  scroll-margin-top: var(--space-2);
+}
+.section-evidence {
+  padding: 18px clamp(15px, 2vw, 28px);
+}
+.section-evidence h2 {
+  font: 500 24px/1.2 var(--serif);
+}
+.section-evidence ul {
+  padding: 0;
+  list-style: none;
+}
+.section-evidence li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.section-evidence li small {
+  display: block;
+  color: var(--ink-2);
+}
+@media (max-width: 839px) {
+  .paper-workspace .read.reader {
+    display: block;
+  }
+  .paper-workspace .paper-column.reader__paper {
+    max-width: none;
+    scroll-padding-top: 100px;
+  }
+  .paper-tools .reader-tabs {
+    padding: 0;
+    justify-content: space-between;
+  }
+  .reader-tabs .tabs__tab {
+    min-height: 36px;
+    padding: 5px 1px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .reader-tabs .tabs__tab:first-child {
+    margin: 0;
+  }
+  .modal.dock-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: min(77dvh, 760px);
+    margin: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+  }
+  .dock-sheet .modal__box,
+  .dock-sheet .modal__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+  }
+  .dock-sheet .modal__body {
+    flex: 1;
+  }
+  .dock-sheet .modal__bar {
+    flex: none;
+    padding: 4px 16px;
+  }
+  .dock-sheet .modal__title {
+    font-size: 19px;
+  }
+  .dock-sheet .reader-tabs {
+    justify-content: space-between;
+    padding: 0 15px;
+  }
+  .dock-sheet .pane-scroll {
+    padding: 10px 15px clamp(14px, env(safe-area-inset-bottom), 36px);
+  }
+  .paper-workspace .title-page {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .reader-tabs .tabs__tab {
+    font-size: 13px;
+    gap: 3px;
+  }
+}
+@media (max-width: 679px) {
+  .howto__desk {
+    display: none;
+  }
+}
+
+.reader[data-mobile-dock] .paper-tools .reader-tabs {
+  visibility: hidden;
+}
+
+#root > .masthead {
+  position: sticky;
+  top: 0;
+}
+
+/* Frontier's More disclosure keeps secondary tools in reach without occupying
+   the reading band. Narrow panes retain the full selection switch in a menu. */
+.masthead .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  order: 1;
+}
+.masthead .header-search {
+  order: 3;
+}
+.masthead .tour-help {
+  order: 2;
+}
+.masthead .nav-more {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 4;
+  height: auto;
+  min-width: 170px;
+  align-items: stretch;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-s);
+  box-shadow: 0 7px 20px #211b2414;
+}
+.masthead .nav-more[data-open] {
+  display: flex;
+}
+.masthead .nav-more > a,
+.masthead .nav-more .scheme {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 38px;
+  height: auto;
+  padding: 5px 9px;
+  font-size: 15px;
+}
+.masthead .nav-more .scheme {
+  gap: 7px;
+}
+.masthead .nav-more .theme-label {
+  display: inline;
+}
+.masthead .nav-more a.questions-mobile {
+  display: none;
+}
+.right-rail {
+  container-type: inline-size;
+  container-name: companion;
+}
+.right-rail .dock-controls {
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.dock-controls .reader-tabs {
+  padding: 0;
+  border: 0;
+  gap: 2px;
+  align-self: stretch;
+}
+.dock-controls .tabs__tab {
+  margin: 0;
+  padding: 0 6px;
+  align-items: center;
+  font-size: 14px;
+}
+.dock-controls .tabs__tab:first-child {
+  margin-left: 0;
+}
+.dock-controls .mode-switch {
+  margin: 0;
+}
+.dock-controls .mode-switch__side {
+  min-height: 25px;
+  padding: 0 7px;
+  font-size: 13px;
+}
+.dock-mode-menu {
+  display: none;
+  position: relative;
+  font: 500 13px var(--font-sans);
+}
+.dock-mode-menu summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.dock-mode-menu summary::-webkit-details-marker {
+  display: none;
+}
+.dock-mode-menu .mode-switch {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 4;
+  box-shadow: 0 4px 12px #211b2426;
+}
+@container companion (max-width:485px) {
+  .dock-mode-wide {
+    display: none;
+  }
+  .dock-mode-menu {
+    display: block;
+  }
+  .right-rail .dock-controls {
+    padding: 0 8px;
+  }
+  .dock-controls .tabs__tab {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 679px) {
+  .masthead .questions-nav {
+    display: none;
+  }
+  .masthead .nav-more a.questions-mobile {
+    display: flex;
+  }
+  .masthead .nav-toggle {
+    order: 4;
+    padding: 0 2px;
+  }
+}

@@ -77,7 +77,7 @@ export const repo = "https://github.com/wcook04/riemann-hypothesis-reader-v2";
 export const statusUrl = repo + "/blob/main/docs/mathematical-status.md";
 
 const requests = new Map<string, Promise<unknown>>();
-function load<T>(path: string): Promise<T> {
+export function load<T>(path: string): Promise<T> {
   if (!requests.has(path)) {
     requests.set(
       path,

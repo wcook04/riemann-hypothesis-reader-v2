@@ -1,0 +1,154 @@
+/* Adapted from the shared reader's numbered display / full-window formula. */
+.rh-equation {
+  display: grid;
+  grid-template-columns: var(--tag-reserve, 0px) minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+  margin: 0.7em 0;
+}
+.rh-equation-body {
+  display: block;
+  grid-column: 2;
+  min-width: 0;
+  padding: 0.14em 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  text-align: center;
+  line-height: normal;
+}
+.rh-equation[data-align="start"] .rh-equation-body {
+  text-align: left;
+}
+:is(.prose, .evidence-copy)
+  .rh-equation
+  .rh-equation-body
+  > math[display="block"],
+.formula-dialog__sheet math[display="block"] {
+  display: inline math;
+  width: max-content;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  math-style: normal;
+}
+.rh-equation-numbers {
+  grid-column: 3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline-start: 12px;
+  align-self: stretch;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.91em;
+}
+.rh-equation-numbers .equation-number {
+  white-space: nowrap;
+}
+.rh-equation-numbers[data-multi] .equation-number {
+  position: absolute;
+  inset-inline-end: 0;
+  top: var(--row-centre);
+  transform: translateY(-50%);
+}
+.rh-equation[data-form] .rh-equation-numbers:not([data-multi]) {
+  justify-content: flex-end;
+}
+.rh-equation-expand {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-self: end;
+  font: 600 0.78rem/1.35 var(--sans);
+  color: var(--link);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding: 2px 0;
+  min-height: 22px;
+  cursor: pointer;
+}
+.rh-equation-expand[hidden] {
+  display: none;
+}
+.formula-dialog {
+  box-sizing: border-box;
+  color: var(--ink);
+  background: var(--paper, Canvas);
+  width: min(66rem, calc(100vw - 1rem));
+  max-width: calc(100vw - 1rem);
+  max-height: 85dvh;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  padding: clamp(14px, 2.5vw, 32px);
+  font-family: var(--serif);
+}
+.formula-dialog::backdrop {
+  background: rgb(17 22 32 / 0.42);
+}
+.formula-dialog header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.formula-dialog h2 {
+  font: 600 1.18rem/1.3 var(--serif);
+  margin: 0;
+}
+.formula-dialog header button,
+.formula-dialog summary {
+  font: 600 0.92rem/1.5 var(--sans);
+  cursor: pointer;
+}
+.formula-dialog header button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.65rem;
+}
+.formula-dialog__sheet {
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  max-width: 100%;
+  min-width: min(22rem, 70vw);
+  margin: 1.75rem 0;
+  padding: 0.7rem 0.2rem;
+  font-size: clamp(20px, 2vw, 30px);
+  text-align: center;
+}
+.formula-dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 76ch;
+  font: 0.85rem/1.5 var(--mono);
+}
+
+.formula-dialog__controls {
+  text-align: right;
+  margin-top: 0.65rem;
+}
+.formula-dialog__form {
+  color: var(--link);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.2rem;
+  font: 600 0.85rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.formula-dialog__form[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--link);
+}
+.rh-equation .reference-target:focus-visible {
+  outline: none;
+}
+.rh-equation:has(.reference-target:focus-visible) .rh-equation-body {
+  outline: 1px solid var(--amber);
+  outline-offset: 2px;
+}

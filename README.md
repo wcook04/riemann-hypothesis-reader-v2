@@ -6,7 +6,9 @@ Michael O. Rubinstein’s outline traces a shortened Lean proof of the Riemann h
 
 The short paper is 18 pages. Its 106 expansions can be opened in place or read together as a 146-page supplement. Select a marked phrase to read its explanation or see how much a Lean declaration or a cited paper establishes. Open an expansion to follow a calculation that was shortened in print. For instance, in the one-sided criterion the order of choices matters. The paper fixes a box, chooses a prime that works for every twist, and only then uses its eventual bound. The Lean comparison explains where the formal proof makes that choice. [Short paper](paper/Rubinstein-short.pdf) · [Expansions](paper/Rubinstein-expansions.pdf) · [Full editorial edition](paper/Rubinstein-full-edition.pdf)
 
-Open a marked phrase to see its evidence in the margin. The arrows step through marks in reading order. The **?** button walks through a passage, a follow-up question, the argument map and an annotated Lean declaration. There are 427 answered questions across the original outline and the short edition. The source viewer places the original line notes above the Lean they explain and links each declaration back to its passages. [Read Landau’s lemma](https://wcook04.github.io/riemann-hypothesis-reader-v2/#/read/sec-landau) · [Browse questions](https://wcook04.github.io/riemann-hypothesis-reader-v2/#questions)
+Scroll from the introduction through all 21 sections in one manuscript. Select an underlined phrase to hold its place. The margin shows its authored annotation, the cited Lean lines and a clickable diagram of the surrounding argument. The paper and margin scroll independently. On a phone the numbered menu stays above the paper; selecting a passage opens its notes in the reading flow. [Try the passage on analytic continuation](https://wcook04.github.io/riemann-hypothesis-reader-v2/#/read/sec-landau?anchor=at-02-n002&record=02-n002)
+
+Use **1 Context**, **2 Map**, **3 Sources** and **4 Compare** to switch views of the same passage. The arrows step between marks. The **?** tour takes you through scrolling, passage selection, an annotated source line, a graph connection and an answered question, then returns you to your place. There are 427 answered questions across the original outline and short edition. [Browse questions](https://wcook04.github.io/riemann-hypothesis-reader-v2/#questions)
 
 ## What can be checked
 
@@ -42,7 +44,7 @@ python3 tools/site.py
 python3 -m http.server 8770 --bind 127.0.0.1 --directory build/site
 ```
 
-Open [the reader on your computer](http://127.0.0.1:8770/). To consume the data directly, start with `/data/reader.json`. Its `sections` and `expansions` entries give each document’s URL. Its `rowLocations` index takes a stable annotation ID back to its document. Each corresponding JSON document contains its rendered mathematics, anchor groups, and evidence records.
+Open [the reader on your computer](http://127.0.0.1:8770/). To consume the data directly, start with `/data/reader.json`. Its `sections` and `expansions` entries give each document’s URL. Its `rowLocations` index takes a stable annotation ID back to its document. Each document contains its rendered mathematics, anchor groups and evidence records. Its companion at `/data/context/<document-id>.json` identifies the annotation, Lean source, maps, original outline and expansions connected to each selection. Every connection records whether it belongs to the exact phrase, the enclosing result or the wider section.
 
 ## Verify the release
 
@@ -56,6 +58,13 @@ python3 tools/check_backend.py
 python3 -m unittest discover -s tools/tests
 python3 -m unittest discover -s tools/review
 npm --prefix web test
+```
+
+With the local site running, install the Chromium browser once, then exercise the paper, equations, maps, questions and source views at their desktop and phone sizes.
+
+```sh
+(cd web && npx playwright install chromium)
+npm --prefix web run test:browser:all -- http://127.0.0.1:8770/
 ```
 
 To propose changes to the paper, its expansions or its phrase annotations, follow the [reviewer guide](tools/review/README.md). It prepares an editable copy and checks the result against the release. To typeset the edited short paper and supplement, run `python3 paper/build.py` with Tectonic installed.

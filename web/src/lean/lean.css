@@ -197,3 +197,91 @@ dialog.lean-view {
   flex-wrap: wrap;
   gap: 1rem;
 }
+/* The compact source cell belongs to the selected passage in the reading dock. */
+.inline-lean {
+  color: var(--ink);
+  min-width: 0;
+  font: 400 0.9rem/1.45 var(--sans, sans-serif);
+  overflow-wrap: anywhere;
+}
+.inline-lean__heading {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.55rem 0 0.4rem;
+}
+.inline-lean__heading span {
+  font-weight: 650;
+}
+.inline-lean__heading code {
+  font: 500 0.78rem/1.38 var(--mono, monospace);
+  color: var(--muted);
+}
+.inline-lean__summary {
+  margin: 0.35rem 0;
+  font: 400 1rem/1.45 var(--serif, serif);
+}
+.inline-lean__about {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+}
+.inline-lean__about summary {
+  cursor: pointer;
+}
+.inline-lean__source {
+  border-block: 1px solid var(--rule);
+  padding: 0.35rem 0;
+}
+.inline-lean .lean-view__line {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+}
+.inline-lean .lean-view__line.is-cited:not(.is-active) {
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+}
+.inline-lean .lean-view__line code {
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.inline-lean .lean-view__line-number {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding: 0.05rem 0.45rem;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+  font: 400 0.7rem/1.5 var(--mono, monospace);
+}
+.inline-lean .lean-view__note {
+  margin-left: 0.35rem;
+  margin-top: 0.25rem;
+  padding-left: 0.6rem;
+}
+.inline-lean .lean-view__note p {
+  font-size: 0.94rem;
+}
+.inline-lean__foot,
+.inline-lean__lines {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.42rem;
+}
+.inline-lean__foot {
+  justify-content: space-between;
+  font-size: 0.81rem;
+}
+.inline-lean__back,
+.inline-lean__lines button {
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font: inherit;
+}
+.inline-lean__back {
+  margin-bottom: 0.2rem;
+}

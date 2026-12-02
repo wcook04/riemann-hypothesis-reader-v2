@@ -1,152 +1,18 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { Anchor, Evidence, Index, Page } from "./api";
 import { repo, statusUrl } from "./api";
-import { href, pdfPage, resolveLinks, type Route } from "./navigation";
-import { fitWideMath } from "./mathFit";
+import { href, pdfPage, type Route } from "./navigation";
 import { OutGlyph } from "./glyphs";
-import { topicFor, topicProps, useTopics } from "./topics/useTopics";
-import { QuestionLinks } from "./questions/QuestionLinks";
-import { leanHref } from "./lean/route";
-import { CertificateLinks } from "./certificates/CertificateLinks";
-import { ComparisonLinks } from "./comparisons/ComparisonLinks";
-import PrimerLink from "./guide/PrimerLink";
-import { landSelection } from "./family/selectionFlight";
-import { MapInset } from "./MapInset";
+import type { DockTab } from "./dock/PassageDock";
+const PassageDock = lazy(() =>
+  import("./dock/PassageDock").then((module) => ({
+    default: module.PassageDock,
+  })),
+);
+export { kindName } from "./dock/Passage";
 
-export const kindName = {
-  notes: "Margin note",
-  ties: "Lean comparison",
-  literature_ties: "Literature comparison",
-};
-const human = (s?: string) => s?.replaceAll("_", " ");
-function Html({ html }: { html?: string }) {
-  return html ? (
-    <div className="evidence-copy" dangerouslySetInnerHTML={{ __html: html }} />
-  ) : null;
-}
-function LiteratureSource({ row }: { row: Evidence }) {
-  const links = [...(row.sources ?? [])];
-  if (row.source_url && !links.some((source) => source.url === row.source_url))
-    links.unshift({ label: "Primary source", url: row.source_url });
-  const check =
-    row.source_status &&
-    {
-      confirmed: "Locator confirmed",
-      partial: "Partly verified",
-      pending: "Locator awaiting confirmation",
-    }[row.source_status];
-  return (
-    <div className="source-card">
-      <div className="small-heading">Cited source</div>
-      {row.referenceHtml ? (
-        <Html html={row.referenceHtml} />
-      ) : (
-        row.reference && <p>{row.reference}</p>
-      )}
-      {(row.source_locator || row.location) && (
-        <p>{row.source_locator || row.location}</p>
-      )}
-      {links.length > 0 && (
-        <ul className="reference-links">
-          {links.map((item) => (
-            <li key={item.url}>
-              <a href={item.url} target="_blank" rel="noopener">
-                {item.label} <OutGlyph />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {check && (
-        <div className="source-audit">
-          <strong>{check}</strong>
-          {row.source_basis && <p>{row.source_basis}</p>}
-        </div>
-      )}
-      {row.statementHtml && (
-        <details className="statement-source">
-          <summary>Statement compared</summary>
-          <Html html={row.statementHtml} />
-        </details>
-      )}
-    </div>
-  );
-}
-function Record({ row, index }: { row: Evidence; index: Index }) {
-  const topics = useTopics();
-  const topic = topicFor(topics, "record", row.id);
-  const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    if (ref.current) {
-      resolveLinks(ref.current, index);
-      return fitWideMath(ref.current);
-    }
-  }, [row, index]);
-  const decl = row.declaration,
-    url = row.url || decl?.url,
-    lines = row.lines || decl?.lines;
-  return (
-    <article
-      ref={ref}
-      className="record"
-      data-record={row.id}
-      {...topicProps(topics, "record", row.id)}
-    >
-      <div className="record-line">
-        <strong>{kindName[row.kind]}</strong>
-        {topic && <span className="record-topic">{topic.name}</span>}
-        {(row.verdict || row.relation) && (
-          <span className="relation" data-verdict={row.verdict}>
-            {human(row.verdict || row.relation)}
-          </span>
-        )}
-      </div>
-      {row.html ? <Html html={row.html} /> : <p>{row.note}</p>}
-      {row.kind === "ties" && (
-        <div className="source-card">
-          <div className="small-heading">Formal declaration</div>
-          <code>{row.lean_name || decl?.name}</code>
-          {decl?.statement && (
-            <details
-              className="statement-source"
-              open={decl.statement.length < 320}
-            >
-              <summary>Lean statement</summary>
-              <pre>{decl.statement}</pre>
-            </details>
-          )}
-          {row.lean_name && (
-            <a
-              data-open-lean
-              className="annotated-source"
-              href={leanHref(row.lean_name, decl?.lines?.[0] ?? lines?.[0])}
-            >
-              Read annotated Lean →
-            </a>
-          )}
-          {url && (
-            <a href={url} target="_blank" rel="noopener">
-              Lean source{lines?.length ? ` · L${lines.join("–")}` : ""}{" "}
-              <OutGlyph />
-            </a>
-          )}
-        </div>
-      )}
-      {row.kind === "literature_ties" && <LiteratureSource row={row} />}
-      {row.questionsHtml?.map((q, i) => (
-        <details key={i} className="question">
-          <summary dangerouslySetInnerHTML={{ __html: q.question }} />
-          <Html html={q.answer} />
-        </details>
-      ))}
-      <details className="source-quote">
-        <summary>Exact TeX anchor</summary>
-        <code>{row.quote}</code>
-      </details>
-    </article>
-  );
-}
 type Props = {
+  tab?: DockTab;
   index: Index;
   route: Route;
   page?: Page;
@@ -167,30 +33,16 @@ export function EvidencePane({
   onRecord,
   preview,
   onPin,
+  tab = "context",
 }: Props) {
   const [copied, setCopied] = useState(false);
-  const panel = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    if (!preview && route.anchor)
-      return landSelection(
-        route.anchor,
-        panel.current?.querySelector<HTMLElement>(".record-line strong") ??
-          null,
-      );
-  }, [preview, route.anchor, route.record]);
   const rows = (group?.records ?? [])
     .map((id) => page?.records[id])
     .filter((r): r is Evidence => !!r);
-  const current = route.record
-    ? rows.find((r) => r.id === route.record)
-    : rows[0];
-  const attached = index.expansions.filter((e) =>
-    group?.expansions.includes(e.id),
-  );
+  const current = rows.find((r) => r.id === route.record) ?? rows[0];
   return (
     <section
-      ref={panel}
-      className="evidence-panel"
+      className="evidence-panel passage-pane"
       aria-label="Passage evidence"
     >
       <header className="evidence-heading">
@@ -203,48 +55,25 @@ export function EvidencePane({
           {preview ? "Hold" : "×"}
         </button>
       </header>
-      {rows.length > 1 && (
-        <div className="record-choices" aria-label="Records at this anchor">
-          {rows.map((row, i) => (
-            <button
-              key={row.id}
-              aria-pressed={row.id === current?.id}
-              onClick={() => onRecord(row.id, route.anchor ?? "")}
-            >
-              {kindName[row.kind]}
-              {rows.filter((r) => r.kind === row.kind).length > 1
-                ? ` ${rows.slice(0, i + 1).filter((r) => r.kind === row.kind).length}`
-                : ""}
-            </button>
-          ))}
-        </div>
+      {page && group && (
+        <Suspense fallback={<p role="status">Opening this passage…</p>}>
+          <PassageDock
+            key={page.id + "/" + route.anchor}
+            {...{
+              index,
+              route,
+              page,
+              group,
+              rows,
+              current,
+              tab,
+              preview,
+              onExpand,
+              onRecord,
+            }}
+          />
+        </Suspense>
       )}
-      {current && <Record row={current} index={index} />}
-      <CertificateLinks record={current?.id} anchor={route.anchor} />
-      {page && (
-        <ComparisonLinks
-          owner={page.id}
-          label={route.label}
-          quote={current?.quote ?? group?.quote}
-        />
-      )}
-      <PrimerLink
-        index={index}
-        route={route}
-        label={group?.quote.match(/\\label\{([^}]+)\}/)?.[1] || route.label}
-      />
-      {attached.map((e) => (
-        <button className="exp-link" onClick={() => onExpand(e.id)} key={e.id}>
-          + {e.title}
-        </button>
-      ))}
-      {current && (
-        <QuestionLinks record={current.id} expansion={route.expansion} section={route.section}/>
-      )}
-      <MapInset
-        section={route.section}
-        label={group?.quote.match(/\\label\{([^}]+)\}/)?.[1] || route.label}
-      />
       <div className="record-links">
         <a className="permalink" href={href(route)}>
           Permalink
@@ -257,7 +86,9 @@ export function EvidencePane({
                 await navigator.clipboard.writeText(location.href);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1400);
-              } catch {}
+              } catch {
+                /* Browser may deny clipboard access. */
+              }
             }}
           >
             {copied ? "Copied" : "Copy link"}
