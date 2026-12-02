@@ -151,7 +151,7 @@ try {
   });
   try {
     await deep.goto(base.href + "#/read/sec-thmC?label=thm%3AC");
-    const theorem = deep.locator('[data-document="sec-thmC"] [id="thm:C"]');
+    const theorem = deep.locator('[data-document="sec-thmC"] [id="loc-thm:C"]');
     await theorem.waitFor();
     await deep
       .locator('[data-document="sec-list"] p')
@@ -159,8 +159,16 @@ try {
       .waitFor({ state: "attached" });
     await deep.evaluate(() => document.fonts.ready);
     await deep.waitForFunction(() => {
-      const heading = document.getElementById("thm:C").getBoundingClientRect();
-      return heading.top > 0 && heading.top < innerHeight;
+      const target = document.getElementById("loc-thm:C");
+      const bounds = target.getBoundingClientRect();
+      const controls = document.querySelector(".paper-tools").getBoundingClientRect();
+      return document.activeElement === target &&
+        bounds.top >= controls.bottom &&
+        bounds.top < innerHeight;
+    });
+    await deep.evaluate(async () => {
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
     });
     const before = await theorem.evaluate(
       (el) => el.getBoundingClientRect().top,
@@ -172,12 +180,20 @@ try {
       .locator('[data-document="sec-landau"] p')
       .first()
       .waitFor({ state: "attached" });
-    await deep.waitForFunction((top) => {
-      const actual = document
-        .getElementById("thm:C")
-        .getBoundingClientRect().top;
-      return Math.abs(actual - top) < 28;
-    }, before);
+    // Earlier sections and their math have arrived. The focused reading line
+    // should still be in the same place after the layout has settled.
+    const after = await theorem.evaluate(async (target) => {
+      let previous = target.getBoundingClientRect().top;
+      let stable = 0;
+      for (let frame = 0; frame < 30 && stable < 6; frame++) {
+        await new Promise(requestAnimationFrame);
+        const top = target.getBoundingClientRect().top;
+        stable = Math.abs(previous - top) < 1 ? stable + 1 : 0;
+        previous = top;
+      }
+      return previous;
+    });
+    assert.ok(Math.abs(after - before) < 28, `Target moved from ${before} to ${after}`);
   } finally {
     releaseEarlier();
     await deep.close();

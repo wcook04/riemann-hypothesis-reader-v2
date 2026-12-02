@@ -31,27 +31,12 @@ function insertWithoutMovingReader(
   update: () => void,
 ) {
   const paper = document.getElementById("paper");
-  const visible = paper?.offsetParent ? visibleSection(paper) : undefined;
-  const preceding = index.sections.findIndex(
-    (section) => section.id === visible,
-  );
-  const target = paper?.querySelector<HTMLElement>(
-    '[data-manuscript-part="' + CSS.escape(visible ?? "") + '"]',
-  );
-  const fillsGap = index.sections
-    .slice(0, Math.max(0, preceding))
-    .some(
-      ({ id }) =>
-        (arriving.pages[id] || arriving.errors[id]) &&
-        !paper?.querySelector('[data-document="' + CSS.escape(id) + '"]'),
-    );
-  if (!paper || !target || !fillsGap) {
+  if (!paper?.offsetParent) {
     startTransition(update);
     return;
   }
-  // A directly opened late section can already be on screen before the preceding
-  // paper arrives. Anchor to the requested mark if it is still in view.
-  pendingRetentions.get(paper)?.();
+  // A visible deep link can sit below the reading line while the previous
+  // section still crosses it. Use the actual destination to find the gap.
   const hash = location.hash;
   const route = readRoute(hash);
   const owner = route.owner ?? route.expansion ?? route.section;
@@ -59,21 +44,39 @@ function insertWithoutMovingReader(
     '[data-document="' + CSS.escape(owner) + '"]',
   );
   const mark = route.label
-    ? root?.querySelector(
-        "#" +
-          CSS.escape("loc-" + route.label) +
-          ", #" +
-          CSS.escape(route.label),
-      )
-    : route.anchor &&
-      root?.querySelector(
-        'button[data-anchor="' + CSS.escape(route.anchor) + '"]',
-      );
-  const markTop = mark ? mark.getBoundingClientRect().top : -1;
+    ? (root?.querySelector("#" + CSS.escape("loc-" + route.label)) ??
+      root?.querySelector("#" + CSS.escape(route.label)))
+    : route.anchor
+      ? root?.querySelector(
+          'button[data-anchor="' + CSS.escape(route.anchor) + '"]',
+        )
+      : undefined;
+  const markTop = mark?.getBoundingClientRect().top ?? -1;
   const bounds = paper.getBoundingClientRect();
-  const anchor =
-    mark && markTop >= bounds.top && markTop < bounds.bottom ? mark : target;
-  const top = anchor.getBoundingClientRect().top;
+  const addressed = mark && markTop >= bounds.top && markTop < bounds.bottom;
+  const visible = addressed
+    ? mark.closest<HTMLElement>("[data-manuscript-part]")?.dataset.manuscriptPart
+    : visibleSection(paper);
+  const preceding = index.sections.findIndex((section) => section.id === visible);
+  const anchor = addressed
+    ? mark
+    : paper.querySelector<HTMLElement>(
+        '[data-manuscript-part="' + CSS.escape(visible ?? "") + '"]',
+      );
+  const fillsGap = index.sections
+    .slice(0, Math.max(0, preceding))
+    .some(
+      ({ id }) =>
+        (arriving.pages[id] || arriving.errors[id]) &&
+        !paper.querySelector('[data-document="' + CSS.escape(id) + '"]'),
+    );
+  if (!anchor || !fillsGap) {
+    startTransition(update);
+    return;
+  }
+  pendingRetentions.get(paper)?.();
+  const retained = anchor;
+  const top = retained.getBoundingClientRect().top;
   const previous = paper.style.overflowAnchor;
   paper.style.overflowAnchor = "none";
   flushSync(update);
@@ -87,11 +90,11 @@ function insertWithoutMovingReader(
     for (const name of events) paper!.removeEventListener(name, finish);
   }
   function retain() {
-    if (location.hash !== hash || !anchor.isConnected) return finish();
-    const shift = anchor.getBoundingClientRect().top - top;
+    if (location.hash !== hash || !retained.isConnected) return finish();
+    const shift = retained.getBoundingClientRect().top - top;
     if (Math.abs(shift) > 1) paper!.scrollTop += shift;
     // Follow the late typesetting pass too. Fresh reader input takes priority.
-    if (performance.now() - started < 320)
+    if (performance.now() - started < 450)
       frame = requestAnimationFrame(retain);
     else finish();
   }

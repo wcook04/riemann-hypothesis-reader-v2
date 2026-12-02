@@ -70,7 +70,13 @@ async function setup(reducedMotion = "no-preference", pause = false) {
     sections.length,
   );
   await page.evaluate(() => document.fonts.ready);
-  await page.locator(first).scrollIntoViewIfNeeded();
+  await page.locator(first).evaluate((mark) =>
+    mark.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
   return page;
 }
 try {
