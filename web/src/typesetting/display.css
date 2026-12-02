@@ -13,11 +13,16 @@
   grid-column: 2;
   min-width: 0;
   padding: 0.14em 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
   text-align: center;
   line-height: normal;
+}
+/* Fit gives the body a tab stop only when the formula needs horizontal travel.
+   Ordinary MathML can paint beyond its line box without creating a scrollbar. */
+.rh-equation-body[tabindex="0"] {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  text-align: start;
 }
 .rh-equation[data-align="start"] .rh-equation-body {
   text-align: left;
@@ -112,8 +117,8 @@
   padding: 0.25rem 0.65rem;
 }
 .formula-dialog__sheet {
-  overflow-x: auto;
-  overscroll-behavior: contain;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
   max-width: 100%;
   min-width: min(22rem, 70vw);
   margin: 1.75rem 0;

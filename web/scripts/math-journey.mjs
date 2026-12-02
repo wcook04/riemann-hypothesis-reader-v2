@@ -69,6 +69,44 @@ async function read(math) {
   });
 }
 try {
+  // These two short display formulas had vertical scrollbars even though
+  // their widths fitted the paper column.
+  for (const [section, source] of [
+    ["sec-cm", "kappa(-p^h"],
+    ["sec-norm", "sum_\\alpha c_\\alpha"],
+  ]) {
+    await page.goto(new URL("#/read/" + section, base).href);
+    const math = page
+      .locator('[data-document="' + section + '"] .rh-equation-body > math')
+      .filter({
+        has: page
+          .locator('annotation[encoding="application/x-tex"]')
+          .filter({ hasText: source }),
+      })
+      .first();
+    await math.waitFor({ state: "attached" });
+    await page.evaluate(() => document.fonts.ready);
+    const scroll = await math.evaluate((el) => {
+      const body = el.parentElement;
+      const { overflowX, overflowY } = getComputedStyle(body);
+      body.scrollTop = 10;
+      const vertical = body.scrollTop;
+      body.scrollTop = 0;
+      return [overflowX, overflowY, vertical, body.hasAttribute("tabindex")];
+    });
+    assert.deepEqual(scroll, ["visible", "visible", 0, false], section);
+  }
+  const index = await page.request.get(new URL("data/reader.json", base).href);
+  const { sections } = await index.json();
+  await page.waitForFunction(
+    (count) =>
+      document.querySelectorAll("#paper [data-document]").length >= count,
+    sections.length,
+  );
+  const verticalDisplays = await page.locator("#paper .rh-equation-body").evaluateAll(
+    (boxes) => boxes.filter((box) => getComputedStyle(box).overflowY === "auto").length,
+  );
+  assert.equal(verticalDisplays, 0, "No displayed equation can acquire a vertical scrollbar");
   const gram = await open("sec-det", "eq:Hsigma");
   const g = await read(gram);
   assert.equal(g.fit, "original");
@@ -111,6 +149,10 @@ try {
   const dialog = page.getByRole("dialog", { name: "Equations (9.1), (9.2)" });
   await dialog.waitFor();
   assert.equal(await dialog.locator("math").count(), 1);
+  assert.equal(
+    await dialog.locator(".formula-dialog__sheet").evaluate((el) => getComputedStyle(el).overflowY),
+    "hidden",
+  );
   assert.ok(
     await dialog
       .locator(".formula-dialog__sheet")
@@ -151,7 +193,7 @@ try {
   assert.deepEqual(restored.numbers, original.numbers);
   assert.deepEqual(errors, []);
   console.log(
-    `Gram and two numbered main-term rows passed at 1440, 1024 and 390 px. Native source, topic links, number order, keyboard dialog and return focus verified.`,
+    `Scrollbar-free short formulas, Gram and two numbered main-term rows passed at 1440, 1024 and 390 px. Native source, topic links, number order, keyboard dialog and return focus verified.`,
   );
 } finally {
   await browser.close();
