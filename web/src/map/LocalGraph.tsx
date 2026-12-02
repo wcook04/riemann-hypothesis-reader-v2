@@ -271,13 +271,16 @@ export function LocalGraph({
         k = mid;
       else over = mid;
     }
-    w.style.width = `${Math.round(wide / k)}px`;
+    if (minimum) w.style.width = `${Math.round(wide / k)}px`;
+    const { left, right } = span();
+    // A narrow phone may still have less room than the readable column
+    // widths. Keep those line breaks and shrink the whole drawing to fit.
+    if (!minimum) k = Math.min(k, (wide - 2) / (right - left + 2 * PAD));
     const drawing = Math.ceil(w.offsetHeight * k);
     told.current.onHeight?.(
-      2 * MARGIN + (need || drawing),
+      2 * MARGIN + (need || minimum || drawing),
       2 * MARGIN + (minimum || drawing),
     );
-    const { left, right } = span();
     const center = w.querySelector<HTMLElement>(".lg__subject");
     const tall = w.offsetHeight * k > room;
     // A graph too tall to fit at reading size opens on its subject, moved no further than leaves
@@ -418,10 +421,6 @@ export function LocalGraph({
     const px = cx ?? s.clientWidth / 2;
     const py = cy ?? s.clientHeight / 2;
     auto.current = false;
-    if (world.current)
-      told.current.onHeight?.(
-        2 * MARGIN + Math.ceil(world.current.offsetHeight * next),
-      );
     stage.current?.setAttribute("data-moved", "");
     cam.current = {
       k: next,

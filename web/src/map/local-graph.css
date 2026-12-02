@@ -308,9 +308,9 @@
 }
 .local-map--margin .lg {
   height: clamp(
-    max(86px, var(--passage-map-minimum, 0px)),
-    min(var(--passage-map-height, 120px), var(--passage-map-limit, 100vh)),
-    max(var(--passage-map-minimum, 0px), min(54vh, 490px))
+    var(--passage-map-minimum, 120px),
+    var(--dock-map-budget, var(--passage-map-height, 120px)),
+    var(--passage-map-height, 120px)
   );
 }
 /* Frontier Pane's graph bar (`.dock__name`): a sentence-case name over the canvas. */

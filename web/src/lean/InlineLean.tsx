@@ -82,7 +82,6 @@ function SourceExcerpt({
     <>
       <div
         className="inline-lean__source"
-        data-single-line={first === last ? "" : undefined}
         ref={source}
         tabIndex={0}
         role="region"

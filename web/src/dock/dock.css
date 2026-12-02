@@ -157,20 +157,22 @@
   display: flow-root;
 }
 .passage-dock {
-  --dock-source-floor: 8.25rem;
+  --dock-source-floor: 2.5rem;
 }
 .passage-dock[data-fitted-source] .dock-lean {
   margin-bottom: 5px;
 }
-/* The source itself takes the remaining room, but never fewer than about six
-   lines, so its explanation underneath reads against real code. The summary and
-   footer stay in normal flow; a short panel scrolls instead of hiding code. */
+/* The fitted graph claims the space it needs. Code uses the rest while its
+   own box can still be scrolled through the complete declaration. */
 .passage-dock[data-fitted-source] .inline-lean__source {
   max-block-size: max(var(--dock-source-floor), var(--dock-source-height));
 }
-.passage-dock[data-fitted-source] .inline-lean__source[data-single-line] {
-  max-block-size: none;
+.passage-dock[data-fitted-source][data-source-collapsed] .inline-lean__source {
+  max-block-size: 0;
+  padding-block: 0;
+  visibility: hidden;
 }
+
 @media (max-width: 950px) {
   .passage-dock {
     --dock-gutter: 0px;
@@ -333,7 +335,7 @@
   .passage-dock .inline-lean__source {
     max-block-size: min(46dvh, 26rem);
   }
-  .passage-dock[data-fitted-source] .inline-lean__source:not([data-single-line]) {
+  .passage-dock[data-fitted-source] .inline-lean__source {
     max-block-size: min(46dvh, max(var(--dock-source-floor), var(--dock-source-height)));
   }
 }

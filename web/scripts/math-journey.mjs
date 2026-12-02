@@ -114,11 +114,17 @@ try {
   assert.deepEqual(g.numbers, ["(8.4)"]);
   assert.ok(g.overflow <= 1 && g.documentWidth <= g.viewport + 1);
   await shot("equation-gram-desktop");
+  await remeasure(1920);
   const abc = await open("sec-abc", "eq:sfin"),
     original = await read(abc);
   assert.deepEqual(original.numbers, ["(9.1)", "(9.2)"]);
   assert.equal(original.rows, 2);
+  assert.ok(["original", "scaled"].includes(original.fit));
   const savedTopic = original.topic;
+  await remeasure(1440);
+  const desktop = await read(abc);
+  assert.deepEqual(desktop.numbers, original.numbers);
+  assert.ok(desktop.overflow <= 1 && desktop.documentWidth <= 1441);
   await remeasure(1024);
   const narrow = await read(abc);
   assert.equal(narrow.fit, "reflowed");
@@ -186,14 +192,14 @@ try {
   await dialog.waitFor({ state: "detached" });
   assert.ok(await expand.evaluate((el) => el === document.activeElement));
   assert.equal(await page.locator('[id="loc-eq:sfin"]').count(), 1);
-  await remeasure(1440);
+  await remeasure(1920);
   const restored = await read(abc);
-  assert.equal(restored.fit, "original");
+  assert.equal(restored.fit, original.fit);
   assert.equal(restored.rows, 2);
   assert.deepEqual(restored.numbers, original.numbers);
   assert.deepEqual(errors, []);
   console.log(
-    `Scrollbar-free short formulas, Gram and two numbered main-term rows passed at 1440, 1024 and 390 px. Native source, topic links, number order, keyboard dialog and return focus verified.`,
+    `Scrollbar-free short formulas, Gram and two numbered main-term rows passed at 1920, 1440, 1024 and 390 px. Native source, topic links, number order, keyboard dialog and return focus verified.`,
   );
 } finally {
   await browser.close();

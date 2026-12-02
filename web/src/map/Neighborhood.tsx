@@ -116,8 +116,8 @@ export function Neighborhood({
       className={"local-map" + (compact ? " local-map--margin" : "")}
       style={
         {
-          "--passage-map-height": frame.height + "px",
-          "--passage-map-minimum": frame.minimum + "px",
+          "--passage-map-height": frame.height ? frame.height + "px" : undefined,
+          "--passage-map-minimum": frame.minimum ? frame.minimum + "px" : undefined,
         } as React.CSSProperties
       }
     >

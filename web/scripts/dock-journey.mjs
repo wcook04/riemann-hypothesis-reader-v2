@@ -11,6 +11,28 @@ const origin = new URL(
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || undefined,
 });
+async function fittedCompanion(dock) {
+  return dock.evaluate(async (node) => {
+    for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
+    const graph = node.querySelector(".lg");
+    const canvas = graph.getBoundingClientRect();
+    const drawing = graph.querySelector(".lg__world").getBoundingClientRect();
+    const cards = [...graph.querySelectorAll(".lg__card")];
+    const lean = node.querySelector(".inline-lean__source").getBoundingClientRect();
+    return {
+      canvas: canvas.height,
+      padding: canvas.height - drawing.height,
+      bottom: canvas.bottom,
+      cards: cards.length,
+      fitted: cards.filter((card) => {
+        const {left, top, right, bottom} = card.getBoundingClientRect();
+        return left >= canvas.left - 1 && right <= canvas.right + 1 &&
+          top >= canvas.top - 1 && bottom <= canvas.bottom + 1;
+      }).length,
+      lean: lean.height,
+    };
+  });
+}
 async function stablePreview(page, dock, id) {
   const selector = '.lg__card[data-claim="' + id + '"]';
   const card = dock.locator(selector);
@@ -161,7 +183,23 @@ try {
       );
       assert.ok(measurements.canvasHeight < 175, JSON.stringify(measurements));
     }
-    if (width === 1366) await stablePreview(page, selected, "thm:criterion");
+    if (width === 1366) {
+      await stablePreview(page, selected, "thm:criterion");
+      const compact = await fittedCompanion(selected);
+      await page.setViewportSize({ width, height: 970 });
+      const tall = await fittedCompanion(selected);
+      assert.equal(tall.fitted, tall.cards);
+      assert.equal(tall.canvas, compact.canvas, "Extra height does not inflate an already fitted graph");
+      assert.ok(tall.lean > compact.lean + 100, "The spare height goes to Lean");
+      assert.ok(tall.padding <= 28, "The graph keeps only its camera margin");
+      await page.setViewportSize({ width, height });
+    }
+    if (phone) {
+      await page.setViewportSize({ width: 320, height });
+      const compact = await fittedCompanion(selected);
+      assert.equal(compact.fitted, compact.cards, "Every graph card fits a narrow phone");
+      await page.setViewportSize({ width, height });
+    }
     if (!phone) {
       const canScroll = await selected
         .locator(".inline-lean__source")
@@ -275,21 +313,40 @@ try {
           canvas: el.querySelector(".lg").clientHeight,
         };
       });
-      assert.ok(
-        stats.lines > 0 && stats.cards === 6,
-        "Busy proof neighbourhood must share the screen with its code: " +
-          JSON.stringify(stats),
-      );
+      await dense.getByRole("link", { name: "Open Lean source" }).waitFor();
+      assert.equal(stats.cards, 6, "The busy graph takes priority over the code preview");
       assert.ok(
         stats.canvas > measurements.canvasHeight,
         "Graph height must respond to its own content",
       );
-      if (width === 1366) await stablePreview(page, dense, "anchor:step:15");
+      if (width === 1366) {
+        await stablePreview(page, dense, "anchor:step:15");
+        await page.setViewportSize({ width, height: 675 });
+        const tight = await fittedCompanion(dense);
+        assert.equal(tight.fitted, tight.cards);
+        assert.ok(tight.bottom <= 676, "The complete dense graph stays above the fold");
+        await page.setViewportSize({ width, height });
+      }
       if (shots)
         await page.screenshot({ path: join(shots, `after-busy-${width}.png`) });
       console.log(
         `${width}×${height}: ${measurements.visibleLines.length} complete Landau lines, ${measurements.canvasHeight}px canvas. The busier example shows ${stats.lines} complete lines and ${stats.cards} cards.`,
       );
+    }
+    if (width === 1366) {
+      await page.setViewportSize({ width, height: 675 });
+      await page.goto(new URL(
+        "#/read/sec-sum?anchor=at-02-n013&record=02-n013",
+        base,
+      ).href);
+      const centring = page.locator('.right-rail .passage-dock[data-record="02-n013"]');
+      await centring.locator(".lg__card").nth(5).waitFor();
+      await centring.getByRole("link", { name: "Open Lean source" }).waitFor();
+      const tight = await fittedCompanion(centring);
+      assert.equal(tight.fitted, tight.cards);
+      assert.ok(tight.bottom <= 676, "The complete graph takes priority over code");
+      assert.equal(tight.lean, 0, "A clipped line is replaced by access to the full source");
+      assert.deepEqual(await fittedCompanion(centring), tight, "The resized pane settles");
     }
     if (width === 1024) {
       const short = new URL(

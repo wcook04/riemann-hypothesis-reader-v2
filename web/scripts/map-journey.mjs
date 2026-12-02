@@ -12,7 +12,6 @@ const browser = await chromium.launch({
 const page = await browser.newPage({
   viewport: { width: 1440, height: 960 },
   colorScheme: "light",
-  reducedMotion: "reduce",
 });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
@@ -406,6 +405,7 @@ try {
     );
     await shot(kind + "-phone");
   }
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 });
     const sparseURL =
