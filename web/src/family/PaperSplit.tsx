@@ -1,20 +1,30 @@
 // Adapted from the Apache-licensed Proof Reader PaperSplit and Quartic ReaderSplit.
 // The divider changes one CSS width while the paper and companion measure themselves.
+// A layout with an expansion column between them keeps its own share and minimums.
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 const KEY = `rhv2-reader-paper-share:${import.meta.env.BASE_URL}`;
 const MIN_PANE = 400;
 
-function savedShare(): number | null {
+function savedShare(key: string): number | null {
   try {
-    const value = Number(localStorage.getItem(KEY));
+    const value = Number(localStorage.getItem(key));
     return value > 0.2 && value < 0.8 ? value : null;
   } catch {
     return null;
   }
 }
 
-export function PaperSplit() {
+export function PaperSplit({
+  layout: name = "",
+  paperMinimum = MIN_PANE,
+  companionMinimum = MIN_PANE,
+}: {
+  layout?: string;
+  paperMinimum?: number;
+  companionMinimum?: number;
+} = {}) {
+  const storage = name ? `${KEY}:${name}` : KEY;
   const handle = useRef<HTMLDivElement>(null);
   const share = useRef<number | null>(null);
   const stopDrag = useRef<(() => void) | null>(null);
@@ -30,9 +40,15 @@ export function PaperSplit() {
     return { grip, reader, paper, companion };
   }
 
+  function bounds(available: number) {
+    const share = (minimum: number) =>
+      Math.min(minimum > MIN_PANE ? 0.6 : 0.43, Math.max(0.22, minimum / available));
+    return { min: share(paperMinimum), max: 1 - share(companionMinimum) };
+  }
+
   function write(reader: HTMLElement, value: number | null, available: number) {
-    const min = Math.min(0.43, Math.max(0.22, MIN_PANE / available));
-    const next = value === null ? null : Math.min(1 - min, Math.max(min, value));
+    const { min, max } = bounds(available);
+    const next = value === null ? null : Math.min(max, Math.max(min, value));
     reader.toggleAttribute("data-paper-split", next !== null);
     if (next === null) reader.style.removeProperty("--reader-split-width");
     else reader.style.setProperty("--reader-split-width", `${Math.round(next * available)}px`);
@@ -41,8 +57,8 @@ export function PaperSplit() {
 
   function save() {
     try {
-      if (share.current === null) localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, String(share.current));
+      if (share.current === null) localStorage.removeItem(storage);
+      else localStorage.setItem(storage, String(share.current));
     } catch {
       // The divider still works with storage disabled.
     }
@@ -65,7 +81,7 @@ export function PaperSplit() {
     if (!elements) return;
     const { reader, paper, companion } = elements;
     let capacity = paper.clientWidth + companion.clientWidth;
-    share.current = savedShare();
+    share.current = savedShare(storage);
     if (capacity && share.current !== null) write(reader, share.current, capacity);
     const measure = () => {
       const width = paper.clientWidth + companion.clientWidth;
@@ -75,8 +91,11 @@ export function PaperSplit() {
         // A tighter window can limit the CSS width without changing the saved share.
         if (share.current !== null) write(reader, share.current, width);
       }
-      const min = Math.round(100 * Math.min(0.43, Math.max(0.22, MIN_PANE / width)));
-      setLimits((previous) => previous.min === min ? previous : { min, max: 100 - min });
+      const limit = bounds(width);
+      const min = Math.round(100 * limit.min);
+      const max = Math.round(100 * limit.max);
+      setLimits((previous) =>
+        previous.min === min && previous.max === max ? previous : { min, max });
       setPercent(Math.round(100 * paper.clientWidth / width));
     };
     measure();

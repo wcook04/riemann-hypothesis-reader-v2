@@ -1257,6 +1257,52 @@ body:has(.paper-workspace:not([hidden])) {
 .right-rail[data-expansion-side] .summary .m-proof-overview .map-canvas {
   height: min(var(--canvas-fit-height, 390px), max(168px, calc(100cqh - 6.25rem)));
 }
+/* With room for three readable columns, the paper keeps the reader's normal
+   inset beside the contents, the expansion reads top to bottom in its own
+   full-height column, and the companion keeps the full height for the
+   annotation, Lean and graph. The divider sets the paper's width. */
+.read.reader[data-columns] {
+  --column-contents-width: 0px;
+  --reader-paper-default: clamp(
+    640px,
+    38%,
+    min(860px, calc(100% - var(--column-contents-width) - 900px))
+  );
+  grid-template-columns: minmax(
+      0,
+      var(--reader-split-width, var(--reader-paper-default))
+    ) minmax(0, 1fr);
+}
+.read.reader[data-columns][data-contents] {
+  --column-contents-width: var(--reader-contents-width);
+  grid-template-columns: var(--reader-contents-width) minmax(
+      0,
+      var(--reader-split-width, var(--reader-paper-default))
+    ) minmax(0, 1fr);
+}
+.read.reader[data-columns] > .paper-column.reader__paper {
+  padding-left: clamp(18px, 2.5vw, 48px);
+  padding-right: clamp(18px, 2.5vw, 40px);
+}
+.right-rail[data-columns] {
+  flex-direction: row;
+}
+.right-rail[data-columns] > .rail-expansion {
+  flex: 0 1 clamp(480px, 56%, 760px);
+  min-width: 480px;
+  height: 100%;
+  border-bottom: 0;
+  border-right: 1px solid var(--rule-strong);
+}
+.right-rail[data-columns] > .pane-scroll {
+  flex: 1 1 0;
+  min-width: 420px;
+  height: 100%;
+  container-type: normal;
+}
+.right-rail[data-columns] .summary .m-proof-overview .map-canvas {
+  height: var(--canvas-fit-height, 390px);
+}
 .rail-expansion .expansion {
   margin: 0;
   min-height: 100%;

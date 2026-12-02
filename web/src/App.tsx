@@ -33,6 +33,7 @@ import {
   Insertion,
   ExpansionTether,
   marker,
+  markerInView,
   revealMarker,
 } from "./Paper";
 import { Modal } from "./Modal";
@@ -84,6 +85,12 @@ const scrollToTarget = (el: HTMLElement | null | undefined) => {
 // measure (about 46 characters of the reader's serif with its padding).
 // The paper keeps its own reading measure beside it.
 const sideMinimum = { margin: 440, paper: 600 };
+// With more room, an opened expansion takes its own full-height column between
+// the paper and the companion. The reader's width, less the contents rail,
+// decides; neither depends on which layout is showing, so it cannot flip.
+const columnMinimum = { paper: 640, expansion: 480, companion: 420 };
+const columnsRoom =
+  columnMinimum.paper + columnMinimum.expansion + columnMinimum.companion;
 const popoverClosed = (r: Route): Route => ({
   ...r,
   panel: undefined,
@@ -468,10 +475,68 @@ function Reader({
     measure();
     return () => resize.disconnect();
   }, [small]);
-  const side = !small && roomBeside;
-  const sideExpansion = side && !!exp && !!expAnchor;
   const [contentsOpen, setContentsOpen] = useState(true);
   const contentsRail = wide && contentsOpen;
+  const readerRef = useRef<HTMLElement>(null);
+  const [roomForColumns, setRoomForColumns] = useState(false);
+  useLayoutEffect(() => {
+    const reader = readerRef.current;
+    if (small || !reader) return setRoomForColumns(false);
+    const contents = reader.querySelector<HTMLElement>(".reader-contents-rail");
+    const measure = () =>
+      setRoomForColumns(
+        reader.clientWidth -
+          (contentsRail && contents ? contents.offsetWidth : 0) >=
+          columnsRoom,
+      );
+    const resize = new ResizeObserver(measure);
+    resize.observe(reader);
+    if (contents) resize.observe(contents);
+    measure();
+    return () => resize.disconnect();
+  }, [small, contentsRail]);
+  const side = !small && (roomBeside || roomForColumns);
+  const sideExpansion = side && !!exp && !!expAnchor;
+  const columns = sideExpansion && roomForColumns;
+  // Changing the columns rewraps the paper. Hold the expansion's source line
+  // where the reader last saw it, through the late typesetting pass too.
+  const columnSource = useRef<{ mark: HTMLElement; top: number } | null>(null);
+  const shownColumns = useRef(columns);
+  const lastSource = useRef(expAnchor);
+  if (shownColumns.current !== columns) {
+    shownColumns.current = columns;
+    const source = page && (expAnchor ?? lastSource.current);
+    const mark = source ? marker(page.id, source) : null;
+    columnSource.current =
+      mark && markerInView(mark)
+        ? { mark, top: mark.getBoundingClientRect().top }
+        : null;
+  }
+  if (expAnchor) lastSource.current = expAnchor;
+  useLayoutEffect(() => {
+    const held = columnSource.current;
+    const paper = paperRef.current;
+    columnSource.current = null;
+    if (!held || !paper || !held.mark.isConnected) return;
+    const started = performance.now();
+    const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+    let frame = 0;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      for (const name of events) paper.removeEventListener(name, finish);
+    };
+    const retain = () => {
+      const shift = held.mark.getBoundingClientRect().top - held.top;
+      if (Math.abs(shift) > 1) paper.scrollTop += shift;
+      if (performance.now() - started < 450)
+        frame = requestAnimationFrame(retain);
+      else finish();
+    };
+    for (const name of events)
+      paper.addEventListener(name, finish, { passive: true });
+    retain();
+    return finish;
+  }, [columns]);
   const [holdOverview, setHoldOverview] = useState(false);
   const autoPick = useFollow(
     page,
@@ -561,6 +626,32 @@ function Reader({
   function showSource() {
     if (page && expAnchor) revealMarker(marker(page.id, expAnchor));
   }
+  useLayoutEffect(() => {
+    if (!active || !sideExpansion || !page || !expAnchor || savedReadingPlace())
+      return;
+    let pending = true;
+    // A new deep link can open the expansion before the preceding paper
+    // sections have settled. Recheck the source after fonts and reflow.
+    const show = () => {
+      if (pending) revealMarker(marker(page.id, expAnchor), false);
+    };
+    const stop = () => { pending = false; };
+    const frame = requestAnimationFrame(show);
+    const timer = window.setTimeout(() => {
+      show();
+      stop();
+    }, 450);
+    document.fonts.ready.then(show);
+    const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+    for (const name of events)
+      document.addEventListener(name, stop, { passive: true, capture: true });
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      for (const name of events) document.removeEventListener(name, stop, true);
+    };
+  }, [active, sideExpansion, page, expAnchor, exp?.id, route.anchor]);
   function selectRecord(id: string, anchor: string) {
     if (!id) return;
     const found = index.rowLocations?.[id];
@@ -632,15 +723,8 @@ function Reader({
               el.scrollIntoView({ block: "center" });
             }
           }
-          // A record inside an expansion beside the paper is answered in the
-          // margin; the paper still shows the passage the expansion belongs to.
-          const source =
-            side && nested && expAnchor && marker(page.id, expAnchor);
-          if (source) revealMarker(source, false);
         } else if (exp && side) {
           sidePanel.current?.scrollTo({ top: 0 });
-          const source = expAnchor && marker(page.id, expAnchor);
-          if (source) revealMarker(source, false);
         } else if (exp) {
           const el = document.querySelector<HTMLElement>("[data-expansion]");
           if (el) el.scrollIntoView({ block: "start" });
@@ -954,10 +1038,12 @@ function Reader({
         Skip to paper
       </a>
       <main
+        ref={readerRef}
         className="read reader reader--follow"
         data-mobile-dock={mobileDock ? "" : undefined}
         data-quiet={quiet ? "" : undefined}
         data-contents={contentsRail ? "" : undefined}
+        data-columns={columns ? "" : undefined}
         onClick={follow}
       >
         {wide && (
@@ -1271,8 +1357,20 @@ function Reader({
             className="right-rail"
             aria-label="Reading margin"
             data-expansion-side={sideExpansion ? "" : undefined}
+            data-columns={columns ? "" : undefined}
           >
-            <PaperSplit />
+            {columns ? (
+              <PaperSplit
+                key="columns"
+                layout="columns"
+                paperMinimum={columnMinimum.paper}
+                companionMinimum={
+                  columnMinimum.expansion + columnMinimum.companion
+                }
+              />
+            ) : (
+              <PaperSplit key="pair" />
+            )}
             {side && exp && page && expAnchor && (
               <>
                 <div
