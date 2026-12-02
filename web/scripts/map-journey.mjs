@@ -156,6 +156,9 @@ try {
       (n) => document.querySelectorAll(".m-index ul a").length === n,
       ids.size,
     );
+    await page
+      .locator('.m-selected .lg__subject[data-claim="' + start + '"]')
+      .waitFor();
     assert.equal(
       await page.locator(".m-edge").count(),
       raw.edges.filter((e) => e.from === start || e.to === start).length,
