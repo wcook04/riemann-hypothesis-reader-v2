@@ -27,7 +27,7 @@ versions and the corresponding terms of use.
 
 ## Reading the records together
 
-In the short edition, select a marked phrase or use the passage arrows. A Lean comparison opens the pinned source at its recorded lines. The viewer puts declaration summaries above the declaration and each of the 23 original line notes above its own range. Links on a referenced identifier follow the original source spans. A link back to a passage names the edition it belongs to.
+In the short edition, select a marked phrase or use the passage arrows. A Lean comparison opens the pinned source at its recorded lines. The viewer puts declaration summaries above the declaration and each of the 23 original line notes above its own range. Links on a referenced identifier follow the original source spans. Seven guided trails trace specific calls through these files, including the path from the exported Riemann hypothesis to the main inequality. A link back to a passage names the edition it belongs to.
 
 The question browser brings together 390 questions from the original notes and 37 from the short margin. Each question retains its answer and a return link to its source. At Landau’s lemma, “How an upper bound removes zeros” opens the background written for that result. The glossary records where each term first occurs and where it is used. [Questions](https://wcook04.github.io/riemann-hypothesis-reader-v2/#questions) · [Landau primer](https://wcook04.github.io/riemann-hypothesis-reader-v2/#/read/sec-landau?panel=guide&term=primer%3Aanalytic-landau)
 

@@ -126,7 +126,9 @@ try {
   await snapshot("annotated-lean");
   await page.keyboard.press("Escape");
   await page.waitForURL(address);
-  await page.getByRole("dialog",{name:"Annotated Lean"}).waitFor({state:"detached"});
+  await page
+    .getByRole("dialog", { name: "Annotated Lean" })
+    .waitFor({ state: "detached" });
   await page.locator("#paper").focus();
   await page.keyboard.press("?");
   const tour = page.locator('[data-tour-step="1"]:not([inert])');

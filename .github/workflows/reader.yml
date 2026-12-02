@@ -65,6 +65,7 @@ jobs:
           node scripts/questions-journey.mjs http://127.0.0.1:8770/
           node scripts/lean-journey.mjs http://127.0.0.1:8770/
           node scripts/tour-journey.mjs http://127.0.0.1:8770/
+          node scripts/selection-flight.mjs http://127.0.0.1:8770/
       - name: Package the static site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

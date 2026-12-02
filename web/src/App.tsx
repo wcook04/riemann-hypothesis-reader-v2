@@ -726,8 +726,11 @@ function Reader({ index, route }: { index: Index; route: Route }) {
                   <p className="byline">
                     Original outline by <strong>Michael O. Rubinstein</strong>
                     <br />
+                    <span className="edition-credit">
+                      Independent reading edition by Will Cook ·{" "}
+                    </span>
                     <a href={statusUrl} target="_blank" rel="noopener">
-                      Independent reading edition by Will Cook <OutGlyph />
+                      What has been verified? <OutGlyph />
                     </a>
                   </p>
                   <div className="abstract">

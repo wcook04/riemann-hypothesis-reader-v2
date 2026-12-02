@@ -179,7 +179,8 @@ body {
 .byline strong {
   font-weight: 500;
 }
-.byline a {
+.byline a,
+.byline .edition-credit {
   font: 400 14px/1.4 var(--font-sans);
   margin: 5px 0;
   color: var(--ink-2);
@@ -533,7 +534,9 @@ body {
 .tour-invite {
   padding: 0;
   color: var(--ink-2);
-  font: 600 inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
