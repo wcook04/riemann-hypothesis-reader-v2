@@ -24,7 +24,7 @@ The [topic index](data/topics.json) stores the reader’s mathematical subjects,
 
 ## The maps
 
-Select a card in the opening overview to jump to its passage in the paper. The **Whole map** link opens the graph workspace. Use the argument graph to trace which estimates and choices lead to the endpoint. The proof map follows connections between passages in the original outline, including examples and background. The evidence graph follows a passage to a formal declaration or a source in the literature. Each edge retains its recorded direction, relation and explanation. [Explore the maps](https://wcook04.github.io/riemann-hypothesis-reader-v2/#map) · [Graph data and edition dates](data/record/README.md)
+The proof overview follows the paper and highlights the current section’s step or the nearest connected step. It also appears at passages without a local graph. Select any overview card to jump to its passage. **Contents and topics** opens by default in a separate rail on wide screens. The **Whole map** link opens the graph workspace. Use the argument graph to trace which estimates and choices lead to the endpoint. The proof map follows connections between passages in the original outline, including examples and background. The evidence graph follows a passage to a formal declaration or a source in the literature. Each edge retains its recorded direction, relation and explanation. [Explore the maps](https://wcook04.github.io/riemann-hypothesis-reader-v2/#map) · [Graph data and edition dates](data/record/README.md)
 
 Search the reader by paper phrase, theorem, question or Lean name to jump to a passage or map node. Each result identifies its edition. The same graphs are queryable offline with the Python standard library:
 

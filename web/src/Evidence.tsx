@@ -3,6 +3,7 @@ import type { Anchor, Evidence, Index, Page } from "./api";
 import { repo, statusUrl } from "./api";
 import { href, pdfPage, type Route } from "./navigation";
 import { OutGlyph } from "./glyphs";
+import ProofOverview from "./map/ProofOverview";
 import type { DockTab } from "./dock/PassageDock";
 const PassageDock = lazy(() =>
   import("./dock/PassageDock").then((module) => ({
@@ -56,7 +57,20 @@ export function EvidencePane({
         </button>
       </header>
       {page && group && (
-        <Suspense fallback={<p role="status">Opening this passage…</p>}>
+        <Suspense
+          fallback={
+            tab === "context" || tab === "map" ? (
+              <ProofOverview
+                index={index}
+                section={route.section}
+                label={route.label}
+                compact
+              />
+            ) : (
+              <p role="status">Opening this passage…</p>
+            )
+          }
+        >
           <PassageDock
             key={page.id + "/" + route.anchor}
             {...{

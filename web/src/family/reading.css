@@ -1187,3 +1187,53 @@ body:has(.paper-workspace:not([hidden])) {
     margin-top: 0;
   }
 }
+
+/* The essay reader's independent outline rail, open when both reading panes fit. */
+.read.reader[data-contents] {
+  --reader-contents-width: clamp(174px, 14vw, 218px);
+  --reader-paper-default: min(54%, calc(100% - var(--reader-contents-width) - 405px));
+  grid-template-columns: var(--reader-contents-width) minmax(
+      0,
+      var(--reader-split-width, var(--reader-paper-default))
+    ) minmax(0, 1fr);
+}
+@media (max-width: 1399px) {
+  .read.reader[data-contents] {
+    --reader-paper-default: calc((100% - var(--reader-contents-width)) * 0.52);
+  }
+}
+.reader-contents-rail {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  border-right: 1px solid var(--rule);
+  background: var(--surface);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.reader-contents-rail .rail-title,
+.summary-contents .rail-title {
+  margin: 0.65rem 0 0.4rem;
+}
+.reader-contents-rail .toc {
+  max-height: min(50dvh, 400px);
+}
+.summary-contents {
+  padding: 0.65rem clamp(15px, 2vw, 28px);
+  border-bottom: 1px solid var(--rule);
+}
+.summary-contents summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.summary-contents .toc {
+  max-height: 14rem;
+}
+
+@media (max-width: 839px) {
+  .modal.dock-sheet--map {
+    height: min(88dvh, 760px);
+  }
+}

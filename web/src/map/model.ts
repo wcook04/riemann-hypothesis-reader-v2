@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useFile, type Index } from "../api";
+import { useFile } from "../api";
 import type { Outline, Catalog } from "../archive/model";
 
 export const maps = {
@@ -137,18 +137,3 @@ export const anchorId = (id: string) =>
   id.startsWith("anchor:") ? id.slice(7) : id;
 export const relation = (edge: Edge) =>
   (edge.relation || edge.kind || "connection").replaceAll("_", " ");
-export function sectionAnchor(
-  index: Index,
-  map: MapData,
-  section?: string,
-  label?: string,
-) {
-  if (label && map.ids.has(label)) return label;
-  if (!section || section === "front")
-    return map.ids.has("thm:criterion") ? "thm:criterion" : undefined;
-  const candidates = Object.keys(index.labels).filter((k) => {
-    const p = index.labels[k];
-    return p.kind === "section" && p.id === section && map.ids.has(k);
-  });
-  return candidates.find((k) => /^(thm|prop|lem):/.test(k)) || candidates[0];
-}

@@ -18,6 +18,7 @@ export type Expansion = DocumentRef & {
 };
 export type Overview = {
   goal: string;
+  bySection?: Record<string, { node: string; exact: boolean }>;
   nodes: string[];
   edges: { from: string; to: string; via: string[] }[];
   titles: Record<string, string>;

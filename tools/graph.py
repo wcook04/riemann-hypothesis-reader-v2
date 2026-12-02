@@ -39,7 +39,10 @@ LANDMARKS = {
     "prop:twoscale": "Two-scale identity",
 }
 PAPER_RECORDS = {"goal:rh": "01-t003", "sec:box:corollary:1": "02-n043"}
-PAPER_LABELS = {"passage:integral-forms-long": "thm:C"}
+PAPER_LABELS = {
+    "passage:integral-forms-long": "thm:C",
+    "sec:dirichlet:theorem:1": "thm:dirichlet",
+}
 
 
 def reader_overview(record, index):
@@ -47,10 +50,15 @@ def reader_overview(record, index):
     argument = json.loads((record / GRAPHS["argument"]).read_bytes())
     proof = json.loads((record / GRAPHS["proof"]).read_bytes())
     titles = {node["id"]: node["title"] for node in proof["nodes"]}
-    incoming = {}
+    incoming, neighbors = {}, {}
     for edge in argument["edges"]:
-        if edge["relation"] in {"bounds", "chooses", "proves", "uses"}:
-            incoming.setdefault(edge["to"], []).append(edge["from"])
+        source, target = edge["from"], edge["to"]
+        relation = edge["relation"]
+        if relation in {"bounds", "chooses", "proves", "uses"}:
+            incoming.setdefault(target, []).append(source)
+        if relation in {"bounds", "checks", "chooses", "illustrates", "proves", "uses"}:
+            neighbors.setdefault(source, []).append(target)
+            neighbors.setdefault(target, []).append(source)
     goal = "goal:rh"
     edges, nodes = [], [goal]
     for target in nodes:
@@ -80,8 +88,36 @@ def reader_overview(record, index):
                 routes[key] = {"kind": location["kind"], "id": location["id"], "label": label}
     if not set(nodes) <= routes.keys():
         raise ValueError(f"Landmarks without short-paper targets: {set(nodes) - routes.keys()}")
+    by_section = {}
+    for section in index["sections"]:
+        key = section["id"]
+        direct = [
+            node for node in nodes
+            if routes[node]["kind"] == "section" and routes[node]["id"] == key
+        ]
+        if direct:
+            node = next((node for node in direct if node.startswith("thm:")), direct[0])
+            by_section[key] = {"node": node, "exact": True}
+            continue
+        # Find the nearest landmark by recorded argument edges. Sections such
+        # as References have no proof step to highlight.
+        queue = []
+        for node in neighbors:
+            place = index["labels"].get(PAPER_LABELS.get(node, node))
+            if place and place["kind"] == "section" and place["id"] == key:
+                queue.append(node)
+        seen = set(queue)
+        for node in queue:
+            if node in LANDMARKS:
+                by_section[key] = {"node": node, "exact": False}
+                break
+            for neighbor in neighbors.get(node, []):
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    queue.append(neighbor)
     return {
         "goal": goal,
+        "bySection": by_section,
         "nodes": nodes,
         "edges": edges,
         "titles": {key: LANDMARKS.get(key) or titles.get(key, key) for key in steps},

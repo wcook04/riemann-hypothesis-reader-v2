@@ -1,16 +1,41 @@
 import type { Index } from "../api";
 import { href, locate } from "../navigation";
 import { useTopics, topicFor } from "../topics/useTopics";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GraphCanvas } from "./GraphCanvas";
 import type { SceneEdge } from "./scene";
 import { address } from "./model";
+import "./map.css";
 
-export default function ProofOverview({ index }: { index: Index }) {
+export default function ProofOverview({
+  index,
+  section,
+  label,
+  compact = false,
+}: {
+  index: Index;
+  section?: string;
+  label?: string;
+  compact?: boolean;
+}) {
   const topics = useTopics();
   const [selected, setSelected] = useState<SceneEdge | null>(null);
+  const overview = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (compact) return;
+    const pane = overview.current?.closest<HTMLElement>("[data-reader-scroll=dock]");
+    if (pane) pane.scrollTop = 0;
+  }, [section, compact]);
   const plan = index.overview;
   const { goal } = plan;
+  const current =
+    section && section !== "front"
+      ? index.sections.find((entry) => entry.id === section)
+      : undefined;
+  const step = current && (label && plan.nodes.includes(label)
+    ? { node: label, exact: true }
+    : plan.bySection?.[current.id]);
+  const landmark = step?.node ?? "";
   const title = (id: string) => plan.titles[id];
   const route = (id: string) => {
     const target = plan.routes[id];
@@ -53,14 +78,28 @@ export default function ProofOverview({ index }: { index: Index }) {
     selected &&
     plan.edges.find((e) => selected.from === e.from && selected.to === e.to);
   return (
-    <section className="m-proof-overview" aria-label="Proof overview">
+    <section
+      ref={overview}
+      className="m-proof-overview"
+      aria-label="Proof overview"
+      data-compact={compact ? "" : undefined}
+      data-reader-section={current?.id}
+    >
       <header>
-        <h3>Proof overview</h3>
-        <a href={address("argument", goal)}>Whole map ↗</a>
+        <div>
+          <h3>Proof overview</h3>
+          {current && (
+            <p className="overview-location">
+              {current.title}
+              {step && !step.exact && <span> · Near {title(landmark)}</span>}
+            </p>
+          )}
+        </div>
+        <a href={address("argument", landmark || goal)}>Whole map ↗</a>
       </header>
       <GraphCanvas
         model={scene}
-        selected={goal}
+        selected={landmark}
         onSelect={(id) => {
           const target = route(id);
           if (target) window.location.hash = href(target);

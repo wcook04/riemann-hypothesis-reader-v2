@@ -384,12 +384,12 @@ export function PassageDock({
   const map = (
     <div data-dock-layer="map" className="dock-graph">
       <MapInset
+        index={index}
         section={route.section}
         label={label}
         owner={page.id}
         anchor={route.anchor}
         record={selected}
-        declaration={current?.lean_name ?? matches[0]?.name}
         maps={context ? maps : undefined}
       />
     </div>

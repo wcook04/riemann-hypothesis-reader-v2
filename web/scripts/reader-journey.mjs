@@ -123,7 +123,8 @@ try {
   await dock.evaluate((el) => (el.scrollTop = 120));
   assert.ok((await dock.evaluate((el) => el.scrollTop)) > 65);
   assert.equal(await paper.evaluate((el) => el.scrollTop), 0);
-  await page.mouse.move(180, 440);
+  const openingPaper = await paper.boundingBox();
+  await page.mouse.move(openingPaper.x + 12, openingPaper.height * 0.5);
   await page.mouse.wheel(0, 145);
   await page.waitForFunction(
     () => document.getElementById("paper").scrollTop > 75,
@@ -312,7 +313,8 @@ try {
     .waitFor();
   await page.waitForURL(/anchor=/);
   assert.ok(new URL(page.url()).hash.includes("anchor="));
-  await page.getByRole("button", { name: "Contents and topics" }).click();
+  const contentsToggle = page.getByRole("button", { name: "Contents and topics" });
+  assert.equal(await contentsToggle.getAttribute("aria-expanded"), "true");
   const topicKeys = page
     .getByRole("group", { name: "Filter by mathematical topic" })
     .getByRole("button");
@@ -321,7 +323,10 @@ try {
   await topicKeys.first().click();
   assert.equal(await topicKeys.first().getAttribute("aria-pressed"), "true");
   await snapshot("contents-and-topics");
-  await page.keyboard.press("Escape");
+  await contentsToggle.click();
+  await page.locator("#contents-rail").waitFor({ state: "hidden" });
+  await contentsToggle.click();
+  await page.locator("#contents-rail").waitFor();
   await page.goto(address);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();

@@ -24,11 +24,6 @@ export function Contents({ index, route }: { index: Index; route: Route }) {
   }, [route.section]);
   return (
     <nav className="contents" aria-label="Paper contents">
-      <TopicsLegend
-        topics={topics}
-        active={active}
-        onTopic={(id) => setActive((previous) => (previous === id ? null : id))}
-      />
       <h2 className="rail-title">Contents</h2>
       <ol ref={scroller} className="toc">
         {sections.map((s) => (
@@ -53,6 +48,16 @@ export function Contents({ index, route }: { index: Index; route: Route }) {
           </li>
         ))}
       </ol>
+      {topics && (
+        <>
+          <h2 className="rail-title">Topics</h2>
+          <TopicsLegend
+            topics={topics}
+            active={active}
+            onTopic={(id) => setActive((previous) => (previous === id ? null : id))}
+          />
+        </>
+      )}
     </nav>
   );
 }

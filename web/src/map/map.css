@@ -328,3 +328,21 @@
 .m-index li a[data-tone] {
   border-left: 3px solid var(--tone);
 }
+
+.m-proof-overview .overview-location {
+  margin: 0.15rem 0 0;
+  color: var(--ink-2);
+  font: var(--fs-sm) / 1.25 var(--font-sans);
+}
+.m-proof-overview > header a {
+  flex-shrink: 0;
+}
+.m-proof-overview[data-compact] .map-canvas {
+  height: clamp(255px, 38dvh, 390px);
+}
+
+@media (max-width: 839px) {
+  .m-proof-overview:not([data-compact]) .map-canvas {
+    height: clamp(320px, 43dvh, 375px);
+  }
+}

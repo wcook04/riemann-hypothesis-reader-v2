@@ -27,9 +27,16 @@ async function capturedWorld(container) {
   return container.locator(".dm-world").evaluate((n) => n.style.transform);
 }
 try {
-  let resumeTail;
+  let resumeTail, resumeFonts;
   const tail = new Promise((done) => {
     resumeTail = done;
+  });
+  const fonts = new Promise((done) => {
+    resumeFonts = done;
+  });
+  await page.route("**/*.woff2", async (route) => {
+    await fonts;
+    await route.continue();
   });
   // The opening graph and introduction must render while the rest of the manuscript is still in flight.
   await page.route("**/data/section/*.json", async (route) => {
@@ -39,14 +46,16 @@ try {
       await tail;
     await route.continue();
   });
-  await page.goto(base.href);
+  await page.goto(base.href, { waitUntil: "domcontentloaded" });
   const overview = page.getByRole("region", {
     name: "Proof overview",
     exact: true,
   });
-  if (!(await overview.count())) {
-    const mapTab = page.getByRole("tab", { name: /map/i });
-    if (await mapTab.count()) await mapTab.click();
+  try {
+    await overview.locator("[data-proof-node]").nth(13).waitFor();
+    assert.equal(await overview.locator('[aria-current="location"]').count(), 0);
+  } finally {
+    resumeFonts();
   }
   const criterion = overview.locator(
     '[data-proof-node="thm:criterion"][data-tone]',
@@ -93,6 +102,47 @@ try {
   await overview.locator(".dm-trace a").first().waitFor();
   await shot("opening-proof-map");
   const reader = await getData("reader");
+  assert.equal(reader.overview.bySection["sec-landau"].node, "lem:landau");
+  assert.equal(reader.overview.bySection["sec-sum"].exact, false);
+  assert.equal(reader.overview.bySection.begin, undefined);
+  await page.goto(base.href);
+  await page.locator("#contents-rail").waitFor();
+  await page.locator('[data-manuscript-part="sec-landau"]').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const paper = page.locator("#paper");
+  const column = await paper.boundingBox();
+  // Real pointer input takes over from the saved position at the title page.
+  await page.mouse.click(column.x + 5, column.y + column.height / 2);
+  const moveReadingLine = (part) => paper.evaluate((el, id) => {
+    const tools = el.querySelector(".paper-tools").getBoundingClientRect();
+    const section = el.querySelector('[data-manuscript-part="' + id + '"]');
+    const readingLine = tools.bottom + (el.getBoundingClientRect().bottom - tools.bottom) * 0.3;
+    el.scrollTop += section.getBoundingClientRect().top - readingLine + 20;
+  }, part);
+  for (const [id, node] of [
+    ["sec-list", "goal:rh"],
+    ["sec-landau", "lem:landau"],
+    ["sec-sum", reader.overview.bySection["sec-sum"].node],
+    ["front", null],
+  ]) {
+    await moveReadingLine(id);
+    if (node) {
+      await page.waitForURL((url) => url.hash === "#/read/" + id);
+      await overview.locator('[aria-current="location"][data-proof-node="' + node + '"]').waitFor();
+      assert.equal(await overview.getAttribute("data-reader-section"), id);
+      assert.equal(await page.locator(".pane-scroll").evaluate((el) => el.scrollTop), 0);
+    } else {
+      await page.waitForURL((url) => url.hash === "#/read/front");
+      assert.equal(await overview.locator('[aria-current="location"]').count(), 0);
+    }
+  }
+  await page.goto(base.href + "#/read/sec-list?anchor=at-intro-analytic");
+  await page.locator(".dock-graph").getByRole("region", { name: "Proof overview" })
+    .locator('[data-proof-node="goal:rh"][aria-current="location"]').waitFor();
+  await page.goto(base.href + "#/read/begin");
+  await overview.locator(".overview-location").getByText("References").waitFor();
+  assert.equal(await overview.locator('[aria-current="location"]').count(), 0);
+  await page.goto(base.href);
   const expected = reader.overview.routes;
   assert.equal(expected["passage:integral-forms-long"].label, "thm:C");
   assert.equal(expected["sec:box:corollary:1"].record, "02-n043");

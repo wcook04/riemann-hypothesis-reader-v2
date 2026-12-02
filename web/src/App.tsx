@@ -78,16 +78,15 @@ const popoverClosed = (r: Route): Route => ({
   panel: undefined,
   term: undefined,
 });
-function useSmall() {
-  const media = () => window.matchMedia("(max-width: 839px)");
-  const [small, setSmall] = useState(media().matches);
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
-    const m = media(),
-      update = () => setSmall(m.matches);
+    const m = window.matchMedia(query),
+      update = () => setMatches(m.matches);
     m.addEventListener("change", update);
     return () => m.removeEventListener("change", update);
-  }, []);
-  return small;
+  }, [query]);
+  return matches;
 }
 // Auto select | Manual stays labelled at every width, as in Frontier's pane band
 // (read/Pane.tsx); the paper toolbar carries it because the companion follows the paper.
@@ -117,28 +116,35 @@ function Summary({
   route,
   page,
   pane,
+  showContents,
 }: {
   index: Index;
   section: Section;
   exps: Expansion[];
   page?: Page;
   pane: Pane;
+  showContents: boolean;
   onExpand(id: string): void;
   route: Route;
 }) {
+  const contents = showContents && (
+    <details className="summary-contents" open>
+      <summary>Contents and topics</summary>
+      <Contents index={index} route={route} />
+    </details>
+  );
   if (pane === "map")
     return (
       <section className="summary">
         <MapInset
+          index={index}
           owner={route.owner || route.expansion || route.section}
           anchor={route.anchor}
           record={route.record}
           section={route.section}
           label={route.label}
         />
-        <a className="all-passages" href="#map">
-          Explore all proof maps →
-        </a>
+        {contents}
       </section>
     );
   if (pane === "sources" || pane === "compare") {
@@ -175,12 +181,14 @@ function Summary({
   return (
     <section className="summary">
       <MapInset
+        index={index}
         owner={route.owner || route.expansion || route.section}
         anchor={route.anchor}
         record={route.record}
         section={route.section}
         label={route.label}
       />
+      {contents}
       {exps.length > 0 && (
         <>
           <h3 className="small-heading">Expansions in this section</h3>
@@ -411,7 +419,10 @@ function Reader({
     Object.keys(page.anchors).find((k) =>
       page.anchors[k].expansions.includes(exp.id),
     );
-  const small = useSmall();
+  const small = useMedia("(max-width: 839px)");
+  const wide = useMedia("(min-width: 1200px)");
+  const [contentsOpen, setContentsOpen] = useState(true);
+  const contentsRail = wide && contentsOpen;
   const [holdOverview, setHoldOverview] = useState(false);
   const autoPick = useFollow(
     page,
@@ -812,6 +823,7 @@ function Reader({
         section={section}
         page={page}
         pane={pane}
+        showContents={!wide}
         exps={index.expansions.filter((e) => e.section === section.id)}
         onExpand={openExpansion}
         route={route}
@@ -833,8 +845,19 @@ function Reader({
         className="read reader reader--follow"
         data-mobile-dock={mobileDock ? "" : undefined}
         data-quiet={quiet ? "" : undefined}
+        data-contents={contentsRail ? "" : undefined}
         onClick={follow}
       >
+        {wide && (
+          <aside
+            id="contents-rail"
+            className="reader-contents-rail"
+            aria-label="Contents and topics"
+            hidden={!contentsOpen}
+          >
+            <Contents index={index} route={route} />
+          </aside>
+        )}
         <article
           className="paper-column reader__paper"
           id="paper"
@@ -860,7 +883,12 @@ function Reader({
               <button
                 className="mobile-contents"
                 aria-label="Contents and topics"
-                onClick={() => openModal("contents")}
+                aria-controls={wide ? "contents-rail" : undefined}
+                aria-expanded={wide ? contentsOpen : undefined}
+                onClick={() => {
+                  if (wide) setContentsOpen((open) => !open);
+                  else openModal("contents");
+                }}
               >
                 {/* The Library reader's Sections glyph (site/src/reader/ReaderPage.tsx). */}
                 <svg
@@ -1125,9 +1153,7 @@ function Reader({
         <Modal
           title="Passage companion"
           placement="sheet"
-          className={
-            "dock-sheet" + (pane === "context" ? " dock-sheet--context" : "")
-          }
+          className={"dock-sheet dock-sheet--" + pane}
           onClose={() => {
             if (!tour.running()) navigate({ ...route, pane: undefined });
           }}

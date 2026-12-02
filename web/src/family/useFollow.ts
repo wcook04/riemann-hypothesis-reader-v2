@@ -3,6 +3,7 @@
 // moves to the pane or opens one of its sources.
 import { useEffect, useState, useRef } from "react";
 import type { Page } from "../api";
+import { visibleSection } from "./manuscript";
 export type PassagePick = { owner: string; anchor: string };
 const POINT_DWELL = 160,
   LEAVE_DWELL = 450;
@@ -46,7 +47,13 @@ export function useFollow(page?: Page, expPage?: Page, enabled = true) {
           lo = mid + 1;
         } else hi = mid - 1;
       }
-      const current = found < 0 ? null : pick(marks[found]);
+      const mark = marks[found];
+      const part = mark?.closest<HTMLElement>("[data-manuscript-part]");
+      const current =
+        mark && mark.getBoundingClientRect().bottom > top &&
+        part?.dataset.manuscriptPart === visibleSection(root)
+          ? pick(mark)
+          : null;
       setFollow((previous) => (same(previous, current) ? previous : current));
     }
     function onScroll() {

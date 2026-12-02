@@ -133,6 +133,13 @@ def check(site):
     assert len(set(overview["nodes"])) == len(overview["nodes"]) == 14
     for node in overview["nodes"]:
         assert node in overview["routes"] and node in overview["titles"], node
+    section_ids = {section["id"] for section in index["sections"]}
+    assert "front" not in overview["bySection"]
+    for section, position in overview["bySection"].items():
+        assert section in section_ids and position["node"] in overview["nodes"], section
+        if position["exact"]:
+            target = overview["routes"][position["node"]]
+            assert target["kind"] == "section" and target["id"] == section, section
     for target in overview["routes"].values():
         if record := target.get("record"):
             assert {key: target[key] for key in ("kind", "id", "anchor")} == index["rowLocations"][record]

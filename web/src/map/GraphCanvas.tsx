@@ -50,7 +50,10 @@ export function GraphCanvas({
     measurer = useRef<HTMLDivElement>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 }),
     anim = useRef<number | null>(null);
-  const [scene, setScene] = useState<ReturnType<typeof buildScene>>();
+  const [measured, setScene] = useState<
+    ReturnType<typeof buildScene> & { model: CanvasModel }
+  >();
+  const scene = measured?.model === model ? measured : undefined;
   const cardW = model.overview ? 138 : 166;
   useLayoutEffect(() => {
     let live = true;
@@ -61,13 +64,23 @@ export function GraphCanvas({
       const hs = new Map<string, number>();
       for (const n of el.querySelectorAll<HTMLElement>("[data-claim]"))
         hs.set(n.dataset.claim!, n.offsetHeight);
-      setScene(buildScene(model, cardW, hs));
+      setScene((previous) =>
+        previous?.model === model &&
+        [...hs].every(([id, height]) => previous.boxes.get(id)?.h === height)
+          ? previous
+          : { ...buildScene(model, cardW, hs), model },
+      );
     };
-    void document.fonts.ready.then(measure);
-    document.fonts.addEventListener("loadingdone", measure);
+    measure();
+    const card = el.querySelector(".claim");
+    if (card) {
+      const style = getComputedStyle(card);
+      void document.fonts
+        .load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`)
+        .then(measure, () => {});
+    }
     return () => {
       live = false;
-      document.fonts.removeEventListener("loadingdone", measure);
     };
   }, [model, cardW]);
   const viewport = useCallback(
@@ -190,17 +203,18 @@ export function GraphCanvas({
     },
     [clamp, moveTo, viewport],
   );
+  const focus = model.overview ? "" : selected;
   useLayoutEffect(() => {
     if (!scene) return;
     const resize = () => {
       if (model.overview) fit(false);
-      else center(selected, false);
+      else center(focus, false);
     };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas.current!);
     return () => observer.disconnect();
-  }, [scene, model.overview, selected, fit, center]);
+  }, [scene, model.overview, focus, fit, center]);
   useEffect(() => stop, []);
   const drag = useRef<{
     x: number;
@@ -461,6 +475,7 @@ export function GraphCanvas({
                     data-proof-node={model.overview ? n.id : undefined}
                     data-tone={n.tone}
                     data-selected={selected === n.id ? "" : undefined}
+                    aria-current={model.overview && selected === n.id ? "location" : undefined}
                     data-dimmed={
                       !model.overview && !related.has(n.id) ? "" : undefined
                     }
