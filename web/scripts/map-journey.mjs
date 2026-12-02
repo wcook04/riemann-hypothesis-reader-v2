@@ -152,7 +152,7 @@ try {
   try {
     await deep.goto(base.href + "#/read/sec-thmC?label=thm%3AC");
     const theorem = deep.locator('[data-document="sec-thmC"] [id="loc-thm:C"]');
-    await theorem.waitFor();
+    await theorem.waitFor({ state: "attached" });
     await deep
       .locator('[data-document="sec-list"] p')
       .first()
