@@ -190,39 +190,40 @@ export function PassageDock({
   useLayoutEffect(() => {
     const root = scope.current;
     const host = root?.closest<HTMLElement>(".pane-scroll");
-    const copy = root?.querySelector<HTMLElement>(".dock-copy");
+    const reading = root?.querySelector<HTMLElement>(".dock-reading");
     const graph = root?.querySelector<HTMLElement>(".dock-graph");
-    if (!root || !host || !graph || !copy || tab !== "context") return;
+    if (!root || !host || !graph || !reading || tab !== "context") return;
     const measure = () => {
       const available = host.clientHeight;
-      const drawing = graph.getBoundingClientRect().height;
       if (!available) return;
-      const written = copy.getBoundingClientRect().height;
+      const readBounds = reading.getBoundingClientRect();
+      const mapBounds = graph.getBoundingClientRect();
+      const source = reading.querySelector<HTMLElement>(".inline-lean__source");
+      const sourceHeight = source?.getBoundingClientRect().height ?? 0;
+      const written = readBounds.height - sourceHeight;
+      const gap = Math.max(0, mapBounds.top - readBounds.bottom);
       const canvas = graph.querySelector<HTMLElement>(".lg");
-      const ornaments = canvas ? drawing - canvas.offsetHeight : 0;
-      const sourceRoom = 8.5 * parseFloat(getComputedStyle(root).fontSize);
+      const controls = canvas ? mapBounds.height - canvas.offsetHeight : 0;
+      const sourceFloor = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       root.style.setProperty(
         "--passage-map-limit",
-        Math.max(86, Math.floor(available - written - ornaments - sourceRoom)) +
-          "px",
+        Math.max(86, Math.floor(available - written - gap - controls - sourceFloor)) + "px",
       );
       root.style.setProperty(
-        "--dock-reading-height",
-        Math.floor(available - drawing) + "px",
+        "--dock-source-height",
+        Math.floor(available - written - gap - mapBounds.height) + "px",
       );
-      root.style.setProperty("--dock-copy-height", Math.ceil(written) + "px");
       root.toggleAttribute("data-fitted-source", true);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(host);
-    observer.observe(copy);
+    observer.observe(reading);
     observer.observe(graph);
     measure();
     return () => {
       observer.disconnect();
       root.removeAttribute("data-fitted-source");
-      root.style.removeProperty("--dock-reading-height");
-      root.style.removeProperty("--dock-copy-height");
+      root.style.removeProperty("--dock-source-height");
       root.style.removeProperty("--passage-map-limit");
     };
   }, [tab]);

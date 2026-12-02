@@ -212,37 +212,18 @@
   padding: 12px 0;
 }
 .dock-copy {
-  flex: none;
   display: flow-root;
-}
-.passage-dock[data-fitted-source] .dock-reading {
-  display: flex;
-  flex-direction: column;
-  max-block-size: max(
-    var(--dock-reading-height),
-    calc(var(--dock-copy-height) + 8.5rem)
-  );
-}
-.passage-dock[data-fitted-source] .dock-reading > .dock-lean,
-.passage-dock[data-fitted-source] .inline-lean {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 0;
 }
 .passage-dock[data-fitted-source] .dock-lean {
   margin-bottom: 5px;
 }
-.passage-dock[data-fitted-source] .dock-lean > :not(.inline-lean),
-.passage-dock[data-fitted-source] .inline-lean > :not(.inline-lean__source) {
-  flex: none;
-}
+/* The source itself takes the remaining room. Its title and expandable footer
+   stay in normal flow, including when the panel is too short for all three layers. */
 .passage-dock[data-fitted-source] .inline-lean__source {
-  min-block-size: 2.5rem;
-  max-block-size: none;
+  max-block-size: max(2.5rem, var(--dock-source-height));
 }
 .passage-dock[data-fitted-source] .inline-lean__source[data-single-line] {
-  flex-shrink: 0;
-  min-block-size: 0;
+  max-block-size: none;
 }
 @media (max-width: 950px) {
   .passage-dock {
