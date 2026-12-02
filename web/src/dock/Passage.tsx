@@ -32,9 +32,14 @@ export function PassageAnnotation({
       aria-label="Passage annotation"
       data-dock-layer="annotation"
     >
+      {/* The Navier–Stokes and Euler readers' held bar: a topic swatch and its
+          name. A margin note needs no kind label; comparisons keep theirs. */}
       <div className="record-line">
-        <strong>{kindName[row.kind]}</strong>
-        {topic && <span className="record-topic">{topic}</span>}
+        {topic && <span className="record-swatch" aria-hidden="true" />}
+        <strong>{topic ?? kindName[row.kind]}</strong>
+        {topic && row.kind !== "notes" && (
+          <span className="record-kind">{kindName[row.kind]}</span>
+        )}
         {(row.verdict || row.relation) && (
           <span className="relation" data-verdict={row.verdict}>
             {human(row.verdict || row.relation)}

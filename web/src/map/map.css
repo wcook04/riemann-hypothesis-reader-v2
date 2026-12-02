@@ -10,7 +10,7 @@
   font-size: 0.92rem;
 }
 .m-top h1 {
-  font: 500 clamp(2rem, 4vw, 3.15rem)/1.12 var(--serif);
+  font: 500 clamp(2rem, 4vw, 3.15rem) / 1.12 var(--serif);
   margin: 0.7rem 0 1rem;
 }
 .m-tabs {
@@ -90,7 +90,7 @@
   min-width: 0;
 }
 .m-selected header h2 {
-  font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.18 var(--serif);
+  font: 500 clamp(1.6rem, 3vw, 2.4rem) / 1.18 var(--serif);
   margin: 0.3rem 0 0.55rem;
 }
 .m-kicker {
@@ -297,6 +297,17 @@
 .m-proof-overview h3 {
   font: 600 0.95rem var(--sans);
   margin: 0;
+}
+/* Frontier Pane's `.dock__map`: Whole map is a quiet text link beside the name. */
+.m-proof-overview > header a {
+  color: var(--ink-2);
+  font: 400 var(--fs-sm, 0.85rem) / 1.35 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.m-proof-overview > header a:hover {
+  color: var(--ink);
 }
 .m-traces {
   margin: 0;

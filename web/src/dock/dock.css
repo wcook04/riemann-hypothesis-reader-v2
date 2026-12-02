@@ -268,22 +268,35 @@
   font: 600 clamp(19px, 1.5vw, 23px) / 1.2 var(--font-serif);
   letter-spacing: -0.016em;
 }
+/* Navier–Stokes lean.css `.lean-code`: a neutral sunk ground with no colour at
+   rest. Only the cited lines carry the passage's topic, as `.lean-line.is-lit`. */
 .passage-dock .inline-lean__source {
-  background: color-mix(
-    in oklab,
-    var(--surface) 82%,
-    var(--tone, var(--amber))
-  );
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--tone, var(--amber));
-  border-radius: 3px;
-  padding: 5px 3px;
+  background: var(--sunk);
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 10px 6px 2px;
+}
+.passage-dock .inline-lean .lean-view__line.is-cited:not(.is-active) {
+  background: color-mix(in oklab, var(--tone, var(--lit)) 13%, var(--sunk));
+}
+.passage-dock .inline-lean .lean-view__line.is-cited {
+  box-shadow: inset 3px 0 var(--tone, var(--lit-line));
+}
+.passage-dock .inline-lean .lean-view__line.is-cited .lean-view__line-number {
+  color: var(--ink-2) !important;
+  font-weight: 600;
+}
+.passage-dock .inline-lean .lean-view__line.is-active {
+  box-shadow: inset 3px 0 var(--ink);
 }
 .passage-dock .inline-lean__heading span {
   display: none;
 }
 .passage-dock .inline-lean__heading {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.35rem;
+}
+.passage-dock .inline-lean__heading code {
+  color: var(--ink-2);
 }
 .passage-dock .inline-lean__source .lean-view__note {
   background: var(--surface);
@@ -340,4 +353,66 @@
 }
 .passage-dock .dock-subject {
   margin-bottom: 3px;
+}
+
+/* Held-bar topic line from the Navier–Stokes and Euler readers: a short swatch
+   in the topic colour, then its name, replacing a kind label and underlined chip. */
+.passage-dock .record-line {
+  gap: 4px 8px;
+  margin: 0 0 4px;
+  color: var(--ink-2);
+}
+.passage-dock .record-swatch {
+  flex: none;
+  align-self: center;
+  width: 18px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--tone, var(--ink-3));
+}
+.passage-dock .record-line strong {
+  font: 600 var(--fs-sm) / 1.35 var(--font-sans);
+  color: var(--ink);
+}
+.passage-dock .record-kind {
+  font: 400 var(--fs-sm) / 1.35 var(--font-sans);
+}
+/* The declaration name already heads the source; the heading stays for
+   assistive technology and the wider-scope label stays visible. */
+.passage-dock .dock-lean {
+  border-top: 0;
+  padding-top: 4px;
+}
+.passage-dock .dock-lean .dock-heading h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.passage-dock .inline-lean__foot {
+  color: var(--ink-2);
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+}
+.passage-dock .inline-lean__foot a {
+  color: var(--ink-2);
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.passage-dock .inline-lean__foot a:hover {
+  color: var(--ink);
+}
+/* Frontier's pane headings (`.dock__name`): sentence case in the interface
+   face, not tracked capitals. */
+.passage-dock .small-heading,
+.passage-dock .dock-section h3 {
+  font: 600 var(--fs-ui) / 1.35 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+@media (max-width: 950px) {
+  .passage-dock .inline-lean__source {
+    max-block-size: min(46dvh, 26rem);
+  }
 }

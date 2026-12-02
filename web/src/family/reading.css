@@ -837,6 +837,9 @@ body:has(.paper-workspace:not([hidden])) {
   .dock-sheet .modal__title {
     font-size: 19px;
   }
+  .modal.dock-sheet--context {
+    height: min(100dvh, 880px);
+  }
   .dock-sheet .reader-tabs {
     justify-content: space-between;
     padding: 0 15px;
@@ -955,26 +958,6 @@ body:has(.paper-workspace:not([hidden])) {
   padding: 0 7px;
   font-size: 13px;
 }
-.dock-mode-menu {
-  position: relative;
-  font: 500 13px var(--font-sans);
-}
-.dock-mode-menu summary {
-  list-style: none;
-  cursor: pointer;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.dock-mode-menu summary::-webkit-details-marker {
-  display: none;
-}
-.dock-mode-menu .mode-switch {
-  position: absolute;
-  top: calc(100% + 9px);
-  right: 0;
-  z-index: 6;
-  box-shadow: 0 4px 12px #211b2426;
-}
 @container paper-controls (max-width: 400px) {
   .paper-views .tabs__tab {
     padding-inline: 4px;
@@ -999,5 +982,208 @@ body:has(.paper-workspace:not([hidden])) {
   .masthead .nav-toggle {
     order: 4;
     padding: 0 2px;
+  }
+}
+
+/* ---- Paper shell ------------------------------------------------------------------------
+   Two bands over the manuscript, after Frontier's pane (read/Pane.tsx, read/read.css): the
+   numbered views and Auto select | Manual first, because they say what the companion shows;
+   then the paper's own tools in a quieter band, after the Library reader strip
+   (navier site/src/reader/reader-page.css .reader-strip, .sections-toggle). */
+.paper-workspace .paper-tools {
+  padding-top: 4px;
+}
+.paper-views {
+  min-height: 46px;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.paper-views .reader-tabs {
+  gap: 0;
+}
+.paper-views .tabs__tab {
+  min-height: 44px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.paper-views .tabs__tab:first-child {
+  padding-left: 0;
+}
+/* The numeral is the key that opens the view: present, not boxed. */
+.reader-tabs kbd {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 600 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.reader-tabs .tabs__tab[aria-selected="true"] kbd {
+  background: none;
+  border: 0;
+  color: var(--ink);
+}
+.paper-mode {
+  margin-left: auto;
+}
+.paper-views .mode-switch__side {
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.reader .paper-toolbar {
+  min-height: 44px;
+  padding: 6px 0;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+  font: 400 14px/1.3 var(--font-sans);
+  color: var(--ink-2);
+}
+.reader .paper-toolbar .mobile-contents {
+  gap: 0;
+  min-height: 30px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.reader .paper-toolbar .mobile-contents:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+.edition-controls {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+.edition-controls a {
+  padding: 4px 10px;
+  color: var(--ink-2);
+}
+.edition-controls a[aria-current] {
+  color: var(--ink);
+}
+.reader .paper-toolbar .pages,
+.passage-steps span {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.reader .paper-toolbar .quiet {
+  font-size: 13px;
+}
+.paper-toolbar svg {
+  flex: none;
+  margin-right: 6px;
+}
+
+/* Title page: the essay reader's title, byline and introduction rhythm (Essay.tsx). */
+.title-page h1 {
+  margin-bottom: 14px;
+}
+.title-page .byline {
+  margin-bottom: 20px;
+}
+.title-page .howto {
+  margin: 18px 0 26px;
+  padding: 14px 0 0;
+  border-bottom: 0;
+  gap: 8px 16px;
+}
+
+@media (max-width: 1199px) {
+  .paper-views .tabs__tab {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+  .paper-views .mode-switch__side {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+/* A narrow paper (phone, or a narrow split): the four views span the width and the
+   switch keeps both labels in the tools band beneath them. */
+.paper-workspace .paper-column.reader__paper {
+  container: paper-column / inline-size;
+}
+@media (max-width: 839px) {
+  .paper-views .tabs__tab {
+    min-height: 42px;
+  }
+}
+@container paper-column (max-width: 620px) {
+  .paper-tools {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .paper-tools .paper-views,
+  .reader .paper-tools .paper-toolbar {
+    display: contents;
+  }
+  .paper-views .reader-tabs {
+    order: -1;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--rule-strong);
+    justify-content: space-between;
+  }
+  .paper-views .tabs__tab {
+    padding: 0 4px;
+  }
+  .paper-views .tabs__tab:first-child {
+    padding-left: 0;
+  }
+  .paper-mode {
+    order: 1;
+    margin: 6px 0;
+  }
+  .paper-views .mode-switch__side {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .reader .paper-toolbar .mobile-contents {
+    min-height: 34px;
+  }
+  .paper-toolbar svg {
+    margin: 0;
+  }
+  .edition-controls a {
+    padding: 6px 8px;
+  }
+  .reader .paper-toolbar .pages {
+    display: none;
+  }
+  .reader .paper-toolbar .passage-steps {
+    justify-self: center;
+    margin: 0;
+  }
+  .reader .paper-toolbar .quiet {
+    margin: 0;
+  }
+  .passage-steps span {
+    display: none;
+  }
+  .reader .paper-toolbar .contents-word,
+  .reader .paper-toolbar .toolbar-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 340px) {
+  .paper-tools {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  .paper-mode {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 0;
   }
 }

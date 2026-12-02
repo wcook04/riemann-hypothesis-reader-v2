@@ -89,6 +89,8 @@ function useSmall() {
   }, []);
   return small;
 }
+// Auto select | Manual stays labelled at every width, as in Frontier's pane band
+// (read/Pane.tsx); the paper toolbar carries it because the companion follows the paper.
 function DockMode({
   manual,
   auto,
@@ -98,43 +100,13 @@ function DockMode({
   auto(): void;
   hold(): void;
 }) {
-  const host = useRef<HTMLDivElement>(null);
-  const [compact, setCompact] = useState(false);
-  useLayoutEffect(() => {
-    const rail = host.current?.closest(".paper-tools");
-    if (!rail) return;
-    const resize = () => setCompact(rail.clientWidth <= 485);
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(rail);
-    return () => observer.disconnect();
-  }, []);
-  const mode = <ModeSwitch manual={manual} onManual={hold} onAuto={auto} />;
   return (
-    <div ref={host}>
-      {compact ? (
-        <details
-          className="dock-mode-menu"
-          onClick={(event) => {
-            if (
-              event.target instanceof Element &&
-              event.target.closest("button")
-            )
-              event.currentTarget.open = false;
-          }}
-        >
-          <summary
-            aria-label="Passage selection mode"
-            title="Passage selection mode"
-          >
-            {manual ? "Manual" : "Auto"} <span aria-hidden="true">⌄</span>
-          </summary>
-          {mode}
-        </details>
-      ) : (
-        mode
-      )}
-    </div>
+    <ModeSwitch
+      className="paper-mode"
+      manual={manual}
+      onManual={hold}
+      onAuto={auto}
+    />
   );
 }
 function Summary({
@@ -872,13 +844,40 @@ function Reader({
           tabIndex={-1}
         >
           <div className="paper-tools">
+            <div className="paper-views">
+              <PaneTabs
+                pane={pane}
+                onChange={changePane}
+                panelId={small ? "mobile-companion" : "desktop-companion"}
+              />
+              <DockMode
+                manual={!!anchorId || holdOverview}
+                auto={setAuto}
+                hold={setManual}
+              />
+            </div>
             <div className="paper-toolbar">
               <button
                 className="mobile-contents"
                 aria-label="Contents and topics"
                 onClick={() => openModal("contents")}
               >
-                Contents<span className="toolbar-extra">&nbsp;and topics</span>
+                {/* The Library reader's Sections glyph (site/src/reader/ReaderPage.tsx). */}
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 4h11M2.5 8h11M2.5 12h7"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="contents-word">Contents</span>
+                <span className="toolbar-extra">&nbsp;and topics</span>
               </button>
               <div className="edition-controls" aria-label="Paper format">
                 <a
@@ -951,20 +950,6 @@ function Reader({
                 <span className="toggle" aria-hidden="true" />
                 Quiet<span className="toolbar-extra"> reading</span>
               </button>
-            </div>
-            <div className="paper-views">
-              <PaneTabs
-                pane={pane}
-                onChange={changePane}
-                panelId={small ? "mobile-companion" : "desktop-companion"}
-              />
-              {!small && (
-                <DockMode
-                  manual={!!anchorId || holdOverview}
-                  auto={setAuto}
-                  hold={setManual}
-                />
-              )}
             </div>
           </div>
           {route.format === "pdf" ? (
@@ -1140,7 +1125,9 @@ function Reader({
         <Modal
           title="Passage companion"
           placement="sheet"
-          className="dock-sheet"
+          className={
+            "dock-sheet" + (pane === "context" ? " dock-sheet--context" : "")
+          }
           onClose={() => {
             if (!tour.running()) navigate({ ...route, pane: undefined });
           }}

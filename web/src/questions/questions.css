@@ -160,6 +160,17 @@
   color: var(--muted);
   margin: 0 0 0.25rem;
 }
+/* In the passage companion, Frontier Pane's sentence-case heading matches the
+   other companion headings; the section list keeps the section panel's capitals. */
+.passage-dock .q-links h3 {
+  font: 600 var(--fs-ui, 0.9rem) / 1.35 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.q-links li a {
+  color: var(--ink);
+}
 .q-links li {
   border-bottom: 1px solid var(--rule);
   line-height: 1.35;

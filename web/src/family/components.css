@@ -181,7 +181,9 @@ a.essay-switch__option[data-essay]:hover {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
 }
 
 .mode-switch__side:hover:not(.is-on):not(:disabled) {
@@ -194,13 +196,19 @@ a.essay-switch__option[data-essay]:hover {
   cursor: default;
 }
 
+/* Frontier's read.css: the chosen side is a raised surface; Manual also takes the
+   selection line, the same amber that marks the held passage in the paper. */
 .mode-switch__side.is-on {
-  border-color: color-mix(in srgb, var(--sel-ink) 55%, transparent);
-  background: var(--sel-wash);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sel-ink) 20%, transparent), 0 0 10px color-mix(in srgb, var(--sel-ink) 35%, transparent);
+  box-shadow: 0 0 0 1px var(--rule-strong);
   cursor: default;
+}
+
+.mode-switch__side.is-on[aria-pressed="true"]:last-child {
+  border-color: var(--sel-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sel-ink) 30%, transparent);
 }
 
 .mode-switch__side:focus-visible {
@@ -217,8 +225,12 @@ a.essay-switch__option[data-essay]:hover {
 }
 
 @keyframes mode-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sel-ink) 55%, transparent); }
-  100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--sel-ink) 0%, transparent); }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--sel-ink) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--sel-ink) 0%, transparent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,7 +245,6 @@ a.essay-switch__option[data-essay]:hover {
   }
 }
 
-
 /* The divider lives in the reader gutter and leaves both panes' grid tracks intact. */
 .reader__split {
   position: absolute;
@@ -246,7 +257,6 @@ a.essay-switch__option[data-essay]:hover {
   touch-action: none;
 }
 
-
 .reader__split > span {
   width: 4px;
   height: 30px;
@@ -254,17 +264,14 @@ a.essay-switch__option[data-essay]:hover {
   background: var(--rule-control);
 }
 
-
 .reader__split:focus-visible {
   outline: none;
 }
-
 
 .reader__split:focus-visible > span {
   outline: 2px solid var(--ink-2);
   outline-offset: 2px;
 }
-
 
 .reader__split:hover > span,
 .reader__split:focus-visible > span,

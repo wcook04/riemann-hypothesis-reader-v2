@@ -267,11 +267,14 @@
     max(var(--passage-map-minimum, 0px), min(54vh, 490px))
   );
 }
+/* Frontier Pane's graph bar (`.dock__name`): a sentence-case name over the canvas. */
 .m-preview .small-heading {
-  font: 600 var(--fs-xs, 0.75rem) / 1.4 var(--font-sans);
+  font: 600 var(--fs-ui, 0.9rem) / 1.35 var(--font-sans);
   margin: 0;
-  padding: 0.4rem 0.6rem;
-  letter-spacing: 0.045em;
+  padding: 0.5rem var(--dock-gutter, 0.6rem);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
 }
 /* Preserve a readable column width when the mobile sheet is narrow. The
    essay camera can then try a wider world and fit it, before breaking words. */
