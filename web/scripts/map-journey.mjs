@@ -27,6 +27,18 @@ async function capturedWorld(container) {
   return container.locator(".dm-world").evaluate((n) => n.style.transform);
 }
 try {
+  let resumeTail;
+  const tail = new Promise((done) => {
+    resumeTail = done;
+  });
+  // The opening graph and introduction must render while the rest of the manuscript is still in flight.
+  await page.route("**/data/section/*.json", async (route) => {
+    if (
+      !/\/(front|sec-list)\.json$/.test(new URL(route.request().url()).pathname)
+    )
+      await tail;
+    await route.continue();
+  });
   await page.goto(base.href);
   const overview = page.getByRole("region", {
     name: "Proof overview",
@@ -40,6 +52,22 @@ try {
     '[data-proof-node="thm:criterion"][data-tone]',
   );
   await criterion.waitFor();
+  await page.locator('[data-document="sec-list"] p').first().waitFor();
+  assert.equal(await page.locator('[data-document="sec-thmC"]').count(), 0);
+  for (const name of ["argument-graph", "proof-map", "questions", "guides"]) {
+    assert.equal(
+      await page.evaluate(
+        (suffix) =>
+          performance
+            .getEntriesByType("resource")
+            .some((item) => item.name.endsWith("/" + suffix + ".json")),
+        name,
+      ),
+      false,
+    );
+  }
+  resumeTail();
+  await page.unrouteAll({ behavior: "wait" });
   assert.equal(await overview.locator("[data-proof-node]").count(), 14);
   assert((await overview.locator(".dm-edge .wire-head").count()) > 0);
   const color = await getData("topics"),
@@ -64,7 +92,51 @@ try {
   await page.keyboard.press("Enter");
   await overview.locator(".dm-trace a").first().waitFor();
   await shot("opening-proof-map");
-  await criterion.click();
+  const reader = await getData("reader");
+  const expected = reader.overview.routes;
+  assert.equal(expected["passage:integral-forms-long"].label, "thm:C");
+  assert.equal(expected["sec:box:corollary:1"].record, "02-n043");
+  for (const [n, id] of reader.overview.nodes.entries()) {
+    if (n) await page.goto(base.href);
+    await overview.locator('[data-proof-node="' + id + '"]').click();
+    const target = expected[id];
+    await page.waitForURL((url) =>
+      url.hash.startsWith("#/read/" + target.id + "?"),
+    );
+    const params = new URLSearchParams(new URL(page.url()).hash.split("?")[1]);
+    assert.equal(
+      params.get(target.label ? "label" : "record"),
+      target.label ?? target.record,
+    );
+    assert.equal(await page.locator("#map-main").count(), 0);
+    const selector = target.label
+      ? '[data-document="' +
+        target.id +
+        '"] :is([id="loc-' +
+        target.label +
+        '"],[id="' +
+        target.label +
+        '"])'
+      : '[data-document="' +
+        target.id +
+        '"] button[data-anchor="' +
+        target.anchor +
+        '"]';
+    await page.waitForFunction((selector) => {
+      const el = document.querySelector(selector),
+        paper = document.querySelector("#paper");
+      if (!el || !paper) return false;
+      const target = el.getBoundingClientRect(),
+        area = paper.getBoundingClientRect();
+      return target.top >= area.top && target.top < area.bottom;
+    }, selector);
+    if (id === "lem:landau") {
+      await page.goBack();
+      await overview.waitFor();
+    }
+  }
+  await page.goto(base.href);
+  await overview.getByRole("link", { name: /Whole map/ }).click();
   await page.locator(".m-selected h2").waitFor();
   for (const [kind, tab, file, start] of [
     ["argument", "Argument", "argument-graph", "thm:criterion"],

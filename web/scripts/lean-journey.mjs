@@ -125,8 +125,43 @@ try {
       .locator('.inline-lean[data-inline-lean="New.grh"]')
       .filter({ visible: true })
       .waitFor();
-    assert.ok((await dock.locator("[data-inline-line]").count()) <= 7);
+    const library = await page.request
+      .get(new URL("data/lean/index.json", base).href)
+      .then((r) => r.json());
+    const source = await page.request
+      .get(
+        new URL(
+          "data/lean/modules/" + library.declarations["New.grh"] + ".json",
+          base,
+        ).href,
+      )
+      .then((r) => r.json());
+    const [first, last] = source.declarations["New.grh"].declarationLines;
+    await dock
+      .locator('[data-inline-line="' + last + '"]')
+      .waitFor({ state: "attached" });
+    const continuous = await dock
+      .locator("[data-inline-line]")
+      .evaluateAll((lines) =>
+        lines.map((line) => Number(line.dataset.inlineLine)),
+      );
+    assert.deepEqual(
+      continuous,
+      Array.from({ length: last - first + 1 }, (_, i) => first + i),
+    );
+    assert.equal(
+      await dock
+        .getByRole("button", { name: /Earlier lines|More lines/ })
+        .count(),
+      0,
+    );
     assert.equal(await page.locator("dialog.lean-view[open]").count(), 0);
+    await page.goBack();
+    await dock.locator('[data-inline-line="5"]').waitFor();
+    await page.goForward();
+    await dock
+      .locator('[data-inline-line="' + last + '"]')
+      .waitFor({ state: "attached" });
     await dock
       .getByRole("button", { name: /Back to riemannHypothesis/ })
       .click();
@@ -163,11 +198,15 @@ try {
         .href,
     );
     await dialog.locator('[data-lean-line="186"].is-active').waitFor();
-    assert.equal(await dialog.locator('[data-lean-line="193"]').count(), 0);
-    await dialog.getByRole("button", { name: "Show full declaration" }).click();
     await dialog.locator('[data-lean-line="193"]').waitFor();
-    await dialog.getByRole("button", { name: "Show cited excerpt" }).click();
-    assert.equal(await dialog.locator('[data-lean-line="193"]').count(), 0);
+    assert.equal(
+      await dialog
+        .getByRole("button", {
+          name: /Show full declaration|Show cited excerpt/,
+        })
+        .count(),
+      0,
+    );
     assert.deepEqual(errors, []);
     await page.close();
     console.log("Passed annotated Lean journey at " + size + " size");

@@ -1,0 +1,302 @@
+{
+  "indexer": "wcook04/lean-exposition@9d1af384b394e046e4f9d60d076b8939b81fa929:src/lean_exposition/lean_index.py",
+  "modules": {
+    "Lib/Analytic/EntireLFunction.lean": {
+      "ranges": {
+        "New.LSeriesHasSum_mul_vonMangoldt": [
+          143,
+          160
+        ],
+        "New.laplace_pow": [
+          105,
+          119
+        ],
+        "New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt": [
+          180,
+          207
+        ]
+      },
+      "sha256": "b5b25bafdf1e21b3e6160788e3a082528b5e45966761a419e35f594d5759397d"
+    },
+    "Lib/Analytic/QuadraticTwist.lean": {
+      "ranges": {
+        "New.norm_sum_jacobiSym_le": [
+          358,
+          368
+        ]
+      },
+      "sha256": "d97852c78167061676d19e41eda5348bda3f136dac90cc7ad71f0e38033985a6"
+    },
+    "Lib/CM/ChowlaSelberg.lean": {
+      "ranges": {
+        "New.CMLattice.prod_area_mul_norm_disc_galConjugate": [
+          649,
+          690
+        ],
+        "New.CMLattice.prod_norm_eq_one": [
+          488,
+          503
+        ],
+        "New.QuadField.exists_mk_eq_and_prod_eq_one": [
+          632,
+          642
+        ]
+      },
+      "sha256": "53e9e8edcfb586e6d797e98854d4203cedef04d19b262fc044aa1848eaa53914"
+    },
+    "Lib/CM/FormalGroup/PrimeNotation.lean": {
+      "ranges": {
+        "New.gammaPrime_of_inert": [
+          136,
+          140
+        ],
+        "New.hasSum_gammaPrime": [
+          221,
+          247
+        ]
+      },
+      "sha256": "34a44b5c59be6e3f4863f0d3236477f907a52f417b36471c21b4f178b590a594"
+    },
+    "Lib/LocalGL/Green/CuspidalFunctions.lean": {
+      "ranges": {
+        "New.card_GL_eq_prod": [
+          428,
+          445
+        ]
+      },
+      "sha256": "d8c77f4de6ac763f4a7e32bde86cf4939d9d7eb421d528c4a0c5549d5457bf4e"
+    },
+    "Lib/LocalGL/Green/LabelCharacters.lean": {
+      "ranges": {
+        "New.IsLabel.isIrreducibleChar_labelChar": [
+          280,
+          301
+        ]
+      },
+      "sha256": "aa4a92cb1294e5483a44e2494e26e6d61c586ebb8ad74058ca5715008cb88945"
+    },
+    "Lib/Weil/Construction/WeilData.lean": {
+      "ranges": {
+        "New.SplittingChar": [
+          58,
+          67
+        ],
+        "New.WeilData": [
+          73,
+          89
+        ]
+      },
+      "sha256": "a6c1d27ca810bce03657d1ac55891a38d0a34f187b2859b2ced6d446ee0278d1"
+    },
+    "New/Derivatives/FormalGroup/Exponent.lean": {
+      "ranges": {
+        "New.CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert": [
+          624,
+          654
+        ],
+        "New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_inert": [
+          420,
+          439
+        ],
+        "New.CMLattice.negLogThetaPart": [
+          191,
+          192
+        ]
+      },
+      "sha256": "0ddcdb03db58e2cc70f9683b5713e50a7aa049d69e8f6b639b00e4c9901dc666"
+    },
+    "New/Derivatives/FormalGroup/FrobeniusCongruence.lean": {
+      "ranges": {
+        "New.CMLattice.derivative_derivative_taylorVia_translatedX": [
+          309,
+          318
+        ]
+      },
+      "sha256": "a08f787400e73b5ca7bde6d13a8eb68253e6619a575c62990fd26d178add939f"
+    },
+    "New/Derivatives/FormalGroup/ThetaProducts.lean": {
+      "ranges": {
+        "New.Parameters.dvd_pow_sub_sum_partner": [
+          214,
+          228
+        ],
+        "New.Parameters.norm_pow_sub_conj_partner_le": [
+          138,
+          174
+        ]
+      },
+      "sha256": "ccb6c9b44ea06fc60f027064cbf7025d06c438cf937d448cd0825eca4f51fca4"
+    },
+    "New/Derivatives/Sharpness/NearPairs.lean": {
+      "ranges": {
+        "New.padicValNat_factorial_eq_div_add": [
+          213,
+          215
+        ]
+      },
+      "sha256": "68c447b2861e5b20d9f1261fd5b63902e213c167ca4fd8edf95dd0ce70eae1dc"
+    },
+    "New/Determinant/Twist/FitTwists.lean": {
+      "ranges": {
+        "New.Data.denominatorBudget": [
+          153,
+          153
+        ]
+      },
+      "sha256": "17e0e3038cfad3b9203126c39dd38ed62113813b44ba32f6c88b04c48dbe8de1"
+    },
+    "New/OneLift/ComparisonOperator/GluingMaps.lean": {
+      "ranges": {
+        "New.Rows.periodLift_injective": [
+          1068,
+          1080
+        ]
+      },
+      "sha256": "1e37eee2a1184b0ee9098e461d1454ee375e302e5660a7beef40fb676d3453e9"
+    },
+    "New/Reduction/Data/AdmissibleData.lean": {
+      "ranges": {
+        "New.Parameters.constantBound": [
+          50,
+          52
+        ]
+      },
+      "sha256": "f64804a3908b3d29df7bda7d0a329430f8fd08861d2f015b818ad4446f6a6812"
+    },
+    "New/Reduction/Data/FieldsAndPlaces.lean": {
+      "ranges": {
+        "New.Parameters.star_zeta": [
+          380,
+          385
+        ]
+      },
+      "sha256": "df940fe06c57a68e551593ce181988f07e97b7952dcbdafb8615359304c34dd3"
+    },
+    "New/Reduction/Data/LevelAndTwists.lean": {
+      "ranges": {
+        "New.Data.targetParameter": [
+          160,
+          161
+        ]
+      },
+      "sha256": "50645cafd3c8af04c2d696ef43da138092c1f20a7073174a1772920ed743aa27"
+    },
+    "New/Reduction/Data/Magnitudes.lean": {
+      "ranges": {
+        "New.Data.scale_inequalities": [
+          77,
+          84
+        ],
+        "New.Data.ten_thousand_le_m": [
+          436,
+          436
+        ]
+      },
+      "sha256": "120452a90e8a30fddd7357c55ba6f0ffea0025c3087176e0a6a1b03bedeab874"
+    },
+    "New/Reduction/Data/Sizes.lean": {
+      "ranges": {
+        "New.Data.logB_pow_le_x": [
+          63,
+          65
+        ]
+      },
+      "sha256": "6c5fcddeda04dd9c57218097a8f5cff80b4e6ecd96bbb6d26d20498a0b7a1375"
+    },
+    "New/Reduction/Lattices/Heights.lean": {
+      "ranges": {
+        "New.log_product_formula": [
+          53,
+          68
+        ]
+      },
+      "sha256": "bccc3f12a417296fd145a4af78b77c92cbaca21c0faad64e7b8d684d0cc766b6"
+    },
+    "New/Reduction/OneSidedBound.lean": {
+      "ranges": {
+        "New.dvd_two_mul_succ_and_not_dvd_succ": [
+          185,
+          195
+        ]
+      },
+      "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004"
+    },
+    "New/Spanning/SecondMoment/FewTranslates.lean": {
+      "ranges": {
+        "New.finrank_biSup_range_le": [
+          537,
+          547
+        ]
+      },
+      "sha256": "70a5d5f1f1468065ba1478e66544a12dde0e297b70d7e1cdaeffc8383c3b8785"
+    },
+    "New/Spanning/Unfolding/FillingAdmissible.lean": {
+      "ranges": {
+        "New.Data.sourceFormCoords": [
+          125,
+          128
+        ]
+      },
+      "sha256": "e72ab0eefa71529baffd712c362776ac3a3e8a35b8652b6615786487525b7831"
+    },
+    "New/Spanning/Unfolding/FrameMass.lean": {
+      "ranges": {
+        "New.Data.log_pow_div_pow_sub_one_le": [
+          42,
+          52
+        ]
+      },
+      "sha256": "58ff961de0a7359c22352cbe7a23b6661a5714c4bd16ae9acd581cc67a6dcf55"
+    },
+    "New/Spanning/Unfolding/ReducedGroups.lean": {
+      "ranges": {
+        "New.Filling.reducedImageBesselHEquiv": [
+          506,
+          509
+        ]
+      },
+      "sha256": "9d243be89d659c25987745e1a9d825b04a7ae4871fc320610257eba550d7888b"
+    },
+    "New/UpperBound/Objects/LiftChains.lean": {
+      "ranges": {
+        "New.Data.chosenGroupOrder": [
+          422,
+          424
+        ]
+      },
+      "sha256": "4c1ba3bcd9b9434d6d761e612b48e34dfb483b59b28e95089fe75bf737e14259"
+    },
+    "New/UpperBound/Objects/Weights.lean": {
+      "ranges": {
+        "New.Data.columnsY": [
+          82,
+          83
+        ]
+      },
+      "sha256": "99064dd30c201f3fcde93df9c8a9d077983ac7b2de9b93207686b3d798773fe2"
+    },
+    "New/UpperBound/Size/Estimates.lean": {
+      "ranges": {
+        "New.Data.allowedLoss": [
+          318,
+          320
+        ],
+        "New.Data.sum_allowedLoss_mul_log_le": [
+          342,
+          393
+        ]
+      },
+      "sha256": "fca5d64c6852ce34de254c06d532f27459bffea414475766c4a26eb744415253"
+    },
+    "New/UpperBound/Size/ShortColumns.lean": {
+      "ranges": {
+        "New.Data.exists_eq_sub_scalingGenerator": [
+          795,
+          804
+        ]
+      },
+      "sha256": "8f01a2a4e44bc8ee398247a158f428b24cdb0d7bd2833f4302a41780f2d3ca0a"
+    }
+  },
+  "schema": 1
+}

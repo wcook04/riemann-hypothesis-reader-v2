@@ -90,6 +90,22 @@ try {
     dock = page.locator("[data-reader-scroll=dock]");
   const viewMenu = page.getByRole("tablist", { name: "Passage views" });
   assert.equal(await viewMenu.getByRole("tab").count(), 4);
+  assert.equal(
+    await paper.getByRole("tablist", { name: "Passage views" }).count(),
+    1,
+  );
+  assert.equal(await dock.getByRole("tablist").count(), 0);
+  const questions = dock.getByRole("region", {
+    name: "Questions in this section",
+  });
+  await questions.waitFor();
+  const inset = await questions.evaluate((section) => {
+    const rest = section.parentElement.querySelector(".exp-list");
+    return Math.abs(
+      section.getBoundingClientRect().left - rest.getBoundingClientRect().left,
+    );
+  });
+  assert.ok(inset < 1, "Question links share the expansion gutter");
   await dock.evaluate((el) => (el.scrollTop = 120));
   assert.ok((await dock.evaluate((el) => el.scrollTop)) > 65);
   assert.equal(await paper.evaluate((el) => el.scrollTop), 0);
@@ -123,10 +139,18 @@ try {
     await new Promise(requestAnimationFrame);
     // Browser scroll anchoring may compensate for a late font or formula.
     // The printed line must stay at the same spot in the viewport.
-    return { offset, immediateOffset, top, after: heading.getBoundingClientRect().top };
+    return {
+      offset,
+      immediateOffset,
+      top,
+      after: heading.getBoundingClientRect().top,
+    };
   });
   assert.equal(positions.immediateOffset, positions.offset);
-  assert.ok(Math.abs(positions.after - positions.top) <= 1, JSON.stringify(positions));
+  assert.ok(
+    Math.abs(positions.after - positions.top) <= 1,
+    JSON.stringify(positions),
+  );
   await page.keyboard.press("3");
   await page.getByRole("tab", { name: "Sources", selected: true }).waitFor();
   await page.keyboard.press("2");
@@ -187,17 +211,13 @@ try {
   await evidence.locator("[data-inline-line]").first().waitFor();
   await evidence.locator(".lg__subject").waitFor();
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForFunction(() => {
-    const region = document.querySelector(".right-rail .dock-reading");
-    return region && region.scrollHeight > region.clientHeight + 2;
-  });
   await paper.evaluate((el) => (el.scrollTop += 135));
-  await evidence.locator(".dock-reading").evaluate((el) => (el.scrollTop = 75));
   const selectedPlace = await paper.evaluate((el) => el.scrollTop);
-  const annotationPlace = await evidence
-    .locator(".dock-reading")
-    .evaluate((el) => el.scrollTop);
-  assert.ok(annotationPlace > 0);
+  const source = evidence.locator(".inline-lean__source");
+  const sourcePlace = await source.evaluate((el) => {
+    el.scrollTop = 75;
+    return el.scrollTop;
+  });
   await page.getByRole("link", { name: "Proof maps", exact: true }).click();
   await page.getByRole("button", { name: /Back to paper/ }).click();
   await page.waitForURL(address);
@@ -209,10 +229,10 @@ try {
   await page.waitForFunction(
     (expected) =>
       Math.abs(
-        (document.querySelector(".right-rail .dock-reading")?.scrollTop ??
-          -500) - expected,
+        (document.querySelector(".right-rail .inline-lean__source")
+          ?.scrollTop ?? -500) - expected,
       ) < 3,
-    annotationPlace,
+    sourcePlace,
   );
   assert.ok(
     (

@@ -1,85 +1,40 @@
+import type { Index } from "../api";
+import { href, locate } from "../navigation";
 import { useTopics, topicFor } from "../topics/useTopics";
 import { useMemo, useState } from "react";
 import { GraphCanvas } from "./GraphCanvas";
 import type { SceneEdge } from "./scene";
-import { address, type MapData } from "./model";
+import { address } from "./model";
 
-const goal = "goal:rh";
-// These landmarks come from the editorial reading route. Their connections are
-// recovered from the directed inference records, including the intermediate steps.
-const landmarks = new Set([
-  goal,
-  "sec:box:corollary:1",
-  "thm:criterion",
-  "lem:landau",
-  "thm:choice",
-  "thm:onesided",
-  "eq:M",
-  "thm:A",
-  "thm:B",
-  "passage:integral-forms-long",
-  "eq:seesaw",
-  "eq:normalform",
-  "eq:CSdet",
-  "prop:twoscale",
-]);
-const compact: Record<string, string> = {
-  "sec:box:corollary:1": "Ordinary RH from the bound",
-  "thm:criterion": "One-sided criterion",
-  "thm:onesided": "One-sided bound",
-  "prop:twoscale": "Two-scale identity",
-  "thm:choice": "Choice of twisting prime",
-  "eq:CSdet": "Gram determinants",
-  "eq:normalform": "Local theta normal form",
-  "eq:seesaw": "Seesaw comparison",
-  "eq:M": "Main inequality (M)",
-  "passage:integral-forms-long": "Theorem C · Long forms",
-};
-type Trace = { from: string; to: string; via: string[] };
-function project(map: MapData) {
-  // Adapt the Library's treeModel.lensArgument. Stop at the nearest visible
-  // landmark and preserve the shortest witness between the two endpoints.
-  const keep = new Set([goal]),
-    ends = [goal],
-    edges: Trace[] = [];
-  for (let i = 0; i < ends.length; i++) {
-    const to = ends[i],
-      seen = new Set([to]),
-      queue = [{ at: to, via: [] as string[] }];
-    for (let p = 0; p < queue.length; p++) {
-      const { at, via } = queue[p];
-      for (const e of map.entering.get(at) || []) {
-        if (
-          !["bounds", "chooses", "proves", "uses"].includes(e.relation || "") ||
-          seen.has(e.from)
-        )
-          continue;
-        seen.add(e.from);
-        if (landmarks.has(e.from)) {
-          edges.push({ from: e.from, to, via: [...via].reverse() });
-          if (!keep.has(e.from)) {
-            keep.add(e.from);
-            ends.push(e.from);
-          }
-        } else queue.push({ at: e.from, via: [...via, e.from] });
-      }
-    }
-  }
-  return { ids: ends, edges };
-}
-export default function ProofOverview({ map }: { map: MapData }) {
+export default function ProofOverview({ index }: { index: Index }) {
   const topics = useTopics();
   const [selected, setSelected] = useState<SceneEdge | null>(null);
-  const plan = useMemo(() => project(map), [map]);
-  const title = (id: string) => compact[id] || map.title(id);
+  const plan = index.overview;
+  const { goal } = plan;
+  const title = (id: string) => plan.titles[id];
+  const route = (id: string) => {
+    const target = plan.routes[id];
+    return (
+      target &&
+      locate(index, target, {
+        label: target.label,
+        anchor: target.anchor,
+        record: target.record,
+      })
+    );
+  };
+  const link = (id: string) => {
+    const target = route(id);
+    return target ? <a href={href(target)}>{title(id)}</a> : title(id);
+  };
   const scene = useMemo(
     () => ({
       root: goal,
       overview: true,
-      nodes: plan.ids.map((id) => ({
+      nodes: plan.nodes.map((id) => ({
         id,
         title: title(id),
-        tone: topicFor(topics, map.kind, id)?.tone,
+        tone: topicFor(topics, "argument", id)?.tone,
       })),
       edges: plan.edges.map((e) => ({
         key: e.from + ">" + e.to,
@@ -92,7 +47,7 @@ export default function ProofOverview({ map }: { map: MapData }) {
         dashed: !!e.via.length,
       })),
     }),
-    [plan, topics, map],
+    [plan, topics, goal],
   );
   const trace =
     selected &&
@@ -106,7 +61,10 @@ export default function ProofOverview({ map }: { map: MapData }) {
       <GraphCanvas
         model={scene}
         selected={goal}
-        onSelect={(id) => (window.location.hash = address("argument", id))}
+        onSelect={(id) => {
+          const target = route(id);
+          if (target) window.location.hash = href(target);
+        }}
         onEdge={setSelected}
       />
       {trace && (
@@ -114,7 +72,7 @@ export default function ProofOverview({ map }: { map: MapData }) {
           {[trace.from, ...trace.via, trace.to].map((id, i) => (
             <span key={id}>
               {i > 0 ? " → " : ""}
-              <a href={address("argument", id)}>{title(id)}</a>
+              {link(id)}
             </span>
           ))}
         </p>
@@ -131,7 +89,7 @@ export default function ProofOverview({ map }: { map: MapData }) {
               {[e.from, ...e.via, e.to].map((id, i) => (
                 <span key={id}>
                   {i > 0 ? " → " : ""}
-                  <a href={address("argument", id)}>{title(id)}</a>
+                  {link(id)}
                 </span>
               ))}
             </li>

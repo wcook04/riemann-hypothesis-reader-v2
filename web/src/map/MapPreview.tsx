@@ -69,6 +69,8 @@ export default function MapPreview({
   if (picked) return <PassageDiagram match={picked} />;
   if (anchor && (maps || context?.value)) return null;
   if (anchor && owner && !context?.error) return null;
+  if ((!section || section === "front") && !label && !record && !anchor)
+    return <OpeningMap />;
   return (
     <SectionPreview
       section={section}
@@ -76,6 +78,10 @@ export default function MapPreview({
       passage={!!record || !!anchor}
     />
   );
+}
+function OpeningMap() {
+  const index = useFile<Index>("./data/reader.json")?.value;
+  return index?.overview ? <ProofOverview index={index} /> : null;
 }
 function SectionPreview({
   section,
@@ -89,8 +95,6 @@ function SectionPreview({
   const { map } = useMap("argument");
   const index = useFile<Index>("./data/reader.json")?.value;
   if (!map || !index) return null;
-  if ((!section || section === "front") && !label && !passage)
-    return <ProofOverview map={map} />;
   const id =
     label && map.ids.has(label)
       ? label

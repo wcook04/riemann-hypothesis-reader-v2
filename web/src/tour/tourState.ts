@@ -32,7 +32,7 @@ function changeAddress(url: string) {
 const scrollHosts = [
   '[data-reader-scroll="paper"]',
   '[data-reader-scroll="dock"]',
-  ".dock-reading",
+  ".inline-lean__source",
   ".toc",
   ".archive-index",
   ".lean-view__source",

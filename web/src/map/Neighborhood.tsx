@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTopics, topicFor } from "../topics/useTopics";
 import { Rich } from "../archive/Rich";
 import { useFile } from "../api";
@@ -19,7 +19,14 @@ export function Neighborhood({
   compact?: boolean;
   relationFilter?: string;
 }) {
-  const [height, setHeight] = useState(0);
+  const [frame, setFrame] = useState({ height: 0, minimum: 0 });
+  const size = useCallback((height: number, minimum?: number) => {
+    setFrame((before) => {
+      const floor = minimum ?? before.minimum;
+      if (before.height === height && before.minimum === floor) return before;
+      return { height, minimum: floor };
+    });
+  }, []);
   const [picked, setPicked] = useState(id),
     [note, setNote] = useState<{
       id: string;
@@ -64,7 +71,12 @@ export function Neighborhood({
   return (
     <div
       className={"local-map" + (compact ? " local-map--margin" : "")}
-      style={{ "--passage-map-height": height + "px" } as React.CSSProperties}
+      style={
+        {
+          "--passage-map-height": frame.height + "px",
+          "--passage-map-minimum": frame.minimum + "px",
+        } as React.CSSProperties
+      }
     >
       <LocalGraph
         subject={active}
@@ -73,7 +85,7 @@ export function Neighborhood({
         home={[id]}
         moreHref={address(map.kind, active)}
         onOpen={jump}
-        onHeight={setHeight}
+        onHeight={size}
         onNote={setNote}
         renderNote={(text) =>
           outline && declarations ? (

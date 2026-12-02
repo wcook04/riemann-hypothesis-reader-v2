@@ -20,6 +20,75 @@ def graph(name):
     return data, nodes
 
 
+# The opening diagram uses the same editorial landmarks and witnessed paths as
+# the argument graph. It ships with the reader index, without the full graphs.
+LANDMARKS = {
+    "goal:rh": "The Riemann hypothesis",
+    "sec:box:corollary:1": "Ordinary RH from the bound",
+    "thm:criterion": "One-sided criterion",
+    "lem:landau": None,
+    "thm:choice": "Choice of twisting prime",
+    "thm:onesided": "One-sided bound",
+    "eq:M": "Main inequality (M)",
+    "thm:A": None,
+    "thm:B": None,
+    "passage:integral-forms-long": "Theorem C · Long forms",
+    "eq:seesaw": "Seesaw comparison",
+    "eq:normalform": "Local theta normal form",
+    "eq:CSdet": "Gram determinants",
+    "prop:twoscale": "Two-scale identity",
+}
+PAPER_RECORDS = {"goal:rh": "01-t003", "sec:box:corollary:1": "02-n043"}
+PAPER_LABELS = {"passage:integral-forms-long": "thm:C"}
+
+
+def reader_overview(record, index):
+    """Project the short-paper reading route and validate every visible card."""
+    argument = json.loads((record / GRAPHS["argument"]).read_bytes())
+    proof = json.loads((record / GRAPHS["proof"]).read_bytes())
+    titles = {node["id"]: node["title"] for node in proof["nodes"]}
+    incoming = {}
+    for edge in argument["edges"]:
+        if edge["relation"] in {"bounds", "chooses", "proves", "uses"}:
+            incoming.setdefault(edge["to"], []).append(edge["from"])
+    goal = "goal:rh"
+    edges, nodes = [], [goal]
+    for target in nodes:
+        visited = {target}
+        queue = [(target, [])]
+        for at, via in queue:
+            for source in incoming.get(at, []):
+                if source in visited:
+                    continue
+                visited.add(source)
+                if source in LANDMARKS:
+                    edges.append({"from": source, "to": target, "via": via[::-1]})
+                    if source not in nodes:
+                        nodes.append(source)
+                else:
+                    queue.append((source, [*via, source]))
+    if set(nodes) != LANDMARKS.keys():
+        raise ValueError("The opening proof overview lost a landmark")
+    steps = dict.fromkeys([*nodes, *(step for edge in edges for step in edge["via"])])
+    routes = {}
+    for key in steps:
+        if record_id := PAPER_RECORDS.get(key):
+            routes[key] = {**index["rowLocations"][record_id], "record": record_id}
+        else:
+            label = PAPER_LABELS.get(key, key)
+            if location := index["labels"].get(label):
+                routes[key] = {"kind": location["kind"], "id": location["id"], "label": label}
+    if not set(nodes) <= routes.keys():
+        raise ValueError(f"Landmarks without short-paper targets: {set(nodes) - routes.keys()}")
+    return {
+        "goal": goal,
+        "nodes": nodes,
+        "edges": edges,
+        "titles": {key: LANDMARKS.get(key) or titles.get(key, key) for key in steps},
+        "routes": routes,
+    }
+
+
 def query(name, node=None, search=None):
     data, nodes = graph(name)
     edges = data["edges"]

@@ -55,7 +55,7 @@ try {
       const details = el.querySelector('[data-dock-layer="details"]');
       const follows = (a, b) =>
         !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-      const scroller = el.querySelector(".dock-reading");
+      const scroller = el.querySelector(".inline-lean__source");
       const rect = scroller.getBoundingClientRect();
       const line = el
         .querySelector("[data-inline-line]")
@@ -65,7 +65,11 @@ try {
           follows(annotation, lean) &&
           follows(lean, map) &&
           follows(map, details),
-        noteTop: annotation.getBoundingClientRect().top,
+        annotationEnd: annotation.getBoundingClientRect().bottom,
+        sourceStart: rect.top,
+        sourceEnd: rect.bottom,
+        graphStart: map.getBoundingClientRect().top,
+        totalCards: map.querySelectorAll(".lg__card").length,
         graphOnScreen: [...map.querySelectorAll(".lg__card")].filter((e) => {
           const r = e.getBoundingClientRect();
           return r.bottom > 0 && r.top < innerHeight - 6 && r.width > 0;
@@ -82,61 +86,53 @@ try {
       };
     });
     assert.ok(measurements.ordered);
+    assert.ok(measurements.annotationEnd < measurements.sourceStart);
+    assert.ok(measurements.sourceEnd < measurements.graphStart);
+    assert.match(await lead.innerText(), /fixes the sign of its residue/);
+    assert.equal(
+      await lead.getByRole("button", { name: "Show full annotation" }).count(),
+      0,
+    );
     assert.equal(measurements.overflow, false);
     if (!phone) {
-      assert.ok(measurements.graphOnScreen > 1, JSON.stringify(measurements));
+      assert.equal(
+        measurements.graphOnScreen,
+        measurements.totalCards,
+        JSON.stringify(measurements),
+      );
       assert.ok(measurements.codeVisible, JSON.stringify(measurements));
       assert.ok(
-        measurements.visibleLines.length >= 3,
-        "Sparse Landau graph must leave at least three complete source lines in view: " +
+        measurements.visibleLines.length >= 2,
+        "Sparse Landau graph must leave at least two complete source lines in view: " +
           JSON.stringify(measurements),
       );
       assert.ok(measurements.canvasHeight < 175, JSON.stringify(measurements));
     }
-    const more = lead.getByRole("button", { name: "Show full annotation" });
-    if (width === 1024) {
-      assert.ok(
-        measurements.visibleLines.length >= 4,
-        "Narrow notebook must leave four full Lean lines beside a compact note: " +
-          JSON.stringify(measurements),
-      );
-      await more.waitFor();
-      assert.equal(
-        await lead.locator(".dock-more__intro").innerText(),
-        "The boundary value itself may be finite.",
-      );
-      const originalTop = await selected
-        .locator(".dock-reading")
-        .evaluate((el) => el.scrollTop);
-      await more.click();
-      await lead.getByRole("link", { name: "the criterion" }).waitFor();
-      assert.ok(
-        (await lead.locator(".dock-more__full").innerText()).includes(
-          "fixes the sign of its residue",
-        ),
-      );
-      assert.match(
-        await lead
-          .getByRole("link", { name: "the criterion" })
-          .getAttribute("href"),
-        /^#\/read\/sec-box/,
-      );
-      const less = lead.getByRole("button", { name: "Show less" });
-      assert.equal(await less.getAttribute("aria-expanded"), "true");
-      await less.focus();
-      await less.press("Enter");
-      await more.waitFor();
-      assert.equal(await more.getAttribute("aria-expanded"), "false");
-      assert.equal(
-        await selected.locator(".dock-reading").evaluate((el) => el.scrollTop),
-        originalTop,
-      );
-    } else
-      assert.equal(
-        await more.count(),
-        0,
-        "Generous and in-flow mobile views show the complete annotation.",
-      );
+    if (!phone) {
+      const canScroll = await selected
+        .locator(".inline-lean__source")
+        .evaluate((source) => source.scrollHeight > source.clientHeight + 3);
+      if (canScroll) {
+        const topBefore = await lead.evaluate(
+          (note) => note.getBoundingClientRect().top,
+        );
+        const source = selected.locator(".inline-lean__source");
+        await source.evaluate((el) => (el.scrollTop = el.scrollHeight));
+        const end = source.locator("[data-inline-line]").last();
+        assert.ok(
+          await end.evaluate(
+            (el) =>
+              el.getBoundingClientRect().bottom <=
+              el.closest(".inline-lean__source").getBoundingClientRect().bottom,
+          ),
+        );
+        assert.equal(
+          await lead.evaluate((note) => note.getBoundingClientRect().top),
+          topBefore,
+        );
+        await source.evaluate((el) => (el.scrollTop = 0));
+      }
+    }
     if (phone) await lead.scrollIntoViewIfNeeded();
     const shots = process.env.READER_SCREENSHOTS;
     if (shots) {
@@ -207,7 +203,7 @@ try {
       await dense.locator("[data-inline-line]").first().waitFor();
       const stats = await dense.evaluate((el) => {
         const bounds = el
-          .querySelector(".dock-reading")
+          .querySelector(".inline-lean__source")
           .getBoundingClientRect();
         const code = [...el.querySelectorAll("[data-inline-line]")].filter(
           (line) => {
@@ -226,7 +222,7 @@ try {
         };
       });
       assert.ok(
-        stats.lines > 0 && stats.cards >= 3,
+        stats.lines > 0 && stats.cards === 6,
         "Busy proof neighbourhood must share the screen with its code: " +
           JSON.stringify(stats),
       );

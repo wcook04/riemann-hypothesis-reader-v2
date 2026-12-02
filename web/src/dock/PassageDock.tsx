@@ -84,6 +84,7 @@ function Formal({ matches }: { matches: LeanMatch[] }) {
           name={item.name}
           line={item.lines?.[0]}
           lines={item.lines}
+          pinnedPath={item.path}
         />
       </Suspense>
     </section>
@@ -184,34 +185,45 @@ export function PassageDock({
         scope.current?.querySelector(".record-line strong") ?? null,
       );
   }, [preview, route.anchor, route.record, tab]);
-  // The paired reader gives unused graph height back to the notes. The RH margin also
-  // has a source excerpt, so reserve the graph's measured height inside the live rail.
+  // Keep the written annotation and the whole fitted graph around a source
+  // scroller. The source takes the remaining height without growing the rail.
   useLayoutEffect(() => {
     const root = scope.current;
-    const host = root?.closest<HTMLElement>(".right-rail .pane-scroll");
+    const host = root?.closest<HTMLElement>(".pane-scroll");
+    const copy = root?.querySelector<HTMLElement>(".dock-copy");
     const graph = root?.querySelector<HTMLElement>(".dock-graph");
-    if (!root || !host || !graph || tab !== "context") return;
+    if (!root || !host || !graph || !copy || tab !== "context") return;
     const measure = () => {
       const available = host.clientHeight;
       const drawing = graph.getBoundingClientRect().height;
-      if (!available || !drawing) return;
-      // A busy graph remains scrollable in the rail. Keep half the pane for the passage.
-      const remaining = Math.max(
-        available * (host.clientWidth < 500 ? 0.55 : 0.5),
-        available - drawing - 8,
+      if (!available) return;
+      const written = copy.getBoundingClientRect().height;
+      const canvas = graph.querySelector<HTMLElement>(".lg");
+      const ornaments = canvas ? drawing - canvas.offsetHeight : 0;
+      const sourceRoom = 8.5 * parseFloat(getComputedStyle(root).fontSize);
+      root.style.setProperty(
+        "--passage-map-limit",
+        Math.max(86, Math.floor(available - written - ornaments - sourceRoom)) +
+          "px",
       );
       root.style.setProperty(
         "--dock-reading-height",
-        Math.floor(remaining) + "px",
+        Math.floor(available - drawing) + "px",
       );
+      root.style.setProperty("--dock-copy-height", Math.ceil(written) + "px");
+      root.toggleAttribute("data-fitted-source", true);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(host);
+    observer.observe(copy);
     observer.observe(graph);
     measure();
     return () => {
       observer.disconnect();
+      root.removeAttribute("data-fitted-source");
       root.style.removeProperty("--dock-reading-height");
+      root.style.removeProperty("--dock-copy-height");
+      root.style.removeProperty("--passage-map-limit");
     };
   }, [tab]);
   const id = current?.id;
@@ -427,19 +439,18 @@ export function PassageDock({
         <>
           <div
             className="dock-reading pane__body"
-            tabIndex={0}
-            role="region"
             aria-label="Passage annotation and Lean source"
           >
-            <h2 className="dock-subject">{subject}</h2>
-            {note && (
-              <PassageAnnotation
-                row={note}
-                compactIndex={matches.length ? index : undefined}
-                topic={topicFor(topics, "record", note.id)?.name}
-                basis={current ? "exact" : notes[0]?.basis}
-              />
-            )}
+            <div className="dock-copy">
+              <h2 className="dock-subject">{subject}</h2>
+              {note && (
+                <PassageAnnotation
+                  row={note}
+                  topic={topicFor(topics, "record", note.id)?.name}
+                  basis={current ? "exact" : notes[0]?.basis}
+                />
+              )}
+            </div>
             {lean}
           </div>
           {map}

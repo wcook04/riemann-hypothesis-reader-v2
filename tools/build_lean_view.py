@@ -25,6 +25,8 @@ def build_lean_view(root: Path, site: Path):
     outline = read(data / "record/outline.json")
     original = read(data / "original/lean-navigation.json")
     rows = read(data / "rows.json")
+    additional_ranges = read(data / "lean-declaration-ranges.json")["modules"]
+    consumed_ranges = set()
     expansions = {x["id"]: x["section"] for x in read(data / "expansions.json")}
     revision = outline["lean"]["revision"]
     if revision != original["revision"]:
@@ -58,10 +60,19 @@ def build_lean_view(root: Path, site: Path):
                  "notes": [], "short": [], "original": [], "uses": [], "usedBy": [], "trails": []}
         qualified = rec.get("qualified_name", name)
         if qualified in published_ranges:
-            module, (first, last) = published_ranges[qualified]
-            if module != key or not 1 <= first <= lo <= hi <= last <= len(doc["source"].splitlines()):
-                raise ValueError(f"Declaration and citation disagree for {name}: {module} {first}–{last}, {key} {lo}–{hi}")
-            entry["declarationLines"] = [first, last]
+            module, bounds = published_ranges[qualified]
+            if module != key:
+                raise ValueError(f"Declaration and citation disagree for {name}: {module}, {key}")
+        else:
+            supplement = additional_ranges.get(str(rel), {})
+            if supplement.get("sha256") != doc["sha256"] or name not in supplement.get("ranges", {}):
+                raise ValueError(f"Missing verified declaration range for {name} in {rel}")
+            bounds = supplement["ranges"][name]
+            consumed_ranges.add((str(rel), name))
+        first, last = bounds
+        if not 1 <= first <= lo <= hi <= last <= len(doc["source"].splitlines()):
+            raise ValueError(f"Declaration and citation disagree for {name}: {first}–{last}, {lo}–{hi}")
+        entry["declarationLines"] = bounds
         doc["declarations"][name] = entry
         by_name[name] = entry
         pointers[name] = key
@@ -126,6 +137,8 @@ def build_lean_view(root: Path, site: Path):
         for field in ("notes", "short", "original", "uses", "usedBy", "trails"):
             shared = short[field] + [item for item in full[field] if item not in short[field]]
             short[field] = full[field] = shared
+    if consumed_ranges != {(path, name) for path, module in additional_ranges.items() for name in module["ranges"]}:
+        raise ValueError("The supplemental Lean range inventory has unused entries")
     target = site / "data/lean"
     for key, doc in modules.items():
         write(target / "modules" / (key + ".json"), doc)

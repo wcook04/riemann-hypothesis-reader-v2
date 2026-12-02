@@ -17,6 +17,7 @@ export type Entry = Association & {
 export type LeanMatch = Association & {
   name: string;
   lines: number[];
+  path?: string;
   role: "primary" | "secondary";
   source?: "short" | "outline";
   record?: string;
@@ -72,6 +73,7 @@ export function leanChoices(
           {
             name: row.lean_name,
             lines: row.lines ?? row.declaration?.lines ?? [],
+            path: row.declaration?.path,
             role: "primary",
             record: row.id,
             basis: "exact",

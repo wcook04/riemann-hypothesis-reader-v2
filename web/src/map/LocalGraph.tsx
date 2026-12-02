@@ -61,7 +61,7 @@ interface Props {
   /** What to say under the drawing: the claim under the pointer and why it is linked, or nothing. */
   onNote?(note: { id: string; title: string; text: string } | null): void;
   /** The drawing's height at reading size and the frame's own width: the least height its frame is given. */
-  onHeight?(height: number): void;
+  onHeight?(height: number, minimum?: number): void;
   renderNote?(text: string): React.ReactNode;
 }
 
@@ -214,9 +214,9 @@ export function LocalGraph({
     let over = 0;
     let last = 1;
     let need = 0;
+    let minimum = 0;
     for (const each of FITS) {
       const easy = each <= 1 && each * size >= EASY_TITLE;
-      if (k && !easy && each < 1) break;
       if (each !== FITS[0] && each * size < SMALLEST_TITLE && !easy) break;
       w.style.width = `${Math.round(wide / each)}px`;
       const { left, right } = span();
@@ -224,8 +224,10 @@ export function LocalGraph({
       const across = right - left <= w.clientWidth - 2 * PAD + 1;
       const tall = Math.ceil(w.offsetHeight * each);
       last = each;
-      if (across && (easy || each === 1))
-        need = need ? Math.min(need, tall) : tall;
+      if (across) {
+        minimum = minimum ? Math.min(minimum, tall) : tall;
+        if (easy || each === 1) need = need ? Math.min(need, tall) : tall;
+      }
       if (!k && across && tall <= room) k = each;
       else if (!k) over = each;
     }
@@ -247,7 +249,11 @@ export function LocalGraph({
       else over = mid;
     }
     w.style.width = `${Math.round(wide / k)}px`;
-    onHeight?.(2 * MARGIN + (need || Math.ceil(w.offsetHeight * k)));
+    const drawing = Math.ceil(w.offsetHeight * k);
+    onHeight?.(
+      2 * MARGIN + (need || drawing),
+      2 * MARGIN + (minimum || drawing),
+    );
     const { left, right } = span();
     const center = w.querySelector<HTMLElement>(".lg__subject");
     const tall = w.offsetHeight * k > room;

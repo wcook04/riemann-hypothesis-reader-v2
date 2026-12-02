@@ -149,6 +149,14 @@ def build_questions(root, site):
     if len(catalog) != len({c["key"] for c in catalog}):
         raise ValueError("Duplicate public question ID")
     write(data / "questions.json", {"questions": catalog, "by": groups})
+    questions = {entry["key"]: entry["question"] for entry in catalog}
+    write(data / "section-questions.json", {
+        section: {
+            "count": len(keys),
+            "prompts": [{"key": key, "question": questions[key]} for key in keys[:3]],
+        }
+        for section, keys in groups["section"].items()
+    })
     write(data / "question-search.json", answer_text)
     print(
         f"Indexed {len(catalog)} answered questions, linked to {len(groups['section'])} short-paper sections."

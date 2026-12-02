@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
-import AnnotationMore from "./AnnotationMore";
-import type { Evidence, Index } from "../api";
+import type { Evidence } from "../api";
 import { OutGlyph } from "../glyphs";
 import { basisLabel, type Basis } from "./context";
 
@@ -21,10 +20,8 @@ export function PassageAnnotation({
   row,
   topic,
   basis,
-  compactIndex,
 }: {
   row: Evidence;
-  compactIndex?: Index;
   topic?: string;
   basis?: Basis;
 }) {
@@ -47,15 +44,7 @@ export function PassageAnnotation({
       {basis && basis !== "exact" && (
         <small className="dock-scope">{basisLabel[basis]}</small>
       )}
-      <div className="passage-annotation__text context__lead">
-        {compactIndex ? (
-          <AnnotationMore key={row.id} index={compactIndex}>
-            {copy}
-          </AnnotationMore>
-        ) : (
-          copy
-        )}
-      </div>
+      <div className="passage-annotation__text context__lead">{copy}</div>
     </section>
   );
 }

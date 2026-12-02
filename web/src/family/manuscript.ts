@@ -1,32 +1,95 @@
-import { useEffect, useState } from "react";
-import { load, type Index, type Page } from "../api";
+import { startTransition, useEffect, useState } from "react";
+import { load, type Index, type Page, type Section } from "../api";
 
-// Fetch each independently addressable section once. Commit the adjacent sections
-// together so a late earlier section cannot move a deep link after it has landed.
-export function useManuscript(index: Index) {
-  const [state, setState] = useState<{
-    pages: Record<string, Page>;
-    errors: Record<string, string>;
-  }>();
+type Manuscript = {
+  pages: Record<string, Page>;
+  errors: Record<string, string>;
+};
+
+function readSections(sections: Section[]): Promise<Manuscript> {
+  return Promise.allSettled(sections.map(({ file }) => load<Page>(file))).then(
+    (results) => {
+      const pages: Manuscript["pages"] = {},
+        errors: Manuscript["errors"] = {};
+      for (const [position, result] of results.entries()) {
+        const { id } = sections[position];
+        if (result.status === "fulfilled") pages[id] = result.value;
+        else errors[id] = String(result.reason?.message ?? result.reason);
+      }
+      return { pages, errors };
+    },
+  );
+}
+
+export function useManuscript(index: Index, current: string, enabled: boolean) {
+  const [state, setState] = useState<Manuscript>({ pages: {}, errors: {} });
+  const [started, setStarted] = useState(false);
+  const first = index.sections[0]?.id;
+  const priority =
+    current === first ? (index.sections[1]?.id ?? current) : current;
+  const ready = !!(state.pages[priority] || state.errors[priority]);
+
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
-    Promise.allSettled(
-      index.sections.map((section) => load<Page>(section.file)),
-    ).then((results) => {
-      if (!active) return;
-      const pages: Record<string, Page> = {},
-        errors: Record<string, string> = {};
-      results.forEach((item, n) => {
-        const id = index.sections[n].id;
-        if (item.status === "fulfilled") pages[id] = item.value;
-        else errors[id] = String(item.reason?.message ?? item.reason);
+    // Keep the title, introduction and requested destination available before
+    // downloading the rest. The cache shares these requests with cross-references.
+    const sections = index.sections.filter(
+      (item, position) => position < 2 || item.id === current,
+    );
+    // Commit each as it arrives. A slow introduction cannot block a deep link.
+    for (const section of sections) {
+      void readSections([section]).then((result) => {
+        if (!active) return;
+        setState((before) => {
+          const id = section.id;
+          if (
+            before.pages[id] === result.pages[id] &&
+            before.errors[id] === result.errors[id]
+          )
+            return before;
+          return {
+            pages: { ...before.pages, ...result.pages },
+            errors: { ...before.errors, ...result.errors },
+          };
+        });
       });
-      setState({ pages, errors });
+    }
+    return () => {
+      active = false;
+    };
+  }, [index, current, enabled]);
+
+  useEffect(() => {
+    if (!enabled || !ready || started) return;
+    // Allow a browser paint before requesting and rendering the continuous tail.
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setStarted(true));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [enabled, ready, started]);
+
+  useEffect(() => {
+    if (!started) return;
+    let active = true;
+    void readSections(index.sections.slice(2)).then((result) => {
+      if (active)
+        startTransition(() =>
+          setState((before) => ({
+            pages: { ...result.pages, ...before.pages },
+            errors: { ...result.errors, ...before.errors },
+          })),
+        );
     });
     return () => {
       active = false;
     };
-  }, [index]);
+  }, [index, started]);
+
   return state;
 }
 export function readingOffset() {
@@ -86,7 +149,7 @@ export function captureReadingPlace(hash = location.hash): ReadingPlace {
   const dock = document.querySelector<HTMLElement>("[data-reader-scroll=dock]");
   const annotation = (
     dock ?? document.getElementById("paper")
-  )?.querySelector<HTMLElement>(".dock-reading");
+  )?.querySelector<HTMLElement>(".inline-lean__source");
   return {
     hash,
     paper: readingOffset(),
@@ -108,7 +171,7 @@ export function restoreReadingPlace(place: ReadingPlace) {
       "[data-reader-scroll=dock]",
     );
     const annotation = (dock ?? paper).querySelector<HTMLElement>(
-      ".dock-reading",
+      ".inline-lean__source",
     );
     if (Math.abs(paper.scrollTop - place.paper) > 1)
       paper.scrollTop = place.paper;
@@ -166,7 +229,7 @@ export function useReadingHistory(ready: boolean) {
         !(target instanceof HTMLElement) ||
         (target !== paper &&
           target.dataset.readerScroll !== "dock" &&
-          !target.classList.contains("dock-reading"))
+          !target.classList.contains("inline-lean__source"))
       )
         return;
       window.clearTimeout(timer);

@@ -45,8 +45,11 @@ def check_source_views(site, index):
     for module in set(declarations.values()):
         bundle = read(data / "lean/modules" / (module + ".json"))
         assert bundle["name"] == module
+        line_count = len(bundle["source"].splitlines())
         for name, decl in bundle["declarations"].items():
             assert declarations[name] == module
+            first, last = decl["declarationLines"]
+            assert 1 <= first <= decl["lines"][0] <= decl["lines"][1] <= last <= line_count, name
             cited = citations.get(name, {})
             if qualified := cited.get("qualified_name"):
                 original = bundle["declarations"][qualified]
@@ -58,7 +61,15 @@ def check_source_views(site, index):
     assert counted_notes == read(data / "record/outline.json")["lean_notes"].keys()
 
     questions = read(data / "questions.json")
-    ids = {q["key"] for q in questions["questions"]}
+    prompts = read(data / "section-questions.json")
+    wording = {q["key"]: q["question"] for q in questions["questions"]}
+    ids = set(wording)
+    assert prompts.keys() == questions["by"]["section"].keys()
+    for section, keys in questions["by"]["section"].items():
+        assert prompts[section] == {
+            "count": len(keys),
+            "prompts": [{"key": key, "question": wording[key]} for key in keys[:3]],
+        }, section
     assert len(ids) == len(questions["questions"])
     for group, keys in questions["by"].items():
         valid = index["rowLocations"].keys() if group == "record" else {
@@ -118,6 +129,16 @@ def check(site):
     owners = {(kind, row["id"]) for kind, group in (("section", "sections"), ("expansion", "expansions"))
               for row in index[group]}
     destinations = context_destinations(site / "data")
+    overview = index["overview"]
+    assert len(set(overview["nodes"])) == len(overview["nodes"]) == 14
+    for node in overview["nodes"]:
+        assert node in overview["routes"] and node in overview["titles"], node
+    for target in overview["routes"].values():
+        if record := target.get("record"):
+            assert {key: target[key] for key in ("kind", "id", "anchor")} == index["rowLocations"][record]
+        else:
+            label = index["labels"][target["label"]]
+            assert (target["kind"], target["id"]) == (label["kind"], label["id"])
     locations = {}
     opened = Counter()
     formulas = 0

@@ -14,6 +14,8 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote
 
+from graph import reader_overview
+
 from check_backend import (
     BIB,
     CITE,
@@ -705,6 +707,12 @@ def build(root, out):
         "rowLocations": row_locations,
         "edition": layer["edition"]["sha256"],
     }
+    records = data / "record"
+    manifest["overview"] = reader_overview(records, manifest)
+    manifest["primerLinks"] = [
+        {key: row[key] for key in ("id", "title", "needed_at")}
+        for row in read(records / "guides.json")["primer"]
+    ]
     write_json(out / "reader.json", manifest)
     print(f"{len(sections)} sections, {len(expansions)} expansions, {len(row_locations)} annotated records")
 

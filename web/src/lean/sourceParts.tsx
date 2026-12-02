@@ -5,7 +5,7 @@ import { useFile } from "../api";
 import { address } from "../archive/model";
 import MathSnippet from "../search/MathSnippet";
 import { leanHref } from "./route";
-import type { TokenLine } from "./tokenize";
+import { tokenize, tokenLines, type TokenLine } from "./tokenize";
 
 interface SourceIndex {
   revision: string;
@@ -191,7 +191,33 @@ export function ReadingNote({ note }: { note: LineNote }) {
   );
 }
 
-export function useLeanSource(input?: string | null) {
+type PreparedSource = {
+  lines: string[];
+  syntax: TokenLine[];
+  linked: Map<number, Ref[]>;
+};
+
+const syntaxCache = new WeakMap<Module, PreparedSource>();
+export function prepareSource(mod: Module) {
+  let prepared = syntaxCache.get(mod);
+  if (!prepared) {
+    const linked = new Map<number, Ref[]>();
+    for (const reference of mod.references) {
+      const group = linked.get(reference.line);
+      if (group) group.push(reference);
+      else linked.set(reference.line, [reference]);
+    }
+    prepared = {
+      lines: mod.source.replace(/\n$/, "").split("\n"),
+      syntax: tokenLines(tokenize(mod.source)),
+      linked,
+    };
+    syntaxCache.set(mod, prepared);
+  }
+  return prepared;
+}
+
+export function useLeanSource(input?: string | null, pinnedPath?: string) {
   const index = useFile<SourceIndex>(
     input ? "./data/lean/index.json" : undefined,
   );
@@ -199,14 +225,18 @@ export function useLeanSource(input?: string | null) {
   const name =
     input && (registry?.declarations[input] ? input : registry?.aliases[input]);
   const module = name && registry?.declarations[name];
+  const hint = pinnedPath
+    ?.match(/^grh\/src\/(.+)\.lean$/)?.[1]
+    .replaceAll("/", ".");
+  const request = module ?? hint;
   const data = useFile<Module>(
-    module
-      ? "./data/lean/modules/" + encodeURIComponent(module) + ".json"
+    request
+      ? "./data/lean/modules/" + encodeURIComponent(request) + ".json"
       : undefined,
   );
   return {
     name,
-    mod: data?.value,
+    mod: module === data?.value?.name ? data?.value : undefined,
     revision: registry?.revision,
     error:
       data?.error ||

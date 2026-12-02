@@ -162,11 +162,12 @@
 }
 .q-links li {
   border-bottom: 1px solid var(--rule);
-  padding: 0.35rem 0;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .q-links li a {
+  display: block;
+  padding: 0.48rem 0;
   text-decoration: none;
 }
 .q-links li a:hover,

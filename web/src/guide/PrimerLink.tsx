@@ -1,10 +1,6 @@
-import { useFile, type Index } from "../api";
+import type { Index } from "../api";
 import type { Route } from "../navigation";
-import {
-  guideHref,
-  guidesFile,
-  type GuideData,
-} from "./model";
+import { guideHref } from "./model";
 
 export default function PrimerLink({
   index,
@@ -15,10 +11,8 @@ export default function PrimerLink({
   route: Route;
   label?: string;
 }) {
-  const guides = useFile<GuideData>(guidesFile)?.value;
-  if (!guides) return null;
   const owner = route.expansion ?? route.section;
-  const candidates = guides.primer.filter((primer) =>
+  const candidates = (index.primerLinks ?? []).filter((primer) =>
     primer.needed_at.some((anchor) => {
       if (label) return anchor === label;
       return index.labels[anchor]?.id === owner;

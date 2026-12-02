@@ -1,23 +1,23 @@
 // WalkingLean's declaration stack keeps paper navigation independent of source navigation.
 // The exact line renderer and authored notes also power the full source viewer.
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { leanHref } from "./route";
 import {
   LeanCode,
   Prose,
+  prepareSource,
   ReadingNote,
   useLeanSource,
   type Module,
 } from "./sourceParts";
-import { tokenize, tokenLines } from "./tokenize";
 import "./lean.css";
 
 interface Props {
   name: string;
   line?: number;
   lines?: readonly number[];
+  pinnedPath?: string;
 }
-const WINDOW = 7;
 
 function SourceExcerpt({
   name,
@@ -26,14 +26,15 @@ function SourceExcerpt({
   mod,
   revision,
   onWalk,
+  scroll,
 }: Props & {
   mod: Module;
   revision: string;
   onWalk: (name: string) => void;
+  scroll?: number;
 }) {
   const decl = mod.declarations[name];
-  const lines = useMemo(() => mod.source.replace(/\n$/, "").split("\n"), [mod]);
-  const syntax = useMemo(() => tokenLines(tokenize(mod.source)), [mod]);
+  const { lines, syntax, linked } = prepareSource(mod);
   const citedStart = citedLines?.[0] ?? decl.lines[0];
   const citedEnd = citedLines?.[1] ?? citedStart;
   const requested = line ?? citedStart;
@@ -53,14 +54,22 @@ function SourceExcerpt({
     citedEnd,
     ...decl.notes.map((note) => note.lines[1]),
   );
-  const finalStart = Math.max(first, last - WINDOW + 1);
-  const [start, setStart] = useState(
-    Math.min(finalStart, Math.max(first, initial - 1)),
-  );
-  const stop = Math.min(last, start + WINDOW - 1);
-  const notes = decl.notes.filter(
-    (note) => note.lines[1] >= start && note.lines[0] <= stop,
-  );
+  const source = useRef<HTMLDivElement>(null);
+  const notes = decl.notes;
+  useLayoutEffect(() => {
+    const block = source.current;
+    if (!block) return;
+    if (scroll !== undefined) {
+      block.scrollTop = scroll;
+      return;
+    }
+    const line = block.querySelector<HTMLElement>(".is-active");
+    if (!line) return;
+    const end = block.getBoundingClientRect().bottom;
+    if (line.getBoundingClientRect().bottom > end)
+      block.scrollTop =
+        line.getBoundingClientRect().top - block.getBoundingClientRect().top;
+  }, [scroll]);
   const sourceURL =
     "https://github.com/lsernau/grh-lean/blob/" +
     revision +
@@ -77,14 +86,18 @@ function SourceExcerpt({
       </header>
       <div
         className="inline-lean__source"
+        data-single-line={first === last ? "" : undefined}
+        ref={source}
+        tabIndex={0}
+        role="region"
         aria-label={"Lean source for " + name}
       >
-        {lines.slice(start - 1, stop).map((text, i) => {
-          const n = start + i;
+        {lines.slice(first - 1, last).map((text, i) => {
+          const n = first + i;
           return (
             <div key={n}>
               {notes
-                .filter((note) => Math.max(start, note.lines[0]) === n)
+                .filter((note) => note.lines[0] === n)
                 .map((note) => (
                   <ReadingNote key={note.id} note={note} />
                 ))}
@@ -109,7 +122,7 @@ function SourceExcerpt({
                 <LeanCode
                   line={syntax[n - 1]}
                   indent={text.match(/^\s*/)?.[0] ?? ""}
-                  refs={mod.references.filter((r) => r.line === n)}
+                  refs={linked.get(n) ?? []}
                   onWalk={onWalk}
                 />
               </div>
@@ -117,37 +130,15 @@ function SourceExcerpt({
           );
         })}
       </div>
-      {decl.summary && (
-        <details className="inline-lean__about">
-          <summary>About this declaration</summary>
-          <p className="inline-lean__summary">
-            <Prose value={decl.summary} />
-          </p>
-        </details>
-      )}
-      {last - first + 1 > WINDOW && (
-        <div className="inline-lean__lines">
-          {start > first && (
-            <button
-              type="button"
-              onClick={() => setStart((at) => Math.max(first, at - WINDOW))}
-            >
-              Earlier lines
-            </button>
-          )}
-          {stop < last && (
-            <button
-              type="button"
-              onClick={() =>
-                setStart((at) => Math.min(finalStart, at + WINDOW))
-              }
-            >
-              More lines
-            </button>
-          )}
-        </div>
-      )}
       <footer className="inline-lean__foot">
+        {decl.summary && (
+          <details className="inline-lean__about">
+            <summary>About this declaration</summary>
+            <p className="inline-lean__summary">
+              <Prose value={decl.summary} />
+            </p>
+          </details>
+        )}
         <a data-open-lean href={leanHref(name, selected)}>
           Read annotated Lean
         </a>
@@ -165,34 +156,63 @@ function SourceExcerpt({
   );
 }
 
-function WalkingLean({ name, line, lines }: Props) {
-  const [path, setPath] = useState<string[]>([]);
-  const here = path.at(-1) ?? name;
-  const source = useLeanSource(here);
+type Walk = { root: string; path: string[]; scroll?: number };
+
+function WalkingLean({ name, line, lines, pinnedPath }: Props) {
+  const root = [location.hash, name, line, ...(lines ?? [])].join(":");
+  function readWalk(): Walk {
+    const saved = history.state?.rhLeanWalk as Walk | undefined;
+    return saved?.root === root ? saved : { root, path: [] };
+  }
+  const [walk, setWalk] = useState(readWalk);
+  const cell = useRef<HTMLElement>(null);
+  const here = walk.path.at(-1) ?? name;
+  const source = useLeanSource(here, walk.path.length ? undefined : pinnedPath);
+  useLayoutEffect(() => {
+    const restore = () => setWalk(readWalk());
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [root]);
+
+  function follow(next: string) {
+    if (next === here) return;
+    const scroll = cell.current?.querySelector(
+      ".inline-lean__source",
+    )?.scrollTop;
+    history.replaceState(
+      { ...history.state, rhLeanWalk: { ...walk, scroll } },
+      "",
+    );
+    const step = { root, path: [...walk.path, next] };
+    history.pushState({ ...history.state, rhLeanWalk: step }, "");
+    setWalk(step);
+  }
   return (
     <section
       className="inline-lean"
+      ref={cell}
       data-inline-lean={here}
-      aria-label="Annotated Lean excerpt"
+      aria-label="Annotated Lean declaration"
     >
-      {path.length > 0 && (
+      {walk.path.length > 0 && (
         <button
           type="button"
           className="inline-lean__back"
-          onClick={() => setPath((p) => p.slice(0, -1))}
+          onClick={() => history.back()}
         >
-          ← Back to {(path.at(-2) ?? name).split(".").at(-1)}
+          ← Back to {(walk.path.at(-2) ?? name).split(".").at(-1)}
         </button>
       )}
       {source.name && source.mod && source.revision ? (
         <SourceExcerpt
           key={source.name}
           name={source.name}
-          line={path.length ? undefined : line}
-          lines={path.length ? undefined : lines}
+          line={walk.path.length ? undefined : line}
+          lines={walk.path.length ? undefined : lines}
           mod={source.mod}
           revision={source.revision}
-          onWalk={(next) => setPath((p) => [...p, next])}
+          onWalk={follow}
+          scroll={walk.scroll}
         />
       ) : (
         <p role="status">{source.error || "Opening the pinned Lean source…"}</p>

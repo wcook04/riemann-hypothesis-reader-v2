@@ -221,8 +221,11 @@ dialog.lean-view {
   font: 400 1rem/1.45 var(--serif, serif);
 }
 .inline-lean__about {
-  margin-top: 0.3rem;
+  margin: 0;
   font-size: 0.8rem;
+}
+.inline-lean__about[open] {
+  flex-basis: 100%;
 }
 .inline-lean__about summary {
   cursor: pointer;
@@ -230,6 +233,9 @@ dialog.lean-view {
 .inline-lean__source {
   border-block: 1px solid var(--rule);
   padding: 0.35rem 0;
+  max-block-size: min(52dvh, 34rem);
+  overflow: auto;
+  scrollbar-width: thin;
 }
 .inline-lean .lean-view__line {
   grid-template-columns: 2.4rem minmax(0, 1fr);
@@ -260,8 +266,7 @@ dialog.lean-view {
 .inline-lean .lean-view__note p {
   font-size: 0.94rem;
 }
-.inline-lean__foot,
-.inline-lean__lines {
+.inline-lean__foot {
   display: flex;
   align-items: baseline;
   gap: 0.6rem 1rem;
@@ -272,8 +277,7 @@ dialog.lean-view {
   justify-content: space-between;
   font-size: 0.81rem;
 }
-.inline-lean__back,
-.inline-lean__lines button {
+.inline-lean__back {
   color: inherit;
   border: 0;
   background: none;

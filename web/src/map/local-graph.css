@@ -202,7 +202,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.4rem 0.65rem;
-  font: var(--fs-sm)/1.4 var(--font-sans);
+  font: var(--fs-sm) / 1.4 var(--font-sans);
 }
 .local-map__note {
   padding: 0.55rem 0.7rem;
@@ -234,7 +234,7 @@
   border-top: 1px solid var(--rule);
   max-height: 14rem;
   overflow: auto;
-  font: var(--fs-ui)/1.4 var(--font-sans);
+  font: var(--fs-ui) / 1.4 var(--font-sans);
 }
 .lg__detail header {
   display: flex;
@@ -261,10 +261,14 @@
   margin: 0.2rem 0;
 }
 .local-map--margin .lg {
-  height: clamp(86px, var(--passage-map-height, 120px), min(54vh, 490px));
+  height: clamp(
+    max(86px, var(--passage-map-minimum, 0px)),
+    min(var(--passage-map-height, 120px), var(--passage-map-limit, 100vh)),
+    max(var(--passage-map-minimum, 0px), min(54vh, 490px))
+  );
 }
 .m-preview .small-heading {
-  font: 600 var(--fs-xs, 0.75rem)/1.4 var(--font-sans);
+  font: 600 var(--fs-xs, 0.75rem) / 1.4 var(--font-sans);
   margin: 0;
   padding: 0.4rem 0.6rem;
   letter-spacing: 0.045em;

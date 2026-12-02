@@ -1,19 +1,13 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Modal } from "../Modal";
 import MathSnippet from "../search/MathSnippet";
 import { href } from "../navigation";
 import { address } from "../archive/model";
 import { closeLeanHref, leanHref, leanLocation, trailHref } from "./route";
-import { tokenize, tokenLines } from "./tokenize";
 import {
   LeanCode,
   Prose,
+  prepareSource,
   ReadingNote,
   useLeanSource,
   type Module,
@@ -54,19 +48,11 @@ function SourceBody({
   focus?: number;
 }) {
   const decl = mod.declarations[name];
-  const sourceLines = useMemo(
-    () => mod.source.replace(/\n$/, "").split("\n"),
-    [mod],
-  );
-  const syntax = useMemo(() => tokenLines(tokenize(mod.source)), [mod]);
+  const { lines: sourceLines, syntax, linked } = prepareSource(mod);
   const max = sourceLines.length;
   const focused = focus && focus <= max ? focus : decl.lines[0];
   const [all, setAll] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const fullSpan = decl.declarationLines ?? decl.lines;
-  const hasLongerDeclaration =
-    fullSpan[0] < decl.lines[0] || fullSpan[1] > decl.lines[1];
-  const span = expanded ? fullSpan : decl.lines;
+  const span = decl.declarationLines ?? decl.lines;
   const [input, setInput] = useState("");
   const [invalid, setInvalid] = useState(false);
   const allNotes = Object.values(mod.declarations).flatMap((d) => d.notes);
@@ -145,11 +131,6 @@ function SourceBody({
         </p>
       </header>
       <div className="lean-view__toolbar">
-        {!all && hasLongerDeclaration && (
-          <button type="button" onClick={() => setExpanded(!expanded)}>
-            {expanded ? "Show cited excerpt" : "Show full declaration"}
-          </button>
-        )}
         <button type="button" onClick={() => setAll(!all)}>
           {all ? "Show declaration" : "Show whole file"}
         </button>
@@ -228,7 +209,7 @@ function SourceBody({
                 </a>
                 <LeanCode
                   line={syntax[n - 1]}
-                  refs={mod.references.filter((r) => r.line === n)}
+                  refs={linked.get(n) ?? []}
                   indent={text.match(/^\s*/)?.[0] ?? ""}
                 />
               </div>

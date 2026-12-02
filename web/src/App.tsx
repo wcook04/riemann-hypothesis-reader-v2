@@ -101,7 +101,7 @@ function DockMode({
   const host = useRef<HTMLDivElement>(null);
   const [compact, setCompact] = useState(false);
   useLayoutEffect(() => {
-    const rail = host.current?.closest("aside");
+    const rail = host.current?.closest(".paper-tools");
     if (!rail) return;
     const resize = () => setCompact(rail.clientWidth <= 485);
     resize();
@@ -403,8 +403,13 @@ function Reader({
   onReadingSection(id: string): void;
   active: boolean;
 }) {
-  const manuscript = useManuscript(index);
-  useReadingHistory(!!manuscript);
+  const manuscript = useManuscript(
+    index,
+    route.section,
+    active && route.format !== "pdf",
+  );
+  const currentPaper = manuscript.pages[route.section];
+  useReadingHistory(!!currentPaper);
   const paperRef = useRef<HTMLElement>(null);
   const settlingSection = useRef(false);
   const scrolledSection = useRef<string | undefined>(undefined);
@@ -581,7 +586,7 @@ function Reader({
   useLayoutEffect(() => {
     if (
       !active ||
-      !manuscript ||
+      !currentPaper ||
       route.format === "pdf" ||
       route.anchor ||
       route.record ||
@@ -624,10 +629,10 @@ function Reader({
       for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
         paper.removeEventListener(name, release);
     };
-  }, [active, manuscript, route.section, route.format]);
+  }, [active, currentPaper, route.section, route.format]);
   useEffect(() => {
     const paper = paperRef.current;
-    if (!paper || !manuscript) return;
+    if (!paper || !currentPaper) return;
     let frame = 0;
     function followSection() {
       frame = 0;
@@ -661,7 +666,7 @@ function Reader({
       cancelAnimationFrame(frame);
       paper.removeEventListener("scroll", moved);
     };
-  }, [route, manuscript, onReadingSection]);
+  }, [route, currentPaper, onReadingSection]);
   function changePane(next: Pane) {
     const current =
       route.anchor || !autoRoute ? route : { ...autoRoute, panel: route.panel };
@@ -795,9 +800,9 @@ function Reader({
   }, [autoPick, anchorId, owner]);
   useEffect(() => {
     const place = savedReadingPlace();
-    if (!place || !manuscript || (exp && !expPage)) return;
+    if (!place || !currentPaper || (exp && !expPage)) return;
     if (active) return restoreReadingPlace(place);
-  }, [active, route, manuscript, exp, expPage]);
+  }, [active, route, currentPaper, exp, expPage]);
   const openModal = (panel: string) => navigate({ ...route, panel });
   const selected = group && owner && (
     <EvidencePane
@@ -947,13 +952,20 @@ function Reader({
                 Quiet<span className="toolbar-extra"> reading</span>
               </button>
             </div>
-            {small && (
+            <div className="paper-views">
               <PaneTabs
                 pane={pane}
                 onChange={changePane}
-                panelId="mobile-companion"
+                panelId={small ? "mobile-companion" : "desktop-companion"}
               />
-            )}
+              {!small && (
+                <DockMode
+                  manual={!!anchorId || holdOverview}
+                  auto={setAuto}
+                  hold={setManual}
+                />
+              )}
+            </div>
           </div>
           {route.format === "pdf" ? (
             <div className="pdf-sheet">
@@ -1036,8 +1048,15 @@ function Reader({
                   </div>
                 </header>
               </section>
-              {manuscript &&
-                index.sections.slice(1).map((part) => (
+              {index.sections
+                .slice(1)
+                .filter(
+                  ({ id }) =>
+                    manuscript.pages[id] ||
+                    manuscript.errors[id] ||
+                    route.section === id,
+                )
+                .map((part) => (
                   <section
                     className="manuscript-part"
                     data-manuscript-part={part.id}
@@ -1047,7 +1066,9 @@ function Reader({
                     {manuscript.pages[part.id] ? (
                       <Paper page={manuscript.pages[part.id]} index={index} />
                     ) : (
-                      <p role="status">{manuscript.errors[part.id]}</p>
+                      <p role="status">
+                        {manuscript.errors[part.id] ?? "Opening this section…"}
+                      </p>
                     )}
                   </section>
                 ))}
@@ -1103,18 +1124,6 @@ function Reader({
         {!small && (
           <aside className="right-rail" aria-label="Reading margin">
             <PaperSplit />
-            <div className="map-pane__bar dock-controls">
-              <PaneTabs
-                pane={pane}
-                onChange={changePane}
-                panelId="desktop-companion"
-              />
-              <DockMode
-                manual={!!anchorId || holdOverview}
-                auto={setAuto}
-                hold={setManual}
-              />
-            </div>
             <div
               className="pane-scroll"
               id="desktop-companion"

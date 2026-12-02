@@ -16,12 +16,24 @@ export type Expansion = DocumentRef & {
   source?: { section: string; quote: string; tex_lines: number[] } | null;
   page?: number;
 };
+export type Overview = {
+  goal: string;
+  nodes: string[];
+  edges: { from: string; to: string; via: string[] }[];
+  titles: Record<string, string>;
+  routes: Record<
+    string,
+    Location & { label?: string; anchor?: string; record?: string }
+  >;
+};
 export type Index = {
   title: string;
   sections: Section[];
   expansions: Expansion[];
   labels: Record<string, Location & { number?: string }>;
   rowLocations: Record<string, Location>;
+  overview: Overview;
+  primerLinks: { id: string; title: string; needed_at: string[] }[];
   documents: Record<"short" | "expansions" | "full" | "outline", string> & {
     outlinePrevious?: string;
   };
