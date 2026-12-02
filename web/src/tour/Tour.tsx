@@ -109,11 +109,21 @@ const steps: Step[] = [
   },
   {
     at: context,
-    target: first('[data-dock-layer="lean"] [data-inline-line].is-active'),
-    title: "Read the Lean beside the annotation",
-    body: "The highlighted Lean source appears below the annotation. Its declaration identifies the formal result being compared with the paper.",
-    yours: "Open the annotated source to read the surrounding declarations.",
+    target() {
+      return (
+        visible('.lean-view [data-lean-line].is-active') ??
+        visible('.passage-dock:not([data-source-collapsed]) [data-inline-line].is-active') ??
+        visible('[data-dock-layer="lean"] [data-open-lean]')
+      );
+    },
+    title: "Read the Lean source",
+    body: "The highlighted declaration identifies the formal result being compared with the paper. Open Lean source gives it a full window when the preview is short.",
+    yours: "Read the cited line and its surrounding declarations.",
     sides,
+    show(el) {
+      const href = el.dataset.openLean !== undefined && el.getAttribute("href");
+      if (href) tour.navigate(href);
+    },
   },
   {
     at: context,

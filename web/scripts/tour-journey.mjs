@@ -79,7 +79,7 @@ try {
       await page.goto(origin);
       await page
         .locator(dock)
-        .locator('[data-inline-line="13"] code')
+        .getByRole("link", { name: "Open Lean source" })
         .waitFor();
       await page.locator(dock).locator(".lg__subject").waitFor();
       await page.evaluate(() => document.fonts.ready);
@@ -173,14 +173,16 @@ try {
         .waitFor();
       await shot(4);
       await next(5);
-      const source = page
-        .locator(dock)
-        .locator('[data-inline-line="13"].is-active');
+      const source = page.locator(
+        '[data-reader-scroll="dock"] [data-inline-line="13"].is-active:visible, ' +
+          'dialog.lean-view[open] [data-lean-line="13"].is-active:visible',
+      ).first();
       await source.locator(".lean-t").first().waitFor();
       assert.match(await source.innerText(), /LFunction_ne_zero_of_half_lt_re/);
       assert.ok(
         await source.evaluate((el) => {
           const root = el.closest('[data-reader-scroll="dock"]');
+          if (!root) return !!el.closest("dialog.lean-view[open]");
           return (
             root
               .querySelector('[data-dock-layer="annotation"]')
