@@ -49,6 +49,7 @@ import { Header } from "./Header";
 import { ModeSwitch } from "./family/ModeSwitch";
 import { PaperSplit } from "./family/PaperSplit";
 import { useFollow } from "./family/useFollow";
+import { MarginDetail } from "./family/MarginDetail";
 import { PaneTabs, paneTabs, selectedPane, type Pane } from "./family/PaneTabs";
 import {
   useReadingHistory,
@@ -845,14 +846,15 @@ function Reader({
     else setHoldOverview(true);
   }
   useEffect(() => {
-    const block =
-      autoPick && !anchorId
-        ? marker(autoPick.owner, autoPick.anchor)
-        : owner && anchorId
-          ? marker(owner.id, anchorId)
-          : null;
+    const held = owner && anchorId
+      ? { owner: owner.id, anchor: anchorId }
+      : exp && expAnchor && page
+        ? { owner: page.id, anchor: expAnchor }
+        : null;
+    const focus = held ?? autoPick;
+    const block = focus ? marker(focus.owner, focus.anchor) : null;
     const p = block?.closest("p,li,blockquote");
-    const active = anchorId ?? autoPick?.anchor;
+    const active = focus?.anchor;
     const scope = block?.closest("[data-document]");
     const words =
       active && scope
@@ -863,14 +865,21 @@ function Reader({
           )
         : [];
     p?.classList.add("reading-subject");
+    // Without painted words, tint the block only when it is a few lines long.
+    if (p && !words.length) {
+      const lines =
+        p.getBoundingClientRect().height /
+        (parseFloat(getComputedStyle(p).lineHeight) || 28);
+      if (lines <= 3.2) p.classList.add("reading-block-wash");
+    }
     words.forEach((el) =>
-      el.setAttribute("data-reading", anchorId ? "pinned" : "following"),
+      el.setAttribute("data-reading", held ? "pinned" : "following"),
     );
     return () => {
-      p?.classList.remove("reading-subject");
+      p?.classList.remove("reading-subject", "reading-block-wash");
       words.forEach((el) => el.removeAttribute("data-reading"));
     };
-  }, [autoPick, anchorId, owner]);
+  }, [autoPick, anchorId, owner, exp, expAnchor, page]);
   useEffect(() => {
     const place = savedReadingPlace();
     if (!place || !currentPaper || (exp && !expPage)) return;
@@ -1182,6 +1191,25 @@ function Reader({
                   label={route.label}
                 />
               )}
+              {active &&
+                !small &&
+                !quiet &&
+                !holdOverview &&
+                !exp &&
+                !activePanel &&
+                route.format !== "pdf" && (
+                  <MarginDetail
+                    pages={manuscript.pages}
+                    index={index}
+                    pick={
+                      owner && anchorId
+                        ? { owner: owner.id, anchor: anchorId }
+                        : autoPick
+                    }
+                    pinned={!!anchorId}
+                    onOpen={openExpansion}
+                  />
+                )}
               {exp && page && expAnchor && !side && (
                 <Insertion page={page} anchor={expAnchor} kind="expansion">
                   <ExpansionBody

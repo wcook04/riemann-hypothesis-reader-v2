@@ -443,9 +443,6 @@ body {
 .how-touch {
   display: none;
 }
-[data-topic-anchor][data-reading] {
-  background: var(--pin-wash);
-}
 [data-topic-anchor][data-reading="pinned"] {
   box-shadow: inset 0 -2px var(--lit-line);
 }
@@ -1313,4 +1310,146 @@ body:has(.paper-workspace:not([hidden])) {
   .expansion-tether {
     display: none;
   }
+}
+
+/* The active source: the narrow rule at the block's edge, plus a light tint
+   in the topic's own tone across the exact anchored words. It outranks the
+   resting .topic-phrase wash, which otherwise hides it, and clones across line
+   breaks so a wrapped phrase is tinted on each line rather than as one box. */
+.prose [data-topic-anchor][data-reading] {
+  --reading-wash: 26%;
+  background-color: color-mix(
+    in oklab,
+    var(--tone, var(--lit-line)) var(--reading-wash),
+    transparent
+  );
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose [data-topic-anchor][data-reading="pinned"] {
+  --reading-wash: 32%;
+}
+:root[data-theme="dark"] .prose [data-topic-anchor][data-reading] {
+  --reading-wash: 34%;
+}
+:root[data-theme="dark"] .prose [data-topic-anchor][data-reading="pinned"] {
+  --reading-wash: 40%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose [data-topic-anchor][data-reading] {
+    --reading-wash: 34%;
+  }
+  :root:not([data-theme="light"]) .prose [data-topic-anchor][data-reading="pinned"] {
+    --reading-wash: 40%;
+  }
+}
+[data-quiet] .prose [data-topic-anchor][data-reading="following"] {
+  background: none;
+}
+/* A short passage whose mark has no paintable words (a formula, a list item)
+   is tinted as a block; a long paragraph keeps only its rule. */
+.prose .reading-subject.reading-block-wash {
+  background: color-mix(in oklab, var(--lit-line) 12%, transparent);
+  border-radius: 3px;
+  box-shadow: -0.33em 0 0 color-mix(in oklab, var(--lit-line) 12%, transparent);
+}
+[data-quiet] .prose .reading-subject.reading-block-wash {
+  background: none;
+  box-shadow: none;
+}
+
+/* One quiet expansion card in the paper's spare right margin, level with
+   the + Detail nearest the reading line. It is fixed over the margin, so it
+   never enters or reflows the manuscript; MarginDetail.tsx writes its left,
+   width and vertical offset from measured geometry. */
+.margin-detail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  max-height: min(46vh, 420px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 11px 13px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid
+    color-mix(in oklab, var(--tone, var(--link)) 70%, var(--rule));
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sheet);
+  transition:
+    transform 160ms ease-out,
+    opacity 160ms ease-out;
+}
+.margin-detail[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .margin-detail {
+    transition: none;
+  }
+}
+.margin-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.margin-detail__head .small-heading {
+  margin: 0;
+}
+.margin-detail__head .iconbtn {
+  min-width: 24px;
+  min-height: 24px;
+  margin: -4px -6px -4px 0;
+}
+.margin-detail__title {
+  margin: 0;
+  font: 600 15px/1.3 var(--font-sans);
+  color: var(--ink);
+}
+.margin-detail__lead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+.margin-detail__open {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: 600 var(--fs-ui) / 1.2 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.margin-detail__open:focus-visible,
+.margin-detail .iconbtn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.reader-anchor[data-margin-hover] {
+  box-shadow: inset 0 -1px var(--link);
+}
+@media print {
+  .margin-detail {
+    display: none;
+  }
+}
+/* Quiet reading keeps the active words findable but no louder than before. */
+:root [data-quiet] .prose [data-topic-anchor][data-reading] {
+  --reading-wash: 18%;
 }

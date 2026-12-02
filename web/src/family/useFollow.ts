@@ -69,7 +69,7 @@ export function useFollow(
     const over = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const el = event.target instanceof Element ? event.target : null;
-      if (el?.closest(".right-rail")) {
+      if (el?.closest(".right-rail,.margin-detail")) {
         clearTimeout(dwell.current);
         return;
       }
