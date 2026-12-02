@@ -229,7 +229,19 @@ export function Header({
             onClick={() => setOpen(!open)}
             ref={more}
           >
-            More<span aria-hidden="true">⌄</span>
+            <span>More</span>
+            {/* The paired essay reader's TopBar Chevron uses the icon's own centre. */}
+            <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
+              <path
+                d="M2.5 4.5 6 8l3.5-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                transform={open ? "rotate(180 6 6)" : undefined}
+              />
+            </svg>
           </button>
         </nav>
         <a

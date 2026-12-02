@@ -79,7 +79,21 @@ try {
     .getByRole("link", { name: /Whole map|Explore the argument map/ })
     .waitFor();
   await contrast();
-  await page.getByRole("button", { name: "More", exact: true }).click();
+  const more = page.getByRole("button", { name: "More", exact: true });
+  const centres = await more.evaluate((button) => {
+    const centre = (selector) => {
+      const bounds = button.querySelector(selector).getBoundingClientRect();
+      return bounds.top + bounds.height / 2;
+    };
+    return Math.abs(centre("span") - centre("svg"));
+  });
+  assert.ok(centres < 1, "More label and chevron share a vertical centre");
+  await more.click();
+  assert.equal(await more.getAttribute("aria-expanded"), "true");
+  assert.equal(
+    await more.locator("path").getAttribute("transform"),
+    "rotate(180 6 6)",
+  );
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await contrast();
   await page.getByRole("button", { name: "More", exact: true }).click();
