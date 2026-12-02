@@ -211,7 +211,22 @@ try {
   await evidence.locator("[data-inline-line]").first().waitFor();
   await evidence.locator(".lg__subject").waitFor();
   await page.evaluate(() => document.fonts.ready);
-  await paper.evaluate((el) => (el.scrollTop += 135));
+  await page.waitForFunction(
+    (count) =>
+      document.querySelectorAll("#paper [data-document]").length >= count + 1,
+    index.sections.length,
+  );
+  const anchoredPlace = await paper.evaluate((el) => el.scrollTop);
+  const column = await paper.boundingBox();
+  await page.mouse.move(column.x + 10, column.y + column.height * 0.55);
+  await page.mouse.wheel(0, 135);
+  await page.waitForFunction(
+    (top) => Math.abs(document.getElementById("paper").scrollTop - top) >= 100,
+    anchoredPlace,
+  );
+  await page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+  });
   const selectedPlace = await paper.evaluate((el) => el.scrollTop);
   const source = evidence.locator(".inline-lean__source");
   const sourcePlace = await source.evaluate((el) => {

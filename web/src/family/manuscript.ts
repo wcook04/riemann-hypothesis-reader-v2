@@ -1,5 +1,7 @@
 import { startTransition, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { load, type Index, type Page, type Section } from "../api";
+import { readRoute } from "../navigation";
 
 type Manuscript = {
   pages: Record<string, Page>;
@@ -19,6 +21,84 @@ function readSections(sections: Section[]): Promise<Manuscript> {
       return { pages, errors };
     },
   );
+}
+
+const pendingRetentions = new WeakMap<HTMLElement, () => void>();
+
+function insertWithoutMovingReader(
+  index: Index,
+  arriving: Manuscript,
+  update: () => void,
+) {
+  const paper = document.getElementById("paper");
+  const visible = paper?.offsetParent ? visibleSection(paper) : undefined;
+  const preceding = index.sections.findIndex(
+    (section) => section.id === visible,
+  );
+  const target = paper?.querySelector<HTMLElement>(
+    '[data-manuscript-part="' + CSS.escape(visible ?? "") + '"]',
+  );
+  const fillsGap = index.sections
+    .slice(0, Math.max(0, preceding))
+    .some(
+      ({ id }) =>
+        (arriving.pages[id] || arriving.errors[id]) &&
+        !paper?.querySelector('[data-document="' + CSS.escape(id) + '"]'),
+    );
+  if (!paper || !target || !fillsGap) {
+    startTransition(update);
+    return;
+  }
+  // A directly opened late section can already be on screen before the preceding
+  // paper arrives. Anchor to the requested mark if it is still in view.
+  pendingRetentions.get(paper)?.();
+  const hash = location.hash;
+  const route = readRoute(hash);
+  const owner = route.owner ?? route.expansion ?? route.section;
+  const root = paper.querySelector(
+    '[data-document="' + CSS.escape(owner) + '"]',
+  );
+  const mark = route.label
+    ? root?.querySelector(
+        "#" +
+          CSS.escape("loc-" + route.label) +
+          ", #" +
+          CSS.escape(route.label),
+      )
+    : route.anchor &&
+      root?.querySelector(
+        'button[data-anchor="' + CSS.escape(route.anchor) + '"]',
+      );
+  const markTop = mark ? mark.getBoundingClientRect().top : -1;
+  const bounds = paper.getBoundingClientRect();
+  const anchor =
+    mark && markTop >= bounds.top && markTop < bounds.bottom ? mark : target;
+  const top = anchor.getBoundingClientRect().top;
+  const previous = paper.style.overflowAnchor;
+  paper.style.overflowAnchor = "none";
+  flushSync(update);
+  const started = performance.now();
+  let frame = 0;
+  const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+  function finish() {
+    cancelAnimationFrame(frame);
+    pendingRetentions.delete(paper!);
+    paper!.style.overflowAnchor = previous;
+    for (const name of events) paper!.removeEventListener(name, finish);
+  }
+  function retain() {
+    if (location.hash !== hash || !anchor.isConnected) return finish();
+    const shift = anchor.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) paper!.scrollTop += shift;
+    // Follow the late typesetting pass too. Fresh reader input takes priority.
+    if (performance.now() - started < 320)
+      frame = requestAnimationFrame(retain);
+    else finish();
+  }
+  pendingRetentions.set(paper, finish);
+  for (const name of events)
+    paper.addEventListener(name, finish, { passive: true });
+  retain();
 }
 
 export function useManuscript(index: Index, current: string, enabled: boolean) {
@@ -41,18 +121,20 @@ export function useManuscript(index: Index, current: string, enabled: boolean) {
     for (const section of sections) {
       void readSections([section]).then((result) => {
         if (!active) return;
-        setState((before) => {
-          const id = section.id;
-          if (
-            before.pages[id] === result.pages[id] &&
-            before.errors[id] === result.errors[id]
-          )
-            return before;
-          return {
-            pages: { ...before.pages, ...result.pages },
-            errors: { ...before.errors, ...result.errors },
-          };
-        });
+        insertWithoutMovingReader(index, result, () =>
+          setState((before) => {
+            const id = section.id;
+            if (
+              before.pages[id] === result.pages[id] &&
+              before.errors[id] === result.errors[id]
+            )
+              return before;
+            return {
+              pages: { ...before.pages, ...result.pages },
+              errors: { ...before.errors, ...result.errors },
+            };
+          }),
+        );
       });
     }
     return () => {
@@ -78,7 +160,7 @@ export function useManuscript(index: Index, current: string, enabled: boolean) {
     let active = true;
     void readSections(index.sections.slice(2)).then((result) => {
       if (active)
-        startTransition(() =>
+        insertWithoutMovingReader(index, result, () =>
           setState((before) => ({
             pages: { ...result.pages, ...before.pages },
             errors: { ...result.errors, ...before.errors },

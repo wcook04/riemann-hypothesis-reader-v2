@@ -135,6 +135,53 @@ try {
       await overview.waitFor();
     }
   }
+  // A cold link late in the paper must land ahead of earlier requests, then
+  // keep its reading line when those sections are inserted.
+  const deep = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  });
+  let releaseEarlier;
+  const earlier = new Promise((resolve) => {
+    releaseEarlier = resolve;
+  });
+  await deep.route("**/data/section/*.json", async (request) => {
+    const file = new URL(request.request().url()).pathname;
+    if (!/\/(front|sec-list|sec-thmC)\.json$/.test(file)) await earlier;
+    await request.continue();
+  });
+  try {
+    await deep.goto(base.href + "#/read/sec-thmC?label=thm%3AC");
+    const theorem = deep.locator('[data-document="sec-thmC"] [id="thm:C"]');
+    await theorem.waitFor();
+    await deep
+      .locator('[data-document="sec-list"] p')
+      .first()
+      .waitFor({ state: "attached" });
+    await deep.evaluate(() => document.fonts.ready);
+    await deep.waitForFunction(() => {
+      const heading = document.getElementById("thm:C").getBoundingClientRect();
+      return heading.top > 0 && heading.top < innerHeight;
+    });
+    const before = await theorem.evaluate(
+      (el) => el.getBoundingClientRect().top,
+    );
+    assert.equal(await deep.locator('[data-document="sec-landau"]').count(), 0);
+    releaseEarlier();
+    await deep.unrouteAll({ behavior: "wait" });
+    await deep
+      .locator('[data-document="sec-landau"] p')
+      .first()
+      .waitFor({ state: "attached" });
+    await deep.waitForFunction((top) => {
+      const actual = document
+        .getElementById("thm:C")
+        .getBoundingClientRect().top;
+      return Math.abs(actual - top) < 28;
+    }, before);
+  } finally {
+    releaseEarlier();
+    await deep.close();
+  }
   await page.goto(base.href);
   await overview.getByRole("link", { name: /Whole map/ }).click();
   await page.locator(".m-selected h2").waitFor();
