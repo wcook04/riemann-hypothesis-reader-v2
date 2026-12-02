@@ -196,7 +196,10 @@ export function PassageDock({
       const drawing = graph.getBoundingClientRect().height;
       if (!available || !drawing) return;
       // A busy graph remains scrollable in the rail. Keep half the pane for the passage.
-      const remaining = Math.max(available * 0.5, available - drawing - 8);
+      const remaining = Math.max(
+        available * (host.clientWidth < 500 ? 0.55 : 0.5),
+        available - drawing - 8,
+      );
       root.style.setProperty(
         "--dock-reading-height",
         Math.floor(remaining) + "px",

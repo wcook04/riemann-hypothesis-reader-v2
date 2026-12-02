@@ -1,0 +1,61 @@
+/* The manuscript's reference slot, statement and action bar are adapted from
+   lean-exposition/site/src/reader/page/ref-inset.css. */
+.prose a[data-label][aria-expanded="true"] {
+  text-decoration: solid underline var(--link);
+  text-underline-offset: 0.18em;
+}
+.ref-slot {
+  display: flow-root;
+  margin: 0 0 1.15rem;
+  overflow-anchor: none;
+}
+.ref-inset {
+  padding: 0.6rem 0 0.5rem 1rem;
+  border-inline-start: 2px solid var(--link);
+  min-width: 0;
+}
+.ref-inset__text {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.ref-inset__text > :last-child {
+  margin-bottom: 0.45rem;
+}
+.prose
+  .ref-inset__text
+  > :is(.theorem, .lemma, .proposition, .corollary, .remark) {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.45rem;
+}
+.ref-inset__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  font: 550 0.84rem/1.3 var(--sans);
+}
+.ref-inset__bar :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ref-inset__close {
+  margin-inline-start: auto;
+}
+@media (max-width: 640px) {
+  .ref-inset {
+    padding-inline-start: 0.75rem;
+  }
+  .ref-inset__bar :is(a, button) {
+    min-height: 40px;
+  }
+}

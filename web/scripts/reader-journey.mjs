@@ -79,10 +79,10 @@ try {
     .getByRole("link", { name: /Whole map|Explore the argument map/ })
     .waitFor();
   await contrast();
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await contrast();
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Use light theme" }).click();
   await contrast();
   await snapshot("opening-desktop");
@@ -300,7 +300,7 @@ try {
   assert.equal(await quiet.getAttribute("aria-pressed"), "true");
   await quiet.click();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("link", { name: "Questions", exact: true }).click();
   const findQuestion = page.getByRole("searchbox", {
     name: "Search questions and answers",
@@ -329,7 +329,7 @@ try {
     .getByRole("button", { name: "Close evidence", exact: true })
     .first()
     .click();
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("link", { name: "Reading guide", exact: true }).click();
   await page.getByRole("link", { name: "Glossary", exact: true }).click();
   await page.getByRole("searchbox").fill("von Mangoldt");
@@ -348,7 +348,7 @@ try {
   await page.goBack();
   await page.locator("dialog[open] .guide-tabs").waitFor();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await page.getByRole("link", { name: "Proof maps", exact: true }).click();
   const mapNav = page.getByRole("navigation", {

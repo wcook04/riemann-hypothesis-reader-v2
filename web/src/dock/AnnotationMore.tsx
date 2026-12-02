@@ -57,6 +57,13 @@ export default function AnnotationMore({
   const [lead, setLead] = useState<string>();
   const [open, setOpen] = useState(false);
   const id = useId();
+  const savedScroll = useRef<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (open || savedScroll.current === undefined) return;
+    const panel = full.current?.closest<HTMLElement>(".dock-reading");
+    if (panel) panel.scrollTop = savedScroll.current;
+    savedScroll.current = undefined;
+  }, [open]);
   useLayoutEffect(() => {
     const el = full.current,
       rail = el?.closest(".right-rail");
@@ -108,7 +115,12 @@ export default function AnnotationMore({
           type="button"
           aria-expanded={open}
           aria-controls={id}
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            if (!open)
+              savedScroll.current =
+                full.current?.closest<HTMLElement>(".dock-reading")?.scrollTop;
+            setOpen(!open);
+          }}
         >
           <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
             <path

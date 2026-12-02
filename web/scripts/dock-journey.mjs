@@ -105,6 +105,9 @@ try {
         await lead.locator(".dock-more__intro").innerText(),
         "The boundary value itself may be finite.",
       );
+      const originalTop = await selected
+        .locator(".dock-reading")
+        .evaluate((el) => el.scrollTop);
       await more.click();
       await lead.getByRole("link", { name: "the criterion" }).waitFor();
       assert.ok(
@@ -124,9 +127,10 @@ try {
       await less.press("Enter");
       await more.waitFor();
       assert.equal(await more.getAttribute("aria-expanded"), "false");
-      await selected
-        .locator(".dock-reading")
-        .evaluate((el) => (el.scrollTop = 0));
+      assert.equal(
+        await selected.locator(".dock-reading").evaluate((el) => el.scrollTop),
+        originalTop,
+      );
     } else
       assert.equal(
         await more.count(),

@@ -10,6 +10,8 @@ Scroll from the introduction through all 21 sections in one manuscript. Select a
 
 Use **1 Context**, **2 Map**, **3 Sources** and **4 Compare** to switch views of the same passage. The arrows step between marks. The **?** tour takes you through scrolling, passage selection, an annotated source line, a graph connection and an answered question, then returns you to your place. There are 427 answered questions across the original outline and short edition. [Browse questions](https://wcook04.github.io/riemann-hypothesis-reader-v2/#questions)
 
+The mathematical readers’ topic-coloured margin marks follow the linked lines as the text wraps. A reference to a numbered equation or theorem opens the typeset target under the paragraph when it can be identified. Close it to keep reading, or follow it to the source. Long equations fit the available column and can also be opened as written, with their original TeX.
+
 ## What can be checked
 
 - The readable Lean project in [lean/](lean/) reproduces the upstream source tree at revision `72fead10`. The five exported statements, upstream kernel and axiom checks, and their reported outcomes are linked in the [mathematical status](docs/mathematical-status.md).

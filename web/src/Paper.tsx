@@ -4,6 +4,7 @@ import type { Page, Index } from "./api";
 import { useTopics } from "./topics/useTopics";
 import { decoratePaper } from "./topics/Topics";
 import { fitWideMath } from "./mathFit";
+import { useReferenceInset } from "./references/RefInset";
 import { resolveLinks } from "./navigation";
 
 // Keep source HTML stable when a selection or inset changes. The extra slot
@@ -52,7 +53,13 @@ export const Paper = memo(function Paper({
   useLayoutEffect(() => {
     if (ref.current && topics) return decoratePaper(ref.current, page, topics);
   }, [topics, page]);
-  return <div ref={ref} className="prose" data-document={page.id} />;
+  const inset = useReferenceInset(ref, page, index);
+  return (
+    <>
+      <div ref={ref} className="prose" data-document={page.id} />
+      {inset}
+    </>
+  );
 });
 
 export function marker(owner: string, id: string): HTMLElement | null {
