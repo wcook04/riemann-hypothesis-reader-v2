@@ -431,11 +431,16 @@ function Reader({
   const isFront = route.section === "front";
   const section = isFront ? index.sections[1] : entry;
   const page = section && manuscript?.pages[section.id];
+  const atSourceRef = useRef(true);
   const abstract = manuscript?.pages.front;
   const pane = selectedPane(route.pane);
-  const exp = index.expansions.find(
-    (e) => e.id === route.expansion && e.section === section?.id,
-  );
+  // The address names the visible paper section and, separately, an opened
+  // expansion. Beside the paper the expansion stays open while the reader
+  // moves through other sections; its source passage remains in its own.
+  const exp = index.expansions.find((e) => e.id === route.expansion);
+  const srcPage = exp && manuscript?.pages[exp.section];
+  const atSource = !!exp && exp.section === section?.id;
+  atSourceRef.current = !exp || atSource;
   const expFile = useFile<Page>(exp?.file);
   const expPage = expFile?.value;
   const nested = !!exp && route.owner === exp.id;
@@ -449,9 +454,9 @@ function Reader({
   const group = anchorId ? owner?.anchors[anchorId] : undefined;
   const expAnchor =
     exp &&
-    page &&
-    Object.keys(page.anchors).find((k) =>
-      page.anchors[k].expansions.includes(exp.id),
+    srcPage &&
+    Object.keys(srcPage.anchors).find((k) =>
+      srcPage.anchors[k].expansions.includes(exp.id),
     );
   const small = useMedia("(max-width: 839px)");
   const wide = useMedia("(min-width: 1200px)");
@@ -496,6 +501,8 @@ function Reader({
     return () => resize.disconnect();
   }, [small, contentsRail]);
   const side = !small && (roomBeside || roomForColumns);
+  const sideRef = useRef(side);
+  sideRef.current = side;
   const sideExpansion = side && !!exp && !!expAnchor;
   const columns = sideExpansion && roomForColumns;
   // Changing the columns rewraps the paper. Hold the expansion's source line
@@ -505,8 +512,8 @@ function Reader({
   const lastSource = useRef(expAnchor);
   if (shownColumns.current !== columns) {
     shownColumns.current = columns;
-    const source = page && (expAnchor ?? lastSource.current);
-    const mark = source ? marker(page.id, source) : null;
+    const source = srcPage && (expAnchor ?? lastSource.current);
+    const mark = source ? marker(srcPage.id, source) : null;
     columnSource.current =
       mark && markerInView(mark)
         ? { mark, top: mark.getBoundingClientRect().top }
@@ -538,11 +545,26 @@ function Reader({
     return finish;
   }, [columns]);
   const [holdOverview, setHoldOverview] = useState(false);
+  const [followingExpansion, setFollowingExpansion] = useState<string>();
+  useEffect(() => {
+    setFollowingExpansion(undefined);
+    const paper = paperRef.current;
+    if (!paper || !sideExpansion || !exp) return;
+    const follow = () => setFollowingExpansion(exp.id);
+    // Opening changes the column widths and may scroll the source into view.
+    // Only reader input starts passage following in that first section.
+    const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+    for (const name of events)
+      paper.addEventListener(name, follow, { passive: true, once: true });
+    return () => {
+      for (const name of events) paper.removeEventListener(name, follow);
+    };
+  }, [sideExpansion, exp?.id]);
   const autoPick = useFollow(
     page,
     expPage,
     active && !anchorId && !holdOverview && route.format !== "pdf",
-    !sideExpansion,
+    !sideExpansion || !atSource || followingExpansion === exp?.id,
   );
   const autoPage =
     autoPick?.owner === expPage?.id
@@ -553,7 +575,10 @@ function Reader({
     autoPick && autoGroup && section
       ? {
           section: autoPick.owner === expPage?.id ? section.id : autoPick.owner,
-          expansion: autoPick.owner === expPage?.id ? exp?.id : undefined,
+          expansion:
+            autoPick.owner === expPage?.id || sideExpansion
+              ? exp?.id
+              : undefined,
           owner: autoPick.owner,
           anchor: autoPick.anchor,
           record: autoGroup.records[0],
@@ -596,13 +621,17 @@ function Reader({
   function openExpansion(id: string) {
     const x = index.expansions.find((e) => e.id === id);
     if (!x) return;
-    navigate({ section: x.section, expansion: id });
+    navigate({ section: x.section, expansion: id, pane: route.pane });
   }
   function closeExpansion() {
-    const p = page;
+    const p = srcPage;
     const a = expAnchor;
     const beside = side;
-    navigate({ section: route.section });
+    // Closing returns to the passage the expansion came from, even when the
+    // reader has moved on to another section.
+    const back = exp?.section ?? route.section;
+    if (back !== route.section) scrolledSection.current = back;
+    navigate({ section: back, pane: route.pane });
     if (p && a)
       requestAnimationFrame(() =>
         (beside ? revealMarker : scrollToTarget)(marker(p.id, a)),
@@ -611,8 +640,8 @@ function Reader({
   // The passage an expansion beside the paper belongs to keeps the reading
   // margin's bar, and its + Detail names the panel it controls.
   useLayoutEffect(() => {
-    if (!side || !page || !expAnchor || !exp) return;
-    const mark = marker(page.id, expAnchor);
+    if (!side || !srcPage || !expAnchor || !exp) return;
+    const mark = marker(srcPage.id, expAnchor);
     const block = mark?.closest("p,li,blockquote");
     mark?.setAttribute("aria-expanded", "true");
     mark?.setAttribute("aria-controls", "expansion-" + exp.id);
@@ -622,13 +651,20 @@ function Reader({
       mark?.removeAttribute("aria-controls");
       block?.classList.remove("expansion-source");
     };
-  }, [side, page, expAnchor, exp]);
+  }, [side, srcPage, expAnchor, exp]);
   function showSource() {
-    if (page && expAnchor) revealMarker(marker(page.id, expAnchor));
+    if (srcPage && expAnchor) revealMarker(marker(srcPage.id, expAnchor));
   }
+  // Show the source once per opening, not again when the reader opens or
+  // closes a paper note, or reads into another section, with it held open.
+  const revealed = useRef<string | undefined>(undefined);
   useLayoutEffect(() => {
-    if (!active || !sideExpansion || !page || !expAnchor || savedReadingPlace())
-      return;
+    if (!exp) revealed.current = undefined;
+    if (!active || !sideExpansion || !srcPage || !expAnchor) return;
+    if (revealed.current === exp.id) return;
+    revealed.current = exp.id;
+    if (!atSource || savedReadingPlace()) return;
+    const page = srcPage;
     let pending = true;
     // A new deep link can open the expansion before the preceding paper
     // sections have settled. Recheck the source after fonts and reflow.
@@ -651,7 +687,7 @@ function Reader({
       clearTimeout(timer);
       for (const name of events) document.removeEventListener(name, stop, true);
     };
-  }, [active, sideExpansion, page, expAnchor, exp?.id, route.anchor]);
+  }, [active, sideExpansion, srcPage, expAnchor, exp?.id, atSource]);
   function selectRecord(id: string, anchor: string) {
     if (!id) return;
     const found = index.rowLocations?.[id];
@@ -659,7 +695,11 @@ function Reader({
       found &&
       locate(index, found, { record: id, anchor: anchor || undefined });
     if (dest)
-      navigate({ ...dest, expansion: dest.expansion ?? route.expansion });
+      navigate({
+        ...dest,
+        expansion: dest.expansion ?? route.expansion,
+        pane: route.pane,
+      });
   }
   useEffect(() => {
     document.title =
@@ -689,22 +729,31 @@ function Reader({
     const frame = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frame);
   }, [page, expPage, owner?.id, anchorId, exp?.id, route.section, autoPick]);
+  const shownExpansion = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (!page || activePanel) return;
     let cancelled = false;
     // Wait for the inline insertion's layout effect before visiting a descendant.
     const frame = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (cancelled || savedReadingPlace()) return;
+        if (cancelled) return;
+        const fresh = !!exp && shownExpansion.current !== exp.id;
+        shownExpansion.current = exp?.id;
+        if (savedReadingPlace()) return;
         if (route.label) {
-          const root = document.querySelector(
-            `[data-document="${CSS.escape(route.owner ?? exp?.id ?? page.id)}"]`,
-          );
+          const label = route.label;
+          const find = (id: string) => {
+            const root = document.querySelector(
+              `[data-document="${CSS.escape(id)}"]`,
+            );
+            return (
+              root?.querySelector<HTMLElement>("#" + CSS.escape("loc-" + label)) ??
+              root?.querySelector<HTMLElement>("#" + CSS.escape(label))
+            );
+          };
           const target =
-            root?.querySelector<HTMLElement>(
-              "#" + CSS.escape("loc-" + route.label),
-            ) ??
-            root?.querySelector<HTMLElement>("#" + CSS.escape(route.label));
+            find(route.owner ?? (atSource && exp ? exp.id : page.id)) ??
+            (exp ? find(exp.id) : null);
           if (target) {
             target.setAttribute("tabindex", "-1");
             scrollToTarget(target);
@@ -723,11 +772,14 @@ function Reader({
               el.scrollIntoView({ block: "center" });
             }
           }
-        } else if (exp && side) {
-          sidePanel.current?.scrollTo({ top: 0 });
-        } else if (exp) {
-          const el = document.querySelector<HTMLElement>("[data-expansion]");
-          if (el) el.scrollIntoView({ block: "start" });
+        } else if (fresh) {
+          // A newly opened expansion starts at its title. One held open keeps
+          // its place while the paper moves underneath it.
+          if (side) sidePanel.current?.scrollTo({ top: 0 });
+          else
+            document
+              .querySelector<HTMLElement>("[data-expansion]")
+              ?.scrollIntoView({ block: "start" });
         }
       }),
     );
@@ -739,21 +791,20 @@ function Reader({
   // Programmatic navigation lands at a section title; passive reading updates
   // the address in place without moving the manuscript or adding history.
   useLayoutEffect(() => {
+    const scrolled = scrolledSection.current === route.section;
+    if (scrolled) scrolledSection.current = undefined;
     if (
+      scrolled ||
       !active ||
       !currentPaper ||
       route.format === "pdf" ||
       route.anchor ||
       route.record ||
       route.label ||
-      route.expansion ||
+      (route.expansion && atSourceRef.current) ||
       route.panel
     )
       return;
-    if (scrolledSection.current === route.section) {
-      scrolledSection.current = undefined;
-      return;
-    }
     const paper = paperRef.current;
     if (!paper) return;
     let preserve = true;
@@ -799,7 +850,7 @@ function Reader({
         (location.hash && !location.hash.startsWith("#/read/")) ||
         address.anchor ||
         address.record ||
-        address.expansion ||
+        (address.expansion && !sideRef.current) ||
         address.label ||
         address.panel ||
         address.format ||
@@ -869,8 +920,17 @@ function Reader({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+  function keepExpansion(dest: Route): Route {
+    if (!sideExpansion || dest.expansion || dest.format) return dest;
+    return {
+      ...dest,
+      owner: dest.owner ?? (dest.label ? dest.section : undefined),
+      expansion: exp?.id,
+      pane: dest.pane ?? route.pane,
+    };
+  }
   function follow(e: MouseEvent) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const element = e.target instanceof Element ? e.target : null;
     const a = element?.closest<HTMLAnchorElement>("a");
     if (a?.dataset.leanName) {
@@ -891,10 +951,26 @@ function Reader({
         );
         if (dest) {
           e.preventDefault();
-          navigate(dest);
+          navigate(keepExpansion(dest));
           return;
         }
       }
+    }
+    const link = a?.getAttribute("href");
+    if (sideExpansion && a && !a.target && link?.startsWith("#/read/")) {
+      const [path, search] = link.split("?");
+      const args = new URLSearchParams(search);
+      const dest = keepExpansion(readRoute(link));
+      if (!args.has("expansion") && dest.expansion) {
+        // Keep inspector parameters such as lean and leanLine on raw links.
+        for (const key of ["owner", "expansion", "pane"] as const) {
+          const value = dest[key];
+          if (value && !args.has(key)) args.set(key, value);
+        }
+        e.preventDefault();
+        location.hash = path + "?" + args;
+      }
+      return;
     }
     const mark = element?.closest<HTMLElement>("[data-anchor]");
     const doc = mark?.closest<HTMLElement>("[data-document]")?.dataset.document;
@@ -905,7 +981,12 @@ function Reader({
       if (!g) return;
       if (g.expansions.length === 1 && !g.records.length) {
         // Beside the paper, the + Detail that opened an expansion closes it.
-        if (side && g.expansions[0] === exp?.id && key === expAnchor)
+        if (
+          side &&
+          g.expansions[0] === exp?.id &&
+          doc === srcPage?.id &&
+          key === expAnchor
+        )
           closeExpansion();
         else openExpansion(g.expansions[0]);
         return;
@@ -913,7 +994,8 @@ function Reader({
       captureSelection(mark, key);
       navigate({
         section: doc === expPage?.id ? section!.id : doc,
-        expansion: doc === expPage?.id ? route.expansion : undefined,
+        expansion:
+          doc === expPage?.id || sideExpansion ? route.expansion : undefined,
         pane: route.pane,
         owner: doc,
         anchor: key,
@@ -932,8 +1014,8 @@ function Reader({
   useEffect(() => {
     const held = owner && anchorId
       ? { owner: owner.id, anchor: anchorId }
-      : exp && expAnchor && page
-        ? { owner: page.id, anchor: expAnchor }
+      : exp && expAnchor && srcPage && atSource
+        ? { owner: srcPage.id, anchor: expAnchor }
         : null;
     const focus = held ?? autoPick;
     const block = focus ? marker(focus.owner, focus.anchor) : null;
@@ -976,7 +1058,7 @@ function Reader({
       p?.classList.remove("reading-subject", "reading-block-wash");
       words.forEach((el) => el.removeAttribute("data-reading"));
     };
-  }, [autoPick, anchorId, owner, exp, expAnchor, page]);
+  }, [autoPick, anchorId, owner, exp, expAnchor, srcPage, atSource]);
   useEffect(() => {
     const place = savedReadingPlace();
     if (!place || !currentPaper || (exp && !expPage)) return;
@@ -1022,7 +1104,7 @@ function Reader({
         showContents={!wide}
         exps={index.expansions.filter((e) => e.section === section.id)}
         onExpand={openExpansion}
-        route={route}
+        route={atSource ? route : { ...route, expansion: undefined }}
       />
     ));
   return (
@@ -1160,7 +1242,10 @@ function Reader({
                   navigate({
                     section:
                       pick.owner === expPage?.id ? section.id : pick.owner,
-                    expansion: pick.owner === expPage?.id ? exp?.id : undefined,
+                    expansion:
+                      pick.owner === expPage?.id || sideExpansion
+                        ? exp?.id
+                        : undefined,
                     pane: route.pane,
                     owner: pick.owner,
                     anchor: pick.anchor,
@@ -1286,7 +1371,7 @@ function Reader({
               {route.label && !anchorId && !activePanel && page && (
                 <ComparisonLinks
                   inPaper
-                  owner={exp?.id ?? page.id}
+                  owner={route.owner ?? (atSource && exp ? exp.id : page.id)}
                   label={route.label}
                 />
               )}
@@ -1309,8 +1394,8 @@ function Reader({
                     onOpen={openExpansion}
                   />
                 )}
-              {exp && page && expAnchor && !side && (
-                <Insertion page={page} anchor={expAnchor} kind="expansion">
+              {exp && srcPage && expAnchor && !side && (
+                <Insertion page={srcPage} anchor={expAnchor} kind="expansion">
                   <ExpansionBody
                     exp={exp}
                     page={expPage}
@@ -1371,7 +1456,7 @@ function Reader({
             ) : (
               <PaperSplit key="pair" />
             )}
-            {side && exp && page && expAnchor && (
+            {side && exp && srcPage && expAnchor && (
               <>
                 <div
                   ref={sidePanel}
@@ -1388,7 +1473,7 @@ function Reader({
                   />
                 </div>
                 <ExpansionTether
-                  owner={page.id}
+                  owner={srcPage.id}
                   anchor={expAnchor}
                   panel={sidePanel}
                 />
