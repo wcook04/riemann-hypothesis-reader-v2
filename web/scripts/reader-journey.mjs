@@ -511,12 +511,17 @@ try {
   }
   await page.setViewportSize({ width: 2560, height: 1236 });
   await page.goto(base.href + "#/read/sec-list");
-  await page.evaluate(() => document.fonts.ready);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /^Auto select: the pane follows/ }).click();
+  const quietReading = page.locator(".paper-tools .quiet");
+  if ((await quietReading.getAttribute("aria-pressed")) === "true")
+    await quietReading.click();
   const margin = page.locator(".margin-detail");
   const intro = paper.locator('[data-document="sec-list"]');
   async function readAt(anchor) {
     const source = intro.locator('button[data-anchor="' + anchor + '"]');
     await source.waitFor({ state: "attached" });
+    await page.evaluate(() => document.fonts.ready);
     const box = await paper.boundingBox();
     await page.mouse.move(box.x + 10, box.y + box.height / 2);
     await page.mouse.wheel(0, 2);
@@ -524,7 +529,7 @@ try {
       const paper = el.closest("#paper");
       const tools = paper.querySelector(".paper-tools").getBoundingClientRect();
       const line = tools.bottom + (paper.getBoundingClientRect().bottom - tools.bottom) * 0.3;
-      paper.scrollTop += el.getBoundingClientRect().top - line + 16;
+      paper.scrollTop += el.getBoundingClientRect().top - line + 24;
     });
   }
   await readAt("at-intro-gram");
@@ -563,6 +568,23 @@ try {
   await page.locator(".paper-tools .quiet").click();
   await page.setViewportSize({ width: 1440, height: 790 });
   await margin.waitFor({ state: "hidden" });
+  const linked = await browser.newPage({ viewport: { width: 1440, height: 790 } });
+  let allowTopics;
+  const topicsReady = new Promise((resolve) => { allowTopics = resolve; });
+  await linked.route("**/data/topics.json", async (route) => {
+    await topicsReady;
+    await route.continue();
+  });
+  await linked.goto(
+    base.href + "#/read/sec-landau?owner=sec-landau&anchor=at-02-n002&record=02-n002",
+    { waitUntil: "domcontentloaded" },
+  );
+  await linked.locator('.right-rail [data-record="02-n002"]').waitFor();
+  allowTopics();
+  await linked.locator('#paper [data-topic-anchor="at-02-n002"][data-reading="pinned"]')
+    .first()
+    .waitFor({ state: "attached" });
+  await linked.close();
   assert.deepEqual(errors, []);
   console.log(
     "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, linked expansions, scroll-following margin detail, source highlighting, exact history, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",

@@ -856,26 +856,39 @@ function Reader({
     const p = block?.closest("p,li,blockquote");
     const active = focus?.anchor;
     const scope = block?.closest("[data-document]");
-    const words =
-      active && scope
-        ? Array.from(
-            scope.querySelectorAll(
-              '[data-topic-anchor="' + CSS.escape(active) + '"]',
-            ),
-          )
-        : [];
+    if (!active || !scope) return;
+    const selector = '[data-topic-anchor="' + CSS.escape(active) + '"]';
+    let words: Element[] = [];
     p?.classList.add("reading-subject");
-    // Without painted words, tint the block only when it is a few lines long.
-    if (p && !words.length) {
-      const lines =
-        p.getBoundingClientRect().height /
-        (parseFloat(getComputedStyle(p).lineHeight) || 28);
-      if (lines <= 3.2) p.classList.add("reading-block-wash");
-    }
-    words.forEach((el) =>
-      el.setAttribute("data-reading", held ? "pinned" : "following"),
-    );
+    const tintSource = () => {
+      const next = Array.from(scope.querySelectorAll(selector));
+      words.forEach((el) => {
+        if (!next.includes(el)) el.removeAttribute("data-reading");
+      });
+      words = next;
+      words.forEach((el) =>
+        el.setAttribute("data-reading", held ? "pinned" : "following"),
+      );
+      // Without painted words, tint a short block while preserving the
+      // measure of long paragraphs.
+      if (p) {
+        const short =
+          p.getBoundingClientRect().height <=
+          3.2 * (parseFloat(getComputedStyle(p).lineHeight) || 28);
+        p.classList.toggle("reading-block-wash", !words.length && short);
+      }
+    };
+    tintSource();
+    // A direct link can select the passage before the topic data has painted
+    // its word spans. Carry the focus onto those spans as soon as they exist.
+    const observer = new MutationObserver(tintSource);
+    observer.observe(scope, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["data-topic-anchor"],
+    });
     return () => {
+      observer.disconnect();
       p?.classList.remove("reading-subject", "reading-block-wash");
       words.forEach((el) => el.removeAttribute("data-reading"));
     };
