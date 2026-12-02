@@ -254,8 +254,10 @@ try {
   const evidence = page.locator('.right-rail [data-record="' + rid + '"]');
   await evidence.waitFor();
   await snapshot("expanded-desktop");
-  // An explicit return to a *selected* expansion also retains where the reader
-  // had scrolled after the selection was centred, including its local note.
+  // The wide layout gives the independently scrolling expansion and
+  // companion room to show the graph and several lines of Lean together.
+  await page.setViewportSize({ width: 2560, height: 900 });
+  await page.locator(".read.reader[data-columns]").waitFor();
   await evidence.locator("[data-inline-line]").first().waitFor();
   await evidence.locator(".lg__subject").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -287,6 +289,7 @@ try {
     el.scrollTop = 75;
     return el.scrollTop;
   });
+  assert.ok(sourcePlace > 40, "The Lean preview has an independent reading position");
   await page.getByRole("link", { name: "Proof maps", exact: true }).click();
   await page.getByRole("button", { name: /Back to paper/ }).click();
   await page.waitForURL(address);
@@ -329,6 +332,7 @@ try {
   await page
     .getByRole("dialog", { name: "Annotated Lean" })
     .waitFor({ state: "detached" });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator("#paper").focus();
   await page.keyboard.press("?");
   const tour = page.locator('[data-tour-step="1"]:not([inert])');

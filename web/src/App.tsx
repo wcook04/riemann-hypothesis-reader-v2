@@ -466,6 +466,7 @@ function Reader({
   const sidePanel = useRef<HTMLDivElement>(null);
   const [roomBeside, setRoomBeside] = useState(false);
   useLayoutEffect(() => {
+    if (!active) return;
     const rail = railRef.current;
     const paper = paperRef.current;
     if (small || !rail || !paper) return setRoomBeside(false);
@@ -479,12 +480,15 @@ function Reader({
     resize.observe(paper);
     measure();
     return () => resize.disconnect();
-  }, [small]);
+  }, [active, small]);
   const [contentsOpen, setContentsOpen] = useState(true);
   const contentsRail = wide && contentsOpen;
   const readerRef = useRef<HTMLElement>(null);
   const [roomForColumns, setRoomForColumns] = useState(false);
   useLayoutEffect(() => {
+    // Keep the columns while Maps hides the reader. A zero-width measurement
+    // would rewrap the paper on return and fight its saved scroll position.
+    if (!active) return;
     const reader = readerRef.current;
     if (small || !reader) return setRoomForColumns(false);
     const contents = reader.querySelector<HTMLElement>(".reader-contents-rail");
@@ -499,7 +503,7 @@ function Reader({
     if (contents) resize.observe(contents);
     measure();
     return () => resize.disconnect();
-  }, [small, contentsRail]);
+  }, [active, small, contentsRail]);
   const side = !small && (roomBeside || roomForColumns);
   const sideRef = useRef(side);
   sideRef.current = side;

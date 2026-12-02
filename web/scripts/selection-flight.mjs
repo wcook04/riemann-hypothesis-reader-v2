@@ -129,10 +129,8 @@ try {
   const title = visibleRecord.locator(".dock-reading .record-line strong");
   assert.equal(await title.textContent(), "Dirichlet L-functions");
   assert.equal(flight.text, await title.textContent());
-  assert.match(
-    await visibleRecord.locator(".dock-reading .record-kind").textContent(),
-    /Lean/,
-  );
+  await visibleRecord.getByRole("link", { name: "Open Lean source" }).waitFor();
+  assert.equal(await visibleRecord.locator(".dock-reading .record-kind").count(), 0);
   assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
   if (shots)
     await page.screenshot({
