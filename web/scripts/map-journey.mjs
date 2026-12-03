@@ -23,8 +23,34 @@ async function getData(file) {
     await page.request.get(new URL("data/" + file + ".json", base).href)
   ).json();
 }
-async function capturedWorld(container) {
-  return container.locator(".dm-world").evaluate((n) => n.style.transform);
+async function verifyStepZoom(graph, selector, clicks = 1, reducedMotion = false) {
+  const world = await graph.locator(selector).elementHandle();
+  const watch = await world.evaluateHandle((el) => {
+    const initial = new DOMMatrixReadOnly(el.style.transform).a;
+    const scales = [];
+    const observer = new MutationObserver(() => {
+      scales.push(new DOMMatrixReadOnly(el.style.transform).a);
+    });
+    observer.observe(el, { attributes: true, attributeFilter: ["style"] });
+    return { initial, scales, observer };
+  });
+  const initial = await watch.evaluate((log) => log.initial);
+  const expected = initial * 1.25 ** clicks;
+  await graph.getByRole("button", { name: "Zoom in", exact: true }).focus();
+  for (let i = 0; i < clicks; i++) await page.keyboard.press("Enter");
+  await page.waitForFunction(({ world, expected }) =>
+    Math.abs(new DOMMatrixReadOnly(world.style.transform).a - expected) < 0.002,
+  { world, expected });
+  const steps = await watch.evaluate(({ observer, scales }) => {
+    observer.disconnect();
+    return scales;
+  });
+  await watch.dispose();
+  await world.dispose();
+  assert.ok(steps.every((k, i) => k >= (steps[i - 1] ?? initial) - 0.0001), JSON.stringify(steps));
+  const intermediate = steps.filter((k) => k > initial + 0.01 && k < expected - 0.01);
+  if (reducedMotion) assert.equal(intermediate.length, 0, JSON.stringify(steps));
+  else assert.ok(new Set(intermediate).size >= 2, JSON.stringify(steps));
 }
 async function alignedWires(canvas) {
   // Verify the painted endpoints in screen coordinates, after the SVG and
@@ -122,9 +148,7 @@ try {
   assert.equal(await cssTone(), stored.dark);
   await shot("opening-dark");
   await page.emulateMedia({ colorScheme: "light" });
-  const before = await capturedWorld(overview);
-  await overview.getByRole("button", { name: "Zoom in", exact: true }).click();
-  assert.notEqual(await capturedWorld(overview), before);
+  await verifyStepZoom(overview, ".dm-world", 3);
   await overview.getByRole("button", { name: "Fit", exact: true }).click();
   await page.waitForTimeout(720);
   await overview.locator(".dm-edge").first().focus();
@@ -332,14 +356,7 @@ try {
     );
     const lg = page.locator(".m-selected .lg");
     await lg.locator(".wire-head").first().waitFor({ state: "attached" });
-    const localCam = await lg
-      .locator(".lg__world")
-      .evaluate((n) => n.style.transform);
-    await lg.getByRole("button", { name: "Zoom in", exact: true }).click();
-    assert.notEqual(
-      await lg.locator(".lg__world").evaluate((n) => n.style.transform),
-      localCam,
-    );
+    await verifyStepZoom(lg, ".lg__world");
     await lg.getByRole("button", { name: "Fit", exact: true }).click();
     await shot(kind + "-focus");
     await page.getByRole("button", { name: "Whole map", exact: true }).click();
@@ -347,6 +364,7 @@ try {
     const plot = whole.locator(".map-canvas");
     await plot.locator(".map-card").first().waitFor({ state: "attached" });
     assert.equal(await plot.locator(".map-card").count(), ids.size);
+    if (kind === "argument") await verifyStepZoom(whole, ".dm-world", 3);
     const incident = raw.edges.filter(
       (e) => e.to === start || e.from === start,
     );
@@ -424,6 +442,10 @@ try {
     );
     const sparseHeight = await measure(sparse);
     assert.equal(await sparse.locator(".lg__card").count(), 3);
+    if (width === 1440) {
+      await verifyStepZoom(sparse, ".lg__world", 1, true);
+      await sparse.getByRole("button", { name: "Fit", exact: true }).click();
+    }
     await alignedWires(sparse);
     assert(
       sparseHeight >= 85 && sparseHeight <= 145,

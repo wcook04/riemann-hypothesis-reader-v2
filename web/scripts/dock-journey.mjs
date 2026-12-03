@@ -11,6 +11,50 @@ const origin = new URL(
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || undefined,
 });
+async function tabPositions() {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  try {
+    await page.goto(new URL(
+      "#/read/sec-box?expansion=box-fourth-power-average&owner=sec-box&anchor=at-02-n026&record=02-n026",
+      base,
+    ).href);
+    const dock = page.locator("#desktop-companion");
+    const tab = (name) => page.getByRole("tab", { name, exact: true, selected: true });
+    const graph = await dock.locator('[data-record="02-n026"] .lg__world').elementHandle();
+    await page.evaluate(() => document.fonts.ready);
+    const paper = page.locator("#paper");
+    const paperTop = await paper.evaluate((el) => el.scrollTop);
+    const dockTop = await dock.evaluate((el) => {
+      el.scrollTop = 230;
+      return el.scrollTop;
+    });
+    assert.ok(dockTop > 180, "the Context tab has a distinct reading position");
+    const map = page.getByRole("tab", { name: "Map", exact: true });
+    const box = await map.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await tab("Map").waitFor();
+    assert.equal(await dock.evaluate((el) => el.scrollTop), 0);
+    assert.ok(await graph.evaluate((el) => el.isConnected), "Context and Map share the same diagram");
+    await graph.dispose();
+    await page.keyboard.press("ArrowRight");
+    await tab("Sources").waitFor();
+    await page.keyboard.press("4");
+    await tab("Compare").waitFor();
+    assert.ok(await tab("Compare").evaluate((el) => el === document.activeElement));
+    await page.keyboard.press("1");
+    await tab("Context").waitFor();
+    await page.waitForFunction((top) =>
+      Math.abs(document.getElementById("desktop-companion").scrollTop - top) <= 2,
+      dockTop,
+    );
+    assert.ok(await tab("Context").evaluate((el) => el === document.activeElement));
+    assert.ok(Math.abs(await paper.evaluate((el) => el.scrollTop) - paperTop) <= 2);
+    assert.equal(await dock.locator('[data-record="02-n026"]').count(), 1);
+    console.log("1920×1080: the right-panel tabs restore their scroll position without moving the paper.");
+  } finally {
+    await page.close();
+  }
+}
 async function fittedCompanion(dock) {
   return dock.evaluate(async (node) => {
     for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
@@ -87,6 +131,7 @@ async function stablePreview(page, dock, id) {
   await card.blur();
 }
 try {
+  await tabPositions();
   for (const [width, height] of [
     [1440, 900],
     [1366, 768],

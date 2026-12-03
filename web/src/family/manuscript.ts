@@ -306,7 +306,7 @@ export function restoreReadingPlace(place: ReadingPlace) {
   };
   for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
     document.addEventListener(name, stop, { passive: true, capture: true });
-  frame = requestAnimationFrame(restore);
+  restore();
   return () => {
     stop();
     for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])

@@ -1,4 +1,4 @@
-// Adapted from the shared Library reader (wcook04/lean-exposition, site/src/map/engine, Apache-2.0), via quantum-proof-reader. Unchanged.
+// Adapted from the shared Library reader (wcook04/lean-exposition, site/src/map/engine, Apache-2.0), via quantum-proof-reader.
 // Camera arithmetic: fit a box into the view, or pan (and zoom out only if it
 // must) just enough to bring a box into view.
 //
@@ -15,6 +15,52 @@ export interface View {
   x: number;
   y: number;
   k: number;
+}
+
+export function zoomAt(view: View, k: number, px: number, py: number): View {
+  const ratio = k / view.k;
+  return { k, x: px - (px - view.x) * ratio, y: py - (py - view.y) * ratio };
+}
+
+export function cameraMotion(apply: (view: View) => void) {
+  let frame = 0;
+  let goal: View | undefined;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    goal = undefined;
+  };
+  return {
+    get target() { return goal; },
+    stop,
+    move(from: View, to: View, duration = 180, path?: (t: number) => View) {
+      stop();
+      if (
+        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        (from.x === to.x && from.y === to.y && from.k === to.k)
+      ) return apply(to);
+      goal = to;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - start) / duration));
+        if (t === 1) {
+          stop();
+          apply(to);
+          return;
+        }
+        // Matching translation and scale progress keeps a zoom centred on
+        // its anchor throughout the move, including off-centre double clicks.
+        const p = 1 - (1 - t) ** 3;
+        apply(path?.(t) ?? {
+          x: from.x + (to.x - from.x) * p,
+          y: from.y + (to.y - from.y) * p,
+          k: from.k + (to.k - from.k) * p,
+        });
+        frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    },
+  };
 }
 
 export interface Bounds {

@@ -11,8 +11,10 @@ import {
 } from "react";
 import {
   clampView,
+  cameraMotion,
   fitBounds,
   revealBox,
+  zoomAt,
   zoomPath,
   travelMs,
   type View,
@@ -29,8 +31,6 @@ const K_MIN = 0.012,
   FIT_MAX = 1.15;
 const ease = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-const reducedMotion = () =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
 type Props = {
   model: CanvasModel;
   selected: string;
@@ -49,7 +49,6 @@ export function GraphCanvas({
     world = useRef<HTMLDivElement>(null),
     measurer = useRef<HTMLDivElement>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 }),
-    anim = useRef<number | null>(null),
     // A reader's own pan or zoom survives later resizes until Fit is pressed.
     held = useRef(false);
   const [measured, setScene] = useState<
@@ -99,26 +98,19 @@ export function GraphCanvas({
       world.current.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.k})`;
   }, []);
 
-  const stop = () => {
-    if (anim.current !== null) cancelAnimationFrame(anim.current);
-    anim.current = null;
-  };
+  const motion = useMemo(() => cameraMotion(apply), [apply]);
 
   const moveTo = useCallback(
     (target: View, animate: boolean) => {
-      stop();
-      if (!animate || reducedMotion()) return apply(target);
-      const path = zoomPath(view.current, target, viewport());
-      const ms = Math.min(travelMs(path.length), 650);
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / ms);
-        apply(path.at(ease(t)));
-        anim.current = t < 1 ? requestAnimationFrame(step) : null;
-      };
-      anim.current = requestAnimationFrame(step);
+      if (!animate) {
+        motion.stop();
+        return apply(target);
+      }
+      const start = view.current;
+      const path = zoomPath(start, target, viewport());
+      motion.move(start, target, Math.min(travelMs(path.length), 650), (t) => path.at(ease(t)));
     },
-    [apply, viewport],
+    [apply, motion, viewport],
   );
 
   const sceneRef = useRef<ReturnType<typeof buildScene> | null>(null);
@@ -143,33 +135,30 @@ export function GraphCanvas({
   );
 
   const zoomBy = useCallback(
-    (factor: number, px?: number, py?: number) => {
-      stop();
+    (factor: number, animate = false, px?: number, py?: number) => {
       held.current = true;
-      const v = view.current;
+      // Repeated taps add to the requested scale even while it is in flight.
+      const from = animate ? motion.target ?? view.current : view.current;
       const vp = viewport();
-      const x0 = px ?? vp.width / 2;
-      const y0 = py ?? vp.height / 2;
-      const k = Math.min(K_MAX, Math.max(K_MIN, v.k * factor));
-      apply(
-        clamp({
-          k,
-          x: x0 - ((x0 - v.x) * k) / v.k,
-          y: y0 - ((y0 - v.y) * k) / v.k,
-        }),
-      );
+      const k = Math.min(K_MAX, Math.max(K_MIN, from.k * factor));
+      const goal = clamp(zoomAt(from, k, px ?? vp.width / 2, py ?? vp.height / 2));
+      if (animate) motion.move(view.current, goal);
+      else {
+        motion.stop();
+        apply(goal);
+      }
     },
-    [apply, clamp, viewport],
+    [apply, clamp, motion, viewport],
   );
 
   const panBy = useCallback(
     (dx: number, dy: number) => {
-      stop();
+      motion.stop();
       held.current = true;
       const v = view.current;
       apply(clamp({ ...v, x: v.x + dx, y: v.y + dy }));
     },
-    [apply, clamp],
+    [apply, clamp, motion],
   );
 
   /** Bring a card fully into the part of the canvas the panel leaves clear, moving as little as possible. */
@@ -228,7 +217,7 @@ export function GraphCanvas({
         const k = Math.min(FIT_MAX, Math.max(K_MIN, (el.clientWidth - 20) / bw));
         el.style.setProperty("--canvas-fit-height", Math.ceil(bh * k + 24) + "px");
       }
-      if (held.current) apply(clamp(view.current));
+      if (held.current) moveTo(clamp(motion.target ?? view.current), false);
       else if (model.overview) fit(false);
       else center(focus, false);
     };
@@ -236,8 +225,8 @@ export function GraphCanvas({
     const observer = new ResizeObserver(resize);
     observer.observe(canvas.current!);
     return () => observer.disconnect();
-  }, [scene, model.overview, focus, fit, center, apply, clamp]);
-  useEffect(() => stop, []);
+  }, [scene, model.overview, focus, fit, center, moveTo, motion, clamp]);
+  useEffect(() => motion.stop, [motion]);
   const drag = useRef<{
     x: number;
     y: number;
@@ -267,7 +256,7 @@ export function GraphCanvas({
       return;
     }
     if (e.button !== 0) return;
-    stop();
+    motion.stop();
     drag.current = {
       x: e.clientX,
       y: e.clientY,
@@ -286,6 +275,7 @@ export function GraphCanvas({
         (pinch.current.k * Math.hypot(a.x - b.x, a.y - b.y)) /
           pinch.current.dist /
           view.current.k,
+        false,
         mid.x,
         mid.y,
       );
@@ -326,7 +316,7 @@ export function GraphCanvas({
       const gesture = graphWheel(e, el);
       if ("zoom" in gesture) {
         const p = local(e);
-        zoomBy(gesture.zoom, p.x, p.y);
+        zoomBy(gesture.zoom, false, p.x, p.y);
       } else panBy(gesture.panX, 0);
     };
     el.addEventListener("wheel", wheel, { passive: false });
@@ -342,8 +332,8 @@ export function GraphCanvas({
       ArrowDown: [0, -step],
     };
     if (pans[e.key]) panBy(...pans[e.key]);
-    else if (e.key === "+" || e.key === "=") zoomBy(1.2);
-    else if (e.key === "-" || e.key === "_" || e.key === "−") zoomBy(1 / 1.2);
+    else if (e.key === "+" || e.key === "=") zoomBy(1.2, true);
+    else if (e.key === "-" || e.key === "_" || e.key === "−") zoomBy(1 / 1.2, true);
     else if (e.key === "0") fit(true);
     else return;
     e.preventDefault();
@@ -361,7 +351,7 @@ export function GraphCanvas({
   const onDoubleClick = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
     const p = local(e);
-    zoomBy(1.6, p.x, p.y);
+    zoomBy(1.6, true, p.x, p.y);
   };
   const onClickCapture = (e: React.MouseEvent) => {
     if (!suppressClick.current) return;
@@ -414,11 +404,11 @@ export function GraphCanvas({
         <button
           type="button"
           aria-label="Zoom out"
-          onClick={() => zoomBy(1 / 1.25)}
+          onClick={() => zoomBy(1 / 1.25, true)}
         >
           −
         </button>
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>
+        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.25, true)}>
           +
         </button>
         <button type="button" onClick={() => fit(true)}>

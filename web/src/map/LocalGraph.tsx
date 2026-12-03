@@ -22,11 +22,13 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { type Edge, relation } from "./model";
 import { graphWheel } from "./graphWheel";
+import { cameraMotion, zoomAt, type View } from "./engine/camera";
 
 export interface ClaimNode {
   id: string;
@@ -205,16 +207,20 @@ export function LocalGraph({
   const told = useRef({ onHeight, onNote });
   told.current = { onHeight, onNote };
 
-  const apply = useCallback(() => {
-    const { x, y, k } = cam.current;
+  const apply = useCallback((view: View) => {
+    cam.current = view;
+    const { x, y, k } = view;
     if (world.current)
       world.current.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${k.toFixed(4)})`;
   }, []);
+  const motion = useMemo(() => cameraMotion(apply), [apply]);
+  useEffect(() => motion.stop, [motion]);
 
-  const fit = useCallback(() => {
+  const fit = useCallback((animate = false) => {
     const s = stage.current;
     const w = world.current;
     if (!s || !w || !s.clientHeight || !s.clientWidth) return;
+    const previousWidth = w.style.width;
     const wide = s.clientWidth;
     const room = s.clientHeight - 2 * MARGIN;
     // The drawing is the columns; the world around them is as wide as it is laid out.
@@ -298,9 +304,13 @@ export function LocalGraph({
           Math.max(s.clientHeight - MARGIN - w.offsetHeight * k, onSubject),
         )
       : (s.clientHeight - w.offsetHeight * k) / 2;
-    cam.current = { k, x: wide / 2 - ((left + right) / 2) * k, y };
-    apply();
-  }, [apply]);
+    const goal = { k, x: wide / 2 - ((left + right) / 2) * k, y };
+    if (animate && previousWidth === w.style.width) motion.move(cam.current, goal);
+    else {
+      motion.stop();
+      apply(goal);
+    }
+  }, [apply, motion]);
 
   // Measure the boxes and draw one line per group.
   const measure = useCallback(() => {
@@ -378,8 +388,8 @@ export function LocalGraph({
   }, []);
 
   // Fit first, since the fit sets the width the cards are laid out in, then draw the lines.
-  const frame = useCallback(() => {
-    if (auto.current) fit();
+  const frame = useCallback((animate = false) => {
+    if (auto.current) fit(animate);
     measure();
   }, [fit, measure]);
 
@@ -389,14 +399,15 @@ export function LocalGraph({
     const s = stage.current;
     if (!w || !s) return;
     // The frame changes height whenever the notes above it do: the drawing is fitted again each time.
-    const observer = new ResizeObserver(frame);
+    const reframe = () => frame();
+    const observer = new ResizeObserver(reframe);
     observer.observe(w);
     observer.observe(s);
     const fonts = document.fonts;
-    fonts?.addEventListener("loadingdone", frame);
+    fonts?.addEventListener("loadingdone", reframe);
     return () => {
       observer.disconnect();
-      fonts?.removeEventListener("loadingdone", frame);
+      fonts?.removeEventListener("loadingdone", reframe);
     };
   }, [frame, model]);
 
@@ -414,21 +425,21 @@ export function LocalGraph({
     refocus.current = false;
   }, [subject, frame]);
 
-  const zoomBy = (factor: number, cx?: number, cy?: number) => {
+  const zoomBy = useCallback((factor: number, animate = false, cx?: number, cy?: number) => {
     const s = stage.current!;
-    const { x, y, k } = cam.current;
-    const next = Math.min(K_MAX, Math.max(K_MIN, k * factor));
+    const from = animate ? motion.target ?? cam.current : cam.current;
+    const next = Math.min(K_MAX, Math.max(K_MIN, from.k * factor));
     const px = cx ?? s.clientWidth / 2;
     const py = cy ?? s.clientHeight / 2;
     auto.current = false;
     stage.current?.setAttribute("data-moved", "");
-    cam.current = {
-      k: next,
-      x: px - ((px - x) * next) / k,
-      y: py - ((py - y) * next) / k,
-    };
-    apply();
-  };
+    const goal = zoomAt(from, next, px, py);
+    if (animate) motion.move(cam.current, goal);
+    else {
+      motion.stop();
+      apply(goal);
+    }
+  }, [apply, motion]);
 
   useEffect(() => {
     const el = stage.current;
@@ -440,20 +451,20 @@ export function LocalGraph({
       if ("zoom" in gesture)
         zoomBy(
           gesture.zoom,
+          false,
           event.clientX - rect.left,
           event.clientY - rect.top,
         );
       else {
         auto.current = false;
         stage.current?.setAttribute("data-moved", "");
-        cam.current = { ...cam.current, x: cam.current.x + gesture.panX };
-        apply();
+        motion.stop();
+        apply({ ...cam.current, x: cam.current.x + gesture.panX });
       }
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [apply, motion, zoomBy]);
 
   // Drag to pan. A press that moves less than 5px is a click on the card under it.
   const drag = useRef<{
@@ -470,6 +481,7 @@ export function LocalGraph({
       (event.target as HTMLElement).closest(".lg__tools")
     )
       return;
+    motion.stop();
     drag.current = {
       x: event.clientX,
       y: event.clientY,
@@ -491,8 +503,7 @@ export function LocalGraph({
     }
     auto.current = false;
     stage.current?.setAttribute("data-moved", "");
-    cam.current = { ...cam.current, x: d.cx + dx, y: d.cy + dy };
-    apply();
+    apply({ ...cam.current, x: d.cx + dx, y: d.cy + dy });
   };
   const up = (event: React.PointerEvent) => {
     const d = drag.current;
@@ -506,12 +517,12 @@ export function LocalGraph({
   };
   const keys = (event: React.KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === "+" || event.key === "=") zoomBy(1.2);
-    else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.2);
+    if (event.key === "+" || event.key === "=") zoomBy(1.2, true);
+    else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.2, true);
     else if (event.key === "0") {
       auto.current = true;
       stage.current?.removeAttribute("data-moved");
-      frame();
+      frame(true);
     } else return;
     event.preventDefault();
   };
@@ -659,7 +670,7 @@ export function LocalGraph({
           <button
             type="button"
             className="lg__tool"
-            onClick={() => zoomBy(1 / 1.25)}
+            onClick={() => zoomBy(1 / 1.25, true)}
             aria-label="Zoom out"
             title="Zoom out"
           >
@@ -668,7 +679,7 @@ export function LocalGraph({
           <button
             type="button"
             className="lg__tool"
-            onClick={() => zoomBy(1.25)}
+            onClick={() => zoomBy(1.25, true)}
             aria-label="Zoom in"
             title="Zoom in"
           >
@@ -680,7 +691,7 @@ export function LocalGraph({
             onClick={() => {
               auto.current = true;
               stage.current?.removeAttribute("data-moved");
-              frame();
+              frame(true);
             }}
           >
             Fit

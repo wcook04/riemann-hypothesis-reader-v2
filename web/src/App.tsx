@@ -943,10 +943,33 @@ function Reader({
       paper.removeEventListener("scroll", moved);
     };
   }, [route, currentPaper, onReadingSection]);
+  const dockPositions = useRef<{
+    passage: string;
+    byTab: Partial<Record<Pane, { dock: number; annotation: number }>>;
+  } | undefined>(undefined);
   function changePane(next: Pane) {
     const current =
       route.anchor || !autoRoute ? route : { ...autoRoute, panel: route.panel };
-    navigate({ ...current, pane: next });
+    const destination = { ...current, pane: next };
+    if (small || tour.running()) return navigate(destination);
+    if (next === pane && current === route) return;
+
+    const passage = JSON.stringify([
+      current.section, current.owner, current.anchor, current.record, current.label, current.expansion,
+    ]);
+    if (dockPositions.current?.passage !== passage)
+      dockPositions.current = { passage, byTab: {} };
+    const positions = dockPositions.current;
+    const place = captureReadingPlace();
+    positions.byTab[pane] = { dock: place.dock, annotation: place.annotation };
+    navigate(destination);
+    if (place.hash === location.hash) return;
+
+    const offset = positions.byTab[next] ?? { dock: 0, annotation: 0 };
+    history.replaceState({
+      ...history.state,
+      rhReading: { ...place, ...offset, hash: location.hash },
+    }, "");
   }
   useEffect(() => {
     const onNumber = (event: KeyboardEvent) => {
@@ -970,7 +993,12 @@ function Reader({
       )
         return;
       event.preventDefault();
-      changePane(paneTabs[Number(event.key) - 1][0]);
+      const next = paneTabs[Number(event.key) - 1][0];
+      changePane(next);
+      if (event.target instanceof Element)
+        event.target.closest('[role="tablist"]')
+          ?.querySelector<HTMLElement>(`[data-dock-tab="${next}"]`)
+          ?.focus({ preventScroll: true });
     };
     window.addEventListener("keydown", onNumber);
     return () => window.removeEventListener("keydown", onNumber);
@@ -1129,7 +1157,7 @@ function Reader({
       words.forEach((el) => el.removeAttribute("data-reading"));
     };
   }, [autoPick, anchorId, owner, exp, expAnchor, srcPage, atSource]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const place = savedReadingPlace();
     if (!place || !currentPaper || (exp && !expPage)) return;
     if (active) return restoreReadingPlace(place);

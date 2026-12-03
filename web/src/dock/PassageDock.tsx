@@ -451,24 +451,26 @@ export function PassageDock({
       {...topicProps(topics, "record", id)}
     >
       {tab === "context" && (
-        <>
-          <div
-            className="dock-reading pane__body"
-            aria-label="Passage annotation and Lean source"
-          >
-            <div className="dock-copy">
-              <h2 className="dock-subject">{subject}</h2>
-              {note && (
-                <PassageAnnotation
-                  row={note}
-                  topic={topicFor(topics, "record", note.id)?.name}
-                  basis={current ? "exact" : notes[0]?.basis}
-                />
-              )}
-            </div>
-            {lean}
+        <div
+          className="dock-reading pane__body"
+          aria-label="Passage annotation and Lean source"
+        >
+          <div className="dock-copy">
+            <h2 className="dock-subject">{subject}</h2>
+            {note && (
+              <PassageAnnotation
+                row={note}
+                topic={topicFor(topics, "record", note.id)?.name}
+                basis={current ? "exact" : notes[0]?.basis}
+              />
+            )}
           </div>
-          {map}
+          {lean}
+        </div>
+      )}
+      {(tab === "context" || tab === "map") && map}
+      {tab === "context" && (
+        <>
           {current && (
             <QuestionLinks
               record={questionRecord}
@@ -512,16 +514,11 @@ export function PassageDock({
           </div>
         </>
       )}
-      {tab === "map" && (
-        <>
-          {map}
-          {context && !maps.length && (
-            <p className="view--empty">
-              This passage has no recorded map connection.{" "}
-              <a href="#map">Open the argument map →</a>
-            </p>
-          )}
-        </>
+      {tab === "map" && context && !maps.length && (
+        <p className="view--empty">
+          This passage has no recorded map connection.{" "}
+          <a href="#map">Open the argument map →</a>
+        </p>
       )}
       {tab === "sources" && (
         <div className="dock-tab-content">
