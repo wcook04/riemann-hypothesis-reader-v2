@@ -1675,6 +1675,7 @@ export function App() {
     hash: string;
     opener: HTMLElement | null;
   } | null>(null);
+  const tourSearchOrigin = useRef<ReturnType<typeof captureReadingPlace> | undefined>(undefined);
   const openSearch = (opener: HTMLElement | null) => {
     const hash = location.hash;
     setSearch((open) => open ?? { hash, opener });
@@ -1691,12 +1692,15 @@ export function App() {
   }, [view]);
   useEffect(() => {
     const sync = (event: HashChangeEvent) => {
-      const oldView = currentView(new URL(event.oldURL).hash);
+      const oldHash = new URL(event.oldURL).hash;
+      const oldView = currentView(oldHash);
       const nextView = currentView(location.hash);
+      const origin = tourSearchOrigin.current;
+      tourSearchOrigin.current = undefined;
       if (nextView !== "paper" && oldView === "paper") {
         last.current = {
-          route: popoverClosed(readRoute(new URL(event.oldURL).hash)),
-          place: captureReadingPlace(new URL(event.oldURL).hash),
+          route: popoverClosed(readRoute(oldHash)),
+          place: origin?.hash === oldHash ? origin : captureReadingPlace(oldHash),
         };
         window.scrollTo(0, 0);
       }
@@ -1820,7 +1824,7 @@ export function App() {
       )}
       {tourState.running && (
         <Suspense fallback={null}>
-          <Tour />
+          <Tour paused={search !== null} />
         </Suspense>
       )}
       <Suspense fallback={null}>
@@ -1828,7 +1832,12 @@ export function App() {
       </Suspense>
       {search && state?.value && (
         <Suspense fallback={null}>
-          <Search opener={search.opener} onClose={() => setSearch(null)} />
+          <Search
+            opener={search.opener}
+            readingHash={tour.readingHash()}
+            onClose={() => setSearch(null)}
+            onChoose={(hash) => { tourSearchOrigin.current = tour.follow(hash); }}
+          />
         </Suspense>
       )}
       <div

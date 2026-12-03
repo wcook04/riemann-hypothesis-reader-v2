@@ -34,9 +34,14 @@ function snippet(value: string) {
   );
 }
 
-type Props = { opener: HTMLElement | null; onClose: () => void };
+type Props = {
+  opener: HTMLElement | null;
+  readingHash: string;
+  onClose: () => void;
+  onChoose: (hash: string) => void;
+};
 
-export default function Search({ opener, onClose }: Props) {
+export default function Search({ opener, readingHash, onClose, onChoose }: Props) {
   const topics = useTopics();
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -66,9 +71,9 @@ export default function Search({ opener, onClose }: Props) {
     onClose();
     const target = new URLSearchParams(url.split("?")[1]);
     const declaration = target.get("lean");
-    location.hash = declaration
-      ? leanHref(declaration, Number(target.get("leanLine")))
-      : url;
+    onChoose(declaration
+      ? leanHref(declaration, Number(target.get("leanLine")), readingHash)
+      : url);
   };
   const change = (value: string) => {
     setQuery(value);

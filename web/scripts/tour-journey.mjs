@@ -15,7 +15,102 @@ const record =
   "#/read/sec-list?owner=sec-list&anchor=at-01-t001&record=01-t001";
 const origin = new URL(record + "&pane=context", base).href;
 if (captures) await mkdir(captures, { recursive: true });
+
+async function searchDuringTour() {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const toolbar = page.getByRole("banner");
+  const start = toolbar.getByRole("button", { name: "Show me around" });
+  const search = toolbar.getByRole("button", { name: "Search the reader" });
+  const field = page.getByRole("combobox", { name: "Search the paper, notes and maps" });
+  const card = page.locator(".tour");
+  const step = card.getByRole("img", { name: "Step 1 of 10" });
+  const expansion = page.getByRole("region", {
+    name: "Sampling at fifth powers using cancellation over primes",
+  });
+  try {
+    await page.goto(origin);
+    await page.locator('#desktop-companion [data-record="01-t001"]').waitFor();
+    const offset = await page.locator(paper).evaluate((el) => {
+      el.scrollTop = 340;
+      return el.scrollTop;
+    });
+    const entries = await page.evaluate(() => history.length);
+    await start.click();
+    await step.waitFor();
+    const tourAddress = page.url();
+    await search.click();
+    await field.fill("fifth powers");
+    assert.equal(await card.isVisible(), false);
+    await page.keyboard.press("Escape");
+    await field.waitFor({ state: "detached" });
+    await step.waitFor();
+    assert.equal(page.url(), tourAddress);
+    assert.ok(await search.evaluate((el) => el === document.activeElement));
+
+    const next = card.getByRole("button", { name: "Next", exact: true });
+    await next.focus();
+    await page.keyboard.press("Control+k");
+    await field.waitFor();
+    await page.keyboard.press("Escape");
+    await field.waitFor({ state: "detached" });
+    await page.waitForFunction(() => document.activeElement?.matches(".tour__next"));
+
+    await search.click();
+    await field.fill("fifth powers");
+    await page.getByRole("option", { name: /Sampling at fifth powers/ }).waitFor();
+    await page.keyboard.press("Enter");
+    await expansion.waitFor();
+    await card.waitFor({ state: "detached" });
+    const result = page.url();
+    assert.equal(await page.evaluate(() => history.length), entries + 1);
+
+    await page.goBack();
+    await page.waitForURL(origin);
+    await page.locator('#desktop-companion [data-record="01-t001"]').waitFor();
+    await page.waitForFunction((top) =>
+      Math.abs(document.getElementById("paper").scrollTop - top) < 2,
+      offset,
+    );
+    await page.goForward();
+    await page.waitForURL(result);
+    await expansion.waitFor();
+    assert.equal(await card.count(), 0);
+
+    await page.goBack();
+    await page.waitForURL(origin);
+    await page.waitForFunction((top) =>
+      Math.abs(document.getElementById("paper").scrollTop - top) < 2,
+      offset,
+    );
+    await start.click();
+    await step.waitFor();
+    await search.click();
+    await page.getByRole("group", { name: "Search within" })
+      .getByRole("button", { name: "Maps", exact: true }).click();
+    await field.fill("Landau");
+    await page.getByRole("option", { name: /Argument map.*Landau’s upper bound/ }).click();
+    await page.getByRole("button", { name: /Back to paper/ }).click();
+    await page.waitForURL((url) => {
+      const canonical = (hash) => {
+        const [path, query] = hash.split("?");
+        const params = new URLSearchParams(query);
+        params.sort();
+        return path + "?" + params;
+      };
+      return canonical(url.hash) === canonical(new URL(origin).hash);
+    });
+    await page.waitForFunction((top) =>
+      Math.abs(document.getElementById("paper").scrollTop - top) < 2,
+      offset,
+    );
+    assert.equal(await card.count(), 0);
+    console.log("1920×1080: search owns Escape, and browser history and Back to paper restore the tour's origin.");
+  } finally {
+    await page.close();
+  }
+}
 try {
+  await searchDuringTour();
   for (const width of [1440, 390]) {
     const page = await browser.newPage({
       viewport: { width, height: width < 500 ? 844 : 920 },
@@ -269,6 +364,14 @@ try {
       await page.locator('[data-document="sec-sum"]').waitFor();
       await page.locator('[data-tour="start"]:visible').first().click();
       await landed(1);
+      if (width === 390) {
+        const next = card.getByRole("button", { name: "Next", exact: true });
+        await next.focus();
+        await page.keyboard.press("Control+k");
+        await page.getByRole("combobox", { name: "Search the paper, notes and maps" }).waitFor();
+        await page.keyboard.press("Escape");
+        await page.locator(".tour__next:focus").waitFor();
+      }
       await card.getByRole("button", { name: "Skip tour" }).click();
       await page.waitForURL(new URL("#/read/sec-sum", base).href);
       assert.deepEqual(errors, []);

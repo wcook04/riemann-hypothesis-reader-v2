@@ -1,6 +1,7 @@
 // The header's help button and the question-mark shortcut share this session.
 
 import { useSyncExternalStore } from "react";
+import { captureReadingPlace } from "../family/manuscript";
 
 const KEY = "rh-v2-tour-1";
 
@@ -19,14 +20,17 @@ const set = (next: typeof state) => {
   for (const listener of listeners) listener();
 };
 
+function announceAddress(oldURL: string) {
+  if (oldURL !== location.href)
+    window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: location.href }));
+}
+
 function changeAddress(url: string) {
   const oldURL = window.location.href;
   const next = new URL(url, oldURL);
   if (next.origin !== location.origin || next.href === oldURL) return;
   history.replaceState(history.state, "", next.href);
-  window.dispatchEvent(
-    new HashChangeEvent("hashchange", { oldURL, newURL: next.href }),
-  );
+  announceAddress(oldURL);
 }
 
 const scrollHosts = [
@@ -93,6 +97,8 @@ function focusPath(element: HTMLElement | null): string | undefined {
 
 type Origin = {
   url: string;
+  historyState: unknown;
+  place: ReturnType<typeof captureReadingPlace>;
   x: number;
   y: number;
   focus: HTMLElement | null;
@@ -100,9 +106,37 @@ type Origin = {
   scopedScroll: { selector: string; top: number; left: number }[];
 };
 let origin: Origin | undefined;
+
+function finish() {
+  try {
+    localStorage.setItem(KEY, "1");
+  } catch {
+    /* Keep the tour usable when browser storage is unavailable. */
+  }
+  const start = origin;
+  origin = undefined;
+  set({ running: false, done: true });
+  return start;
+}
+
 export const tour = {
   running: () => state.running,
   navigate: changeAddress,
+  readingHash: () => origin ? new URL(origin.url).hash : location.hash,
+
+  follow(hash: string) {
+    const oldURL = location.href;
+    const start = state.running ? finish() : undefined;
+    // Tour steps reuse the origin entry. Put it back before the deliberate
+    // navigation so Back returns to the reader's passage, with its scroll.
+    if (start) history.replaceState(start.historyState, "", start.url);
+    if (location.hash === hash) {
+      announceAddress(oldURL);
+      return;
+    }
+    location.hash = hash;
+    return start?.place;
+  },
 
   start() {
     if (state.running) return;
@@ -110,8 +144,11 @@ export const tour = {
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    const place = captureReadingPlace();
     origin = {
       url: window.location.href,
+      historyState: { ...history.state, rhReading: place },
+      place,
       x: scrollX,
       y: scrollY,
       focus,
@@ -125,14 +162,7 @@ export const tour = {
   },
   /** Ended by Done, by Skip or by Escape: in each case the reader has seen what it is. */
   end() {
-    try {
-      localStorage.setItem(KEY, "1");
-    } catch {
-      /* Keep the tour usable when browser storage is unavailable. */
-    }
-    set({ running: false, done: true });
-    const start = origin;
-    origin = undefined;
+    const start = finish();
     if (!start) return;
     changeAddress(start.url);
     // Route effects may scroll to an anchor before its lazy source or diagram

@@ -227,7 +227,7 @@ function scrollToTarget(target: HTMLElement) {
       behavior: "instant",
     });
 }
-export default function Tour() {
+export default function Tour({ paused }: { paused: boolean }) {
   const [n, setN] = useState(0),
     [box, setBox] = useState<DOMRect | null>(null),
     [ready, setReady] = useState(false),
@@ -235,6 +235,9 @@ export default function Tour() {
   const [awaiting, setAwaiting] = useState(false),
     [host, setHost] = useState<Element>(document.body);
   const card = useRef<HTMLDivElement>(null);
+  const searchOpen = useRef(paused);
+  const wasPaused = useRef(paused);
+  searchOpen.current = paused;
   const step = steps[n];
   const end = () => tour.end();
   const move = (by: number) => {
@@ -242,15 +245,32 @@ export default function Tour() {
     else if (n + by >= 0) setN(n + by);
   };
   useEffect(() => {
-    tour.navigate(step.at);
     setReady(false);
     setAwaiting(false);
+    let routed = false;
     let found = false;
+    let late = 0;
+    let example = 0;
     const timers: number[] = [];
-    const late = window.setTimeout(() => {
-      if (!found) setAwaiting(true);
-    }, 1800);
+    function demonstrate() {
+      if (!tour.running()) return;
+      if (searchOpen.current) {
+        example = window.setTimeout(demonstrate, 120);
+        return;
+      }
+      const target = step.target();
+      if (target) {
+        if (step.show && target !== paperScroll()) tap(target);
+        step.show?.(target);
+      }
+    }
     function seek() {
+      if (searchOpen.current || !tour.running()) return;
+      if (!routed) {
+        routed = true;
+        tour.navigate(step.at);
+        late = window.setTimeout(() => { if (!found) setAwaiting(true); }, 1800);
+      }
       setHost(tourHost());
       const el = step.target();
       if (!el) return;
@@ -266,18 +286,7 @@ export default function Tour() {
         timers.push(
           window.setTimeout(() => setReady(true), reduced() ? 0 : 175),
         );
-        timers.push(
-          window.setTimeout(
-            () => {
-              const now = step.target();
-              if (now) {
-                if (step.show && now !== paperScroll()) tap(now);
-                step.show?.(now);
-              }
-            },
-            reduced() ? 100 : 680,
-          ),
-        );
+        example = window.setTimeout(demonstrate, reduced() ? 100 : 680);
       }
       const rect = el.getBoundingClientRect();
       setBox((last) =>
@@ -297,6 +306,7 @@ export default function Tour() {
     return () => {
       window.clearInterval(refresh);
       window.clearTimeout(late);
+      window.clearTimeout(example);
       timers.forEach(window.clearTimeout);
       window.removeEventListener("scroll", seek, true);
       window.removeEventListener("resize", seek);
@@ -337,14 +347,19 @@ export default function Tour() {
       Math.round(clamp(pos.top, top, innerHeight - h - EDGE)) + "px";
   }, [box, awaiting, ready, host, step]);
   useEffect(() => {
-    if (ready || awaiting)
-      card.current
-        ?.querySelector<HTMLButtonElement>(".tour__next")
-        ?.focus({ preventScroll: true });
-  }, [n, ready, awaiting, host]);
+    const resuming = wasPaused.current && !paused;
+    wasPaused.current = paused;
+    if (paused || (!ready && !awaiting)) return;
+    // Search returns focus to its opener. If the control was hidden while
+    // Search closed, the resumed step is the next keyboard destination.
+    if (resuming && document.activeElement !== document.body) return;
+    card.current
+      ?.querySelector<HTMLButtonElement>(".tour__next")
+      ?.focus({ preventScroll: true });
+  }, [n, ready, awaiting, host, paused]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !searchOpen.current && !e.defaultPrevented) {
         e.preventDefault();
         e.stopImmediatePropagation();
         end();
@@ -359,6 +374,7 @@ export default function Tour() {
       {box && !awaiting && (
         <div
           aria-hidden="true"
+          hidden={paused}
           className="tour-ring"
           data-travel={travelling ? "" : undefined}
           style={{
@@ -378,8 +394,9 @@ export default function Tour() {
         role="dialog"
         aria-modal="false"
         aria-labelledby="tour-title"
+        hidden={paused}
         data-waiting={shown ? undefined : ""}
-        inert={!shown}
+        inert={paused || !shown}
       >
         <div
           className="tour__dots"
