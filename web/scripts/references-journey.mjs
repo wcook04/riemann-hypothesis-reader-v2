@@ -22,9 +22,9 @@ async function place(page, reference) {
   });
 }
 
-async function run(width) {
+async function run(width, height) {
   const context = await browser.newContext({
-    viewport: { width, height: width > 600 ? 900 : 844 },
+    viewport: { width, height },
     colorScheme: "light",
   });
   const page = await context.newPage();
@@ -178,9 +178,48 @@ async function run(width) {
       await page.evaluate(() => document.activeElement.id),
       "loc-eq:cd",
     );
+
+    const pdf = page.getByRole("link", { name: "PDF", exact: true });
+    const text = page.getByRole("link", { name: "Text", exact: true });
+    const documentLink = page.locator(".pdf-sheet > a");
+    const pdfViewer = page.locator(".pdf-sheet object");
+    async function checkPdf(filename, physicalPage) {
+      await pdf.click();
+      await documentLink.waitFor();
+      const address = `paper/${filename}.pdf#page=${physicalPage}`;
+      assert.equal(await documentLink.getAttribute("href"), address);
+      assert.equal(await pdfViewer.getAttribute("data"), address);
+    }
+    await checkPdf("Rubinstein-short", 3);
+    await text.click();
+    await page.locator('[id="loc-eq:cd"]').waitFor({ state: "attached" });
+
+    const expansion = "box-explicit-zero-expansion";
+    const label = "prop:fixed-power-criterion";
+    const expansionHash =
+      "#/read/sec-box?" + new URLSearchParams({ expansion, owner: expansion, label });
+    const proposition = page.locator('[id="loc-' + label + '"]');
+    await page.goto(new URL(expansionHash, base).href);
+    await proposition.waitFor({ state: "attached" });
+    await checkPdf("Rubinstein-expansions", 26);
+    await page.reload();
+    await documentLink.waitFor();
+    assert.equal(await documentLink.getAttribute("href"), "paper/Rubinstein-expansions.pdf#page=26");
+    await text.click();
+    await page.waitForURL((url) => url.hash === expansionHash);
+    await proposition.waitFor({ state: "attached" });
+    await page.waitForFunction((id) => document.activeElement?.id === id, "loc-" + label);
+
+    // Older PDF links carried the expansion owner without the expansion field.
+    const legacy = "#/read/sec-box?" + new URLSearchParams({ owner: expansion, label, format: "pdf" });
+    await page.goto(new URL(legacy, base).href);
+    await documentLink.waitFor();
+    assert.equal(await documentLink.getAttribute("href"), "paper/Rubinstein-expansions.pdf#page=26");
+    await text.click();
+    await proposition.waitFor({ state: "attached" });
     assert.deepEqual(failures, []);
     console.log(
-      `${width}px: source theorem and two-row equation, exact math, line, history, keyboard, direct jump, modifiers and section link passed`,
+      `${width}px: reference previews, exact jumps, history, keyboard and PDF round trip passed`,
     );
   } finally {
     await context.close();
@@ -247,8 +286,8 @@ async function latePredecessor(width) {
   }
 }
 try {
-  await run(1440);
-  await run(390);
+  await run(1920, 1080);
+  await run(390, 844);
   await latePredecessor(1440);
   await latePredecessor(390);
   // Missing target bodies fall back to their original address. This fixture

@@ -31,7 +31,7 @@ export type Index = {
   title: string;
   sections: Section[];
   expansions: Expansion[];
-  labels: Record<string, Location & { number?: string }>;
+  labels: Record<string, Location & { number?: string; page?: number; pdfPage?: number }>;
   rowLocations: Record<string, Location>;
   overview: Overview;
   primerLinks: { id: string; title: string; needed_at: string[] }[];

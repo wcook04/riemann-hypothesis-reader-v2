@@ -438,6 +438,20 @@ function Reader({
   // expansion. Beside the paper the expansion stays open while the reader
   // moves through other sections; its source passage remains in its own.
   const exp = index.expansions.find((e) => e.id === route.expansion);
+  const pdfLabel = route.label ? index.labels[route.label] : undefined;
+  const pdfExpansionId =
+    pdfLabel?.kind === "section"
+      ? undefined
+      : pdfLabel?.id ?? route.owner ?? (exp?.section === route.section ? exp?.id : undefined);
+  const pdfExpansion = index.expansions.find((item) => item.id === pdfExpansionId);
+  const pdfDocument = pdfExpansion
+    ? index.documents.expansions
+    : index.documents.short;
+  const pdfAddress = pdfPage(
+    pdfDocument,
+    pdfLabel?.pdfPage ?? pdfLabel?.page ?? pdfExpansion?.page ?? entry?.pages,
+  );
+  const pdfTitle = pdfExpansion ? "supplement PDF" : "short-edition PDF";
   const srcPage = exp && manuscript?.pages[exp.section];
   const atSource = !!exp && exp.section === section?.id;
   atSourceRef.current = !exp || atSource;
@@ -507,7 +521,7 @@ function Reader({
   const side = !small && (roomBeside || roomForColumns);
   const sideRef = useRef(side);
   sideRef.current = side;
-  const sideExpansion = side && !!exp && !!expAnchor;
+  const sideExpansion = side && !!exp && !!expAnchor && route.format !== "pdf";
   const columns = sideExpansion && roomForColumns;
   // Changing the columns rewraps the paper. Hold the expansion's source line
   // where the reader last saw it, through the late typesetting pass too.
@@ -644,7 +658,7 @@ function Reader({
   // The passage an expansion beside the paper belongs to keeps the reading
   // margin's bar, and its + Detail names the panel it controls.
   useLayoutEffect(() => {
-    if (!side || !srcPage || !expAnchor || !exp) return;
+    if (!sideExpansion || !srcPage || !expAnchor || !exp) return;
     const mark = marker(srcPage.id, expAnchor);
     const block = mark?.closest("p,li,blockquote");
     mark?.setAttribute("aria-expanded", "true");
@@ -655,7 +669,7 @@ function Reader({
       mark?.removeAttribute("aria-controls");
       block?.classList.remove("expansion-source");
     };
-  }, [side, srcPage, expAnchor, exp]);
+  }, [sideExpansion, srcPage, expAnchor, exp]);
   function showSource() {
     if (srcPage && expAnchor) revealMarker(marker(srcPage.id, expAnchor));
   }
@@ -735,6 +749,10 @@ function Reader({
   }, [page, expPage, owner?.id, anchorId, exp?.id, route.section, autoPick]);
   const shownExpansion = useRef<string | undefined>(undefined);
   useEffect(() => {
+    if (route.format === "pdf") {
+      shownExpansion.current = undefined;
+      return;
+    }
     if (!page || activePanel) return;
     let cancelled = false;
     // Wait for the inline insertion's layout effect before visiting a descendant.
@@ -791,7 +809,7 @@ function Reader({
       cancelled = true;
       cancelAnimationFrame(frame);
     };
-  }, [page, expPage, route.label, anchorId, owner, exp, activePanel]);
+  }, [page, expPage, route.format, route.label, anchorId, owner, exp, activePanel]);
   // Programmatic navigation lands at a section title; passive reading updates
   // the address in place without moving the manuscript or adding history.
   useLayoutEffect(() => {
@@ -1194,19 +1212,17 @@ function Reader({
               </button>
               <div className="edition-controls" aria-label="Paper format">
                 <a
-                  href={href({ ...route, format: undefined })}
+                  href={href({
+                    ...route,
+                    format: undefined,
+                    expansion: route.expansion ?? pdfExpansion?.id,
+                  })}
                   aria-current={route.format !== "pdf" ? "page" : undefined}
                 >
                   Text
                 </a>
                 <a
-                  href={href({
-                    ...route,
-                    format: "pdf",
-                    anchor: undefined,
-                    record: undefined,
-                    expansion: undefined,
-                  })}
+                  href={href({ ...route, format: "pdf" })}
                   aria-current={route.format === "pdf" ? "page" : undefined}
                 >
                   PDF
@@ -1271,18 +1287,18 @@ function Reader({
           {route.format === "pdf" ? (
             <div className="pdf-sheet">
               <a
-                href={pdfPage(index.documents.short, entry?.pages)}
+                href={pdfAddress}
                 target="_blank"
                 rel="noopener"
               >
-                Open the short-edition PDF ↗
+                Open the {pdfTitle} ↗
               </a>
               <object
-                data={pdfPage(index.documents.short, entry?.pages)}
+                data={pdfAddress}
                 type="application/pdf"
-                aria-label="Short reading edition PDF"
+                aria-label={pdfTitle}
               >
-                <a href={index.documents.short}>Download the paper</a>
+                <a href={pdfDocument}>Download the {pdfTitle}</a>
               </object>
             </div>
           ) : !entry ? (
@@ -1461,7 +1477,7 @@ function Reader({
             ) : (
               <PaperSplit key="pair" />
             )}
-            {side && exp && srcPage && expAnchor && (
+            {sideExpansion && exp && srcPage && expAnchor && (
               <div
                 ref={sidePanel}
                 className="rail-expansion"
@@ -1580,7 +1596,14 @@ export function App() {
   });
   const [route, setRoute] = useState(last.current.route);
   const returning = useRef(false);
-  const [searchAt, setSearchAt] = useState<string | null>(null);
+  const [search, setSearch] = useState<{
+    hash: string;
+    opener: HTMLElement | null;
+  } | null>(null);
+  const openSearch = (opener: HTMLElement | null) => {
+    const hash = location.hash;
+    setSearch((open) => open ?? { hash, opener });
+  };
   const tourState = useTour();
   useEffect(() => {
     if (view !== "paper")
@@ -1603,7 +1626,7 @@ export function App() {
         window.scrollTo(0, 0);
       }
       setView(nextView);
-      setSearchAt((openedAt) => (openedAt === location.hash ? openedAt : null));
+      setSearch((open) => (open?.hash === location.hash ? open : null));
       if (nextView === "paper") {
         const next = readRoute(location.hash);
         if (
@@ -1653,7 +1676,8 @@ export function App() {
           !document.querySelector("dialog[open]"))
       ) {
         e.preventDefault();
-        setSearchAt(location.hash);
+        const focus = document.activeElement;
+        openSearch(focus instanceof HTMLElement ? focus : null);
       }
     }
     window.addEventListener("hashchange", sync);
@@ -1674,7 +1698,7 @@ export function App() {
         onReturn={back}
         route={paper ? route : last.current.route}
         view={view}
-        onSearch={() => setSearchAt(location.hash)}
+        onSearch={openSearch}
       />
       {state?.value ? (
         <div className="paper-workspace" hidden={!paper}>
@@ -1727,9 +1751,9 @@ export function App() {
       <Suspense fallback={null}>
         <LeanSourceLayer />
       </Suspense>
-      {searchAt !== null && state?.value && (
+      {search && state?.value && (
         <Suspense fallback={null}>
-          <Search index={state.value} onClose={() => setSearchAt(null)} />
+          <Search opener={search.opener} onClose={() => setSearch(null)} />
         </Suspense>
       )}
       <div

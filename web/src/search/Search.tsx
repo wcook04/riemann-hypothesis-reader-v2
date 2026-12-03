@@ -3,13 +3,13 @@
 import {
   lazy,
   Suspense,
-  useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { useFile, type Index } from "../api";
+import { useFile } from "../api";
 import { leanHref } from "../lean/route";
 import { topicFor, topicProps, useTopics } from "../topics/useTopics";
 import {
@@ -34,9 +34,9 @@ function snippet(value: string) {
   );
 }
 
-type Props = { index: Index; onClose: () => void };
+type Props = { opener: HTMLElement | null; onClose: () => void };
 
-export default function Search({ onClose }: Props) {
+export default function Search({ opener, onClose }: Props) {
   const topics = useTopics();
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -53,12 +53,15 @@ export default function Search({ onClose }: Props) {
   );
   const shown = hits.slice(0, limit);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const host = dialog.current;
     host?.showModal();
-    field.current?.focus();
-    return () => host?.close();
-  }, []);
+    field.current?.focus({ preventScroll: true });
+    return () => {
+      host?.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [opener]);
   const choose = (url: string) => {
     onClose();
     const target = new URLSearchParams(url.split("?")[1]);
@@ -89,6 +92,27 @@ export default function Search({ onClose }: Props) {
       onCancel={(event) => {
         event.preventDefault();
         onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          onClose();
+          return;
+        }
+        if (event.key !== "Tab") return;
+        const first = field.current;
+        const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>(
+          "button:not([tabindex='-1'])",
+        );
+        const last = buttons.item(buttons.length - 1);
+        if (event.shiftKey && event.target === first && last) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && event.target === last && first) {
+          event.preventDefault();
+          first.focus();
+        }
       }}
       onClick={(event) => {
         if (event.target === dialog.current) onClose();

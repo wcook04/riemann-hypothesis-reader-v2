@@ -257,6 +257,17 @@ try {
   await page.goto(address);
   const evidence = page.locator('.right-rail [data-record="' + rid + '"]');
   await evidence.waitFor();
+  const searchButton = page.getByRole("button", { name: "Search the reader" });
+  const search = page.getByRole("combobox", {
+    name: "Search the paper, notes and maps",
+  });
+  await searchButton.click();
+  await search.waitFor();
+  await page.keyboard.press("Escape");
+  await search.waitFor({ state: "detached" });
+  assert.equal(page.url(), address);
+  assert.ok(await evidence.isVisible());
+  assert.ok(await searchButton.evaluate((el) => el === document.activeElement));
   await snapshot("expanded-desktop");
   // The wide layout gives the independently scrolling expansion and
   // companion room to show the graph and several lines of Lean together.
@@ -489,9 +500,6 @@ try {
   }
   await snapshot("evidence-map-phone");
   await page.keyboard.press("Control+k");
-  const search = page.getByRole("combobox", {
-    name: "Search the paper, notes and maps",
-  });
   await search.fill("LFunction_ne_zero_of_half_lt_re");
   await page
     .getByRole("option", { name: /Lean comparison/i })
@@ -499,9 +507,24 @@ try {
     .click();
   await page.waitForURL(/#\/read\/.+record=/);
   await page.locator(".insert--evidence .record").waitFor();
-  await page.getByRole("button", { name: "Search the reader" }).click();
+  const readingAddress = page.url();
+  await searchButton.click();
   await search.waitFor();
+  await search.press("Shift+Tab");
+  const lastScope = page.getByRole("group", { name: "Search within" })
+    .getByRole("button", { name: "Lean", exact: true });
+  assert.ok(await lastScope.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert.ok(await search.evaluate((el) => el === document.activeElement));
+  await search.fill("an unmatched search phrase");
   await page.keyboard.press("Escape");
+  await search.waitFor({ state: "detached" });
+  assert.equal(page.url(), readingAddress);
+  assert.ok(await searchButton.evaluate((el) => el === document.activeElement));
+  await searchButton.click();
+  await page.getByRole("button", { name: "Close search" }).click();
+  await search.waitFor({ state: "detached" });
+  assert.ok(await searchButton.evaluate((el) => el === document.activeElement));
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto(base.href);
   await page.locator(".title-page .prose").waitFor();

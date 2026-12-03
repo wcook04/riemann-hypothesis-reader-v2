@@ -62,6 +62,14 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+def pdf_destination_pages(pdf):
+    listing = subprocess.check_output(["pdfinfo", "-dests", str(pdf)], text=True)
+    return {
+        name: int(page)
+        for page, name in re.findall(r'^\s*(\d+)\s+\[[^\n]*?\]\s+"([^"\n]+)"', listing, re.MULTILINE)
+    }
+
+
 def collect_numbers(root, aux_dir):
     result = {}
     for key in ("short", "expansions", "full"):
@@ -96,6 +104,13 @@ def collect_numbers(root, aux_dir):
             "citations": dict(re.findall(r"^\\bibcite\{([^}]+)\}\{([^}]+)\}", aux, re.MULTILINE)),
         }
         check(result[key]["labels"] and result[key]["citations"], f"no reference metadata in {name}.aux")
+        if key in ("short", "expansions"):
+            # A postponed theorem block can land one page after its AUX label.
+            destinations = pdf_destination_pages(archived)
+            labels = result[key]["labels"]
+            for label, dest in re.findall(r"^\\newlabel\{([^}]+)\}.*\{([^{}]+)\}\{\}\}$", aux, re.MULTILINE):
+                if label in labels and dest in destinations and destinations[dest] != labels[label]["page"]:
+                    labels[label]["pdfPage"] = destinations[dest]
     # Exact source-line-to-PDF-page mapping comes from glyph records in the full
     # edition's SyncTeX output. An unmapped phrase retains its section-level fallback.
     synctex = aux_dir / (DOCS["full"] + ".synctex.gz")
@@ -665,7 +680,7 @@ def build(root, out):
             "kind": e["kind"],
             "section": e["section"],
             "file": f"data/expansion/{eid}.json",
-            "page": numbers["expansions"]["labels"]["exp:" + eid]["page"],
+            "page": labels["exp:" + eid].get("pdfPage", labels["exp:" + eid]["page"]),
             "source": src if src.get("tex_lines") else None,
         }
         if src.get("tex_lines") and src.get("section") in full_by_section:

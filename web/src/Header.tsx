@@ -13,7 +13,7 @@ export function Header({
 }: {
   route: Route;
   view: "paper" | "map" | "archive" | "questions";
-  onSearch: () => void;
+  onSearch: (opener: HTMLButtonElement) => void;
   onReturn: () => void;
 }) {
   function returnToPaper(event: MouseEvent<HTMLAnchorElement>) {
@@ -204,9 +204,9 @@ export function Header({
             aria-label="Search the reader"
             title="Search the reader (⌘/Ctrl K)"
             aria-keyshortcuts="/ Control+k Meta+k"
-            onClick={() => {
+            onClick={(event) => {
               setOpen(false);
-              onSearch();
+              onSearch(event.currentTarget);
             }}
           >
             <svg
