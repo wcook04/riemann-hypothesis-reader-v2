@@ -79,7 +79,7 @@ def supplement_source(short: Path, expansions: list[dict]) -> str:
     chapters = [preamble, r"\begin{document}", r"\title{Expansions of the short edition}",
                 r"\maketitle",
                 r"Each heading names a passage in the short edition. Equation and theorem numbers in references to the paper follow that edition.",
-                r"Adapted from Michael O. Rubinstein's \href{https://hexagonmath.org/2611.01258v2}{outline} (v1.5.6, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). The reading edition revises the exposition and adds proofs, examples and source notes."]
+                r"Adapted from Michael O. Rubinstein's \href{https://hexagonmath.org/2611.01258v2}{outline} (v1.5.6, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). This supplement accompanies Will Cook's reading edition and includes AI-assisted proofs, examples and source notes."]
     for item in sorted(expansions, key=position):
         chapters.append(r"\section{" + item["title"] + r"}\label{exp:" + item["id"] + "}")
         chapters.append(r"\noindent\emph{Opens at \lq\lq " + anchor(item) + "'' in " + titles[item["section"]] + ".}")
