@@ -468,9 +468,14 @@ try {
     const line = inline.locator(".lg__edge").first();
     await line.focus();
     await page.keyboard.press("Enter");
-    const details = inline.getByRole("region", { name: "Connection details" });
-    await details.waitFor();
-    await details.getByRole("button", { name: "Close", exact: true }).click();
+    const edgeGroup = (await line.getAttribute("aria-label")).replace(/^Inspect /, "");
+    const disclosure = inline.getByRole("button", { name: edgeGroup, exact: true });
+    if (await disclosure.count()) {
+      assert.equal(await disclosure.getAttribute("aria-expanded"), "true");
+      await disclosure.click();
+    } else {
+      await inline.locator(".lg__card:focus").waitFor();
+    }
     await inline.locator(".lg__card:not(.lg__subject)").first().click();
     await inline.getByRole("button", { name: "Back to passage" }).click();
     assert.equal(
@@ -494,6 +499,41 @@ try {
       .locator('.lg__subject[data-claim="lean:Main.dirichlet"]')
       .waitFor();
   }
+  for (const width of [1920, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1080 });
+    await page.goto(new URL("#/read/sec-box?anchor=at-02-n034&record=02-t037&pane=map", base).href);
+    const graph = page.getByRole("group", { name: "Passage graph" });
+    const supported = graph.getByRole("button", { name: "Supported by", exact: true });
+    const partial = graph.getByRole("button", { name: "Compared with · partial", exact: true });
+    const members = (header) => header.evaluate((el) =>
+      Array.from(el.closest(".lg__group").querySelectorAll(".lg__card"), (card) => card.textContent.trim()));
+    await supported.waitFor();
+    assert.equal(await graph.getByRole("button", { name: /^All \d+ links$/ }).count(), 0);
+    assert.equal(await graph.getByText("Other outgoing links", { exact: true }).count(), 0);
+    assert.equal((await members(supported)).length, 3);
+    await supported.press("Enter");
+    assert.equal(await supported.getAttribute("aria-expanded"), "true");
+    assert.equal((await members(supported)).length, 4);
+    assert.ok((await members(supported)).includes("The centred prime remainder"));
+    await supported.press("Space");
+    assert.equal(await supported.getAttribute("aria-expanded"), "false");
+    assert.deepEqual(await members(partial), []);
+    await partial.press("Enter");
+    assert.equal(await partial.getAttribute("aria-expanded"), "true");
+    assert.equal((await members(partial)).length, 3);
+    assert.equal(await page.getByRole("region", { name: /^Connections for / }).count(), 0);
+    await shot("expandable-evidence-" + width);
+  }
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto(new URL("#map/evidence/anchor%3Apassage%3Alower-bound", base).href);
+  const large = page.getByRole("button", { name: "Lean comparisons · input", exact: true });
+  await large.click();
+  const roster = page.getByRole("region", { name: "Connections for Lean comparisons · input" });
+  await roster.waitFor();
+  assert.equal(await roster.getByRole("listitem").count(), 12);
+  await page.keyboard.press("Escape");
+  await roster.waitFor({ state: "detached" });
+  assert.ok(await large.evaluate((el) => document.activeElement === el));
   assert.deepEqual(errors, []);
   console.log(
     "Donor proof overview, focused and whole canvases for all three graphs, every node and relation, camera, edge inspection, colours, local navigation and mobile passed.",

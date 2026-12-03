@@ -87,20 +87,36 @@
   gap: 5px;
 }
 
-/* The claims a group has no room for are on the whole map. */
-.lg__more {
-  margin: 0 2px;
-  color: var(--ink-2);
-  font-size: var(--fs-xs);
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
-  text-underline-offset: 0.16em;
-  white-space: nowrap;
+.lg__cards[hidden] {
+  display: none;
 }
 
-.lg__more:hover {
+/* FocusGraph's group name, count and disclosure sign, in the local map's style. */
+.lg__grouphead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lg__grouphead:hover,
+.lg__grouphead[aria-expanded="true"] {
   color: var(--ink);
+}
+
+.lg__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg__count,
+.lg__sign {
+  flex: none;
+  font-weight: 500;
 }
 
 /* A card is as wide as its title when its column has the room, so the title is on one line. */
@@ -294,8 +310,7 @@
 .lg__detail li + li {
   margin-top: 0.7rem;
 }
-.lg__detail li button,
-.lg__more {
+.lg__detail li button {
   border: 0;
   background: none;
   padding: 0;

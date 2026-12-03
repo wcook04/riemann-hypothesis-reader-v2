@@ -3,7 +3,7 @@ import { useTopics, topicFor } from "../topics/useTopics";
 import { Rich } from "../archive/Rich";
 import { useFile } from "../api";
 import type { Outline, Catalog } from "../archive/model";
-import { LocalGraph, graphModel, shownRows } from "./LocalGraph";
+import { LocalGraph, connectionRows, graphModel } from "./LocalGraph";
 import { address, relation, type MapData } from "./model";
 import "./map.css";
 import "./graph-cards.css";
@@ -65,7 +65,7 @@ export function Neighborhood({
   // dock never takes height from the drawing and the card stays under a stationary pointer.
   const lines = useMemo(() => {
     const seen = new Set<string>();
-    return shownRows(model)
+    return connectionRows(model)
       .filter((row) => row.why !== row.node.title)
       .filter((row) => {
         const key = row.node.id + "\u0000" + row.why;
@@ -125,7 +125,6 @@ export function Neighborhood({
         subject={active}
         model={model}
         home={[id]}
-        moreHref={address(map.kind, active)}
         onOpen={jump}
         onHeight={size}
         onNote={say}

@@ -4,8 +4,8 @@
 // and a group's heading says the relation in two or three plain words ("Supported by",
 // "Examples", "Answers"), so a card holds a title and nothing else. One arrow per group points
 // right, toward the claim that the group bears on. Claims that go with the middle one sit under it.
-// A group shows three claims at most; a link under them opens the whole map for the rest. How a
-// neighbour is linked to the middle claim is said in a sentence under the drawing while the
+// Group headings expand their cards, following the Library reader's FocusGraph disclosure.
+// How a neighbour is linked to the middle claim is said in a sentence under the drawing while the
 // pointer is on its card (onNote).
 //
 // After the Library reader's focus graph (lean-exposition site/src/map/FocusGraph.tsx, Apache-2.0):
@@ -21,6 +21,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -28,7 +29,7 @@ import {
 } from "react";
 import { type Edge, relation } from "./model";
 import { graphWheel } from "./graphWheel";
-import { cameraMotion, zoomAt, type View } from "./engine/camera";
+import { cameraMotion, revealBox, zoomAt, type View } from "./engine/camera";
 
 export interface ClaimNode {
   id: string;
@@ -55,8 +56,6 @@ interface Props {
   subject: string;
   /** The claims of the sentence in hand, while another claim is in the middle: their cards are marked as the way back. */
   home?: readonly string[];
-  /** Where the claims a group has no room for can be seen: the whole map, on this claim. */
-  moreHref: string;
   onOpen(claim: string): void;
   /** What to say under the drawing: the claim under the pointer and why it is linked, or nothing. */
   onNote?(note: { id: string; title: string; text: string } | null): void;
@@ -90,7 +89,8 @@ const FITS = [1.1, 1.05, 1, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64, 0.6];
 const MARGIN = 12;
 /** The world's side padding in local-graph.css. */
 const PAD = 14;
-/** The most claims one group shows. No sentence's own graph has a larger group; a claim opened from the graph can. */
+/** As in FocusGraph, longer lists open beside the drawing. */
+const LIST_ABOVE = 8;
 
 /** The groups around the subject, as the drawing lays them out. Shared with the caption under the
     drawing (Neighborhood), which reserves one line per card it can show. */
@@ -136,27 +136,8 @@ export function graphModel(
     if (!previous) rows.push({ node, why });
     else if (previous.why !== why) previous.why += " " + why;
   }
-  // The Library focus graph leaves named groups in the canvas and opens the
-  // members of a large group beside it. Keep two previews and a named group
-  // for the remaining categories so a many-way comparison still fits.
-  const sideGroups = (side: Group["side"]) => {
-    const list = [...groups.values()].filter((g) => g.side === side);
-    if (list.length <= 3) return list;
-    const [first, second, ...others] = list;
-    return [
-      first,
-      second,
-      {
-        key: side + ":others",
-        side,
-        label:
-          side === "before" ? "Other incoming links" : "Other outgoing links",
-        rows: others.flatMap((g) =>
-          g.rows.map((r) => ({ ...r, why: g.label + " · " + r.why })),
-        ),
-      },
-    ];
-  };
+  const sideGroups = (side: Group["side"]) =>
+    [...groups.values()].filter((g) => g.side === side);
   return {
     center: byId.get(subject),
     before: sideGroups("before"),
@@ -165,26 +146,23 @@ export function graphModel(
   };
 }
 
-/** How many claims a group shows: one when its side has more than five, else three. */
-export function shownIn(groups: readonly Group[], g: Group) {
-  return groups
-    .filter((other) => other.side === g.side)
-    .reduce((n, other) => n + other.rows.length, 0) > 5
-    ? 1
-    : 3;
+/** On crowded sides, keep the later relation names visible as folded groups. */
+function previewCount(groups: readonly Group[], group: Group) {
+  const side = groups.filter((other) => other.side === group.side);
+  if (side.length > 3 && side.indexOf(group) >= 2) return 0;
+  return side.reduce((n, other) => n + other.rows.length, 0) > 5 ? 1 : 3;
 }
 
-/** Every card a pointer or the keyboard can reach, with the sentence it says under the drawing. */
-export function shownRows(model: ReturnType<typeof graphModel>) {
-  const groups = [...model.before, ...model.after];
-  return groups.flatMap((g) => g.rows.slice(0, shownIn(groups, g)));
+/** Include folded cards so their caption space stays stable through expansion. */
+export function connectionRows(model: ReturnType<typeof graphModel>) {
+  return [...model.before, ...model.after, ...(model.beside ? [model.beside] : [])]
+    .flatMap((group) => group.rows);
 }
 
 export function LocalGraph({
   model,
   subject,
   home,
-  moreHref,
   onOpen,
   onNote,
   onHeight,
@@ -192,6 +170,8 @@ export function LocalGraph({
 }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLElement>(null);
+  const id = useId();
   const cam = useRef({ x: 0, y: 0, k: 1 });
   const auto = useRef(true);
   const [wires, setWires] = useState<{
@@ -200,6 +180,7 @@ export function LocalGraph({
     list: Wire[];
   } | null>(null);
   const [listed, setListed] = useState<string | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
   const [hot, setHot] = useState<string | null>(null);
   // The parent's callbacks are read when called, not when the fit is made: a parent that passes a
   // new function on each render (a hover re-renders it) must not make a new fit, which would re-run
@@ -416,6 +397,8 @@ export function LocalGraph({
   useLayoutEffect(() => {
     auto.current = true;
     stage.current?.removeAttribute("data-moved");
+    setOpened(null);
+    setListed(null);
     frame();
     // The card that was selected is now the one in the middle: the keyboard stays on it.
     if (refocus.current)
@@ -424,6 +407,35 @@ export function LocalGraph({
         ?.focus({ preventScroll: true });
     refocus.current = false;
   }, [subject, frame]);
+
+  useLayoutEffect(() => {
+    if (!opened) return;
+    if (auto.current) {
+      frame();
+      return;
+    }
+    const s = stage.current;
+    const w = world.current;
+    const group = w?.querySelector(`.lg__group[data-group="${CSS.escape(opened)}"]`);
+    if (!s || !w || !group) return;
+    measure();
+    const a = w.getBoundingClientRect();
+    const b = group.getBoundingClientRect();
+    const { k } = cam.current;
+    const goal = revealBox({
+      x0: (b.left - a.left) / k, x1: (b.right - a.left) / k,
+      y0: (b.top - a.top) / k, y1: (b.bottom - a.top) / k,
+    }, {
+      width: s.clientWidth,
+      height: s.clientHeight,
+      insets: { top: MARGIN, right: MARGIN, bottom: MARGIN, left: MARGIN },
+    }, cam.current, K_MIN);
+    if (goal) motion.move(cam.current, goal);
+  }, [opened, frame, measure, motion]);
+
+  useLayoutEffect(() => {
+    if (listed) list.current?.focus();
+  }, [listed]);
 
   const zoomBy = useCallback((factor: number, animate = false, cx?: number, cy?: number) => {
     const s = stage.current!;
@@ -551,6 +563,7 @@ export function LocalGraph({
       onClick={() => {
         if (suppress.current) return;
         setListed(null);
+        setOpened(null);
         refocus.current = !center;
         onOpen(node.id);
       }}
@@ -562,32 +575,60 @@ export function LocalGraph({
       <span className="claim__title">{node.title}</span>
     </button>
   );
-  const groups = [...model.before, ...model.after];
+  const groups = [...model.before, ...model.after, ...(model.beside ? [model.beside] : [])];
   const selectedGroup = groups.find((g) => g.key === listed);
-  const limit = (g: Group) => shownIn(groups, g);
-  const group = (g: Group) => (
-    <div
-      key={g.key}
-      className="lg__group"
-      data-group={g.key}
-      data-side={g.side}
-    >
-      <p className="lg__label">{g.label}</p>
-      <div className="lg__cards">
-        {g.rows.slice(0, limit(g)).map((row) => card(row.node, row.why))}
+  const groupElement = (key: string) =>
+    world.current?.querySelector<HTMLElement>(`.lg__group[data-group="${CSS.escape(key)}"]`);
+  const collapsible = (g: Group) => g.rows.length > previewCount(groups, g);
+  const expanded = (g: Group) => g.key === opened || g.key === listed;
+  const membersId = (g: Group) => `${id}-${groups.indexOf(g)}-members`;
+  const closeList = () => {
+    if (listed) groupElement(listed)?.querySelector<HTMLButtonElement>(".lg__grouphead")
+      ?.focus({ preventScroll: true });
+    setListed(null);
+  };
+  function toggle(g: Group) {
+    if (suppress.current) return;
+    if (!collapsible(g)) {
+      groupElement(g.key)?.querySelector<HTMLButtonElement>(".lg__card")
+        ?.focus({ preventScroll: true });
+      return;
+    }
+    if (g.rows.length > LIST_ABOVE) {
+      if (listed === g.key) closeList();
+      else setListed(g.key);
+      return;
+    }
+    setListed(null);
+    setOpened(opened === g.key ? null : g.key);
+  }
+  const group = (g: Group) => {
+    const limit = g.key === opened ? g.rows.length : previewCount(groups, g);
+    return (
+      <div key={g.key} className="lg__group" data-group={g.key} data-side={g.side}>
+        {collapsible(g) ? (
+          <button
+            type="button"
+            className="lg__label lg__grouphead"
+            aria-expanded={expanded(g)}
+            aria-controls={g.rows.length <= LIST_ABOVE || g.key === listed ? membersId(g) : undefined}
+            aria-label={g.label}
+            aria-description={`${g.rows.length} connections`}
+            onClick={() => toggle(g)}
+          >
+            <span>{g.label}</span>
+            <span className="lg__count" aria-hidden="true">{g.rows.length}</span>
+            <span className="lg__sign" aria-hidden="true">{expanded(g) ? "−" : "+"}</span>
+          </button>
+        ) : (
+          <p className="lg__label">{g.label}</p>
+        )}
+        <div className="lg__cards" id={g.rows.length <= LIST_ABOVE ? membersId(g) : undefined} hidden={!limit}>
+          {g.rows.slice(0, limit).map((row) => card(row.node, row.why))}
+        </div>
       </div>
-      {g.rows.length > limit(g) && (
-        <button
-          type="button"
-          className="lg__more"
-          aria-expanded={listed === g.key}
-          onClick={() => setListed(listed === g.key ? null : g.key)}
-        >
-          All {g.rows.length} links
-        </button>
-      )}
-    </div>
-  );
+    );
+  };
   if (!model.center) return null;
   const shape =
     model.before.length && model.after.length
@@ -635,22 +676,22 @@ export function LocalGraph({
               viewBox={`0 0 ${wires.w} ${wires.h}`}
               aria-label="Passage connections"
             >
-              {wires.list.map((wire) => (
+              {wires.list.map((wire) => {
+                const related = groups.find((g) => g.key === wire.key);
+                if (!related) return null;
+                return (
                 <g
                   key={wire.key}
                   role="button"
                   tabIndex={0}
-                  aria-label={
-                    "Inspect " +
-                    (groups.find((g) => g.key === wire.key)?.label ||
-                      "connections")
-                  }
+                  aria-label={"Inspect " + related.label}
+                  aria-expanded={collapsible(related) ? expanded(related) : undefined}
                   className="lg__edge"
-                  onClick={() => setListed(wire.key)}
+                  onClick={() => toggle(related)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setListed(wire.key);
+                      toggle(related);
                     }
                   }}
                 >
@@ -662,7 +703,8 @@ export function LocalGraph({
                   />
                   {wire.head && <path className="wire-head" d={wire.head} />}
                 </g>
-              ))}
+                );
+              })}
             </svg>
           )}
         </div>
@@ -699,10 +741,22 @@ export function LocalGraph({
         </div>
       </div>
       {selectedGroup && (
-        <section className="lg__detail" aria-label="Connection details">
+        <section
+          className="lg__detail"
+          id={membersId(selectedGroup)}
+          ref={list}
+          tabIndex={-1}
+          aria-label={`Connections for ${selectedGroup.label}`}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            event.stopPropagation();
+            closeList();
+          }}
+        >
           <header>
             <strong>{selectedGroup.label}</strong>
-            <button onClick={() => setListed(null)}>Close</button>
+            <button onClick={closeList}>Back to the graph</button>
           </header>
           <ul>
             {selectedGroup.rows.map((row, i) => (
@@ -719,7 +773,6 @@ export function LocalGraph({
               </li>
             ))}
           </ul>
-          <a href={moreHref}>Open all recorded connections →</a>
         </section>
       )}
     </>
