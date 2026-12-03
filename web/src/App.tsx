@@ -59,6 +59,7 @@ import {
   visitSection,
   captureReadingPlace,
   restoreReadingPlace,
+  retainingManuscriptPlace,
 } from "./family/manuscript";
 import { MapInset } from "./MapInset";
 
@@ -849,6 +850,7 @@ function Reader({
       if (
         !paper?.offsetParent ||
         settlingSection.current ||
+        retainingManuscriptPlace(paper) ||
         address.section !== route.section ||
         (location.hash && !location.hash.startsWith("#/read/")) ||
         address.anchor ||

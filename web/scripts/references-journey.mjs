@@ -11,6 +11,17 @@ const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || undefined,
 });
 
+async function place(page, reference) {
+  // End the initial heading landing before synthetic scrollIntoView, just
+  // as the reader's first key or pointer input would.
+  await reference.focus();
+  await page.keyboard.press("Shift");
+  return reference.evaluate((link) => {
+    link.scrollIntoView({ block: "center" });
+    return link.getBoundingClientRect().top;
+  });
+}
+
 async function run(width) {
   const context = await browser.newContext({
     viewport: { width, height: width > 600 ? 900 : 844 },
@@ -25,14 +36,10 @@ async function run(width) {
   const openSection = async (part) => {
     await page.goto(new URL(`#/read/${part}`, base).href);
     await page.locator(`[data-document="${part}"]`).waitFor();
+    await page
+      .locator('#paper [data-document="begin"]')
+      .waitFor({ state: "attached" });
     await page.evaluate(() => document.fonts.ready);
-  };
-  const place = async (element) => {
-    await element.evaluate((link) => {
-      link.scrollIntoView({ block: "center" });
-      link.focus({ preventScroll: true });
-    });
-    return element.evaluate((link) => link.getBoundingClientRect().top);
   };
   const shot = async (name) => {
     if (shots)
@@ -43,7 +50,7 @@ async function run(width) {
   try {
     await openSection("sec-landau");
     const theorem = source("sec-landau", "thm:criterion");
-    const before = await place(theorem);
+    const before = await place(page, theorem);
     const address = page.url();
     const destination = await theorem.getAttribute("href");
     await theorem.press("Enter");
@@ -109,7 +116,7 @@ async function run(width) {
 
     await openSection("sec-seesaw");
     const equation = source("sec-seesaw", "eq:sfin");
-    await place(equation);
+    await place(page, equation);
     await equation.click();
     await card.waitFor();
     const original = page
@@ -154,7 +161,7 @@ async function run(width) {
     // that very label again. Its jump has to work at an unchanged address.
     await page.goto(new URL("#/read/sec-sum?label=eq%3Acd", base).href);
     const same = source("sec-sum", "eq:cd");
-    await place(same);
+    await place(page, same);
     await same.click();
     await card.waitFor();
     await card.getByRole("link", { name: "Go to Equation (2.4)" }).click();
@@ -179,9 +186,71 @@ async function run(width) {
     await context.close();
   }
 }
+
+async function latePredecessor(width) {
+  const page = await browser.newPage({
+    viewport: { width, height: width > 600 ? 900 : 844 },
+    colorScheme: "light",
+  });
+  let release;
+  const earlier = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/data/section/sec-list.json", async (request) => {
+    await earlier;
+    await request.continue();
+  });
+  try {
+    await page.goto(new URL("#/read/sec-landau", base).href);
+    const source = page
+      .locator('[data-document="sec-landau"] a[data-label="thm:criterion"]')
+      .first();
+    await source.waitFor({ state: "attached" });
+    await page
+      .locator('#paper [data-document="front"]')
+      .waitFor({ state: "attached" });
+    await page
+      .locator('#paper [data-document="begin"]')
+      .waitFor({ state: "attached" });
+    await page.evaluate(() => document.fonts.ready);
+    await place(page, source);
+    await page.keyboard.press("Enter");
+    await page.locator(".ref-inset").waitFor();
+    const predecessor = page.locator('#paper [data-document="sec-list"]');
+    assert.equal(await predecessor.count(), 0);
+    const before = await source.evaluate((link) => link.getBoundingClientRect().top);
+    const address = page.url();
+    release();
+    await predecessor.waitFor({ state: "attached" });
+    await page.waitForFunction(
+      () => !document.getElementById("paper").style.overflowAnchor,
+    );
+    await page.evaluate(() => document.fonts.ready);
+    const after = await source.evaluate((link) => link.getBoundingClientRect().top);
+    assert.ok(
+      Math.abs(after - before) <= 2,
+      `late predecessor moved the referring line from ${before} to ${after}`,
+    );
+    assert.equal(page.url(), address);
+    assert.equal(
+      await page
+        .locator(".ref-inset__go")
+        .evaluate((link) => link === document.activeElement),
+      true,
+    );
+    console.log(
+      `${width}px: reference line and focus held as the earlier section arrived`,
+    );
+  } finally {
+    release();
+    await page.close();
+  }
+}
 try {
   await run(1440);
   await run(390);
+  await latePredecessor(1440);
+  await latePredecessor(390);
   // Missing target bodies fall back to their original address. This fixture
   // changes only the fetched statement's source id, retaining the index and link.
   const missing = await browser.newContext();
