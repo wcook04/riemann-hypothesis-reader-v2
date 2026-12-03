@@ -1,6 +1,6 @@
 # The editions
 
-The [short paper](Rubinstein-short.pdf) follows the argument from the zero criterion to the nonvanishing statement for every Dirichlet character. The [supplement](Rubinstein-expansions.pdf) collects its 106 phrase-linked expansions. The [full reading edition](Rubinstein-full-edition.pdf) preserves the longer derivations and the earlier wording. Read its [correction concerning the limiting coefficient](ERRATA.md).
+The [short paper](Rubinstein-short.pdf) follows the argument from the zero criterion to the nonvanishing statement for every Dirichlet character. The [supplement](Rubinstein-expansions.pdf) collects its 109 phrase-linked expansions. The [full reading edition](Rubinstein-full-edition.pdf) preserves the longer derivations and the earlier wording. Read its [correction concerning the limiting coefficient](ERRATA.md).
 
 Michael O. Rubinstein’s [licensed original outline, v1.5.6](rh-outline-v1.5.6.pdf), runs to 48 pages. The editors compared the later 49-page v1.5.7 with the reading editions. The [source and licence record](../provenance/sources.json) identifies both versions and gives their file hashes.
 

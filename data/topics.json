@@ -362,6 +362,12 @@
       "box-boundary-residues": [
         "analytic-reduction"
       ],
+      "box-fourth-power-average": [
+        "analytic-reduction"
+      ],
+      "box-fifth-power-sampling": [
+        "analytic-reduction"
+      ],
       "density-classical-comparisons": [
         "analytic-reduction"
       ],
@@ -444,6 +450,9 @@
         "main-inequality"
       ],
       "det-product-prelim": [
+        "main-inequality"
+      ],
+      "det-selected-subspace": [
         "main-inequality"
       ],
       "det-construction": [

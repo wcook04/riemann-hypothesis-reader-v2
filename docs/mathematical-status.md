@@ -12,6 +12,10 @@ Andrew Sutherland built the readable edition at commit `72fead10` using Lean 4.3
 
 The formal prime-sum bound holds for every positive multiple Q of 18480 and every prime d congruent to Q/2 − 1 modulo Q. For each $\varepsilon>0$ and sufficiently large real $y$, the centred remainder satisfies $R(y)\le y^{-1/2+\varepsilon}$. When ruling out a particular zero, the argument first fixes a box containing it, then chooses one prime for which *every* twist in the box is zero-free. Only then does it use the large-y threshold for that prime. To treat a character modulo q, the endpoint uses Q = 18480q. The choice and the threshold can therefore depend on the argument’s earlier parameters. [One-sided estimate and passage to the character’s modulus](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L196-L275)
 
+## Sampling at fourth and fifth powers
+
+The pointwise bound above implies the fourth-power average in Olga Holtz’s criterion. The supplement shows why the sampled sum controls the continuous integral of the remainder and how the same Landau argument applies to that integral. A further expansion uses cancellation over primes to prove the analogous fifth-power criterion. Both are ordinary deductions alongside the pinned proof. The supplement also compares Holtz’s determinant identity on a selected space with the completed determinant in Theorem C. Holtz leaves the signed finite-place estimate for her construction as an arithmetic input. [RH v2 supplement](../paper/Rubinstein-expansions.pdf) · [Holtz, The Riemann Hypothesis for humans](https://arxiv.org/abs/2612.03144v1)
+
 ## What the numerical examples settle
 
 | Example | Result and scope |
