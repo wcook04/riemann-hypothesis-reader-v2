@@ -16,7 +16,13 @@ import {
   type Outline,
   type Result,
 } from "./model";
-import { Rich, leanUrl, type Links, type Calculations } from "./Rich";
+import {
+  CitationLocator,
+  Rich,
+  leanUrl,
+  type Links,
+  type Calculations,
+} from "./Rich";
 import { Neighborhood } from "./Neighborhood";
 import { useTopics, topicFor, topicProps } from "../topics/useTopics";
 import "./archive.css";
@@ -77,7 +83,7 @@ function Citations({
             .trim();
           return (
             <li key={i}>
-              <Rich text={text} links={links} />
+              <CitationLocator text={text} links={links} />
               {urls.length > 0 && (
                 <div className="archive-cite-links">
                   <strong>Cited sources</strong>{" "}

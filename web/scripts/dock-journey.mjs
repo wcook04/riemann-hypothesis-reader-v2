@@ -115,6 +115,13 @@ try {
     await geometry.nth(1).waitFor();
     await page.evaluate(() => document.fonts.ready);
     assert.match(await lead.innerText(), /boundary value/i);
+    const noteMath = lead.locator("math");
+    assert.ok((await noteMath.count()) > 0);
+    assert.equal(
+      await lead.locator('math[data-math-renderer="katex"]').count(),
+      await noteMath.count(),
+      "The rendered passage annotation uses KaTeX for every formula",
+    );
     assert.match(
       await selected
         .locator("[data-inline-lean]")
@@ -193,6 +200,7 @@ try {
       assert.ok(tall.lean > compact.lean + 100, "The spare height goes to Lean");
       assert.ok(tall.padding <= 28, "The graph keeps only its camera margin");
       await page.setViewportSize({ width, height });
+      await fittedCompanion(selected);
     }
     if (phone) {
       await page.setViewportSize({ width: 320, height });

@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import katex from "katex";
 import { address, originalPlace, routeFrom } from "../src/archive/model.ts";
-import { protectMath } from "../src/archive/protectMath.ts";
+import {
+  protectMath,
+  splitUnclosedEnvironment,
+} from "../src/archive/protectMath.ts";
 const data = (name) =>
   JSON.parse(
     readFileSync(new URL("../../data/" + name + ".json", import.meta.url)),
@@ -64,4 +68,59 @@ test("the original reader keeps inline and display mathematics distinct inside a
     { tex: "x^2", display: false },
     { tex: "F(s)=1/s.", display: true },
   ]);
+});
+
+test("escaped TeX delimiters typeset outside code and leave incomplete spans literal", () => {
+  const code = "`" + String.raw`\(x\)` + "`";
+  const fence = "```tex\n" + String.raw`\[y\]` + "\n```";
+  const unmatched = String.raw`\[unclosed`;
+  const doubled = String.raw`\\(escaped\\)`;
+  const { text, spans } = protectMath(
+    [
+      String.raw`\(x^2\)`,
+      String.raw`\[F(s)=1/s.\]`,
+      code,
+      fence,
+      unmatched,
+      doubled,
+    ].join("\n"),
+  );
+  assert.deepEqual(spans, [
+    { tex: "x^2", display: false },
+    { tex: "F(s)=1/s.", display: true },
+  ]);
+  for (const literal of [code, fence, unmatched, doubled])
+    assert.ok(text.includes(literal));
+});
+
+test("citation locators typeset complete source formulas and preserve truncated TeX", () => {
+  const notes = data("record/annotations").annotations;
+  for (const [anchor, question, complete] of [
+    ["eq:nsize", "r4-field-degree-floor", false],
+    ["eq:nsize", "r5-source-level-lower-bound", true],
+    ["eq:nsize", "r5-weyl-cross-block-pairs", true],
+    ["eq:vdim", "literature-mass-level-dimension", false],
+    ["eq:vdim", "class-count-mass-and-level", true],
+  ]) {
+    const item = notes.find((note) => note.anchor_id === anchor);
+    const answer = item.questions.find((q) => q.id === question);
+    const locator = answer.evidence.find(
+      ({ locator }) => locator.includes("The quoted passage begins:"),
+    ).locator;
+    const excerpt = splitUnclosedEnvironment(locator);
+    const { spans } = protectMath(locator);
+    if (complete) {
+      assert.equal(excerpt, undefined);
+      assert.equal(spans.length, 1);
+      assert.equal(spans[0].display, true);
+      assert.match(
+        katex.renderToString(spans[0].tex, { output: "mathml" }),
+        /<math\b/,
+      );
+    } else {
+      assert.equal(spans.length, 0);
+      assert.match(excerpt.tex, /^\\begin\{equation\}/);
+      assert.equal(excerpt.prose + excerpt.tex, locator);
+    }
+  }
 });

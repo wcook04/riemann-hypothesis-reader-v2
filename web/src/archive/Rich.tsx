@@ -1,7 +1,11 @@
 import { leanHref } from "../lean/route";
 import { Fragment, type ReactNode } from "react";
 import katex from "katex";
-import { protectMath, type MathSpan } from "./protectMath";
+import {
+  protectMath,
+  splitUnclosedEnvironment,
+  type MathSpan,
+} from "./protectMath";
 import { address, type Catalog, type Outline } from "./model";
 import type { TopicData } from "../topics/useTopics";
 
@@ -65,6 +69,7 @@ export function ArchiveMath({
   return (
     <span
       className={display ? "archive-display" : undefined}
+      data-math-renderer="katex"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -105,4 +110,18 @@ function tokens(text: string, spans: MathSpan[], links: Links): ReactNode[] {
 export function Rich({ text, links }: { text: string; links: Links }) {
   const { text: escaped, spans } = protectMath(text);
   return <>{tokens(escaped, spans, links)}</>;
+}
+
+export function CitationLocator({ text, links }: { text: string; links: Links }) {
+  const excerpt = splitUnclosedEnvironment(text);
+  return (
+    <>
+      <Rich text={excerpt?.prose ?? text} links={links} />
+      {excerpt && (
+        <pre style={{ whiteSpace: "pre-wrap" }}>
+          <code>{excerpt.tex}</code>
+        </pre>
+      )}
+    </>
+  );
 }

@@ -1,10 +1,8 @@
 // TeX math: protection before Markdown parsing and KaTeX rendering after.
 //
-// Math is located with Pandoc's `tex_math_dollars` rules and replaced by
-// private-use placeholders, so the Markdown parser never sees TeX (a `|` in
-// `$\nu=\mu|_K$` must not split a table cell, `_` and `*` must not become
-// emphasis). After Markdown rendering and sanitisation the placeholders are
-// replaced by KaTeX output, which our own code generates with `trust: false`.
+// Dollar-delimited math follows Pandoc's `tex_math_dollars` rules. The archive
+// also retains explicit TeX delimiters in source citations. Private-use
+// placeholders keep math out of the prose tokenizer until KaTeX typesets it.
 
 export interface MathSpan {
   tex: string;
@@ -28,8 +26,8 @@ const isDigit = (c: string | undefined) =>
   c !== undefined && c >= "0" && c <= "9";
 
 /**
- * Replace each `$…$` / `$$…$$` span with a placeholder. Fenced code blocks and
- * backtick code spans are left alone; `\$` stays a literal dollar.
+ * Replace complete dollar-delimited and escaped TeX spans with placeholders.
+ * Fenced code blocks and backtick code spans are left alone.
  * `spans` is appended to, so several texts can share one numbering.
  */
 export function protectMath(
@@ -72,6 +70,20 @@ export function protectMath(
       continue;
     }
     if (c === "\\" && i + 1 < n) {
+      const opening = src[i + 1];
+      if (opening === "(" || opening === "[") {
+        const display = opening === "[";
+        const close = findEscapedClose(src, i + 2, opening, display ? "]" : ")");
+        if (close > i + 2) {
+          const tex = src.slice(i + 2, close).trim();
+          if (tex) {
+            spans.push({ tex, display });
+            out += placeholder(spans.length - 1, display);
+            i = close + 2;
+            continue;
+          }
+        }
+      }
       out += src.slice(i, i + 2);
       i += 2;
       continue;
@@ -115,6 +127,30 @@ export function protectMath(
     i++;
   }
   return { text: out, spans };
+}
+
+function findEscapedClose(
+  src: string,
+  from: number,
+  opening: string,
+  closing: string,
+) {
+  for (let i = from; i < src.length; i++) {
+    if (src[i] !== "\\") continue;
+    const next = src[++i];
+    if (next === closing) return i - 1;
+    if (next === opening) break;
+  }
+  return -1;
+}
+
+// Archived evidence sometimes quotes the opening of a source environment verbatim.
+export function splitUnclosedEnvironment(src: string) {
+  const begin = /(?<!\\)\\begin\{([a-z]+\*?)\}/i.exec(src);
+  if (!begin) return;
+  const end = `\\end{${begin[1]}}`;
+  if (src.includes(end, begin.index + begin[0].length)) return;
+  return { prose: src.slice(0, begin.index), tex: src.slice(begin.index) };
 }
 
 function findClose(src: string, from: number, display: boolean): number {

@@ -9,8 +9,9 @@ from urllib.parse import urlsplit
 
 
 class Markup(HTMLParser):
-    def __init__(self):
+    def __init__(self, *, annotation=False):
         super().__init__()
+        self.annotation = annotation
         self.marks = Counter()
         self.math = 0
         self.errors = []
@@ -24,6 +25,10 @@ class Markup(HTMLParser):
                 self.errors.append("unlabelled evidence control")
         if tag == "math":
             self.math += 1
+            if self.annotation and attr.get("data-math-renderer") != "katex":
+                self.errors.append("annotation formula bypassed KaTeX")
+        if self.annotation and tag == "span" and "math" in attr.get("class", "").split():
+            self.errors.append("unrendered annotation formula")
         if tag == "merror" or "katex-error" in attr.get("class", "").split():
             self.errors.append("formula failed to render")
         if attr.get("data-target-id") and attr.get("data-target-kind") in ("section", "expansion"):
@@ -149,14 +154,16 @@ def check(site):
     locations = {}
     opened = Counter()
     formulas = 0
+    annotation_formulas = 0
     for group, kind in (("sections", "section"), ("expansions", "expansion")):
         for item in index[group]:
             doc = read(site / item["file"])
             owner = doc["id"]
             assert owner == item["id"], item["file"]
             check_context(site, doc, index, destinations)
-            markup = Markup()
+            markup = Markup(annotation=kind == "expansion")
             markup.feed(doc["html"])
+            annotations = Markup(annotation=True)
             assert markup.marks == Counter(doc["anchors"].keys()), f"{owner}: controls differ from the data"
             for anchor, entry in doc["anchors"].items():
                 opened.update(entry["expansions"])
@@ -165,13 +172,20 @@ def check(site):
                     locations[rid] = {"kind": kind, "id": owner, "anchor": anchor}
             for rid, row in doc["records"].items():
                 assert locations.get(rid, {}).get("id") == owner, f"{rid}: inaccessible"
-                markup.feed(row["html"])
+                for field in ("html", "statementHtml", "referenceHtml"):
+                    annotations.feed(row.get(field, ""))
                 for qa in row.get("questionsHtml", []):
-                    markup.feed(qa["question"])
-                    markup.feed(qa["answer"])
+                    annotations.feed(qa["question"])
+                    annotations.feed(qa["answer"])
             assert not markup.errors, (owner, markup.errors)
-            assert not markup.targets - owners, (owner, markup.targets - owners)
-            formulas += markup.math
+            assert not annotations.errors, (owner, annotations.errors)
+            targets = markup.targets | annotations.targets
+            assert not targets - owners, (owner, targets - owners)
+            annotation_formulas += annotations.math
+            if kind == "expansion":
+                annotation_formulas += markup.math
+            else:
+                formulas += markup.math
     assert locations == index["rowLocations"], "published deep links differ from the rendered anchors"
     assert opened == Counter(row["id"] for row in index["expansions"]), "each expansion needs a source control"
     for url in index["documents"].values():
@@ -181,7 +195,9 @@ def check(site):
                  "data/record/annotations.json", "data/record/argument-graph.json", "data/record/result-comparisons.json"):
         assert (site / path).stat().st_size, path
     check_source_views(site, index)
-    print(f"Checked {len(owners)} documents, {len(locations)} openable records and {formulas} rendered formulas.")
+    assert annotation_formulas, "no rendered annotation formulas"
+    print(f"Checked {len(owners)} documents, {len(locations)} openable records, "
+          f"{formulas} manuscript formulas and {annotation_formulas} KaTeX formulas in annotations and expansions.")
 
 
 if __name__ == "__main__":

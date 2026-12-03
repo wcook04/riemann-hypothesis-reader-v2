@@ -1,6 +1,6 @@
 import { type ReactElement, useLayoutEffect, useRef } from "react";
 import { type Index, useFile } from "../api";
-import { Rich, type Calculations } from "../archive/Rich";
+import { CitationLocator, Rich, type Calculations } from "../archive/Rich";
 import type { Catalog as Lean, Outline } from "../archive/model";
 import { fitWideMath } from "../mathFit";
 import { resolveLinks } from "../navigation";
@@ -108,7 +108,7 @@ export default function QuestionAnswer({
               <li key={i}>
                 <strong>{e.kind}</strong>
                 <div>
-                  <Rich text={e.locator} links={links} />
+                  <CitationLocator text={e.locator} links={links} />
                 </div>
               </li>
             ))}

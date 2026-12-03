@@ -42,6 +42,7 @@ THEOREMS = "theorem|lemma|corollary|proposition|remark|definition|example|mainth
 DISPLAY = re.compile(r"\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}", re.DOTALL)
 TABLE = re.compile(r"\\begin\{(tabular|longtable)\}.*?\\end\{\1\}", re.DOTALL)
 MATH = re.compile(r"\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$\$(.*?)\$\$|(?<!\\)\$(?:\\.|[^$])*?(?<!\\)\$", re.DOTALL)
+PANDOC_MATH_SOURCE = re.compile(r'<span class="math (inline|display)">(.*?)</span>', re.DOTALL)
 SLOT = re.compile(r"RHVOUT(\d{6})VHR")
 CLEAN_TITLE = {"front": "Abstract", "begin": "References"}
 MACROS = {
@@ -124,7 +125,7 @@ def collect_numbers(root, aux_dir):
     return result
 
 
-def pandoc(source, format_name):
+def pandoc(source, format_name, math="--mathml"):
     # TeXMath accepts the modern equivalents of these legacy typesetting commands.
     source = re.sub(r"\{\\rm\s+([^{}]+)\}", r"\\mathrm{\1}", source)
     source = source.replace(r"\hbox{", r"\text{").replace(r"\dbinom", r"\binom")
@@ -132,7 +133,7 @@ def pandoc(source, format_name):
     source = re.sub(r"(\\downarrow_\{.*?)\$\}", r"\1}", source)
     source = source.replace(r"\qquad\status{computed}", r"\qquad\text{[computed]}")
     call = subprocess.run(
-        ["pandoc", "--sandbox", "--from", format_name, "--to", "html5", "--mathml", "--wrap=none"],
+        ["pandoc", "--sandbox", "--from", format_name, "--to", "html5", math, "--wrap=none"],
         input=source,
         capture_output=True,
         text=True,
@@ -140,6 +141,28 @@ def pandoc(source, format_name):
     )
     check(not call.stderr.strip(), f"Pandoc {format_name}: {call.stderr[:2000]}")
     return call.stdout.strip()
+
+
+def typeset_annotations(fields):
+    # Pandoc's --katex mode preserves TeX in spans while converting the surrounding prose.
+    formulas = [
+        {"locator": locator, "displayMode": math[1] == "display", "tex": unescape(math[2])}
+        for locator, html in fields
+        for math in PANDOC_MATH_SOURCE.finditer(html)
+    ]
+    if not formulas:
+        return [html for _, html in fields]
+    call = subprocess.run(
+        ["node", str(ROOT / "web/scripts/render-annotation-math.mjs")],
+        input=json.dumps(formulas),
+        capture_output=True,
+        text=True,
+    )
+    check(call.returncode == 0, f"KaTeX annotation rendering failed:\n{call.stderr.strip()}")
+    markup = json.loads(call.stdout)
+    check(len(markup) == len(formulas), "KaTeX rendering lost an annotation formula")
+    rendered = iter(markup)
+    return [PANDOC_MATH_SOURCE.sub(lambda _: next(rendered), html) for _, html in fields]
 
 
 def boundary(idx, spans, *, start=False):
@@ -406,49 +429,58 @@ class Renderer:
         return "<a " + " ".join(f'{k}="{attr(v)}"' for k, v in attrs.items()) + ">" + content + "</a>"
 
     def record_html(self, rows):
-        # The editorial notes use Markdown links and TeX math. Convert each field exactly once.
         fields = []
         saves = []
 
-        def add(row, key, string):
+        def add(row, key, string, locator):
             if not string:
                 return
-            saves.append((row, key))
+            saves.append((row, key, locator))
             fields.append(re.sub(r"\\(Q|R|C|Z|cO|re|im|sl)\b", lambda m: MACROS[m[1]], string))
 
         for row in rows:
-            add(row, "html", row.get("note"))
-            add(row, "statementHtml", row.get("statement"))
+            rid = row["id"]
+            add(row, "html", row.get("note"), f"{rid} note")
+            add(row, "statementHtml", row.get("statement"), f"{rid} statement")
             if row.get("questions"):
                 row["questionsHtml"] = []
-                for question in row["questions"]:
+                for number, question in enumerate(row["questions"], 1):
                     q = {}
                     row["questionsHtml"].append(q)
                     for k in ("question", "answer"):
-                        add(q, k, question[k])
+                        add(q, k, question[k], f"{rid} Q&A {number} {k}")
         if not fields:
             return
         delim = "\n\nRHVFIELDSEPARATORVHR\n\n"
         check(all("RHVFIELDSEPARATORVHR" not in f for f in fields), "reserved separator in a note")
-        out = pandoc(delim.join(fields), "markdown-raw_html-raw_tex-smart")
+        out = pandoc(delim.join(fields), "markdown-raw_html-raw_tex-smart", math="--katex")
         pieces = re.split(r"\s*<p>RHVFIELDSEPARATORVHR</p>\s*", out)
         check(len(pieces) == len(saves), "lost a Markdown field")
+        rendered = typeset_annotations([
+            (locator, html) for (_, _, locator), html in zip(saves, pieces, strict=True)
+        ])
 
         def route_match(m):
             return self.link(m[1], unescape(m[2]), m[3])
 
-        for (row, key), value in zip(saves, pieces, strict=True):
+        for (row, key, _), value in zip(saves, rendered, strict=True):
             row[key] = re.sub(
                 r'<a href="#(mark|lean|ref):([^"]*)">(.*?)</a>', route_match, value, flags=re.DOTALL
             )
 
     def references_html(self, rows):
         # Bibliography strings are LaTeX, whereas the accompanying comparison notes are Markdown.
-        unique = sorted({r["reference"] for r in rows if r.get("reference")})
+        locators = {
+            row["reference"]: f"{row['id']} bibliography" for row in rows if row.get("reference")
+        }
+        unique = sorted(locators)
         sep = "\n\nRHVREFSEPARATORVHR\n\n"
         doc = self.preamble + "\n\\begin{document}\n" + sep.join(unique) + "\n\\end{document}"
-        rendered = re.split(r"\s*<p>RHVREFSEPARATORVHR</p>\s*", pandoc(doc, "latex"))
-        check(len(unique) == len(rendered), "lost a bibliography entry")
+        parts = re.split(r"\s*<p>RHVREFSEPARATORVHR</p>\s*", pandoc(doc, "latex", math="--katex"))
+        check(len(unique) == len(parts), "lost a bibliography entry")
+        rendered = typeset_annotations([
+            (locators[reference], html) for reference, html in zip(unique, parts, strict=True)
+        ])
         cache = dict(zip(unique, rendered, strict=True))
         for row in rows:
             row["referenceHtml"] = cache[row["reference"]]
@@ -523,7 +555,7 @@ class Renderer:
         text = re.sub(r"\\nopagebreak(?:\[\d+\])?", "", text)
         text = text.replace(r"\nolinkurl", r"\texttt")
         doc = self.preamble + "\n\\begin{document}\n" + text + "\n\\end{document}\n"
-        html = pandoc(doc, "latex")
+        html = pandoc(doc, "latex", math="--katex" if mode == "expansions" else "--mathml")
         for label in labels:
             if label not in self.labels:
                 continue
@@ -680,7 +712,6 @@ def build(root, out):
         nested = by_section[ident]
         anchors, inserts = anchor_map(ident, texts[ident], located, nested, offsets[ident])
         html = render.document(texts[ident], inserts, "expansions" if ident in exps else "short", ident)
-        html = bind_formula_sources(html, texts[ident], offsets[ident])
         for aid, anchor in anchors.items():
             for rid in anchor["records"]:
                 row_locations[rid]["anchor"] = aid
@@ -693,10 +724,18 @@ def build(root, out):
         }
         counts = {kind: sum(r["kind"] == kind for r in located) for kind in KINDS}
         item["count"] = {**counts, "expansions": len(nested)}
-        write_json(out / item["file"].removeprefix("data/"), payload)
+        return payload
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(build_one, [*sections, *expansions]))
+        documents = list(pool.map(build_one, [*sections, *expansions]))
+    rendered_expansions = iter(typeset_annotations([
+        (doc["id"], doc["html"]) for doc in documents if doc["id"] in exps
+    ]))
+    for doc in documents:
+        ident = doc["id"]
+        html = next(rendered_expansions) if ident in exps else doc["html"]
+        doc["html"] = bind_formula_sources(html, texts[ident], offsets[ident])
+        write_json(out / doc["file"].removeprefix("data/"), doc)
     manifest = {
         "schema": 1,
         "title": "An outline of the shortened proof of the Riemann Hypothesis",
