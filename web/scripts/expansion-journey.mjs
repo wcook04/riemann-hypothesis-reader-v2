@@ -171,9 +171,42 @@ async function independent() {
   }
 }
 
+async function changeLayout() {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const label = "loc-eq:fourth-power-midpoint";
+  const expansion = "box-fourth-power-average";
+  const hash = "#/read/sec-box?" + new URLSearchParams({
+    expansion,
+    owner: expansion,
+    label: "eq:fourth-power-midpoint",
+  });
+  const reached = (host) => page.waitForFunction(({ host, label }) => {
+    const target = document.getElementById(label);
+    const area = target?.closest("[data-reader-scroll]");
+    const top = target?.getBoundingClientRect().top;
+    return area?.getAttribute("data-reader-scroll") === host &&
+      top > 150 && top < innerHeight - 50 && document.activeElement === target;
+  }, { host, label });
+  try {
+    await page.goto(new URL(hash, base).href);
+    await reached("expansion");
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await reached("paper");
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await reached("expansion");
+    assert.equal(new URL(page.url()).hash, hash);
+    console.log("The addressed equation keeps its place and focus as the expansion changes columns.");
+  } finally {
+    await page.close();
+  }
+}
+
 try {
   if (process.argv[3] !== "held") await motion();
-  if (process.argv[3] !== "motion") await independent();
+  if (process.argv[3] !== "motion") {
+    await independent();
+    await changeLayout();
+  }
 } finally {
   await browser.close();
 }

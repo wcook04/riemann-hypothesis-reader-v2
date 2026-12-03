@@ -172,6 +172,19 @@ try {
   );
   await rapid.close();
 
+  const scrolling = await setup("no-preference", true);
+  await scrolling.locator(first).hover();
+  await scrolling.locator('[data-record="01-t001"]').first().waitFor();
+  await scrolling.locator(first).click();
+  await scrolling.waitForFunction(() => window.flights[0]?.paused);
+  const offset = await scrolling.locator("#paper").evaluate((el) => el.scrollTop);
+  await scrolling.mouse.wheel(0, 410);
+  await scrolling.waitForFunction((start) => document.getElementById("paper").scrollTop > start + 50, offset);
+  assert.equal(await scrolling.locator(".selection-flight").count(), 0);
+  const heading = scrolling.locator('#desktop-companion [data-record="01-t001"] .dock-subject, #desktop-companion [data-record="01-t001"] .record-line strong').first();
+  assert.equal(await heading.evaluate((el) => getComputedStyle(el).opacity), "1");
+  await scrolling.close();
+
   for (const mode of ["reduce", "clipped"]) {
     const quiet = await setup(mode === "reduce" ? "reduce" : "no-preference");
     if (mode === "clipped")
@@ -185,7 +198,7 @@ try {
     await quiet.close();
   }
   console.log(
-    "Verified the paper-to-record flight, its landing, hover, rapid reselection, reduced motion and clipped destination.",
+    "Verified the paper-to-record flight, its landing, scroll interruption, hover, rapid reselection, reduced motion and clipped destination.",
   );
 } finally {
   await browser.close();

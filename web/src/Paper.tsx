@@ -73,6 +73,11 @@ export function marker(owner: string, id: string): HTMLElement | null {
     `[data-document="${CSS.escape(owner)}"] button[data-anchor="${CSS.escape(id)}"]`,
   );
 }
+export function labelMarker(owner: string, label: string): HTMLElement | null {
+  const root = document.querySelector(`[data-document="${CSS.escape(owner)}"]`);
+  return root?.querySelector<HTMLElement>("#" + CSS.escape("loc-" + label)) ??
+    root?.querySelector<HTMLElement>("#" + CSS.escape(label)) ?? null;
+}
 // The top of the paper's reading area: below its sticky tools, above its end.
 function paperView() {
   const paper = document.getElementById("paper");

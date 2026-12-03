@@ -31,6 +31,7 @@ import { EvidencePane, Editions, SourceLinks, kindName } from "./Evidence";
 import {
   Paper,
   Insertion,
+  labelMarker,
   marker,
   markerInView,
   revealMarker,
@@ -81,6 +82,14 @@ const scrollToTarget = (el: HTMLElement | null | undefined) => {
     el.focus({ preventScroll: true });
   }
 };
+function readingBounds(host: HTMLElement) {
+  const box = host.getBoundingClientRect();
+  const header = host.querySelector(host.id === "paper" ? ".paper-tools" : ".exp-head");
+  return {
+    top: Math.max(box.top, header?.getBoundingClientRect().bottom ?? box.top),
+    bottom: box.bottom,
+  };
+}
 // The narrowest reading margin that still sets an expansion at a readable
 // measure (about 46 characters of the reader's serif with its padding).
 // The paper keeps its own reading measure beside it.
@@ -523,8 +532,31 @@ function Reader({
   sideRef.current = side;
   const sideExpansion = side && !!exp && !!expAnchor && route.format !== "pdf";
   const columns = sideExpansion && roomForColumns;
+  const priorPlacement = useRef({ beside: sideExpansion, id: exp?.id });
+  let movedPassage: { offset?: number; focused: boolean } | undefined;
+  const expansionTarget = () => {
+    if (!exp) return null;
+    if (route.label) return labelMarker(exp.id, route.label);
+    return nested && anchorId ? marker(exp.id, anchorId) : null;
+  };
+  // The inline and side expansion mount in different scrollports. Carry a
+  // visible destination across the move, including its keyboard focus.
+  if (active && priorPlacement.current.beside !== sideExpansion) {
+    const oldHost = priorPlacement.current.beside ? sidePanel.current : paperRef.current;
+    const mark = expansionTarget();
+    if (priorPlacement.current.id === exp?.id && oldHost && mark && oldHost.contains(mark)) {
+      const view = readingBounds(oldHost);
+      const top = mark.getBoundingClientRect().top;
+      const visible = top >= view.top && top < view.bottom;
+      const focused = document.activeElement === mark;
+      if (visible || focused) {
+        // The viewport can already have rewrapped the old column by this point.
+        movedPassage = { offset: visible ? top - view.top : undefined, focused };
+      }
+    }
+  }
   // Changing the columns rewraps the paper. Hold the expansion's source line
-  // where the reader last saw it, through the late typesetting pass too.
+  // unless a visible destination is moving into the paper itself.
   const columnSource = useRef<{ mark: HTMLElement; top: number } | null>(null);
   const shownColumns = useRef(columns);
   const lastSource = useRef(expAnchor);
@@ -539,29 +571,53 @@ function Reader({
   }
   if (expAnchor) lastSource.current = expAnchor;
   useLayoutEffect(() => {
+    priorPlacement.current = { beside: sideExpansion, id: exp?.id };
     const held = columnSource.current;
+    const moved = movedPassage;
     const paper = paperRef.current;
+    const host = sideExpansion ? sidePanel.current : paper;
+    const address = location.hash;
     columnSource.current = null;
-    if (!held || !paper || !held.mark.isConnected) return;
+    if (!paper || (!held && !moved)) return;
     const started = performance.now();
     const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+    const watched = host && host !== paper ? [paper, host] : [paper];
     let frame = 0;
     const finish = () => {
       cancelAnimationFrame(frame);
-      for (const name of events) paper.removeEventListener(name, finish);
+      for (const element of watched)
+        for (const name of events) element.removeEventListener(name, finish);
     };
     const retain = () => {
-      const shift = held.mark.getBoundingClientRect().top - held.top;
-      if (Math.abs(shift) > 1) paper.scrollTop += shift;
+      if (location.hash !== address) return finish();
+      if (held?.mark.isConnected && (!moved || host !== paper)) {
+        const shift = held.mark.getBoundingClientRect().top - held.top;
+        if (Math.abs(shift) > 1) paper.scrollTop += shift;
+      }
+      if (moved && host) {
+        const target = expansionTarget();
+        if (target && host.contains(target)) {
+          const view = readingBounds(host);
+          const offset = moved.offset ?? (view.bottom - view.top) / 2;
+          const top = Math.min(view.top + offset, view.bottom - 24);
+          const shift = target.getBoundingClientRect().top - top;
+          if (Math.abs(shift) > 1) host.scrollTop += shift;
+          if (moved.focused && document.activeElement === document.body) {
+            if (route.label) target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+          }
+        }
+      }
       if (performance.now() - started < 450)
         frame = requestAnimationFrame(retain);
       else finish();
     };
-    for (const name of events)
-      paper.addEventListener(name, finish, { passive: true });
+    for (const element of watched)
+      for (const name of events)
+        element.addEventListener(name, finish, { passive: true });
     retain();
     return finish;
-  }, [columns]);
+  }, [columns, sideExpansion, exp?.id]);
   const [holdOverview, setHoldOverview] = useState(false);
   const [followingExpansion, setFollowingExpansion] = useState<string>();
   useEffect(() => {
@@ -764,18 +820,9 @@ function Reader({
         if (savedReadingPlace()) return;
         if (route.label) {
           const label = route.label;
-          const find = (id: string) => {
-            const root = document.querySelector(
-              `[data-document="${CSS.escape(id)}"]`,
-            );
-            return (
-              root?.querySelector<HTMLElement>("#" + CSS.escape("loc-" + label)) ??
-              root?.querySelector<HTMLElement>("#" + CSS.escape(label))
-            );
-          };
           const target =
-            find(route.owner ?? (atSource && exp ? exp.id : page.id)) ??
-            (exp ? find(exp.id) : null);
+            labelMarker(route.owner ?? (atSource && exp ? exp.id : page.id), label) ??
+            (exp ? labelMarker(exp.id, label) : null);
           if (target) {
             target.setAttribute("tabindex", "-1");
             scrollToTarget(target);

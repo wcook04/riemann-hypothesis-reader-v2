@@ -109,6 +109,8 @@ export function landSelection(id: string, target: HTMLElement | null) {
   );
 
   const finish = () => {
+    window.removeEventListener("scroll", interrupt, true);
+    window.removeEventListener("resize", cancel);
     if (!ghost.isConnected) return;
     target.style.opacity = originalOpacity;
     ghost.remove();
@@ -118,6 +120,16 @@ export function landSelection(id: string, target: HTMLElement | null) {
     animation.cancel();
     finish();
   };
+  const interrupt = (event: Event) => {
+    if (
+      event.target === document ||
+      (event.target instanceof Element && event.target.hasAttribute("data-reader-scroll"))
+    )
+      cancel();
+  };
+  // A moving scrollport makes the flight's fixed start or end point stale.
+  window.addEventListener("scroll", interrupt, { capture: true, passive: true });
+  window.addEventListener("resize", cancel);
   cancelCurrent = cancel;
   animation.onfinish = finish;
   animation.oncancel = finish;
