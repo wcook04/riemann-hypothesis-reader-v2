@@ -1171,7 +1171,7 @@ Fix $Q=18480$. For each $\varepsilon>0$, suppose
 \[
  \sum_{j\le T}5j^4R(j^5)\le C_{d,\varepsilon}T^{5/2+\varepsilon}
 \]
-for all sufficiently large $T$ and every prime $d\equiv9239\bmod Q$. These primes may instead be restricted, for each $\varepsilon$, to a family containing $Z^{1-o(1)}$ primes in $(Z,2Z]$ along an unbounded sequence of $Z$. Then RH holds.
+for every prime $d\equiv9239\bmod Q$ and all $T\ge2$, with $C_{d,\varepsilon}$ fixed for that prime and exponent. The primes may instead be restricted, for each $\varepsilon$, to a family containing $Z^{1-o(1)}$ primes in $(Z,2Z]$ along an unbounded sequence of $Z$. Then RH holds.
 \end{proposition}
 \end{samepage}
 This is the fifth-power version of \href{https://arxiv.org/html/2612.03144v1\#S1}{Holtz's Theorem 1.1}. It gives a sufficient condition on sampled prime sums. Theorem~10.3 already gives the displayed bound by taking its pointwise exponent slack to be $\varepsilon/5$ and summing.
@@ -1377,7 +1377,7 @@ The elementary term in \eqref{eq:explicitR} changes by $O_{Q,d,k}(J^{-2}\log(2J)
 
 Summing the cell errors up to $t=T+1/2$ gives $O(T^{kB-1/2})$ by summing on dyadic blocks. The integral $I(X)=\int_1^X R(y)\,dy$ therefore has an upper bound of order $X^\lambda$ at the cell boundaries for any $\lambda>\max(\theta,B-1/(2k))$. On each intervening cell the primitive of $f$ differs from its chord by at most the oscillation of $f$, so the upper bound extends to all $X$.
 
-Take $\lambda<B$. The transform of the nonnegative function $CX^\lambda-I(X)$ is $C/(s-\lambda)-\Phi_d(s)/s$. Since the uncancelled poles have real parts arbitrarily close to $B$, its abscissa of convergence is at least $B$. Landau's lemma and regularity at $1$ force a real pole in $[B,1)$. This lies in the interval of twist nonvanishing, so its residue is negative by Proposition~3.1. This contradicts nonnegativity. The fifth-power calculation separately proves holomorphy of the quadrature error in the whole half-plane $\re s>1/2$, without choosing a candidate zero or estimating the remainder using $B$.
+Take $\lambda<B$. The transform of the nonnegative function $CX^\lambda-I(X)$ is $C/(s-\lambda)-\Phi_d(s)/s$. Since the uncancelled poles have real parts arbitrarily close to $B$, its abscissa of convergence is at least $B$. Landau's lemma forces a singularity at the real abscissa. If $B=1$, this contradicts regularity at $1$. Otherwise the pole lies in $[B,1)$, within the interval of twist nonvanishing, so its residue is negative by Proposition~3.1. This contradicts nonnegativity. The fifth-power calculation separately proves holomorphy of the quadrature error in the whole half-plane $\re s>1/2$, without choosing a candidate zero or estimating the remainder using $B$.
 
 \section{Boundary residues and the full every-exponent hypothesis}\label{exp:box-boundary-residues}
 
