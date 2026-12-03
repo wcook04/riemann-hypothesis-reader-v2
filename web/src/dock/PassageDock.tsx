@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   type Anchor,
   type Evidence,
@@ -39,7 +39,7 @@ import "./dock.css";
 const InlineLean = lazy(() => import("../lean/InlineLean"));
 export type DockTab = "context" | "map" | "sources" | "compare";
 
-function Formal({ matches }: { matches: LeanMatch[] }) {
+function Formal({ matches, pinnedHost }: { matches: LeanMatch[]; pinnedHost: HTMLElement | null }) {
   const [picked, setPicked] = useState<string>();
   const item = matches.find((row) => row.name === picked) ?? matches[0];
   if (!item) return null;
@@ -84,6 +84,7 @@ function Formal({ matches }: { matches: LeanMatch[] }) {
           line={item.lines?.[0]}
           lines={item.lines}
           pinnedPath={item.path}
+          pinnedHost={pinnedHost}
         />
       </Suspense>
     </section>
@@ -153,6 +154,7 @@ type Props = {
   current?: Evidence;
   tab: DockTab;
   preview?: boolean;
+  shareLinks: ReactNode;
   onExpand(id: string): void;
   onRecord(id: string, anchor: string): void;
 };
@@ -165,10 +167,12 @@ export function PassageDock({
   current,
   preview,
   tab,
+  shareLinks,
   onExpand,
   onRecord,
 }: Props) {
   const topics = useTopics();
+  const [pinnedHost, setPinnedHost] = useState<HTMLDivElement | null>(null);
   const context = useFile<ContextPage>(
     "./data/context/" + encodeURIComponent(page.id) + ".json",
   )?.value?.anchors[route.anchor ?? ""];
@@ -409,7 +413,7 @@ export function PassageDock({
       />
     </div>
   );
-  const lean = <Formal key={id ?? route.anchor} matches={matches} />;
+  const lean = <Formal key={id ?? route.anchor} matches={matches} pinnedHost={pinnedHost} />;
   const records = rows.filter((row) => row.kind === "ties");
   const assessed = (row: Evidence) => (
     <div key={row.id} className="dock-assessment">
@@ -469,50 +473,8 @@ export function PassageDock({
         </div>
       )}
       {(tab === "context" || tab === "map") && map}
-      {tab === "context" && (
-        <>
-          {current && (
-            <QuestionLinks
-              record={questionRecord}
-              expansion={route.expansion}
-              section={route.section}
-            />
-          )}
-          <div className="dock-secondary" data-dock-layer="details">
-            <CertificateLinks record={id} anchor={route.anchor} />
-            {expansionLinks}
-            {/* RecordDock's provenance fold: every technical route for these
-                words sits behind one disclosure, not stacked under the graph. */}
-            <details className="dock-provenance">
-              <summary>Sources and comparisons</summary>
-              <AlsoHere
-                rows={rows}
-                active={id}
-                onPick={(other) => onRecord(other, route.anchor ?? "")}
-              />
-              {companionNotes.map((item) => (
-                <details className="source-quote" key={item.id}>
-                  <summary>Related annotation · {basisLabel[item.basis]}</summary>
-                  <PassageAnnotation row={page.records[item.id]} />
-                </details>
-              ))}
-              {(current?.verdict || current?.relation) && (
-                <p className="dock-relation">
-                  {current.kind === "ties"
-                    ? relationPhrase(current.verdict)
-                    : "Relation to the cited work: " +
-                      human(current.verdict || current.relation)}
-                </p>
-              )}
-              {citations}
-              {comparison}
-              <PrimerLink index={index} route={route} label={label} />
-              {originalLinks}
-              {places}
-              {tex}
-            </details>
-          </div>
-        </>
+      {tab === "context" && current && (
+        <QuestionLinks record={questionRecord} expansion={route.expansion} section={route.section} />
       )}
       {tab === "map" && context && !maps.length && (
         <p className="view--empty">
@@ -543,6 +505,46 @@ export function PassageDock({
           )}
         </div>
       )}
+      <details className="dock-secondary dock-provenance" data-dock-layer="details">
+        <summary>Extra details</summary>
+        {tab === "context" && matches.length > 0 && (
+          <div className="dock-pinned-file" ref={setPinnedHost} />
+        )}
+        {expansionLinks}
+        {(tab === "context" || tab === "map") && (
+          <>
+            <CertificateLinks record={id} anchor={route.anchor} />
+            <DockSection title="Sources and comparisons">
+              <AlsoHere
+                rows={rows}
+                active={id}
+                onPick={(other) => onRecord(other, route.anchor ?? "")}
+              />
+              {companionNotes.map((item) => (
+                <details className="source-quote" key={item.id}>
+                  <summary>Related annotation · {basisLabel[item.basis]}</summary>
+                  <PassageAnnotation row={page.records[item.id]} />
+                </details>
+              ))}
+              {(current?.verdict || current?.relation) && (
+                <p className="dock-relation">
+                  {current.kind === "ties"
+                    ? relationPhrase(current.verdict)
+                    : "Relation to the cited work: " +
+                      human(current.verdict || current.relation)}
+                </p>
+              )}
+              {citations}
+              {comparison}
+            </DockSection>
+            <PrimerLink index={index} route={route} label={label} />
+            {originalLinks}
+            {places}
+            {tex}
+          </>
+        )}
+        {shareLinks}
+      </details>
     </article>
   );
 }

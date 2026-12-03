@@ -113,8 +113,11 @@ try {
     name: "Questions in this section",
   });
   await questions.waitFor();
+  const extra = dock.getByText("Extra details", { exact: true });
+  assert.equal(await dock.getByText("Expansions in this section").isVisible(), false);
+  await extra.click();
   const inset = await questions.evaluate((section) => {
-    const rest = section.parentElement.querySelector(".exp-list");
+    const rest = section.parentElement.querySelector(".dock-provenance");
     return Math.abs(
       section.getBoundingClientRect().left - rest.getBoundingClientRect().left,
     );
@@ -331,7 +334,7 @@ try {
   assert.ok(
     (
       await evidence
-        .locator(".inline-lean__pin a")
+        .locator(".inline-lean__pin")
         .getAttribute("href")
     ).includes("#L"),
   );
@@ -372,12 +375,19 @@ try {
     .first()
     .hover();
   await page.locator(".right-rail .evidence-panel").waitFor();
+  const followed = paper.locator('.topic-phrase[data-reading="following"]').first();
+  await followed.waitFor();
+  assert.equal(
+    await followed.evaluate((el) => getComputedStyle(el).getPropertyValue("--anchor-rule").trim()),
+    "2px",
+  );
   await manual.click();
   await page
     .locator('.mode-switch__side[aria-label^="Manual:"][aria-pressed="true"]')
     .waitFor();
   await page.waitForURL(/anchor=/);
-  assert.ok(new URL(page.url()).hash.includes("anchor="));
+  const pinnedAnchor = new URLSearchParams(new URL(page.url()).hash.split("?")[1]).get("anchor");
+  await paper.locator(`[data-reading="pinned"]:is([data-topic-anchor="${pinnedAnchor}"], [data-topic-anchors~="${pinnedAnchor}"])`).first().waitFor();
   const contentsToggle = page.getByRole("button", { name: "Contents and topics" });
   assert.equal(await contentsToggle.getAttribute("aria-expanded"), "true");
   const topicKeys = page
@@ -590,10 +600,15 @@ try {
   assert.ok(openLayout.companionWidth >= 420 && openLayout.bothFullHeight && openLayout.ordered);
   const markedFocus = intro.locator('[data-topic-anchor="at-intro-gram"][data-reading="pinned"]').first();
   await markedFocus.waitFor({ state: "attached" });
-  assert.equal(
-    await markedFocus.evaluate((el) => getComputedStyle(el).getPropertyValue("--anchor-fill").trim()),
-    "15%",
-  );
+  assert.ok(await markedFocus.evaluate((el) => {
+    const style = getComputedStyle(el);
+    const sample = document.createElement("span");
+    sample.style.backgroundColor = "var(--pin-wash)";
+    el.append(sample);
+    const matches = style.backgroundColor === getComputedStyle(sample).backgroundColor;
+    sample.remove();
+    return matches && style.getPropertyValue("--anchor-rule").trim() === "2px";
+  }), "The selected passage uses the reader's amber wash");
   await widePage.setViewportSize({ width: 1440, height: 790 });
   await threeColumns.waitFor({ state: "detached" });
   await widePage.locator('.rail-expansion [data-document="intro-gram"]').waitFor();

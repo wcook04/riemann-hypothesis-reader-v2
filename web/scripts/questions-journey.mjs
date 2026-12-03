@@ -98,8 +98,8 @@ try {
       assert.equal(await page.locator("#paper").evaluate((paper) => paper.scrollTop), paperTop);
     await summary.press("Enter");
     await inlineAnswer.waitFor({ state: "hidden" });
-    await related.getByRole("link", { name: /Browse/ }).click();
-    await page.waitForURL((u) => u.hash === "#questions?record=01-n002");
+    assert.equal(await related.getByRole("link", { name: /^Browse/ }).count(), 0);
+    await page.goto(new URL("#questions?record=01-n002", base).href);
     await page.locator(".q-index a").first().waitFor();
     assert.equal(await page.locator("dialog.dock-sheet[open]").count(), 0, "leaving the companion releases the phone's modal focus");
 
@@ -127,7 +127,7 @@ try {
     await questions.locator("details[open] .q-copy").getByText(/constant/i).first().waitFor();
     assert.equal(new URL(page.url()).hash, centring);
     await questionPrompt.click();
-    await companion.getByText("Sources and comparisons", { exact: true }).click();
+    await companion.getByText("Extra details", { exact: true }).click();
     await companion.getByRole("link", { name: /Full-edition TeX/ }).waitFor();
     await companion.getByRole("link", { name: "Open Lean source" }).click();
     const inspector = page.getByRole("dialog", { name: "Annotated Lean" });

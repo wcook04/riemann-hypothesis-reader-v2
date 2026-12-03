@@ -524,6 +524,102 @@ try {
     assert.equal(await page.getByRole("region", { name: /^Connections for / }).count(), 0);
     await shot("expandable-evidence-" + width);
   }
+  // In Context the annotation, its Lean source and the graph share the pane. A group opening in
+  // place keeps the graph's frame and the Lean viewport; the camera keeps the heading still for
+  // the first frame, then shows every card of the group, and a fold returns to the first view.
+  for (const [width, height, reducedMotion] of [
+    [1920, 1080, "no-preference"], [768, 1024, "no-preference"], [390, 844, "no-preference"], [1920, 1080, "reduce"],
+  ]) {
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize({ width, height });
+    await page.goto(new URL("#/read/sec-box?anchor=at-02-n034&record=02-t037", base).href);
+    const graph = page.getByRole("group", { name: "Passage graph" }).first();
+    const partial = graph.getByRole("button", { name: "Compared with · partial", exact: true });
+    await partial.waitFor();
+    await partial.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const layout = () => partial.evaluate((head) => {
+      const stage = head.closest(".lg");
+      const lean = document.querySelector(".inline-lean__source");
+      const box = (el) => el?.getBoundingClientRect();
+      const frame = box(stage);
+      const cards = [...head.closest(".lg__group").querySelectorAll(".lg__card")].map(box);
+      const tools = box(stage.querySelector(".lg__tools"));
+      return {
+        graph: Math.round(frame.height),
+        graphTop: Math.round(frame.top),
+        lean: lean?.clientHeight,
+        leanTop: lean && Math.round(box(lean).top),
+        head: Math.round(box(head).top),
+        scale: new DOMMatrixReadOnly(stage.querySelector(".lg__world").style.transform).a,
+        cards: cards.length,
+        inside: cards.every((r) => r.top >= frame.top - 1 && r.bottom <= frame.bottom + 1 &&
+          r.left >= frame.left - 1 && r.right <= frame.right + 1 &&
+          !(r.bottom > tools.top && r.right > tools.left)),
+      };
+    });
+    const settle = () => page.waitForTimeout(450);
+    const start = await layout();
+    // Each painted frame's heading position, from the click until the camera rests.
+    const path = await partial.evaluate((head) => new Promise((done) => {
+      const tops = [head.getBoundingClientRect().top];
+      head.click();
+      const step = () => {
+        tops.push(head.getBoundingClientRect().top);
+        if (tops.length < 30) requestAnimationFrame(step);
+        else done(tops.map((top) => Math.round(top - tops[0])));
+      };
+      requestAnimationFrame(step);
+    }));
+    const moves = new Set(path.slice(1, -1).filter((top) => top !== path.at(-1)));
+    if (reducedMotion === "reduce") assert.equal(moves.size, 0, `reduced motion glided: ${path}`);
+    else {
+      assert.ok(Math.abs(path[1]) <= 1, `heading jumped on activation at ${width}: ${path}`);
+      // A move, when the group needs one, is a glide in one direction.
+      const steps = path.slice(1).map((top, i) => top - path[i]).filter(Boolean);
+      assert.ok(steps.every((d) => Math.sign(d) === Math.sign(steps[0])), `heading wandered at ${width}: ${path}`);
+    }
+    await settle();
+    const open = await layout();
+    assert.equal(await partial.getAttribute("aria-expanded"), "true");
+    const held = (a, b, what) => {
+      assert.equal(a.graph, b.graph, `${what}: graph ${a.graph} -> ${b.graph}px at ${width}`);
+      assert.equal(a.graphTop, b.graphTop, `${what}: graph top moved at ${width}`);
+      assert.equal(a.lean, b.lean, `${what}: Lean viewport ${a.lean} -> ${b.lean}px at ${width}`);
+      assert.equal(a.leanTop, b.leanTop, `${what}: Lean source moved at ${width}`);
+    };
+    held(start, open, "open");
+    assert.equal(open.cards, 3);
+    assert.ok(open.inside, `an opened card is outside the frame at ${width}`);
+    await alignedWires(graph);
+    await shot("context-open-" + width);
+    await partial.press("Enter");
+    await settle();
+    const closed = await layout();
+    held(start, closed, "close");
+    assert.ok(Math.abs(closed.head - start.head) <= 1, `heading ${start.head} -> ${closed.head} after a fold at ${width}`);
+    for (let i = 0; i < 7; i++) await partial.press(i % 2 ? "Space" : "Enter");
+    await settle();
+    assert.equal(await partial.getAttribute("aria-expanded"), "true");
+    const rapid = await layout();
+    held(start, rapid, "rapid toggles");
+    assert.ok(rapid.inside, `an opened card is outside the frame after rapid toggles at ${width}`);
+    // A reader's own zoom while the group is open is kept through the fold.
+    await graph.press("+");
+    await settle();
+    const zoomed = (await layout()).scale;
+    await partial.press("Enter");
+    await settle();
+    const folded = await layout();
+    held(start, folded, "fold after zoom");
+    assert.ok(Math.abs(folded.scale - zoomed) < 0.002, `zoom ${zoomed} -> ${folded.scale} after a fold`);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto(new URL("#/read/sec-sum", base).href);
+  const summary = page.getByRole("group", { name: "Passage graph" }).first();
+  await summary.locator(".lg__label", { hasText: /^Used by/ }).first().waitFor();
+  await alignedWires(summary);
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto(new URL("#map/evidence/anchor%3Apassage%3Alower-bound", base).href);
   const large = page.getByRole("button", { name: "Lean comparisons · input", exact: true });

@@ -75,10 +75,12 @@ function literalRange(el: Element, quote: string): Range | undefined {
   return result;
 }
 
-function label(element: Element, topic: Topic, key: string) {
+function label(element: Element, [{ topic, key }, ...overlap]: TopicAnchor[]) {
   element.setAttribute("data-tone", String(topic.tone));
   element.setAttribute("data-topic", topic.id);
   element.setAttribute("data-topic-anchor", key);
+  if (overlap.length)
+    element.setAttribute("data-topic-anchors", overlap.map((anchor) => anchor.key).join(" "));
 }
 
 function labelledEquation(mark: HTMLButtonElement, quote: string) {
@@ -99,7 +101,12 @@ function labelledEquation(mark: HTMLButtonElement, quote: string) {
 export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
   if (!topics) return () => {};
   const pieces = new Map<Text, Paint[]>();
-  const math = new Map<Element, TopicAnchor>();
+  const math = new Map<Element, TopicAnchor[]>();
+  const markFormula = (formula: Element, anchor: TopicAnchor) => {
+    const matches = math.get(formula);
+    if (!matches) math.set(formula, [anchor]);
+    else if (matches.at(-1)?.key !== anchor.key) matches.push(anchor);
+  };
   const controls = new Map<string, HTMLButtonElement>();
   const paintedWords: HTMLSpanElement[] = [];
   const starts = new Map(
@@ -138,7 +145,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
     }
     if (!range || range.collapsed) {
       const equation = labelledEquation(mark, group.quote);
-      if (equation) math.set(equation, { topic, key });
+      if (equation) markFormula(equation, { topic, key });
       continue;
     }
     for (const node of textParts(range.commonAncestorContainer)) {
@@ -154,7 +161,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
       const part = { start: from, end: to, topic, key };
       const formula = node.parentElement?.closest("math");
       if (formula) {
-        if (!math.has(formula)) math.set(formula, part);
+        markFormula(formula, part);
         continue;
       }
       const spans = pieces.get(node) || [];
@@ -171,25 +178,26 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
       const start = points[i - 1],
         end = points[i],
         text = node.data.slice(start, end);
-      const span = spans
+      const covers = spans
         .filter((s) => s.start <= start && s.end >= end)
-        .sort((a, b) => a.end - a.start - (b.end - b.start))[0];
-      if (!span || !text.trim()) {
+        .sort((a, b) => a.end - a.start - (b.end - b.start));
+      if (!covers.length || !text.trim()) {
         frag.append(text);
         continue;
       }
       const words = document.createElement("span");
       words.className = "topic-phrase";
-      label(words, span.topic, span.key);
+      // Keep the narrowest click target while highlighting all the words of a wider selection.
+      label(words, covers);
       paintedWords.push(words);
       words.textContent = text;
       frag.append(words);
     }
     node.replaceWith(frag);
   }
-  for (const [formula, span] of math) {
+  for (const [formula, anchors] of math) {
     formula.classList.add("topic-formula");
-    label(formula, span.topic, span.key);
+    label(formula, anchors);
   }
   const marked = [...paintedWords, ...math.keys()];
   // Keep an explicit mark whenever an overlap or structural-only anchor has
@@ -230,7 +238,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
     for (const parent of parents) parent.normalize();
     for (const formula of math.keys()) {
       formula.classList.remove("topic-formula");
-      for (const attr of ["data-tone", "data-topic", "data-topic-anchor"])
+      for (const attr of ["data-tone", "data-topic", "data-topic-anchor", "data-topic-anchors"])
         formula.removeAttribute(attr);
     }
     for (const mark of controls.values()) {

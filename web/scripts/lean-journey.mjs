@@ -103,6 +103,9 @@ try {
     const explanation = dock.locator(".inline-lean__summary");
     await explanation.waitFor();
     assert.match(await explanation.innerText(), /Every zero/);
+    assert.ok(await explanation.evaluate((el) =>
+      el.getBoundingClientRect().bottom <= el.nextElementSibling.getBoundingClientRect().top,
+    ), "The declaration annotation sits above the Lean excerpt");
     assert.equal(await dock.getByText("About this declaration").count(), 0);
     assert.equal(
       await inlineLine.locator("code").textContent(),
@@ -182,8 +185,10 @@ try {
         lines.map((line) => Number(line.dataset.inlineLine)),
       );
     assert.deepEqual(cited, [317, 318, 319, 320]);
-    const pinned = dock.locator(".inline-lean__pin a");
-    await dock.getByText("Pinned file", { exact: true }).click();
+    const passage = page.locator(".passage-dock:visible").first();
+    const pinned = passage.getByRole("link", { name: /^Pinned file/ });
+    assert.equal(await pinned.count(), 0);
+    await passage.getByText("Extra details", { exact: true }).click();
     await pinned.waitFor();
     assert.match(
       await pinned.getAttribute("href"),

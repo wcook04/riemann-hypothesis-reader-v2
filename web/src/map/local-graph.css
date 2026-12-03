@@ -6,6 +6,8 @@
   position: relative;
   height: 100%;
   overflow: hidden;
+  /* As FocusGraph's stage: focusing a card cannot scroll the frame under the camera. */
+  overflow: clip;
   touch-action: none;
   cursor: grab;
   user-select: none;

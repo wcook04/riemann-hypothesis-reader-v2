@@ -216,21 +216,6 @@ function Summary({
         label={route.label}
       />
       {contents}
-      {exps.length > 0 && (
-        <>
-          <h3 className="small-heading">Expansions in this section</h3>
-          <ul className="exp-list">
-            {exps.slice(0, 4).map((e) => (
-              <li key={e.id}>
-                <button onClick={() => onExpand(e.id)}>
-                  <span aria-hidden="true">+</span>
-                  {e.title}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
       {!exps.length && (
         <p className="margin-hint">
           Use the <a href={href({ ...route, panel: "guide" })}>reading guide</a>{" "}
@@ -240,12 +225,30 @@ function Summary({
       {section.pages && (
         <span className="sr-only">Print location: {section.pages}</span>
       )}
-      <a className="all-passages" href={href({ ...route, panel: "passages" })}>
-        All notes and expansions →
-      </a>
-      <PrimerLink index={index} route={route} label={route.label} />
       <QuestionLinks section={section.id} />
-      <SourceLinks />
+      <details className="dock-provenance">
+        <summary>Extra details</summary>
+        {exps.length > 0 && (
+          <>
+            <h3 className="small-heading">Expansions in this section</h3>
+            <ul className="exp-list">
+              {exps.slice(0, 4).map((e) => (
+                <li key={e.id}>
+                  <button onClick={() => onExpand(e.id)}>
+                    <span aria-hidden="true">+</span>
+                    {e.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <a className="all-passages" href={href({ ...route, panel: "passages" })}>
+          All notes and expansions →
+        </a>
+        <PrimerLink index={index} route={route} label={route.label} />
+        <SourceLinks />
+      </details>
     </section>
   );
 }
@@ -1121,7 +1124,8 @@ function Reader({
     const active = focus?.anchor;
     const scope = block?.closest("[data-document]");
     if (!active || !scope) return;
-    const selector = '[data-topic-anchor="' + CSS.escape(active) + '"]';
+    const key = CSS.escape(active);
+    const selector = `[data-topic-anchor="${key}"], [data-topic-anchors~="${key}"]`;
     let words: Element[] = [];
     p?.classList.add("reading-subject");
     const tintSource = () => {
@@ -1149,7 +1153,7 @@ function Reader({
     observer.observe(scope, {
       childList: true,
       subtree: true,
-      attributeFilter: ["data-topic-anchor"],
+      attributeFilter: ["data-topic-anchor", "data-topic-anchors"],
     });
     return () => {
       observer.disconnect();
@@ -1186,7 +1190,6 @@ function Reader({
       onClose={setManual}
       onRecord={selectRecord}
       preview
-      onPin={() => navigate(autoRoute)}
     />
   );
   const mobileDock = small && !!route.pane && !activePanel;

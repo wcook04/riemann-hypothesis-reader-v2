@@ -276,13 +276,22 @@ body {
   border: 0;
   padding: 0;
 }
-.summary > .small-heading,
 .summary > .margin-hint,
-.summary > .all-passages,
-.summary > .source-links,
 .summary > .q-links,
-.summary > .exp-list {
+.summary > .dock-provenance {
   margin: 13px clamp(15px, 2vw, 28px);
+}
+.dock-provenance {
+  border-top: 1px solid var(--rule);
+  padding-block: 0.6rem;
+}
+.dock-provenance > summary {
+  font: 500 var(--fs-ui) / 1.4 var(--font-sans);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.dock-provenance > * + * {
+  margin-top: 0.6rem;
 }
 .summary > .m-preview {
   margin: 0 0 10px;
@@ -1324,9 +1333,9 @@ body:has(.paper-workspace:not([hidden])) {
   background: var(--link);
 }
 
-/* Give a short source without a painted phrase a small block cue. */
+/* Use the same selection wash for a short statement without painted words. */
 .prose .reading-subject.reading-block-wash {
-  background: color-mix(in oklab, var(--lit-line) 8%, transparent);
+  background: var(--pin-wash);
   border-radius: 3px;
 }
 [data-quiet] .prose .reading-subject.reading-block-wash {

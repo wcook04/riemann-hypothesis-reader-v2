@@ -42,7 +42,7 @@ try {
     await visit("sec-density", passage);
     await rail.locator('[data-record="02-n048"]').waitFor();
     if (id === cases[0][0]) {
-      await rail.getByText("Sources and comparisons", { exact: true }).click();
+      await rail.getByText("Extra details", { exact: true }).click();
       assert.deepEqual(await (await openComparison(rail.locator(".comparison-links"))).allTextContents(), cases.map(([, name]) => name));
     }
     await page.keyboard.press("4");

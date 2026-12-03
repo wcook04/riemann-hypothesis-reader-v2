@@ -49,6 +49,7 @@ try {
   const remainder = await expansion("sec-sum", "sum-finite-remainder-certificate", "remainder");
   assert.ok((await remainder.innerText()).includes(receipt.deposited_input_replay.strict_remainder_bound));
   await page.goto(base.href + "#/read/sec-density?anchor=at-02-n057&record=02-n057");
+  await page.locator('.evidence-panel').getByText('Extra details', { exact: true }).click();
   await page.locator('.evidence-panel details[data-calculation="twists"] summary').first().click();
   await page.locator('.evidence-panel details[data-calculation="twists"][open]').first().waitFor();
   await page.keyboard.press("3");

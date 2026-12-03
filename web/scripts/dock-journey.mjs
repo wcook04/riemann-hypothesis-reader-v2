@@ -50,7 +50,52 @@ async function tabPositions() {
     assert.ok(await tab("Context").evaluate((el) => el === document.activeElement));
     assert.ok(Math.abs(await paper.evaluate((el) => el.scrollTop) - paperTop) <= 2);
     assert.equal(await dock.locator('[data-record="02-n026"]').count(), 1);
+    const details = dock.locator("details[data-dock-layer=details]");
+    for (const name of ["Context", "Map", "Sources", "Compare"]) {
+      await page.getByRole("tab", { name, exact: true }).click();
+      await tab(name).waitFor();
+      const toggle = details.getByText("Extra details", { exact: true });
+      await toggle.waitFor();
+      const permalink = details.getByRole("link", { name: "Permalink" });
+      assert.equal(await permalink.count(), 0);
+      assert.equal(await dock.getByRole("button", { name: "Copy link" }).count(), 0);
+      await toggle.click();
+      await permalink.waitFor();
+      assert.match(await permalink.getAttribute("href"), /anchor=at-02-n026\b/);
+      await details.getByRole("button", { name: "Copy link" }).waitFor();
+      await toggle.click();
+      assert.equal(await permalink.count(), 0);
+    }
     console.log("1920×1080: the right-panel tabs restore their scroll position without moving the paper.");
+  } finally {
+    await page.close();
+  }
+}
+async function passageDetails() {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  try {
+    await page.goto(new URL("#/read/sec-sum?anchor=at-02-n012&record=02-n012", base).href);
+    const dock = page.locator("#desktop-companion");
+    const question = dock.getByText(/What does one smoothed term contribute to the transform/);
+    await question.waitFor();
+    await dock.getByRole("link", { name: "Open Lean source" }).waitFor();
+    const details = dock.locator("details[data-dock-layer=details]");
+    const pinned = details.getByRole("link", { name: /^Pinned file/ });
+    const expansion = details.getByRole("button", { name: /Splitting, nonprincipal twists/ });
+    const toggle = details.getByText("Extra details", { exact: true });
+    assert.equal(await pinned.count(), 0);
+    assert.equal(await expansion.count(), 0);
+    assert.equal(await dock.getByRole("link", { name: /^Browse \d+ answers?/ }).count(), 0);
+    await question.click();
+    assert.equal(await question.locator("xpath=ancestor::details[1]").getAttribute("open"), "");
+    await question.click();
+    await toggle.press("Enter");
+    await expansion.waitFor();
+    await pinned.waitFor();
+    await details.getByRole("heading", { name: "Sources and comparisons" }).waitFor();
+    await toggle.press("Enter");
+    assert.equal(await pinned.count(), 0);
+    assert.equal(await expansion.count(), 0);
   } finally {
     await page.close();
   }
@@ -132,6 +177,7 @@ async function stablePreview(page, dock, id) {
 }
 try {
   await tabPositions();
+  await passageDetails();
   for (const [width, height] of [
     [1440, 900],
     [1366, 768],

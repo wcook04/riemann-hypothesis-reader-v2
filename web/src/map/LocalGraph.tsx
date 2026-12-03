@@ -4,7 +4,9 @@
 // and a group's heading says the relation in two or three plain words ("Supported by",
 // "Examples", "Answers"), so a card holds a title and nothing else. One arrow per group points
 // right, toward the claim that the group bears on. Claims that go with the middle one sit under it.
-// Group headings expand their cards, following the Library reader's FocusGraph disclosure.
+// Group headings expand their cards, following the Library reader's FocusGraph disclosure: a small
+// group opens in place inside a frame that keeps its height, and the camera keeps the heading
+// still and then moves just enough to show the group (FocusGraph toggle and reveal).
 // How a neighbour is linked to the middle claim is said in a sentence under the drawing while the
 // pointer is on its card (onNote).
 //
@@ -29,7 +31,7 @@ import {
 } from "react";
 import { type Edge, relation } from "./model";
 import { graphWheel } from "./graphWheel";
-import { cameraMotion, revealBox, zoomAt, type View } from "./engine/camera";
+import { boxInView, cameraMotion, revealBox, zoomAt, type View } from "./engine/camera";
 
 export interface ClaimNode {
   id: string;
@@ -89,8 +91,33 @@ const FITS = [1.1, 1.05, 1, 0.94, 0.88, 0.82, 0.77, 0.72, 0.68, 0.64, 0.6];
 const MARGIN = 12;
 /** The world's side padding in local-graph.css. */
 const PAD = 14;
+/** The frame a revealed box must lie inside: the zoom tools stand over its foot (FocusGraph TOOLS_ROOM). */
+function revealFrame(s: HTMLElement) {
+  const tools = s.querySelector<HTMLElement>(".lg__tools");
+  const bottom = MARGIN + (tools ? tools.offsetHeight + 8 : 0);
+  return {
+    width: s.clientWidth,
+    height: s.clientHeight,
+    insets: { top: MARGIN, right: MARGIN, bottom, left: MARGIN },
+  };
+}
 /** As in FocusGraph, longer lists open beside the drawing. */
 const LIST_ABOVE = 8;
+
+/** A box in the world's own coordinates, unaffected by the camera. */
+function worldBox(w: HTMLElement, el: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  for (
+    let node: HTMLElement | null = el;
+    node && node !== w;
+    node = node.offsetParent as HTMLElement | null
+  ) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+  }
+  return { x0: x, y0: y, x1: x + el.offsetWidth, y1: y + el.offsetHeight };
+}
 
 /** The groups around the subject, as the drawing lays them out. Shared with the caption under the
     drawing (Neighborhood), which reserves one line per card it can show. */
@@ -187,6 +214,17 @@ export function LocalGraph({
   // the layout effect and re-frame the drawing under a stationary pointer.
   const told = useRef({ onHeight, onNote });
   told.current = { onHeight, onNote };
+  // While a group is open in place the frame keeps the height it had folded (FocusGraph's fixed
+  // canvas): the open group is shown by the camera and never takes height from the panes around it.
+  const openNow = useRef(false);
+  openNow.current = opened !== null;
+  /** The camera before the first group opened, and whether the reader has moved it since. */
+  const before = useRef<{ view: View; auto: boolean; moved: boolean } | null>(null);
+  /** The toggled group's heading on screen before the toggle, so the toggle leaves it where it is. */
+  const anchor = useRef<{ key: string; x: number; y: number } | null>(null);
+  const handled = () => {
+    if (before.current) before.current.moved = true;
+  };
 
   const apply = useCallback((view: View) => {
     cam.current = view;
@@ -264,10 +302,11 @@ export function LocalGraph({
     // widths. Keep those line breaks and shrink the whole drawing to fit.
     if (!minimum) k = Math.min(k, (wide - 2) / (right - left + 2 * PAD));
     const drawing = Math.ceil(w.offsetHeight * k);
-    told.current.onHeight?.(
-      2 * MARGIN + (need || minimum || drawing),
-      2 * MARGIN + (minimum || drawing),
-    );
+    if (!openNow.current)
+      told.current.onHeight?.(
+        2 * MARGIN + (need || minimum || drawing),
+        2 * MARGIN + (minimum || drawing),
+      );
     const center = w.querySelector<HTMLElement>(".lg__subject");
     const tall = w.offsetHeight * k > room;
     // A graph too tall to fit at reading size opens on its subject, moved no further than leaves
@@ -286,8 +325,15 @@ export function LocalGraph({
         )
       : (s.clientHeight - w.offsetHeight * k) / 2;
     const goal = { k, x: wide / 2 - ((left + right) / 2) * k, y };
+    const heading = motion.target;
     if (animate && previousWidth === w.style.width) motion.move(cam.current, goal);
-    else {
+    // A refit caused by the move's own layout (a folding group) leaves a move to the same view running.
+    else if (
+      !heading ||
+      Math.abs(heading.x - goal.x) > 0.5 ||
+      Math.abs(heading.y - goal.y) > 0.5 ||
+      Math.abs(heading.k - goal.k) > 0.001
+    ) {
       motion.stop();
       apply(goal);
     }
@@ -299,17 +345,8 @@ export function LocalGraph({
     if (!w) return;
     const box = (el: HTMLElement | null) => {
       if (!el) return null;
-      let x = 0;
-      let y = 0;
-      for (
-        let node: HTMLElement | null = el;
-        node && node !== w;
-        node = node.offsetParent as HTMLElement | null
-      ) {
-        x += node.offsetLeft;
-        y += node.offsetTop;
-      }
-      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      const b = worldBox(w, el);
+      return { x: b.x0, y: b.y0, w: b.x1 - b.x0, h: b.y1 - b.y0 };
     };
     const c = box(w.querySelector<HTMLElement>(".lg__subject"));
     if (!c) return setWires(null);
@@ -396,6 +433,10 @@ export function LocalGraph({
   const refocus = useRef(false);
   useLayoutEffect(() => {
     auto.current = true;
+    before.current = null;
+    anchor.current = null;
+    // The new subject's height is reported even while the old group's fold is still to render.
+    openNow.current = false;
     stage.current?.removeAttribute("data-moved");
     setOpened(null);
     setListed(null);
@@ -408,30 +449,43 @@ export function LocalGraph({
     refocus.current = false;
   }, [subject, frame]);
 
+  // The cards have moved under a still camera. Before the browser paints, the camera puts the
+  // toggled heading back where it was on screen; then it opens back out to the view the reader had
+  // before the group opened, or moves just enough to show the opened group.
   useLayoutEffect(() => {
-    if (!opened) return;
-    if (auto.current) {
-      frame();
-      return;
-    }
+    const was = anchor.current;
+    anchor.current = null;
     const s = stage.current;
     const w = world.current;
-    const group = w?.querySelector(`.lg__group[data-group="${CSS.escape(opened)}"]`);
-    if (!s || !w || !group) return;
+    if (!was || !s || !w) return;
     measure();
-    const a = w.getBoundingClientRect();
-    const b = group.getBoundingClientRect();
-    const { k } = cam.current;
-    const goal = revealBox({
-      x0: (b.left - a.left) / k, x1: (b.right - a.left) / k,
-      y0: (b.top - a.top) / k, y1: (b.bottom - a.top) / k,
-    }, {
-      width: s.clientWidth,
-      height: s.clientHeight,
-      insets: { top: MARGIN, right: MARGIN, bottom: MARGIN, left: MARGIN },
-    }, cam.current, K_MIN);
-    if (goal) motion.move(cam.current, goal);
-  }, [opened, frame, measure, motion]);
+    const head = w.querySelector<HTMLElement>(
+      `.lg__group[data-group="${CSS.escape(was.key)}"] .lg__grouphead`,
+    );
+    const from = cam.current;
+    let view = from;
+    if (head) {
+      const b = worldBox(w, head);
+      view = { ...from, x: was.x - b.x0 * from.k, y: was.y - b.y0 * from.k };
+    }
+    motion.stop();
+    apply(view);
+    const back = before.current;
+    if (!opened) {
+      before.current = null;
+      if (!back || back.moved) return;
+      auto.current = back.auto;
+      if (back.auto) fit(true);
+      else motion.move(view, back.view, 220);
+      return;
+    }
+    const group = w.querySelector<HTMLElement>(`.lg__group[data-group="${CSS.escape(opened)}"]`);
+    if (!group) return;
+    const title = group.querySelector<HTMLElement>(".claim__title");
+    const size = title ? parseFloat(getComputedStyle(title).fontSize) : 14;
+    const goal = revealBox(worldBox(w, group), revealFrame(s), view, Math.max(K_MIN, SMALLEST_TITLE / size), head ? worldBox(w, head) : null);
+    if (goal) motion.move(view, goal, 220);
+  }, [opened, apply, fit, measure, motion]);
 
   useLayoutEffect(() => {
     if (listed) list.current?.focus();
@@ -444,6 +498,7 @@ export function LocalGraph({
     const px = cx ?? s.clientWidth / 2;
     const py = cy ?? s.clientHeight / 2;
     auto.current = false;
+    handled();
     stage.current?.setAttribute("data-moved", "");
     const goal = zoomAt(from, next, px, py);
     if (animate) motion.move(cam.current, goal);
@@ -469,6 +524,7 @@ export function LocalGraph({
         );
       else {
         auto.current = false;
+        handled();
         stage.current?.setAttribute("data-moved", "");
         motion.stop();
         apply({ ...cam.current, x: cam.current.x + gesture.panX });
@@ -514,6 +570,7 @@ export function LocalGraph({
       stage.current!.classList.add("is-panning");
     }
     auto.current = false;
+    handled();
     stage.current?.setAttribute("data-moved", "");
     apply({ ...cam.current, x: d.cx + dx, y: d.cy + dy });
   };
@@ -532,11 +589,37 @@ export function LocalGraph({
     if (event.key === "+" || event.key === "=") zoomBy(1.2, true);
     else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.2, true);
     else if (event.key === "0") {
+      handled();
       auto.current = true;
       stage.current?.removeAttribute("data-moved");
       frame(true);
     } else return;
     event.preventDefault();
+  };
+
+  // Browser scrolling cannot reveal a card outside a transformed drawing (FocusGraph onFocus): the
+  // camera pans to a card or heading the keyboard reaches. A pointer press leaves the card still.
+  const focus = (event: React.FocusEvent) => {
+    if (drag.current) return;
+    const s = stage.current;
+    const w = world.current;
+    const node = (event.target as HTMLElement).closest<HTMLElement>(".lg__card, .lg__grouphead");
+    if (!s || !w || !node || !w.contains(node)) return;
+    const bounds = worldBox(w, node);
+    const view = motion.target ?? cam.current;
+    const frame = revealFrame(s);
+    const visible = { ...frame, insets: { top: 0, right: 0, bottom: 0, left: 0 } };
+    const tools = s.querySelector<HTMLElement>(".lg__tools");
+    const centerX = view.x + (bounds.x0 + bounds.x1) * view.k / 2;
+    const centerY = view.y + (bounds.y0 + bounds.y1) * view.k / 2;
+    const clearOfTools = !tools || centerX <= tools.offsetLeft || centerY <= tools.offsetTop;
+    // A slight overlap with the controls doesn't merit panning an already visible card.
+    if (clearOfTools && boxInView(bounds, visible, view, 1)) return;
+    const goal = revealBox(bounds, frame, view, view.k);
+    if (!goal) return;
+    auto.current = false;
+    handled();
+    motion.move(cam.current, goal);
   };
 
   const point = (node: ClaimNode | null, why?: string) => {
@@ -600,6 +683,19 @@ export function LocalGraph({
       return;
     }
     setListed(null);
+    const s = stage.current;
+    const w = world.current;
+    const head = groupElement(g.key)?.querySelector<HTMLElement>(".lg__grouphead");
+    if (s && w && head) {
+      // The heading's place on screen, read from where the camera is now, even mid-move.
+      const b = worldBox(w, head);
+      const { x, y, k } = cam.current;
+      anchor.current = { key: g.key, x: x + b.x0 * k, y: y + b.y0 * k };
+      if (!opened && !before.current)
+        before.current = { view: motion.target ?? cam.current, auto: auto.current, moved: false };
+      // The frame does not refit around the open group; the effect above moves the camera.
+      auto.current = false;
+    }
     setOpened(opened === g.key ? null : g.key);
   }
   const group = (g: Group) => {
@@ -652,6 +748,7 @@ export function LocalGraph({
         onPointerUp={up}
         onPointerCancel={up}
         onKeyDown={keys}
+        onFocus={focus}
       >
         <div className="lg__world" ref={world} data-shape={shape}>
           {model.before.length > 0 && (
@@ -731,6 +828,7 @@ export function LocalGraph({
             type="button"
             className="lg__tool lg__tool--word"
             onClick={() => {
+              handled();
               auto.current = true;
               stage.current?.removeAttribute("data-moved");
               frame(true);

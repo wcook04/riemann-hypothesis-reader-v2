@@ -238,20 +238,15 @@
   padding-right: 2.8rem;
   margin-top: 0.75rem;
 }
-.dock-provenance {
-  border-top: 1px solid var(--rule);
-  padding: 0.6rem 0;
+.passage-dock .dock-provenance {
+  padding-block: 0.6rem;
 }
-.dock-provenance summary {
-  font: 500 var(--fs-ui) / 1.4 var(--font-sans);
-  color: var(--ink-2);
-  cursor: pointer;
+.dock-pinned-file:empty {
+  display: none;
 }
-.dock-provenance[open] > summary {
-  margin-bottom: 0.5rem;
-}
-.dock-provenance > * + * {
-  margin-top: 0.6rem;
+.passage-dock .dock-provenance .record-links {
+  margin-inline: 0;
+  padding: 0;
 }
 .dock-relation {
   font: 400 var(--fs-sm) / 1.4 var(--font-sans);

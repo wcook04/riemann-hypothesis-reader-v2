@@ -1,6 +1,7 @@
 // WalkingLean's declaration stack keeps paper navigation independent of source navigation.
 // The exact line renderer and authored notes also power the full source viewer.
 import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { leanHref } from "./route";
 import {
   LeanCode,
@@ -17,12 +18,14 @@ interface Props {
   line?: number;
   lines?: readonly number[];
   pinnedPath?: string;
+  pinnedHost: HTMLElement | null;
 }
 
 function SourceExcerpt({
   name,
   line,
   lines: citedLines,
+  pinnedHost,
   mod,
   revision,
   onWalk,
@@ -80,6 +83,11 @@ function SourceExcerpt({
     (selected === citedStart && citedEnd > citedStart ? "-L" + citedEnd : "");
   return (
     <>
+      {decl.summary && (
+        <p className="inline-lean__summary">
+          <Prose value={decl.summary} />
+        </p>
+      )}
       <div
         className="inline-lean__source"
         ref={source}
@@ -125,13 +133,6 @@ function SourceExcerpt({
           );
         })}
       </div>
-      {/* The declaration's name is already in the code above; its summary is
-          the plain explanation, so it reads directly under the lines. */}
-      {decl.summary && (
-        <p className="inline-lean__summary">
-          <Prose value={decl.summary} />
-        </p>
-      )}
       <footer className="inline-lean__foot">
         <a
           data-open-lean
@@ -141,28 +142,27 @@ function SourceExcerpt({
         >
           Open Lean source →
         </a>
-        <details className="inline-lean__pin">
-          <summary>Pinned file</summary>
+      </footer>
+      {pinnedHost &&
+        createPortal(
           <a
+            className="inline-lean__pin"
             href={sourceURL}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${mod.path} line ${selected} at revision ${revision.slice(0, 8)} on GitHub`}
+            aria-label={`Pinned file · ${mod.path} line ${selected} at revision ${revision.slice(0, 8)} on GitHub`}
           >
-            <code>
-              {mod.path}:{selected}
-            </code>{" "}
-            · {revision.slice(0, 8)} ↗
-          </a>
-        </details>
-      </footer>
+            Pinned file · <code>{mod.path}:{selected}</code> · {revision.slice(0, 8)} ↗
+          </a>,
+          pinnedHost,
+        )}
     </>
   );
 }
 
 type Walk = { root: string; path: string[]; scroll?: number };
 
-function WalkingLean({ name, line, lines, pinnedPath }: Props) {
+function WalkingLean({ name, line, lines, pinnedPath, pinnedHost }: Props) {
   const root = [location.hash, name, line, ...(lines ?? [])].join(":");
   function readWalk(): Walk {
     const saved = history.state?.rhLeanWalk as Walk | undefined;
@@ -213,6 +213,7 @@ function WalkingLean({ name, line, lines, pinnedPath }: Props) {
           name={source.name}
           line={walk.path.length ? undefined : line}
           lines={walk.path.length ? undefined : lines}
+          pinnedHost={pinnedHost}
           mod={source.mod}
           revision={source.revision}
           onWalk={follow}

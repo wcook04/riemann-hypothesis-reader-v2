@@ -29,7 +29,7 @@ export function expandFormula(
   copy.removeAttribute("class");
   copy.removeAttribute("style");
   for (const node of [copy, ...copy.querySelectorAll("*")]) {
-    for (const key of ["id", "data-topic", "data-tone", "data-topic-anchor"])
+    for (const key of ["id", "data-topic", "data-tone", "data-topic-anchor", "data-topic-anchors"])
       node.removeAttribute(key);
   }
   const semantics = copy.querySelector("semantics")!;

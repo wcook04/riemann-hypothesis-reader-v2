@@ -251,12 +251,6 @@
   margin-block: 0.45rem 0;
   font: 0.88rem/1.4 var(--sans);
 }
-.q-links__all {
-  display: inline-block;
-  color: var(--link);
-  font-size: 0.88rem;
-  margin-top: 0.5rem;
-}
 @media (max-width: 760px) {
   .q-reading .q-index-back {
     display: inline;

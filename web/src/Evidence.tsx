@@ -19,7 +19,6 @@ type Props = {
   page?: Page;
   group?: Anchor;
   preview?: boolean;
-  onPin?(): void;
   onClose(): void;
   onExpand(id: string): void;
   onRecord(id: string, anchor: string): void;
@@ -33,7 +32,6 @@ export function EvidencePane({
   onExpand,
   onRecord,
   preview,
-  onPin,
   tab = "context",
 }: Props) {
   const [copied, setCopied] = useState(false);
@@ -41,6 +39,28 @@ export function EvidencePane({
     .map((id) => page?.records[id])
     .filter((r): r is Evidence => !!r);
   const current = rows.find((r) => r.id === route.record) ?? rows[0];
+  const permalink = href(route);
+  const shareLinks = (
+    <div className="record-links">
+      <a className="permalink" href={permalink}>Permalink</a>
+      {navigator.clipboard && (
+        <button
+          className="permalink"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(new URL(permalink, location.href).href);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1400);
+            } catch {
+              /* Browser may deny clipboard access. */
+            }
+          }}
+        >
+          {copied ? "Copied" : "Copy link"}
+        </button>
+      )}
+    </div>
+  );
   return (
     <section
       className="evidence-panel passage-pane"
@@ -48,13 +68,9 @@ export function EvidencePane({
     >
       <header className="evidence-heading">
         <h2 className="rail-title">At this passage</h2>
-        <button
-          className="iconbtn"
-          aria-label={preview ? "Keep this passage selected" : "Close evidence"}
-          onClick={preview ? onPin : onClose}
-        >
-          {preview ? "Hold" : "×"}
-        </button>
+        {!preview && (
+          <button className="iconbtn" aria-label="Close evidence" onClick={onClose}>×</button>
+        )}
       </header>
       {page && group && (
         <Suspense
@@ -82,33 +98,13 @@ export function EvidencePane({
               current,
               tab,
               preview,
+              shareLinks,
               onExpand,
               onRecord,
             }}
           />
         </Suspense>
       )}
-      <div className="record-links">
-        <a className="permalink" href={href(route)}>
-          Permalink
-        </a>
-        {navigator.clipboard && (
-          <button
-            className="permalink"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(location.href);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1400);
-              } catch {
-                /* Browser may deny clipboard access. */
-              }
-            }}
-          >
-            {copied ? "Copied" : "Copy link"}
-          </button>
-        )}
-      </div>
     </section>
   );
 }

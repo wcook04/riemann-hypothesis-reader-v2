@@ -205,7 +205,7 @@ dialog.lean-view {
   overflow-wrap: anywhere;
 }
 .inline-lean__summary {
-  margin: 0.5rem 0 0;
+  margin: 0 0 0.5rem;
   color: var(--ink-2, inherit);
   font: 400 0.95rem/1.45 var(--font-sans);
   text-wrap: pretty;
@@ -214,21 +214,7 @@ dialog.lean-view {
   font-weight: 600;
 }
 .inline-lean__pin {
-  margin: 0;
-  color: var(--muted);
-  min-width: 0;
-}
-.inline-lean__pin[open] {
-  flex-basis: 100%;
-}
-.inline-lean__pin summary {
-  cursor: pointer;
-  width: max-content;
-  margin-inline-start: auto;
-}
-.inline-lean__pin a {
-  display: block;
-  margin-top: 0.2rem;
+  font: 500 var(--fs-sm) / 1.4 var(--font-sans);
   overflow-wrap: anywhere;
 }
 .inline-lean__pin code {

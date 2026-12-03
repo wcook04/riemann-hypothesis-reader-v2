@@ -1,7 +1,6 @@
 import { lazy, Suspense, useId, useState } from "react";
 import { useFile, type Index } from "../api";
 import {
-  address,
   contextIds,
   type Catalog,
   type Context,
@@ -24,7 +23,7 @@ export function Wording({ text }: { text: string }) {
 }
 
 type Prompt = Pick<Question, "key" | "question">;
-type Prompts = { count: number; prompts: Prompt[] };
+type Prompts = { prompts: Prompt[] };
 
 export function QuestionLinks(context: Context) {
   const sectionOnly =
@@ -47,7 +46,6 @@ export function QuestionLinks(context: Context) {
   if (!data || !match) return null;
   const byId = new Map(data.questions.map((q) => [q.key, q]));
   const entries = {
-    count: match.ids.length,
     prompts: match.ids
       .slice(0, match.kind === "record" ? undefined : 3)
       .map((key) => byId.get(key)!),
@@ -72,7 +70,6 @@ function PromptList({
   id: string;
 }) {
   const group = useId();
-  const precise = { [kind]: id };
   const label =
     kind === "record"
       ? "Questions about this passage"
@@ -93,9 +90,6 @@ function PromptList({
           </li>
         ))}
       </ul>
-      <a className="q-links__all" href={address(undefined, precise)}>
-        Browse {entries.count} {entries.count === 1 ? "answer" : "answers"} →
-      </a>
     </section>
   );
 }
