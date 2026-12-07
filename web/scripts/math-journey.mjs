@@ -35,14 +35,20 @@ async function open(section, label) {
   );
   return math;
 }
-async function remeasure(width) {
+async function remeasure(width, math) {
   await page.setViewportSize({ width, height: 900 });
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
+  if (!math) return;
+  const target = await math.elementHandle();
+  try {
+    await page.waitForFunction((el) => {
+      const body = el.closest(".rh-equation-body");
+      return body && body.scrollWidth <= body.clientWidth + 1;
+    }, target, { timeout: 4000 });
+  } catch (error) {
+    throw new Error(`Equation at ${width}px did not settle: ${JSON.stringify(await read(math))}`, { cause: error });
+  } finally {
+    await target.dispose();
+  }
 }
 async function read(math) {
   return await math.evaluate((m) => {
@@ -121,11 +127,11 @@ try {
   assert.equal(original.rows, 2);
   assert.ok(["original", "scaled"].includes(original.fit));
   const savedTopic = original.topic;
-  await remeasure(1440);
+  await remeasure(1440, abc);
   const desktop = await read(abc);
   assert.deepEqual(desktop.numbers, original.numbers);
-  assert.ok(desktop.overflow <= 1 && desktop.documentWidth <= 1441);
-  await remeasure(1024);
+  assert.ok(desktop.overflow <= 1 && desktop.documentWidth <= 1441, JSON.stringify(desktop));
+  await remeasure(1024, abc);
   const narrow = await read(abc);
   assert.equal(narrow.fit, "reflowed");
   assert.equal(narrow.rows, 4);
@@ -135,7 +141,7 @@ try {
     narrow.size >= 15 && narrow.overflow <= 1 && narrow.documentWidth <= 1025,
   );
   await shot("equation-main-term-narrow");
-  await remeasure(390);
+  await remeasure(390, abc);
   const phone = await read(abc);
   assert.equal(phone.fit, "reflowed");
   assert.equal(phone.show, true);

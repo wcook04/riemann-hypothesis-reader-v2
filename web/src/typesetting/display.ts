@@ -181,20 +181,33 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
     show(choice);
     // Very wide structured matrices retain a readable minimum and can be opened
     // at full size. Only that formula's viewport may scroll.
-    const scale = Math.max(0.78, Math.min(1, fit.scale));
-    math.style.fontSize =
-      scale < 1 ? Math.floor(baseSize * scale * 100) / 100 + "px" : "";
+    const minimumScale = 0.78;
+    let scale = Math.max(minimumScale, Math.min(1, fit.scale));
+    const applySize = () => {
+      math.style.fontSize =
+        scale < 1 ? Math.floor(baseSize * scale * 100) / 100 + "px" : "";
+    };
+    applySize();
     box.style.setProperty(
       "--tag-reserve",
       tagWidth && !fit.start ? tagWidth + NUMBER_GAP + "px" : "0px",
     );
     if (fit.start) box.dataset.align = "start";
     else delete box.dataset.align;
+    if (tagWidth && numbers) numbers.style.width = tagWidth + "px";
+    // Browser MathML need not scale proportionally. Use its painted width
+    // to correct the estimate while keeping the same readable minimum.
+    const painted = () => Math.max(body.scrollWidth, math.getBoundingClientRect().width);
+    const room = body.clientWidth;
+    const actual = painted();
+    if (actual > room + 1 && scale > minimumScale) {
+      scale = Math.max(minimumScale, scale * (room - 2) / actual);
+      applySize();
+    }
     if (choice) box.dataset.form = String(choice);
     else delete box.dataset.form;
     box.dataset.fit = choice ? "reflowed" : scale < 1 ? "scaled" : "original";
     if (tagWidth && numbers) {
-      numbers.style.width = tagWidth + "px";
       if (tags.length > 1) {
         const table = math.querySelector("mtable");
         const rows = Array.from(table?.children ?? []);
@@ -220,7 +233,7 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
         }
       }
     }
-    const overflow = math.getBoundingClientRect().width > body.clientWidth + 1;
+    const overflow = painted() > body.clientWidth + 1;
     if (overflow) {
       body.tabIndex = 0;
       body.setAttribute("role", "region");

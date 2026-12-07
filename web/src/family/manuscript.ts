@@ -24,9 +24,10 @@ function readSections(sections: Section[]): Promise<Manuscript> {
 }
 
 const pendingRetentions = new WeakMap<HTMLElement, () => void>();
+const restoringReadingPlaces = new WeakSet<HTMLElement>();
 
 export function retainingManuscriptPlace(paper: HTMLElement) {
-  return pendingRetentions.has(paper);
+  return pendingRetentions.has(paper) || restoringReadingPlaces.has(paper);
 }
 
 function insertWithoutMovingReader(
@@ -261,16 +262,17 @@ export function captureReadingPlace(hash = location.hash): ReadingPlace {
   };
 }
 export function restoreReadingPlace(place: ReadingPlace) {
-  let frame = 0,
-    stopped = false;
+  const paper = document.getElementById("paper");
+  if (!paper?.offsetParent) return;
+  let frame = 0;
+  const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+  restoringReadingPlaces.add(paper);
   const started = performance.now();
   const expansionTop = place.expansion ?? 0;
   // Returning can remount the lazy annotation and reflow a preceding equation.
   // Keep the exact offset while those are laid out. Fresh input takes priority.
   function restore() {
-    if (stopped || location.hash !== place.hash) return;
-    const paper = document.getElementById("paper");
-    if (!paper?.offsetParent) return;
+    if (location.hash !== place.hash || !paper?.offsetParent) return stop();
     const dock = document.querySelector<HTMLElement>(
       "[data-reader-scroll=dock]",
     );
@@ -299,19 +301,18 @@ export function restoreReadingPlace(place: ReadingPlace) {
         ((place.annotation > 0 && !annotation) || (expansionTop > 0 && !expansion)))
     )
       frame = requestAnimationFrame(restore);
+    else stop();
   }
   const stop = () => {
-    stopped = true;
     cancelAnimationFrame(frame);
-  };
-  for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
-    document.addEventListener(name, stop, { passive: true, capture: true });
-  restore();
-  return () => {
-    stop();
-    for (const name of ["wheel", "touchmove", "pointerdown", "keydown"])
+    restoringReadingPlaces.delete(paper);
+    for (const name of events)
       document.removeEventListener(name, stop, true);
   };
+  for (const name of events)
+    document.addEventListener(name, stop, { passive: true, capture: true });
+  restore();
+  return stop;
 }
 export function savedReadingPlace(): ReadingPlace | undefined {
   const place = history.state?.rhReading;

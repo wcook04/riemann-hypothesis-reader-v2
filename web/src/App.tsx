@@ -636,12 +636,16 @@ function Reader({
     if (!atSource || savedReadingPlace()) return;
     const page = srcPage;
     let pending = true;
+    settlingSection.current = true;
     // A new deep link can open the expansion before the preceding paper
     // sections have settled. Recheck the source after fonts and reflow.
     const show = () => {
       if (pending) revealMarker(marker(page.id, expAnchor), false);
     };
-    const stop = () => { pending = false; };
+    const stop = () => {
+      pending = false;
+      settlingSection.current = false;
+    };
     const frame = requestAnimationFrame(show);
     const timer = window.setTimeout(() => {
       show();
