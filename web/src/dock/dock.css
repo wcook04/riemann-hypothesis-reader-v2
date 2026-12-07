@@ -8,7 +8,7 @@
 .right-rail .record.passage-dock {
   margin: 0;
 }
-.passage-dock :is(.dock-reading, .dock-tab-content, .dock-secondary) {
+.passage-dock :is(.dock-reading, .dock-secondary) {
   padding: 0 var(--dock-gutter);
   min-width: 0;
 }
@@ -252,7 +252,8 @@
   font: 400 var(--fs-sm) / 1.4 var(--font-sans);
   color: var(--ink-2);
 }
-.passage-dock > .dock-graph + * {
+.passage-dock > .dock-graph + *,
+.passage-dock > .dock-section {
   padding-inline: var(--dock-gutter);
 }
 

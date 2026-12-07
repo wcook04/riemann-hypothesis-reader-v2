@@ -1,4 +1,4 @@
-/** Check the same Landau passage in the stacked reading margin, the four panes and the phone inset. */
+/** Check the same Landau passage in the desktop Context pane and the phone inset. */
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,66 +11,6 @@ const origin = new URL(
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || undefined,
 });
-async function tabPositions() {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-  try {
-    await page.goto(new URL(
-      "#/read/sec-box?expansion=box-fourth-power-average&owner=sec-box&anchor=at-02-n026&record=02-n026",
-      base,
-    ).href);
-    const dock = page.locator("#desktop-companion");
-    const tab = (name) => page.getByRole("tab", { name, exact: true, selected: true });
-    const graph = await dock.locator('[data-record="02-n026"] .lg__world').elementHandle();
-    await page.evaluate(() => document.fonts.ready);
-    const paper = page.locator("#paper");
-    const paperTop = await paper.evaluate((el) => el.scrollTop);
-    const dockTop = await dock.evaluate((el) => {
-      el.scrollTop = 230;
-      return el.scrollTop;
-    });
-    assert.ok(dockTop > 180, "the Context tab has a distinct reading position");
-    const map = page.getByRole("tab", { name: "Map", exact: true });
-    const box = await map.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await tab("Map").waitFor();
-    assert.equal(await dock.evaluate((el) => el.scrollTop), 0);
-    assert.ok(await graph.evaluate((el) => el.isConnected), "Context and Map share the same diagram");
-    await graph.dispose();
-    await page.keyboard.press("ArrowRight");
-    await tab("Sources").waitFor();
-    await page.keyboard.press("4");
-    await tab("Compare").waitFor();
-    assert.ok(await tab("Compare").evaluate((el) => el === document.activeElement));
-    await page.keyboard.press("1");
-    await tab("Context").waitFor();
-    await page.waitForFunction((top) =>
-      Math.abs(document.getElementById("desktop-companion").scrollTop - top) <= 2,
-      dockTop,
-    );
-    assert.ok(await tab("Context").evaluate((el) => el === document.activeElement));
-    assert.ok(Math.abs(await paper.evaluate((el) => el.scrollTop) - paperTop) <= 2);
-    assert.equal(await dock.locator('[data-record="02-n026"]').count(), 1);
-    const details = dock.locator("details[data-dock-layer=details]");
-    for (const name of ["Context", "Map", "Sources", "Compare"]) {
-      await page.getByRole("tab", { name, exact: true }).click();
-      await tab(name).waitFor();
-      const toggle = details.getByText("Extra details", { exact: true });
-      await toggle.waitFor();
-      const permalink = details.getByRole("link", { name: "Permalink" });
-      assert.equal(await permalink.count(), 0);
-      assert.equal(await dock.getByRole("button", { name: "Copy link" }).count(), 0);
-      await toggle.click();
-      await permalink.waitFor();
-      assert.match(await permalink.getAttribute("href"), /anchor=at-02-n026\b/);
-      await details.getByRole("button", { name: "Copy link" }).waitFor();
-      await toggle.click();
-      assert.equal(await permalink.count(), 0);
-    }
-    console.log("1920×1080: the right-panel tabs restore their scroll position without moving the paper.");
-  } finally {
-    await page.close();
-  }
-}
 async function passageDetails() {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   try {
@@ -81,21 +21,20 @@ async function passageDetails() {
     await dock.getByRole("link", { name: "Open Lean source" }).waitFor();
     const details = dock.locator("details[data-dock-layer=details]");
     const pinned = details.getByRole("link", { name: /^Pinned file/ });
-    const expansion = details.getByRole("button", { name: /Splitting, nonprincipal twists/ });
+    const expansion = dock.getByRole("button", { name: /Splitting, nonprincipal twists/ });
     const toggle = details.getByText("Extra details", { exact: true });
     assert.equal(await pinned.count(), 0);
-    assert.equal(await expansion.count(), 0);
+    await expansion.waitFor();
     assert.equal(await dock.getByRole("link", { name: /^Browse \d+ answers?/ }).count(), 0);
     await question.click();
     assert.equal(await question.locator("xpath=ancestor::details[1]").getAttribute("open"), "");
     await question.click();
     await toggle.press("Enter");
-    await expansion.waitFor();
     await pinned.waitFor();
     await details.getByRole("heading", { name: "Sources and comparisons" }).waitFor();
     await toggle.press("Enter");
     assert.equal(await pinned.count(), 0);
-    assert.equal(await expansion.count(), 0);
+    await expansion.waitFor();
   } finally {
     await page.close();
   }
@@ -126,7 +65,19 @@ async function stablePreview(page, dock, id) {
   const selector = '.lg__card[data-claim="' + id + '"]';
   const card = dock.locator(selector);
   const lit = dock.locator(selector + "[data-lit]");
+  await page.evaluate(() => document.fonts.ready);
   await card.scrollIntoViewIfNeeded();
+  await card.evaluate(async (el) => {
+    let previous;
+    let stable = 0;
+    for (let frame = 0; frame < 45 && stable < 8; frame++) {
+      await new Promise(requestAnimationFrame);
+      const { top, width, height } = el.closest(".lg").getBoundingClientRect();
+      const layout = [top, width, height].join("/");
+      stable = previous === layout ? stable + 1 : 0;
+      previous = layout;
+    }
+  });
   const box = await card.boundingBox();
   assert.ok(box, "The linked card is painted");
   const x = box.x + box.width / 2;
@@ -176,7 +127,6 @@ async function stablePreview(page, dock, id) {
   await card.blur();
 }
 try {
-  await tabPositions();
   await passageDetails();
   for (const [width, height] of [
     [1440, 900],
@@ -330,42 +280,10 @@ try {
       await mkdir(shots, { recursive: true });
       await page.screenshot({ path: join(shots, `after-${width}.png`) });
     }
-    if (!phone) {
-      await page.getByRole("tab", { name: "Sources" }).click();
-      const sources = page.locator(
-        '.right-rail .passage-dock[data-dock-tab="sources"]',
-      );
-      await sources.getByRole("link", { name: "Short edition" }).waitFor();
-      await page.getByRole("tab", { name: "Compare" }).click();
-      await page
-        .locator(".right-rail .dock-assessment")
-        .getByText("Lean comparison", { exact: true })
-        .waitFor();
-      await page.getByRole("tab", { name: "Map", exact: true }).click();
-      await page
-        .locator('.right-rail .passage-dock[data-dock-tab="map"] .lg__card')
-        .first()
-        .waitFor();
-      await page.getByRole("tab", { name: "Context", exact: true }).click();
-      await lead.waitFor();
-      assert.match(await lead.innerText(), /boundary value/);
-    }
-    if (phone) {
-      await page.getByRole("tab", { name: "Map", exact: true }).click();
-      const sheet = page.getByRole("dialog", { name: "Passage companion" });
-      await sheet.locator(".lg__subject").waitFor();
-      if (shots)
-        await page.screenshot({ path: join(shots, "after-phone-map.png") });
-      await sheet.getByRole("tab", { name: "Sources" }).click();
-      await sheet.getByRole("link", { name: "Short edition" }).waitFor();
-      await page.keyboard.press("Escape");
-      await sheet.waitFor({ state: "detached" });
-      await selected.locator('[data-inline-line="160"]').waitFor();
-      if (shots) {
-        await source.scrollIntoViewIfNeeded();
-        await page.screenshot({ path: join(shots, "after-phone-source.png") });
-      }
-    }
+    const extra = selected.getByText("Extra details", { exact: true });
+    await extra.click();
+    await selected.getByRole("link", { name: "Short edition" }).waitFor();
+    await extra.click();
     const previous = await selected.locator(".lg__subject").innerText();
     await selected.locator(".lg__card:not(.lg__subject)").first().click();
     assert.notEqual(
@@ -443,9 +361,14 @@ try {
       await centring.getByRole("link", { name: "Open Lean source" }).waitFor();
       const tight = await fittedCompanion(centring);
       assert.equal(tight.fitted, tight.cards);
-      assert.ok(tight.bottom <= 676, "The complete graph takes priority over code");
       assert.equal(tight.lean, 0, "A clipped line is replaced by access to the full source");
-      assert.deepEqual(await fittedCompanion(centring), tight, "The resized pane settles");
+      const paperTop = await page.locator("#paper").evaluate((el) => el.scrollTop);
+      await centring.locator(".lg").scrollIntoViewIfNeeded();
+      const scrolled = await fittedCompanion(centring);
+      assert.equal(scrolled.fitted, scrolled.cards);
+      assert.ok(scrolled.bottom <= 676, "The complete graph fits inside the scrolled Context pane");
+      assert.equal(await page.locator("#paper").evaluate((el) => el.scrollTop), paperTop);
+      assert.deepEqual(await fittedCompanion(centring), scrolled, "The resized pane settles");
     }
     if (width === 1024) {
       const short = new URL(

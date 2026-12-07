@@ -1,11 +1,9 @@
-// Adapted from the Navier–Stokes reader's site/src/panels/flight.ts, Apache-2.0.
-// The explicit paper click supplies the starting rectangle before React opens
-// the record. Only a matching visible record can receive that selection.
+// A click on a visible paper mark can briefly highlight its matching Context heading.
 
-const DURATION = 240;
+const DURATION = 160;
 const RAPID = 600;
 const FRESH = 1200;
-type Capture = { id: string; rect: DOMRect; fontSize: number; at: number };
+type Capture = { id: string; at: number };
 
 let captured: Capture | undefined;
 let lastClick = -Infinity;
@@ -39,18 +37,10 @@ export function captureSelection(source: HTMLElement, id: string) {
   lastClick = now;
   if (rapid || reducedMotion() || document.querySelector("dialog[open]"))
     return;
-  const rect = source.getBoundingClientRect();
-  if (visible(source, rect)) {
-    captured = {
-      id,
-      rect,
-      fontSize: parseFloat(getComputedStyle(source).fontSize) || 16,
-      at: now,
-    };
-  }
+  if (visible(source, source.getBoundingClientRect())) captured = { id, at: now };
 }
 
-/** Fly the visible record heading from its clicked mark; leave focus in place. */
+/** Fade the heading in place and leave keyboard focus on the manuscript. */
 export function landSelection(id: string, target: HTMLElement | null) {
   const from = captured;
   if (!target || from?.id !== id || performance.now() - from.at >= FRESH)
@@ -64,56 +54,13 @@ export function landSelection(id: string, target: HTMLElement | null) {
   )
     return;
   captured = undefined;
-  const style = getComputedStyle(target);
-  const scale = from.fontSize / (parseFloat(style.fontSize) || 16);
-  const dx = from.rect.left - to.left,
-    dy = from.rect.top - to.top;
-  if (Math.hypot(dx, dy) < 8) return;
-
-  const ghost = target.cloneNode(false) as HTMLElement;
-  ghost.textContent = target.textContent;
-  ghost.removeAttribute("id");
-  ghost.removeAttribute("tabindex");
-  ghost.setAttribute("aria-hidden", "true");
-  ghost.classList.add("selection-flight");
-  Object.assign(ghost.style, {
-    position: "fixed",
-    left: `${to.left}px`,
-    top: `${to.top}px`,
-    width: `${to.width}px`,
-    margin: "0",
-    color: style.color,
-    font: style.font,
-    letterSpacing: style.letterSpacing,
-    textTransform: style.textTransform,
-    transformOrigin: "0 0",
-    pointerEvents: "none",
-    zIndex: "60",
-  });
-  document.body.appendChild(ghost);
-  const originalOpacity = target.style.opacity;
-  target.style.opacity = "0";
-  const ease =
-    getComputedStyle(document.documentElement)
-      .getPropertyValue("--ease-move")
-      .trim() || "ease-in-out";
-  const animation = ghost.animate(
-    [
-      {
-        transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
-        opacity: 0.9,
-      },
-      { transform: "translate(0, 0) scale(1)", opacity: 1 },
-    ],
-    { duration: DURATION, easing: ease, fill: "both" },
+  const animation = target.animate(
+    [{ opacity: 0.65 }, { opacity: 1 }],
+    { id: "passage-selection", duration: DURATION, easing: "ease-out" },
   );
-
   const finish = () => {
     window.removeEventListener("scroll", interrupt, true);
     window.removeEventListener("resize", cancel);
-    if (!ghost.isConnected) return;
-    target.style.opacity = originalOpacity;
-    ghost.remove();
     if (cancelCurrent === cancel) cancelCurrent = undefined;
   };
   const cancel = () => {
@@ -127,7 +74,7 @@ export function landSelection(id: string, target: HTMLElement | null) {
     )
       cancel();
   };
-  // A moving scrollport makes the flight's fixed start or end point stale.
+  // Scrolling takes precedence over selection feedback.
   window.addEventListener("scroll", interrupt, { capture: true, passive: true });
   window.addEventListener("resize", cancel);
   cancelCurrent = cancel;

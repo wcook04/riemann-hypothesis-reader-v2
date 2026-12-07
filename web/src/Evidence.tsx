@@ -4,7 +4,6 @@ import { repo, statusUrl } from "./api";
 import { href, pdfPage, type Route } from "./navigation";
 import { OutGlyph } from "./glyphs";
 import ProofOverview from "./map/ProofOverview";
-import type { DockTab } from "./dock/PassageDock";
 const PassageDock = lazy(() =>
   import("./dock/PassageDock").then((module) => ({
     default: module.PassageDock,
@@ -13,7 +12,6 @@ const PassageDock = lazy(() =>
 export { kindName } from "./dock/Passage";
 
 type Props = {
-  tab?: DockTab;
   index: Index;
   route: Route;
   page?: Page;
@@ -32,7 +30,6 @@ export function EvidencePane({
   onExpand,
   onRecord,
   preview,
-  tab = "context",
 }: Props) {
   const [copied, setCopied] = useState(false);
   const rows = (group?.records ?? [])
@@ -75,16 +72,12 @@ export function EvidencePane({
       {page && group && (
         <Suspense
           fallback={
-            tab === "context" || tab === "map" ? (
-              <ProofOverview
-                index={index}
-                section={route.section}
-                label={route.label}
-                compact
-              />
-            ) : (
-              <p role="status">Opening this passage…</p>
-            )
+            <ProofOverview
+              index={index}
+              section={route.section}
+              label={route.label}
+              compact
+            />
           }
         >
           <PassageDock
@@ -96,7 +89,6 @@ export function EvidencePane({
               group,
               rows,
               current,
-              tab,
               preview,
               shareLinks,
               onExpand,

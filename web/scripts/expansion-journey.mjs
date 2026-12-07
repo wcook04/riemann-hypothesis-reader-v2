@@ -1,4 +1,4 @@
-/** The automatic margin preview and the explicitly opened expansion are separate reading surfaces. */
+/** Exercise a full expansion without changing the paper measure. */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -6,7 +6,6 @@ const base = new URL(process.argv[2] || "http://127.0.0.1:8000/");
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
 const exact = (page, anchor, owner = "#paper") =>
   page.locator(owner + ' button[data-anchor="' + anchor + '"]');
-const preview = (page) => page.locator(".margin-detail:visible");
 
 async function widePage() {
   const page = await browser.newPage({
@@ -40,69 +39,69 @@ async function land(page, anchor, offset = 14) {
   }, offset);
 }
 
-async function trace(page, moves) {
-  return page.evaluate(async (moves) => {
-    const paper = document.getElementById("paper");
-    const start = paper.scrollTop;
-    const result = [];
-    for (const offset of moves) {
-      paper.scrollTop = start + offset;
-      await new Promise(requestAnimationFrame);
-      await new Promise(requestAnimationFrame);
-      const card = document.querySelector(".margin-detail:not([hidden])");
-      const button = card?.querySelector(".margin-detail__open");
-      if (card && button) {
-        result.push({
-          title: card.querySelector(".margin-detail__title")?.textContent,
-          top: card.getBoundingClientRect().top,
-          action: button.getBoundingClientRect().top,
-        });
-      }
-    }
-    return result;
-  }, moves);
-}
-
-function metrics(frames) {
-  const span = (key) =>
-    Math.max(...frames.map((frame) => frame[key])) -
-    Math.min(...frames.map((frame) => frame[key]));
-  return {
-    frames: frames.length,
-    titles: new Set(frames.map((frame) => frame.title)).size,
-    cardTravel: Math.round(span("top")),
-    actionTravel: Math.round(span("action")),
-  };
-}
-
-async function motion() {
-  const { page, errors } = await widePage();
+async function stableMeasure(width, savedSplit) {
+  const page = await browser.newPage({
+    viewport: { width, height: width === 2560 ? 1313 : 790 },
+    reducedMotion: savedSplit ? "reduce" : "no-preference",
+  });
   try {
-    const card = preview(page);
-    await land(page, "at-intro-analytic");
-    await card.getByText("How the tail deficit excludes a candidate zero", { exact: true }).waitFor();
-    await card.locator(".margin-detail__lead").waitFor();
-    const slow = metrics(await trace(page, Array.from({ length: 80 }, (_, i) => i * 6)));
-    assert.ok(slow.titles >= 2, JSON.stringify(slow));
-    assert.ok(slow.frames >= 72 && slow.cardTravel <= 12 && slow.actionTravel <= 12, JSON.stringify(slow));
-
-    await land(page, "at-cm-formal-group");
-    await card.getByText("Height two and the elliptic factorial divisibility rate", { exact: true }).waitFor();
-    const fast = metrics(await trace(page, [20, 365, 54, -216, 359, -151, 372, 53, -189, 432, 0]));
-    assert.ok(fast.frames >= 8 && fast.titles <= 2 && fast.cardTravel <= 12 && fast.actionTravel <= 12, JSON.stringify(fast));
-    await card.getByText("Height two and the elliptic factorial divisibility rate", { exact: true }).waitFor();
-
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await land(page, "at-intro-gram");
-    await exact(page, "at-intro-gram").hover();
-    await card.getByText("Positive Gram determinants for independent families", { exact: true }).waitFor();
-    await card.getByRole("button", { name: "Open expansion" }).focus();
-    const focus = await page.evaluate(() => document.activeElement?.className);
-    assert.equal(focus, "margin-detail__open");
-    await page.keyboard.press("Enter");
-    await page.locator('[data-expansion="intro-gram"] [data-document="intro-gram"]').waitFor();
-    assert.deepEqual(errors, []);
-    console.log("Margin preview", JSON.stringify({ slow, fast }));
+    if (savedSplit) {
+      await page.addInitScript(() => {
+        localStorage.setItem("rhv2-reader-paper-share:./", "0.42");
+      });
+    }
+    const hash = "#/read/sec-cm";
+    await page.goto(new URL(hash + "?pane=sources", base).href);
+    await page.waitForFunction(() => document.querySelectorAll("#paper [data-document]").length >= 21);
+    await page.evaluate(() => document.fonts.ready);
+    const anchor = "at-cm-elliptic-census";
+    const mark = exact(page, anchor);
+    const prose = page.locator('#paper .prose[data-document="sec-cm"]');
+    const paper = page.locator("#paper");
+    const expansion = page.locator('[data-expansion="cm-elliptic-census"]');
+    await land(page, anchor);
+    const measure = () => prose.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return { x: box.x, width: box.width };
+    });
+    const matches = (actual, expected) => {
+      assert.ok(Math.abs(actual.x - expected.x) <= 1, JSON.stringify({ actual, expected }));
+      assert.ok(Math.abs(actual.width - expected.width) <= 1, JSON.stringify({ actual, expected }));
+    };
+    assert.equal(await page.locator(".reader").getAttribute("data-paper-split") !== null, savedSplit);
+    const before = await measure();
+    assert.ok(before.width >= (savedSplit ? 620 : 635) && before.width <= 745, JSON.stringify(before));
+    assert.equal(await page.getByRole("tablist", { name: "Passage views" }).count(), 0);
+    await mark.hover();
+    await page.locator("#desktop-companion .exp-link").filter({ hasText: "The elliptic census" }).waitFor();
+    matches(await measure(), before);
+    const y = (await mark.boundingBox()).y;
+    const frames = page.evaluate(async () => {
+      const el = document.querySelector('#paper .prose[data-document="sec-cm"]');
+      const positions = [];
+      for (let frame = 0; frame < 25; frame++) {
+        await new Promise(requestAnimationFrame);
+        const { x, width } = el.getBoundingClientRect();
+        positions.push({ x, width });
+      }
+      return positions;
+    });
+    await mark.click();
+    await expansion.locator('[data-document="cm-elliptic-census"]').waitFor();
+    for (const position of await frames) matches(position, before);
+    matches(await measure(), before);
+    assert.ok(Math.abs((await mark.boundingBox()).y - y) <= 2, "Opening keeps the visible source in place");
+    assert.ok(await paper.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    assert.ok(await expansion.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    assert.ok(!(new URL(page.url()).hash.includes("pane=")));
+    await expansion.getByRole("button", { name: "Close expansion" }).click();
+    await expansion.waitFor({ state: "detached" });
+    matches(await measure(), before);
+    await page.goBack();
+    await expansion.locator("table").first().waitFor({ state: "attached" });
+    matches(await measure(), before);
+    console.log(width + "px: paper text holds " + Math.round(before.width) + "px through the CM computation" +
+      (savedSplit ? " with a saved split." : " with the default split."));
   } finally {
     await page.close();
   }
@@ -115,7 +114,7 @@ async function independent() {
     const evidence = page.locator("#desktop-companion");
     await exact(page, "at-intro-analytic").click();
     await expansion.locator('[data-document="intro-analytic"]').waitFor();
-    await page.locator(".read.reader[data-columns]").waitFor();
+    await page.locator(".right-rail[data-columns]").waitFor();
     const expandedOffset = await expansion.evaluate((el) => {
       el.scrollTop = 175;
       return el.scrollTop;
@@ -127,8 +126,6 @@ async function independent() {
     assert.equal(await expansion.evaluate((el) => el.scrollTop), expandedOffset);
     await page.locator('#paper .topic-phrase[data-topic-anchor="at-02-n002"]').first().click();
     await page.waitForURL((u) => u.hash.includes("anchor=at-02-n002") && u.hash.includes("expansion=intro-analytic"));
-    await page.getByRole("tab", { name: "Sources" }).click();
-    await page.getByRole("tab", { name: "Sources", selected: true }).waitFor();
     await expansion.locator('[data-document="intro-analytic"]').waitFor();
     assert.equal(await expansion.evaluate((el) => el.scrollTop), expandedOffset);
     await expansion.getByRole("button", { name: "Source in paper" }).click();
@@ -150,7 +147,6 @@ async function independent() {
     assert.equal(await page.locator("[data-expansion]").count(), 1);
     await expansion.locator('.topic-phrase[data-topic-anchor="at-02-n003"]').first().click();
     await page.waitForURL((u) => u.hash.includes("anchor=at-02-n003") && u.hash.includes("expansion=landau-measurable-proof"));
-    await page.getByRole("tab", { name: "Context" }).click();
     await evidence.locator('[data-inline-line]').first().waitFor();
     const nestedAddress = page.url();
     await page.getByRole("link", { name: "Proof maps", exact: true }).click();
@@ -190,7 +186,7 @@ async function changeLayout() {
   try {
     await page.goto(new URL(hash, base).href);
     await reached("expansion");
-    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.setViewportSize({ width: 1000, height: 900 });
     await reached("paper");
     await page.setViewportSize({ width: 1920, height: 1080 });
     await reached("expansion");
@@ -202,7 +198,12 @@ async function changeLayout() {
 }
 
 try {
-  if (process.argv[3] !== "held") await motion();
+  if (process.argv[3] !== "held") {
+    for (const width of [1440, 2560]) {
+      await stableMeasure(width, false);
+      await stableMeasure(width, true);
+    }
+  }
   if (process.argv[3] !== "motion") {
     await independent();
     await changeLayout();

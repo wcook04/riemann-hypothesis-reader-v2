@@ -33,7 +33,6 @@ import {
   Insertion,
   labelMarker,
   marker,
-  markerInView,
   revealMarker,
 } from "./Paper";
 import { Modal } from "./Modal";
@@ -50,8 +49,6 @@ import { Header } from "./Header";
 import { ModeSwitch } from "./family/ModeSwitch";
 import { PaperSplit } from "./family/PaperSplit";
 import { useFollow } from "./family/useFollow";
-import { MarginDetail } from "./family/MarginDetail";
-import { PaneTabs, paneTabs, selectedPane, type Pane } from "./family/PaneTabs";
 import {
   useReadingHistory,
   savedReadingPlace,
@@ -90,16 +87,6 @@ function readingBounds(host: HTMLElement) {
     bottom: box.bottom,
   };
 }
-// The narrowest reading margin that still sets an expansion at a readable
-// measure (about 46 characters of the reader's serif with its padding).
-// The paper keeps its own reading measure beside it.
-const sideMinimum = { margin: 440, paper: 600 };
-// With more room, an opened expansion takes its own full-height column between
-// the paper and the companion. The reader's width, less the contents rail,
-// decides; neither depends on which layout is showing, so it cannot flip.
-const columnMinimum = { paper: 640, expansion: 480, companion: 420 };
-const columnsRoom =
-  columnMinimum.paper + columnMinimum.expansion + columnMinimum.companion;
 const popoverClosed = (r: Route): Route => ({
   ...r,
   panel: undefined,
@@ -141,15 +128,11 @@ function Summary({
   exps,
   onExpand,
   route,
-  page,
-  pane,
   showContents,
 }: {
   index: Index;
   section: Section;
   exps: Expansion[];
-  page?: Page;
-  pane: Pane;
   showContents: boolean;
   onExpand(id: string): void;
   route: Route;
@@ -160,51 +143,6 @@ function Summary({
       <Contents index={index} route={route} />
     </details>
   );
-  if (pane === "map")
-    return (
-      <section className="summary">
-        <MapInset
-          index={index}
-          owner={route.owner || route.expansion || route.section}
-          anchor={route.anchor}
-          record={route.record}
-          section={route.section}
-          label={route.label}
-        />
-        {contents}
-      </section>
-    );
-  if (pane === "sources" || pane === "compare") {
-    const ties = Object.values(page?.records ?? {}).filter(
-      (row) => row.kind === "ties" || row.kind === "literature_ties",
-    );
-    return (
-      <section className="summary section-evidence">
-        <h2>
-          {pane === "sources" ? "Sources" : "Comparisons"} in this section
-        </h2>
-        {ties.length === 0 ? (
-          <p>This section has no marked comparisons.</p>
-        ) : (
-          <ul>
-            {ties.map((row) => (
-              <li key={row.id}>
-                <a href={href({ section: section.id, record: row.id, pane })}>
-                  {row.lean_name || row.ref || row.reference || row.id}
-                </a>
-                <small>{kindName[row.kind]}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-        {pane === "sources" ? (
-          <Editions index={index} section={section.id} />
-        ) : (
-          <a href="#archive/comparisons">Comparisons across editions →</a>
-        )}
-      </section>
-    );
-  }
   return (
     <section className="summary">
       <MapInset
@@ -445,7 +383,6 @@ function Reader({
   const page = section && manuscript?.pages[section.id];
   const atSourceRef = useRef(true);
   const abstract = manuscript?.pages.front;
-  const pane = selectedPane(route.pane);
   // The address names the visible paper section and, separately, an opened
   // expansion. Beside the paper the expansion stays open while the reader
   // moves through other sections; its source passage remains in its own.
@@ -486,55 +423,30 @@ function Reader({
     );
   const small = useMedia("(max-width: 839px)");
   const wide = useMedia("(min-width: 1200px)");
-  // An expansion opens beside the paper when the reading margin can hold a
-  // column of reading measure; otherwise it stays inline at its passage.
   const railRef = useRef<HTMLElement>(null);
   const sidePanel = useRef<HTMLDivElement>(null);
-  const [roomBeside, setRoomBeside] = useState(false);
+  const [expansionLayout, setExpansionLayout] = useState<"inline" | "stacked" | "columns">("inline");
+  const [contentsOpen, setContentsOpen] = useState(true);
+  const contentsRail = wide && contentsOpen;
   useLayoutEffect(() => {
-    if (!active) return;
     const rail = railRef.current;
-    const paper = paperRef.current;
-    if (small || !rail || !paper) return setRoomBeside(false);
-    const measure = () =>
-      setRoomBeside(
-        rail.getBoundingClientRect().width >= sideMinimum.margin &&
-          paper.getBoundingClientRect().width >= sideMinimum.paper,
-      );
+    if (!active || !rail) return;
+    const measure = () => {
+      const width = rail.clientWidth;
+      if (width)
+        setExpansionLayout(width >= 1000 ? "columns" : width >= 440 ? "stacked" : "inline");
+    };
     const resize = new ResizeObserver(measure);
     resize.observe(rail);
-    resize.observe(paper);
     measure();
     return () => resize.disconnect();
   }, [active, small]);
-  const [contentsOpen, setContentsOpen] = useState(true);
-  const contentsRail = wide && contentsOpen;
-  const readerRef = useRef<HTMLElement>(null);
-  const [roomForColumns, setRoomForColumns] = useState(false);
-  useLayoutEffect(() => {
-    // Keep the columns while Maps hides the reader. A zero-width measurement
-    // would rewrap the paper on return and fight its saved scroll position.
-    if (!active) return;
-    const reader = readerRef.current;
-    if (small || !reader) return setRoomForColumns(false);
-    const contents = reader.querySelector<HTMLElement>(".reader-contents-rail");
-    const measure = () =>
-      setRoomForColumns(
-        reader.clientWidth -
-          (contentsRail && contents ? contents.offsetWidth : 0) >=
-          columnsRoom,
-      );
-    const resize = new ResizeObserver(measure);
-    resize.observe(reader);
-    if (contents) resize.observe(contents);
-    measure();
-    return () => resize.disconnect();
-  }, [active, small, contentsRail]);
-  const side = !small && (roomBeside || roomForColumns);
+  // Expansion placement depends only on the available companion width.
+  const side = !small && expansionLayout !== "inline";
   const sideRef = useRef(side);
   sideRef.current = side;
   const sideExpansion = side && !!exp && !!expAnchor && route.format !== "pdf";
-  const columns = sideExpansion && roomForColumns;
+  const columns = sideExpansion && expansionLayout === "columns";
   const priorPlacement = useRef({ beside: sideExpansion, id: exp?.id });
   let movedPassage: { offset?: number; focused: boolean } | undefined;
   const expansionTarget = () => {
@@ -558,30 +470,13 @@ function Reader({
       }
     }
   }
-  // Changing the columns rewraps the paper. Hold the expansion's source line
-  // unless a visible destination is moving into the paper itself.
-  const columnSource = useRef<{ mark: HTMLElement; top: number } | null>(null);
-  const shownColumns = useRef(columns);
-  const lastSource = useRef(expAnchor);
-  if (shownColumns.current !== columns) {
-    shownColumns.current = columns;
-    const source = srcPage && (expAnchor ?? lastSource.current);
-    const mark = source ? marker(srcPage.id, source) : null;
-    columnSource.current =
-      mark && markerInView(mark)
-        ? { mark, top: mark.getBoundingClientRect().top }
-        : null;
-  }
-  if (expAnchor) lastSource.current = expAnchor;
   useLayoutEffect(() => {
     priorPlacement.current = { beside: sideExpansion, id: exp?.id };
-    const held = columnSource.current;
     const moved = movedPassage;
     const paper = paperRef.current;
     const host = sideExpansion ? sidePanel.current : paper;
     const address = location.hash;
-    columnSource.current = null;
-    if (!paper || (!held && !moved)) return;
+    if (!paper || !moved) return;
     const started = performance.now();
     const events = ["wheel", "touchmove", "pointerdown", "keydown"];
     const watched = host && host !== paper ? [paper, host] : [paper];
@@ -593,11 +488,7 @@ function Reader({
     };
     const retain = () => {
       if (location.hash !== address) return finish();
-      if (held?.mark.isConnected && (!moved || host !== paper)) {
-        const shift = held.mark.getBoundingClientRect().top - held.top;
-        if (Math.abs(shift) > 1) paper.scrollTop += shift;
-      }
-      if (moved && host) {
+      if (host) {
         const target = expansionTarget();
         if (target && host.contains(target)) {
           const view = readingBounds(host);
@@ -620,7 +511,7 @@ function Reader({
         element.addEventListener(name, finish, { passive: true });
     retain();
     return finish;
-  }, [columns, sideExpansion, exp?.id]);
+  }, [sideExpansion, exp?.id]);
   const [holdOverview, setHoldOverview] = useState(false);
   const [followingExpansion, setFollowingExpansion] = useState<string>();
   useEffect(() => {
@@ -628,7 +519,7 @@ function Reader({
     const paper = paperRef.current;
     if (!paper || !sideExpansion || !exp) return;
     const follow = () => setFollowingExpansion(exp.id);
-    // Opening changes the column widths and may scroll the source into view.
+    // Opening may scroll the source into view.
     // Only reader input starts passage following in that first section.
     const events = ["wheel", "touchmove", "pointerdown", "keydown"];
     for (const name of events)
@@ -698,7 +589,7 @@ function Reader({
   function openExpansion(id: string) {
     const x = index.expansions.find((e) => e.id === id);
     if (!x) return;
-    navigate({ section: x.section, expansion: id, pane: route.pane });
+    navigate({ section: x.section, expansion: id });
   }
   function closeExpansion() {
     const p = srcPage;
@@ -708,7 +599,7 @@ function Reader({
     // reader has moved on to another section.
     const back = exp?.section ?? route.section;
     if (back !== route.section) scrolledSection.current = back;
-    navigate({ section: back, pane: route.pane });
+    navigate({ section: back });
     if (p && a)
       requestAnimationFrame(() =>
         (beside ? revealMarker : scrollToTarget)(marker(p.id, a)),
@@ -775,7 +666,6 @@ function Reader({
       navigate({
         ...dest,
         expansion: dest.expansion ?? route.expansion,
-        pane: route.pane,
       });
   }
   useEffect(() => {
@@ -946,66 +836,6 @@ function Reader({
       paper.removeEventListener("scroll", moved);
     };
   }, [route, currentPaper, onReadingSection]);
-  const dockPositions = useRef<{
-    passage: string;
-    byTab: Partial<Record<Pane, { dock: number; annotation: number }>>;
-  } | undefined>(undefined);
-  function changePane(next: Pane) {
-    const current =
-      route.anchor || !autoRoute ? route : { ...autoRoute, panel: route.panel };
-    const destination = { ...current, pane: next };
-    if (small || tour.running()) return navigate(destination);
-    if (next === pane && current === route) return;
-
-    const passage = JSON.stringify([
-      current.section, current.owner, current.anchor, current.record, current.label, current.expansion,
-    ]);
-    if (dockPositions.current?.passage !== passage)
-      dockPositions.current = { passage, byTab: {} };
-    const positions = dockPositions.current;
-    const place = captureReadingPlace();
-    positions.byTab[pane] = { dock: place.dock, annotation: place.annotation };
-    navigate(destination);
-    if (place.hash === location.hash) return;
-
-    const offset = positions.byTab[next] ?? { dock: 0, annotation: 0 };
-    history.replaceState({
-      ...history.state,
-      rhReading: { ...place, ...offset, hash: location.hash },
-    }, "");
-  }
-  useEffect(() => {
-    const onNumber = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        !paperRef.current?.offsetParent ||
-        tour.running() ||
-        !(event.key >= "1" && event.key <= "4" && event.key.length === 1)
-      )
-        return;
-      const modal = document.querySelector("dialog[open]:not(.dock-sheet)");
-      if (
-        modal ||
-        (event.target instanceof Element &&
-          event.target.closest(
-            "input,textarea,select,[contenteditable],[role=slider],.m-diagram,.lg,.map-canvas,.lean-view__source",
-          ))
-      )
-        return;
-      event.preventDefault();
-      const next = paneTabs[Number(event.key) - 1][0];
-      changePane(next);
-      if (event.target instanceof Element)
-        event.target.closest('[role="tablist"]')
-          ?.querySelector<HTMLElement>(`[data-dock-tab="${next}"]`)
-          ?.focus({ preventScroll: true });
-    };
-    window.addEventListener("keydown", onNumber);
-    return () => window.removeEventListener("keydown", onNumber);
-  });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
@@ -1027,7 +857,6 @@ function Reader({
       ...dest,
       owner: dest.owner ?? (dest.label ? dest.section : undefined),
       expansion: exp?.id,
-      pane: dest.pane ?? route.pane,
     };
   }
   function follow(e: MouseEvent) {
@@ -1064,7 +893,7 @@ function Reader({
       const dest = keepExpansion(readRoute(link));
       if (!args.has("expansion") && dest.expansion) {
         // Keep inspector parameters such as lean and leanLine on raw links.
-        for (const key of ["owner", "expansion", "pane"] as const) {
+        for (const key of ["owner", "expansion"] as const) {
           const value = dest[key];
           if (value && !args.has(key)) args.set(key, value);
         }
@@ -1097,7 +926,6 @@ function Reader({
         section: doc === expPage?.id ? section!.id : doc,
         expansion:
           doc === expPage?.id || sideExpansion ? route.expansion : undefined,
-        pane: route.pane,
         owner: doc,
         anchor: key,
         record: g.records[0],
@@ -1170,7 +998,6 @@ function Reader({
   const selected = group && owner && (
     <EvidencePane
       index={index}
-      tab={pane}
       route={{ ...route, anchor: anchorId }}
       page={owner}
       group={group}
@@ -1182,7 +1009,6 @@ function Reader({
   const autoPanel = autoRoute && autoGroup && autoPage && (
     <EvidencePane
       index={index}
-      tab={pane}
       route={autoRoute}
       page={autoPage}
       group={autoGroup}
@@ -1192,7 +1018,6 @@ function Reader({
       preview
     />
   );
-  const mobileDock = small && !!route.pane && !activePanel;
   const dockBody =
     selected ||
     autoPanel ||
@@ -1200,8 +1025,6 @@ function Reader({
       <Summary
         index={index}
         section={section}
-        page={page}
-        pane={pane}
         showContents={!wide}
         exps={index.expansions.filter((e) => e.section === section.id)}
         onExpand={openExpansion}
@@ -1221,12 +1044,9 @@ function Reader({
         Skip to paper
       </a>
       <main
-        ref={readerRef}
         className="read reader reader--follow"
-        data-mobile-dock={mobileDock ? "" : undefined}
         data-quiet={quiet ? "" : undefined}
         data-contents={contentsRail ? "" : undefined}
-        data-columns={columns ? "" : undefined}
         onClick={follow}
       >
         {wide && (
@@ -1248,18 +1068,6 @@ function Reader({
           tabIndex={-1}
         >
           <div className="paper-tools">
-            <div className="paper-views">
-              <PaneTabs
-                pane={pane}
-                onChange={changePane}
-                panelId={small ? "mobile-companion" : "desktop-companion"}
-              />
-              <DockMode
-                manual={!!anchorId || holdOverview}
-                auto={setAuto}
-                hold={setManual}
-              />
-            </div>
             <div className="paper-toolbar">
               <button
                 className="mobile-contents"
@@ -1345,7 +1153,6 @@ function Reader({
                       pick.owner === expPage?.id || sideExpansion
                         ? exp?.id
                         : undefined,
-                    pane: route.pane,
                     owner: pick.owner,
                     anchor: pick.anchor,
                     record: target?.anchors[pick.anchor]?.records[0],
@@ -1360,6 +1167,11 @@ function Reader({
                 <span className="toggle" aria-hidden="true" />
                 Quiet<span className="toolbar-extra"> reading</span>
               </button>
+              <DockMode
+                manual={!!anchorId || holdOverview}
+                auto={setAuto}
+                hold={setManual}
+              />
             </div>
           </div>
           {route.format === "pdf" ? (
@@ -1422,9 +1234,6 @@ function Reader({
                       <b>Select</b> a passage to hold its notes
                     </li>
                     <li className="howto__desk">
-                      <kbd>1</kbd>–<kbd>4</kbd> change pane
-                    </li>
-                    <li className="howto__desk">
                       <kbd>/</kbd> search
                     </li>
                     <li className="howto__desk">
@@ -1474,25 +1283,6 @@ function Reader({
                   label={route.label}
                 />
               )}
-              {active &&
-                !small &&
-                !quiet &&
-                !holdOverview &&
-                !exp &&
-                !activePanel &&
-                route.format !== "pdf" && (
-                  <MarginDetail
-                    pages={manuscript.pages}
-                    index={index}
-                    pick={
-                      owner && anchorId
-                        ? { owner: owner.id, anchor: anchorId }
-                        : autoPick
-                    }
-                    pinned={!!anchorId}
-                    onOpen={openExpansion}
-                  />
-                )}
               {exp && srcPage && expAnchor && !side && (
                 <Insertion page={srcPage} anchor={expAnchor} kind="expansion">
                   <ExpansionBody
@@ -1503,7 +1293,6 @@ function Reader({
                     onClose={closeExpansion}
                   >
                     {small &&
-                      !mobileDock &&
                       nested &&
                       selected &&
                       expPage &&
@@ -1520,7 +1309,6 @@ function Reader({
                 </Insertion>
               )}
               {small &&
-                !mobileDock &&
                 !nested &&
                 selected &&
                 owner &&
@@ -1539,22 +1327,11 @@ function Reader({
           <aside
             ref={railRef}
             className="right-rail"
-            aria-label="Reading margin"
+            aria-label="Reading context"
             data-expansion-side={sideExpansion ? "" : undefined}
             data-columns={columns ? "" : undefined}
           >
-            {columns ? (
-              <PaperSplit
-                key="columns"
-                layout="columns"
-                paperMinimum={columnMinimum.paper}
-                companionMinimum={
-                  columnMinimum.expansion + columnMinimum.companion
-                }
-              />
-            ) : (
-              <PaperSplit key="pair" />
-            )}
+            <PaperSplit />
             {sideExpansion && exp && srcPage && expAnchor && (
               <div
                 ref={sidePanel}
@@ -1575,39 +1352,12 @@ function Reader({
               className="pane-scroll"
               id="desktop-companion"
               data-reader-scroll="dock"
-              role="tabpanel"
-              aria-label={pane + " for the passage"}
             >
               {dockBody}
             </div>
           </aside>
         )}
       </main>
-      {mobileDock && (
-        <Modal
-          title="Passage companion"
-          placement="sheet"
-          className={"dock-sheet dock-sheet--" + pane}
-          onClose={() => {
-            if (!tour.running()) navigate({ ...route, pane: undefined });
-          }}
-        >
-          <PaneTabs
-            pane={pane}
-            onChange={changePane}
-            panelId="mobile-companion"
-          />
-          <div
-            id="mobile-companion"
-            className="pane-scroll"
-            data-reader-scroll="dock"
-            role="tabpanel"
-            aria-label={pane + " for the passage"}
-          >
-            {dockBody}
-          </div>
-        </Modal>
-      )}
       {activePanel && (
         <Modal
           title={
@@ -1734,7 +1484,7 @@ export function App() {
         !e.ctrlKey &&
         !e.metaKey &&
         !e.altKey &&
-        !document.querySelector("dialog[open]:not(.dock-sheet)") &&
+        !document.querySelector("dialog[open]") &&
         !(
           e.target instanceof Element &&
           e.target.closest("input,select,textarea,[contenteditable]")
@@ -1792,7 +1542,7 @@ export function App() {
               history.replaceState(history.state, "", href(next));
               setRoute(next);
             }}
-            route={paper ? route : { ...popoverClosed(route), pane: undefined }}
+            route={paper ? route : popoverClosed(route)}
           />
         </div>
       ) : (

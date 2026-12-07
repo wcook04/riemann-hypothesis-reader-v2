@@ -37,7 +37,6 @@ import {
 } from "./Passage";
 import "./dock.css";
 const InlineLean = lazy(() => import("../lean/InlineLean"));
-export type DockTab = "context" | "map" | "sources" | "compare";
 
 function Formal({ matches, pinnedHost }: { matches: LeanMatch[]; pinnedHost: HTMLElement | null }) {
   const [picked, setPicked] = useState<string>();
@@ -152,7 +151,6 @@ type Props = {
   group: Anchor;
   rows: Evidence[];
   current?: Evidence;
-  tab: DockTab;
   preview?: boolean;
   shareLinks: ReactNode;
   onExpand(id: string): void;
@@ -166,7 +164,6 @@ export function PassageDock({
   rows,
   current,
   preview,
-  tab,
   shareLinks,
   onExpand,
   onRecord,
@@ -183,21 +180,21 @@ export function PassageDock({
     resolveLinks(root, index);
     const cleanup = Array.from(
       root.querySelectorAll<HTMLElement>(
-        ":scope > :is(.dock-reading, .dock-graph, .dock-secondary, .dock-tab-content)",
+        ":scope > :is(.dock-reading, .dock-graph, .dock-secondary)",
       ),
       fitWideMath,
     );
     return () => cleanup.forEach((dispose) => dispose());
-  }, [index, page, current, context, tab]);
+  }, [index, page, current, context]);
   useLayoutEffect(() => {
-    if (!preview && route.anchor && tab === "context")
+    if (!preview && route.anchor)
       return landSelection(
         route.anchor,
         scope.current?.querySelector(".record-line strong") ??
           scope.current?.querySelector(".dock-subject") ??
           null,
       );
-  }, [preview, route.anchor, route.record, tab]);
+  }, [preview, route.anchor, route.record]);
   // Prefer a complete graph. Leave a readable code preview when both fit,
   // and let the full-source link carry the code on very short panes.
   useLayoutEffect(() => {
@@ -205,7 +202,7 @@ export function PassageDock({
     const host = root?.closest<HTMLElement>(".pane-scroll");
     const reading = root?.querySelector<HTMLElement>(".dock-reading");
     const graph = root?.querySelector<HTMLElement>(".dock-graph");
-    if (!root || !host || !graph || !reading || tab !== "context") return;
+    if (!root || !host || !graph || !reading) return;
     const measure = () => {
       const available = host.clientHeight;
       if (!available) return;
@@ -240,7 +237,7 @@ export function PassageDock({
       root.style.removeProperty("--dock-source-height");
       root.style.removeProperty("--dock-map-budget");
     };
-  }, [tab]);
+  }, []);
   const id = current?.id;
   const questionRecord =
     current?.kind === "notes"
@@ -318,7 +315,7 @@ export function PassageDock({
           key={row.id}
           row={row}
           basis={basis}
-          full={tab === "sources" && row.id !== id}
+          full={row.id !== id}
         />
       ))}
       {sources
@@ -367,7 +364,6 @@ export function PassageDock({
           </p>
         ))}
       {externalSources
-        .filter((item) => tab === "sources" || item.kind !== "lean")
         .map((item, i) => (
           <p key={i}>
             <a href={item.url} target="_blank" rel="noopener">
@@ -450,99 +446,64 @@ export function PassageDock({
     <article
       className="record passage-dock"
       data-record={id}
-      data-dock-tab={tab}
       ref={scope}
       {...topicProps(topics, "record", id)}
     >
-      {tab === "context" && (
-        <div
-          className="dock-reading pane__body"
-          aria-label="Passage annotation and Lean source"
-        >
-          <div className="dock-copy">
-            <h2 className="dock-subject">{subject}</h2>
-            {note && (
-              <PassageAnnotation
-                row={note}
-                topic={topicFor(topics, "record", note.id)?.name}
-                basis={current ? "exact" : notes[0]?.basis}
-              />
-            )}
-          </div>
-          {lean}
-        </div>
-      )}
-      {(tab === "context" || tab === "map") && map}
-      {tab === "context" && current && (
-        <QuestionLinks record={questionRecord} expansion={route.expansion} section={route.section} />
-      )}
-      {tab === "map" && context && !maps.length && (
-        <p className="view--empty">
-          This passage has no recorded map connection.{" "}
-          <a href="#map">Open the argument map →</a>
-        </p>
-      )}
-      {tab === "sources" && (
-        <div className="dock-tab-content">
-          {citations}
-          {places}
-          {originalLinks}
-          {tex}
-          <CertificateLinks record={id} anchor={route.anchor} />
-        </div>
-      )}
-      {tab === "compare" && (
-        <div className="dock-tab-content">
-          {records.map(assessed)}
-          {Array.from(literature.values(), ({ row, basis }) => (
-            <LiteratureSource key={row.id} row={row} basis={basis} full />
-          ))}
-          {comparison}
-          {originalLinks}
-          {places}
-          {!records.length && !literature.size && !originals.length && (
-            <a href={address("comparisons")}>Browse result comparisons →</a>
+      <div
+        className="dock-reading pane__body"
+        aria-label="Passage annotation and Lean source"
+      >
+        <div className="dock-copy">
+          <h2 className="dock-subject">{subject}</h2>
+          {note && (
+            <PassageAnnotation
+              row={note}
+              topic={topicFor(topics, "record", note.id)?.name}
+              basis={current ? "exact" : notes[0]?.basis}
+            />
           )}
         </div>
+        {lean}
+      </div>
+      {map}
+      {current && (
+        <QuestionLinks record={questionRecord} expansion={route.expansion} section={route.section} />
       )}
+      {expansionLinks}
       <details className="dock-secondary dock-provenance" data-dock-layer="details">
         <summary>Extra details</summary>
-        {tab === "context" && matches.length > 0 && (
+        {matches.length > 0 && (
           <div className="dock-pinned-file" ref={setPinnedHost} />
         )}
-        {expansionLinks}
-        {(tab === "context" || tab === "map") && (
-          <>
-            <CertificateLinks record={id} anchor={route.anchor} />
-            <DockSection title="Sources and comparisons">
-              <AlsoHere
-                rows={rows}
-                active={id}
-                onPick={(other) => onRecord(other, route.anchor ?? "")}
-              />
-              {companionNotes.map((item) => (
-                <details className="source-quote" key={item.id}>
-                  <summary>Related annotation · {basisLabel[item.basis]}</summary>
-                  <PassageAnnotation row={page.records[item.id]} />
-                </details>
-              ))}
-              {(current?.verdict || current?.relation) && (
-                <p className="dock-relation">
-                  {current.kind === "ties"
-                    ? relationPhrase(current.verdict)
-                    : "Relation to the cited work: " +
-                      human(current.verdict || current.relation)}
-                </p>
-              )}
-              {citations}
-              {comparison}
-            </DockSection>
-            <PrimerLink index={index} route={route} label={label} />
-            {originalLinks}
-            {places}
-            {tex}
-          </>
-        )}
+        <CertificateLinks record={id} anchor={route.anchor} />
+        <DockSection title="Sources and comparisons">
+          <AlsoHere
+            rows={rows}
+            active={id}
+            onPick={(other) => onRecord(other, route.anchor ?? "")}
+          />
+          {companionNotes.map((item) => (
+            <details className="source-quote" key={item.id}>
+              <summary>Related annotation · {basisLabel[item.basis]}</summary>
+              <PassageAnnotation row={page.records[item.id]} />
+            </details>
+          ))}
+          {(current?.verdict || current?.relation) && (
+            <p className="dock-relation">
+              {current.kind === "ties"
+                ? relationPhrase(current.verdict)
+                : "Relation to the cited work: " +
+                  human(current.verdict || current.relation)}
+            </p>
+          )}
+          {records.filter((row) => row.id !== id).map(assessed)}
+          {citations}
+          {comparison}
+        </DockSection>
+        <PrimerLink index={index} route={route} label={label} />
+        {originalLinks}
+        {places}
+        {tex}
         {shareLinks}
       </details>
     </article>

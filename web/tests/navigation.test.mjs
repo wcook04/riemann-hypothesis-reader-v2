@@ -37,3 +37,10 @@ test("the title page and malformed section fragments are readable routes", () =>
   assert.deepEqual(readRoute(""), { section: "front" });
   assert.deepEqual(readRoute("#/read/%zz"), { section: "unknown" });
 });
+
+test("old reading modes preserve the passage and expansion in Context", () => {
+  const original = "#/read/sec-landau?expansion=landau-measurable-proof&owner=landau-measurable-proof&anchor=at-02-n003&record=02-n003";
+  for (const mode of ["context", "map", "sources", "compare"]) {
+    assert.equal(href(readRoute(original + "&pane=" + mode)), original);
+  }
+});

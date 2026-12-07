@@ -1,4 +1,4 @@
-/** Exercise the Navier title flight through a real click on an RH manuscript mark. */
+/** Exercise the Context heading feedback through a real click on an RH manuscript mark. */
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -21,42 +21,19 @@ async function setup(reducedMotion = "no-preference", pause = false) {
   await page.addInitScript(
     ({ pause }) => {
       window.flights = [];
-      new MutationObserver((records) => {
-        for (const record of records)
-          for (const node of record.addedNodes) {
-            if (
-              !(
-                node instanceof HTMLElement && node.matches(".selection-flight")
-              )
-            )
-              continue;
-            const animation = node.getAnimations()[0];
-            const flight = {
-              frames: [],
-              framesSeen: 0,
-              text: node.textContent,
-            };
-            window.flights.push(flight);
-            if (pause) {
-              animation.pause();
-              animation.currentTime = 0;
-            }
-            function frame() {
-              if (!node.isConnected) return;
-              const { x, y } = node.getBoundingClientRect();
-              flight.frames.push([x, y]);
-              flight.framesSeen++;
-              if (pause && flight.framesSeen === 1) {
-                animation.currentTime =
-                  animation.effect.getTiming().duration / 2;
-              } else if (pause && flight.framesSeen === 2) {
-                flight.paused = true;
-              }
-              requestAnimationFrame(frame);
-            }
-            requestAnimationFrame(frame);
-          }
-      }).observe(document, { childList: true, subtree: true });
+      const animate = HTMLElement.prototype.animate;
+      HTMLElement.prototype.animate = function (frames, options) {
+        const animation = animate.call(this, frames, options);
+        if (options?.id !== "passage-selection") return animation;
+        const onset = this.getBoundingClientRect();
+        const effect = { frames, text: this.textContent, onset, animation };
+        window.flights.push(effect);
+        if (pause) {
+          animation.pause();
+          animation.currentTime = options.duration / 2;
+        }
+        return animation;
+      };
     },
     { pause },
   );
@@ -92,7 +69,7 @@ try {
   const page = await setup("no-preference", Boolean(shots));
   await page.locator(first).hover();
   const visibleRecord = page
-    .getByRole("tabpanel")
+    .locator("#desktop-companion")
     .locator('[data-record="01-t001"]');
   await visibleRecord
     .getByRole("region", { name: "Passage annotation" })
@@ -108,33 +85,31 @@ try {
     "hover is silent",
   );
   await page.locator(first).click();
-  if (shots) {
-    await page.waitForFunction(() => window.flights[0]?.paused);
-    await page.screenshot({
-      path: path.join(shots, "selection-flight-midpoint.png"),
-    });
-    await page
-      .locator(".selection-flight")
-      .evaluate((el) => el.getAnimations()[0].play());
-  }
-  await page.waitForFunction(
-    () => window.flights.length && !document.querySelector(".selection-flight"),
-  );
-  const flight = await page.evaluate(() => window.flights[0]);
-  assert.ok(flight.framesSeen >= 2);
-  assert.ok(
-    Math.hypot(...flight.frames.at(-1).map((x, i) => x - flight.frames[0][i])) >
-      50,
-  );
+  await page.waitForFunction(() => window.flights.length === 1);
   const title = visibleRecord.locator(".dock-reading .record-line strong");
+  const effect = await page.evaluate(() => {
+    const { frames, text, onset } = window.flights[0];
+    return { frames, text, onset: onset.toJSON() };
+  });
+  assert.deepEqual(effect.frames, [{ opacity: 0.65 }, { opacity: 1 }]);
   assert.equal(await title.textContent(), "Dirichlet L-functions");
-  assert.equal(flight.text, await title.textContent());
+  assert.equal(effect.text, await title.textContent());
+  await title.evaluate((el, onset) => {
+    const current = el.getBoundingClientRect();
+    if (Math.abs(current.x - onset.x) > 1 || Math.abs(current.width - onset.width) > 1)
+      throw new Error("Selection changed the heading's horizontal layout");
+  }, effect.onset);
+  if (shots) {
+    await page.screenshot({ path: path.join(shots, "selection-midpoint.png") });
+    await page.evaluate(() => window.flights[0].animation.play());
+  }
+  await page.waitForFunction(() => window.flights[0].animation.playState === "finished");
   await visibleRecord.getByRole("link", { name: "Open Lean source" }).waitFor();
   assert.equal(await visibleRecord.locator(".dock-reading .record-kind").count(), 0);
   assert.equal(await title.evaluate((el) => getComputedStyle(el).opacity), "1");
   if (shots)
     await page.screenshot({
-      path: path.join(shots, "selection-flight-landed.png"),
+      path: path.join(shots, "selection-landed.png"),
     });
   await page.close();
 
@@ -176,11 +151,11 @@ try {
   await scrolling.locator(first).hover();
   await scrolling.locator('[data-record="01-t001"]').first().waitFor();
   await scrolling.locator(first).click();
-  await scrolling.waitForFunction(() => window.flights[0]?.paused);
+  await scrolling.waitForFunction(() => window.flights[0]?.animation.playState === "paused");
   const offset = await scrolling.locator("#paper").evaluate((el) => el.scrollTop);
   await scrolling.mouse.wheel(0, 410);
   await scrolling.waitForFunction((start) => document.getElementById("paper").scrollTop > start + 50, offset);
-  assert.equal(await scrolling.locator(".selection-flight").count(), 0);
+  assert.equal(await scrolling.evaluate(() => window.flights[0].animation.playState), "idle");
   const heading = scrolling.locator('#desktop-companion [data-record="01-t001"] .dock-subject, #desktop-companion [data-record="01-t001"] .record-line strong').first();
   assert.equal(await heading.evaluate((el) => getComputedStyle(el).opacity), "1");
   await scrolling.close();
@@ -198,7 +173,7 @@ try {
     await quiet.close();
   }
   console.log(
-    "Verified the paper-to-record flight, its landing, scroll interruption, hover, rapid reselection, reduced motion and clipped destination.",
+    "Verified in-place Context heading motion, scroll interruption, hover, rapid reselection, reduced motion and clipped destinations.",
   );
 } finally {
   await browser.close();

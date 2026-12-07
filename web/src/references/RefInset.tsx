@@ -235,7 +235,7 @@ export function useReferenceInset(
         !standing ||
         event.key !== "Escape" ||
         event.defaultPrevented ||
-        document.querySelector("dialog[open]:not(.dock-sheet)")
+        document.querySelector("dialog[open]")
       )
         return;
       event.preventDefault();

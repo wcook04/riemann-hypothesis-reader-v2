@@ -95,10 +95,15 @@ body {
 }
 .read.reader {
   display: grid;
-  grid-template-columns: minmax(0, var(--reader-split-width, 54%)) minmax(
-      0,
-      1fr
-    );
+  --reader-contents-width: 0px;
+  --reader-available: calc(100% - var(--reader-contents-width));
+  --reader-paper-default: min(
+    820px,
+    calc(var(--reader-available) * 0.59),
+    calc(var(--reader-available) - 340px)
+  );
+  --reader-paper-width: var(--reader-split-width, var(--reader-paper-default));
+  grid-template-columns: minmax(0, var(--reader-paper-width)) minmax(0, 1fr);
   max-width: none;
   width: 100%;
   padding: 0;
@@ -107,7 +112,8 @@ body {
   align-items: start;
 }
 .paper-column.reader__paper {
-  padding: 0 clamp(18px, 2.5vw, 48px) 70px;
+  padding-block: 0 70px;
+  padding-inline: max(clamp(18px, 2.5vw, 40px), calc((100% - 740px) / 2));
   min-width: 0;
 }
 .reader .paper-toolbar {
@@ -269,7 +275,12 @@ body {
   overflow-y: auto;
   min-height: 0;
   flex: 1;
+  min-width: 0;
   scrollbar-width: thin;
+}
+.pane-scroll > :is(.summary, .evidence-panel) {
+  max-width: 860px;
+  margin-inline: auto;
 }
 .summary,
 .right-rail .evidence-panel {
@@ -339,12 +350,6 @@ body {
   height: calc(100dvh - 145px);
   min-height: 450px;
   border: 1px solid var(--rule);
-}
-@media (min-width: 1700px) {
-  .paper-column.reader__paper {
-    padding-left: max(40px, calc((100vw * 0.54 - 850px) / 2));
-    padding-right: max(40px, calc((100vw * 0.54 - 850px) / 2));
-  }
 }
 @media (max-width: 839px) {
   .masthead.topbar {
@@ -567,52 +572,6 @@ body {
   transition: none;
 }
 
-/* Passage views and introduction instructions from Frontier's read/read.css. */
-/* The four views, as tabs: the open one carries the ink rule; one with nothing to show is greyed. */
-.tabs {
-  flex: none;
-  display: flex;
-  gap: var(--space-1);
-  padding: 0 var(--space-3) 0 var(--space-4);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.tabs__tab {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.4em;
-  margin-bottom: -1px;
-  padding: 0.55rem 0.7rem 0.6rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out);
-}
-
-.tabs__tab:first-child {
-  margin-left: -0.7rem;
-}
-
-.tabs__tab:hover:not(:disabled) {
-  color: var(--ink);
-}
-
-.tabs__tab[aria-selected="true"] {
-  border-bottom-color: var(--ink);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.tabs__tab:disabled {
-  color: color-mix(in oklab, var(--ink-3) 55%, transparent);
-  cursor: default;
-}
-
 /* How to move around: each key and what it does, run on as one line that wraps. */
 .howto {
   display: flex;
@@ -706,7 +665,8 @@ body:has(.paper-workspace:not([hidden])) {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scroll-padding-top: 105px;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 64px;
 }
 .paper-workspace .paper-tools {
   position: sticky;
@@ -723,7 +683,6 @@ body:has(.paper-workspace:not([hidden])) {
 .pane-scroll {
   overscroll-behavior: contain;
 }
-.reader-tabs kbd,
 .howto kbd {
   display: inline-grid;
   min-width: 1.23em;
@@ -734,15 +693,6 @@ body:has(.paper-workspace:not([hidden])) {
   background: var(--surface);
   color: var(--ink-2);
   font: 500 0.8em/1.28 var(--font-mono);
-}
-.reader-tabs .tabs__tab {
-  align-items: center;
-  transition: none;
-}
-.reader-tabs .tabs__tab[aria-selected="true"] kbd {
-  background: var(--ink);
-  color: var(--ground);
-  border-color: var(--ink);
 }
 .title-page {
   margin-top: clamp(22px, 2.5vw, 48px);
@@ -766,111 +716,23 @@ body:has(.paper-workspace:not([hidden])) {
 [data-manuscript-part] {
   scroll-margin-top: var(--space-2);
 }
-.section-evidence {
-  padding: 18px clamp(15px, 2vw, 28px);
-}
-.section-evidence h2 {
-  font: 500 24px/1.2 var(--serif);
-}
-.section-evidence ul {
-  padding: 0;
-  list-style: none;
-}
-.section-evidence li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--rule);
-  overflow-wrap: anywhere;
-}
-.section-evidence li small {
-  display: block;
-  color: var(--ink-2);
-}
-@media (min-width: 840px) and (max-width: 1199px) {
-  .read.reader {
-    grid-template-columns: minmax(0, var(--reader-split-width, 49%)) minmax(
-        0,
-        1fr
-      );
-  }
-}
 @media (max-width: 839px) {
   .paper-workspace .read.reader {
     display: block;
   }
   .paper-workspace .paper-column.reader__paper {
+    width: min(100%, 760px);
     max-width: none;
-    scroll-padding-top: 100px;
-  }
-  .paper-tools .reader-tabs {
-    padding: 0;
-    justify-content: space-between;
-  }
-  .reader-tabs .tabs__tab {
-    min-height: 36px;
-    padding: 5px 1px;
-    gap: 4px;
-    font-size: 14px;
-  }
-  .reader-tabs .tabs__tab:first-child {
-    margin: 0;
-  }
-  .modal.dock-sheet {
-    position: fixed;
-    inset: auto 0 0;
-    width: 100%;
-    max-width: 100%;
-    height: min(77dvh, 760px);
-    margin: 0;
-    border: 1px solid var(--rule-strong);
-    border-radius: 12px 12px 0 0;
-    overflow: hidden;
-  }
-  .dock-sheet .modal__box,
-  .dock-sheet .modal__body {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    height: 100%;
-    padding: 0;
-  }
-  .dock-sheet .modal__body {
-    flex: 1;
-  }
-  .dock-sheet .modal__bar {
-    flex: none;
-    padding: 4px 16px;
-  }
-  .dock-sheet .modal__title {
-    font-size: 19px;
-  }
-  .modal.dock-sheet--context {
-    height: min(100dvh, 880px);
-  }
-  .dock-sheet .reader-tabs {
-    justify-content: space-between;
-    padding: 0 15px;
-  }
-  .dock-sheet .pane-scroll {
-    padding: 10px 15px clamp(14px, env(safe-area-inset-bottom), 36px);
+    scroll-padding-top: 88px;
   }
   .paper-workspace .title-page {
     margin-top: 24px;
-  }
-}
-@media (max-width: 370px) {
-  .reader-tabs .tabs__tab {
-    font-size: 13px;
-    gap: 3px;
   }
 }
 @media (max-width: 679px) {
   .howto__desk {
     display: none;
   }
-}
-
-.reader[data-mobile-dock] .paper-tools .reader-tabs {
-  visibility: hidden;
 }
 
 #root > .masthead {
@@ -931,53 +793,6 @@ body:has(.paper-workspace:not([hidden])) {
 .masthead .nav-more a.questions-mobile {
   display: none;
 }
-.paper-tools {
-  container: paper-controls / inline-size;
-}
-.paper-views {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  border-bottom: 1px solid var(--rule-strong);
-}
-.paper-views .reader-tabs {
-  padding: 0;
-  border: 0;
-  gap: 2px;
-  align-self: stretch;
-}
-.paper-views .tabs__tab {
-  margin: 0;
-  padding: 0 10px;
-  min-height: 36px;
-  font-size: 14px;
-}
-.paper-views .tabs__tab:first-child {
-  padding-left: 0;
-}
-.paper-views .mode-switch {
-  margin: 0;
-}
-.paper-views .mode-switch__side {
-  min-height: 25px;
-  padding: 0 7px;
-  font-size: 13px;
-}
-@container paper-controls (max-width: 400px) {
-  .paper-views .tabs__tab {
-    padding-inline: 4px;
-    font-size: 13px;
-  }
-}
-@media (max-width: 839px) {
-  .paper-views .reader-tabs {
-    width: 100%;
-  }
-  .paper-views .tabs__tab:last-child {
-    padding-right: 0;
-  }
-}
 @media (max-width: 679px) {
   .masthead .questions-nav {
     display: none;
@@ -991,55 +806,6 @@ body:has(.paper-workspace:not([hidden])) {
   }
 }
 
-/* ---- Paper shell ------------------------------------------------------------------------
-   Two bands over the manuscript, after Frontier's pane (read/Pane.tsx, read/read.css): the
-   numbered views and Auto select | Manual first, because they say what the companion shows;
-   then the paper's own tools in a quieter band, after the Library reader strip
-   (navier site/src/reader/reader-page.css .reader-strip, .sections-toggle). */
-.paper-workspace .paper-tools {
-  padding-top: 4px;
-}
-.paper-views {
-  min-height: 46px;
-  gap: var(--space-3);
-  border-bottom: 1px solid var(--rule-strong);
-}
-.paper-views .reader-tabs {
-  gap: 0;
-}
-.paper-views .tabs__tab {
-  min-height: 44px;
-  padding: 0 12px;
-  gap: 6px;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-.paper-views .tabs__tab:first-child {
-  padding-left: 0;
-}
-/* The numeral is the key that opens the view: present, not boxed. */
-.reader-tabs kbd {
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink-3);
-  font: 600 12px/1 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-.reader-tabs .tabs__tab[aria-selected="true"] kbd {
-  background: none;
-  border: 0;
-  color: var(--ink);
-}
-.paper-mode {
-  margin-left: auto;
-}
-.paper-views .mode-switch__side {
-  min-height: 28px;
-  padding: 0 12px;
-  font-size: 14px;
-}
 .reader .paper-toolbar {
   min-height: 44px;
   padding: 6px 0;
@@ -1099,109 +865,53 @@ body:has(.paper-workspace:not([hidden])) {
   gap: 8px 16px;
 }
 
-@media (max-width: 1199px) {
-  .paper-views .tabs__tab {
-    padding: 0 9px;
-    font-size: 14px;
-  }
-  .paper-views .mode-switch__side {
-    padding: 0 9px;
-    font-size: 13px;
-  }
-}
-/* A narrow paper (phone, or a narrow split): the four views span the width and the
-   switch keeps both labels in the tools band beneath them. */
 .paper-workspace .paper-column.reader__paper {
   container: paper-column / inline-size;
 }
-@media (max-width: 839px) {
-  .paper-views .tabs__tab {
-    min-height: 42px;
-  }
+.paper-mode {
+  flex: none;
 }
-@container paper-column (max-width: 620px) {
-  .paper-tools {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    column-gap: 8px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .paper-tools .paper-views,
-  .reader .paper-tools .paper-toolbar {
-    display: contents;
-  }
-  .paper-views .reader-tabs {
-    order: -1;
-    grid-column: 1 / -1;
-    border-bottom: 1px solid var(--rule-strong);
-    justify-content: space-between;
-  }
-  .paper-views .tabs__tab {
-    padding: 0 4px;
-  }
-  .paper-views .tabs__tab:first-child {
-    padding-left: 0;
-  }
-  .paper-mode {
-    order: 1;
-    margin: 6px 0;
-  }
-  .paper-views .mode-switch__side {
-    min-height: 32px;
-    padding: 0 10px;
-    font-size: 13px;
-  }
-  .reader .paper-toolbar .mobile-contents {
-    min-height: 34px;
+.paper-mode .mode-switch__side {
+  min-height: 30px;
+  padding-inline: 9px;
+  font-size: 13px;
+}
+@container paper-column (max-width: 660px) {
+  .reader .paper-toolbar .contents-word,
+  .reader .paper-toolbar .toolbar-extra,
+  .passage-steps span {
+    display: none;
   }
   .paper-toolbar svg {
     margin: 0;
   }
-  .edition-controls a {
-    padding: 6px 8px;
+}
+@container paper-column (max-width: 470px) {
+  .reader .paper-toolbar {
+    flex-wrap: wrap;
+    gap: 5px 8px;
   }
   .reader .paper-toolbar .pages {
     display: none;
   }
-  .reader .paper-toolbar .passage-steps {
-    justify-self: center;
-    margin: 0;
-  }
-  .reader .paper-toolbar .quiet {
-    margin: 0;
-  }
-  .passage-steps span {
-    display: none;
-  }
-  .reader .paper-toolbar .contents-word,
-  .reader .paper-toolbar .toolbar-extra {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
-@media (max-width: 340px) {
-  .paper-tools {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-  }
+@container paper-column (max-width: 355px) {
   .paper-mode {
-    grid-column: 1 / -1;
-    justify-self: end;
-    margin-top: 0;
+    margin-left: auto;
+  }
+  .paper-mode .mode-switch__side {
+    padding-inline: 6px;
+  }
+  .reader .paper-toolbar .edition-controls a {
+    padding-inline: 7px;
   }
 }
 
 /* The essay reader's independent outline rail, open when both reading panes fit. */
 .read.reader[data-contents] {
   --reader-contents-width: clamp(174px, 14vw, 218px);
-  --reader-paper-default: calc((100% - var(--reader-contents-width)) * 0.52);
-  grid-template-columns: var(--reader-contents-width) minmax(
-      0,
-      var(--reader-split-width, var(--reader-paper-default))
-    ) minmax(0, 1fr);
+  grid-template-columns: var(--reader-contents-width)
+    minmax(0, var(--reader-paper-width)) minmax(0, 1fr);
 }
 .reader-contents-rail {
   height: 100%;
@@ -1233,15 +943,9 @@ body:has(.paper-workspace:not([hidden])) {
   max-height: 14rem;
 }
 
-@media (max-width: 839px) {
-  .modal.dock-sheet--map {
-    height: min(88dvh, 760px);
-  }
-}
-
 /* An expansion beside the paper. It takes the upper part of the reading
    margin with its own scrollport; the passage companion keeps the lower part,
-   so the numbered tabs and a nested record still answer below it. */
+   so evidence from the expansion can still be read below it. */
 .right-rail[data-expansion-side] > .rail-expansion {
   flex: 3 1 0;
   min-height: 0;
@@ -1252,57 +956,25 @@ body:has(.paper-workspace:not([hidden])) {
 }
 .right-rail[data-expansion-side] > .pane-scroll {
   flex: 2 1 0;
-  container-type: size;
 }
-/* Leave room for the overview title and camera controls inside the split. */
+/* Context scrolls independently below the expansion, so keep the map readable. */
 .right-rail[data-expansion-side] .summary .m-proof-overview .map-canvas {
-  height: min(var(--canvas-fit-height, 390px), max(168px, calc(100cqh - 6.25rem)));
-}
-/* With room for three readable columns, the paper keeps the reader's normal
-   inset beside the contents, the expansion reads top to bottom in its own
-   full-height column, and the companion keeps the full height for the
-   annotation, Lean and graph. The divider sets the paper's width. */
-.read.reader[data-columns] {
-  --column-contents-width: 0px;
-  --reader-paper-default: clamp(
-    640px,
-    38%,
-    min(860px, calc(100% - var(--column-contents-width) - 900px))
-  );
-  grid-template-columns: minmax(
-      0,
-      var(--reader-split-width, var(--reader-paper-default))
-    ) minmax(0, 1fr);
-}
-.read.reader[data-columns][data-contents] {
-  --column-contents-width: var(--reader-contents-width);
-  grid-template-columns: var(--reader-contents-width) minmax(
-      0,
-      var(--reader-split-width, var(--reader-paper-default))
-    ) minmax(0, 1fr);
-}
-.read.reader[data-columns] > .paper-column.reader__paper {
-  padding-left: clamp(18px, 2.5vw, 48px);
-  padding-right: clamp(18px, 2.5vw, 40px);
+  height: var(--canvas-fit-height, 390px);
 }
 .right-rail[data-columns] {
   flex-direction: row;
 }
 .right-rail[data-columns] > .rail-expansion {
-  flex: 0 1 clamp(480px, 56%, 760px);
-  min-width: 480px;
+  flex: 0 1 min(54%, 760px);
+  min-width: 0;
   height: 100%;
   border-bottom: 0;
   border-right: 1px solid var(--rule-strong);
 }
 .right-rail[data-columns] > .pane-scroll {
   flex: 1 1 0;
-  min-width: 420px;
+  min-width: 0;
   height: 100%;
-  container-type: normal;
-}
-.right-rail[data-columns] .summary .m-proof-overview .map-canvas {
-  height: var(--canvas-fit-height, 390px);
 }
 .rail-expansion .expansion {
   margin: 0;
@@ -1340,106 +1012,4 @@ body:has(.paper-workspace:not([hidden])) {
 }
 [data-quiet] .prose .reading-subject.reading-block-wash {
   background: none;
-}
-
-/* One quiet expansion card in the paper's spare right margin, level with
-   the + Detail nearest the reading line. It is fixed over the margin, so it
-   never enters or reflows the manuscript; MarginDetail.tsx writes its left,
-   width and vertical offset from measured geometry. */
-.margin-detail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  max-height: min(46vh, 420px);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px 11px 13px;
-  border: 1px solid var(--rule);
-  border-left: 3px solid
-    color-mix(in oklab, var(--tone, var(--link)) 70%, var(--rule));
-  border-radius: 0 var(--radius-m) var(--radius-m) 0;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-sheet);
-  transition: opacity 160ms ease-out;
-}
-.margin-detail[data-stale] {
-  opacity: 0.5;
-}
-.margin-detail[hidden] {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .margin-detail {
-    transition: none;
-  }
-}
-.margin-detail__head {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.margin-detail__head .small-heading {
-  margin: 0;
-}
-.margin-detail__head .iconbtn {
-  min-width: 24px;
-  min-height: 24px;
-  margin: -4px -6px -4px 0;
-}
-.margin-detail__title {
-  margin: 0;
-  font: 600 15px/1.3 var(--font-sans);
-  color: var(--ink);
-  flex: 0 0 3lh;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-.margin-detail__lead {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  overflow: hidden;
-  flex: 0 1 4lh;
-  min-block-size: 0;
-}
-.margin-detail__open {
-  flex: none;
-  align-self: flex-start;
-  margin-top: 2px;
-  padding: 3px 0;
-  border: 0;
-  background: none;
-  color: var(--link);
-  font: 600 var(--fs-ui) / 1.2 var(--font-sans);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-.margin-detail__open:focus-visible,
-.margin-detail .iconbtn:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 2px;
-}
-.reader-anchor[data-margin-hover] {
-  box-shadow: inset 0 -1px var(--link);
-}
-@media print {
-  .margin-detail {
-    display: none;
-  }
 }

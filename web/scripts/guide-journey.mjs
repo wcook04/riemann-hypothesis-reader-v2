@@ -30,8 +30,7 @@ try {
     assert.equal(await page.locator(".evidence-panel:visible .primer-context-link").count(), 0);
     await open("#/read/sec-landau?anchor=at-02-n002&record=02-n002");
     await page.locator('.record[data-record="02-n002"]:visible').waitFor();
-    await page.keyboard.press("1");
-    const context = page.getByRole("tabpanel", {name:"context for the passage"});
+    const context = page.getByRole("region", { name: "Passage evidence" });
     const annotation = context.locator('[data-record="02-n002"]');
     await annotation.getByText("Extra details", { exact: true }).click();
     await annotation.locator('.primer-context-link[href*="analytic-landau"]').click();

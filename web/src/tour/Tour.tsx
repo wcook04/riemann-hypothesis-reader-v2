@@ -22,8 +22,7 @@ type Step = {
   show?: (el: HTMLElement) => void;
   sides: Side[];
 };
-// Prefer the active reader sheet on a phone. Its tab strip has the same IDs
-// as the strip in the paper behind it.
+// Prefer the active source dialog when the demo opens it.
 function tourHost() {
   return (
     Array.from(document.querySelectorAll<HTMLDialogElement>("dialog[open]"))
@@ -44,10 +43,7 @@ function visible(selector: string) {
 const first = (selector: string) => () => visible(selector);
 const read = "#/read/sec-list";
 const chosen = read + "?owner=sec-list&anchor=at-01-t001&record=01-t001";
-const context = chosen + "&pane=context";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const dockTab = (id: string) =>
-  first('[role="tab"][data-dock-tab="' + id + '"]');
 const paperScroll = first('[data-reader-scroll="paper"]');
 const sides: Side[] = ["left", "below", "above", "right"];
 const choose = (el: HTMLElement) => el.click();
@@ -100,15 +96,6 @@ const steps: Step[] = [
   },
   {
     at: chosen,
-    target: dockTab("context"),
-    title: "Open 1 · Context",
-    body: "Context brings the annotation, its Lean source and its local proof map into one pane.",
-    yours: "Use the numbered tabs to keep the paper at the same passage.",
-    sides,
-    show: choose,
-  },
-  {
-    at: context,
     target() {
       return (
         visible('.lean-view [data-lean-line].is-active') ??
@@ -126,7 +113,7 @@ const steps: Step[] = [
     },
   },
   {
-    at: context,
+    at: chosen,
     target() {
       const graph = visible('[data-dock-layer="map"] .lg');
       if (!graph) return null;
@@ -151,33 +138,6 @@ const steps: Step[] = [
       selectedNeighbour = el.dataset.claim ?? "";
       el.click();
     },
-  },
-  {
-    at: context,
-    target: dockTab("map"),
-    title: "Open 2 · Map",
-    body: "The Map tab gives the proof diagram its own pane while the paper stays open.",
-    yours: "Follow an arrow to a neighboring result.",
-    sides,
-    show: choose,
-  },
-  {
-    at: chosen + "&pane=map",
-    target: dockTab("sources"),
-    title: "Open 3 · Sources",
-    body: "Sources collects the references for this passage. The selected text stays in the paper while the pane changes.",
-    yours: "Open a reference to inspect the cited source.",
-    sides,
-    show: choose,
-  },
-  {
-    at: chosen + "&pane=sources",
-    target: dockTab("compare"),
-    title: "Open 4 · Compare",
-    body: "Compare connects the selected passage to the other edition and its recorded comparison.",
-    yours: "Follow an edition link to read the passage in context.",
-    sides,
-    show: choose,
   },
   {
     at: "#questions?section=sec-landau",

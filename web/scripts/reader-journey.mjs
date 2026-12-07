@@ -102,13 +102,7 @@ try {
   await snapshot("opening-desktop");
   const paper = page.locator("#paper"),
     dock = page.locator("[data-reader-scroll=dock]");
-  const viewMenu = page.getByRole("tablist", { name: "Passage views" });
-  assert.equal(await viewMenu.getByRole("tab").count(), 4);
-  assert.equal(
-    await paper.getByRole("tablist", { name: "Passage views" }).count(),
-    1,
-  );
-  assert.equal(await dock.getByRole("tablist").count(), 0);
+  assert.equal(await page.getByRole("tablist", { name: "Passage views" }).count(), 0);
   const questions = dock.getByRole("region", {
     name: "Questions in this section",
   });
@@ -169,14 +163,6 @@ try {
     Math.abs(positions.after - positions.top) <= 1,
     JSON.stringify(positions),
   );
-  await page.keyboard.press("3");
-  await page.getByRole("tab", { name: "Sources", selected: true }).waitFor();
-  await page.keyboard.press("2");
-  await page.getByRole("tab", { name: "Map", selected: true }).waitFor();
-  await page.keyboard.press("4");
-  await page.getByRole("tab", { name: "Compare", selected: true }).waitFor();
-  await page.keyboard.press("1");
-  await page.getByRole("tab", { name: "Context", selected: true }).waitFor();
   await page.keyboard.press("/");
   await page
     .getByRole("combobox", { name: "Search the paper, notes and maps" })
@@ -212,11 +198,11 @@ try {
     .filter({ has: page.locator('button[data-anchor="at-intro-gram"]') })
     .waitFor();
   assert.equal(await paper.locator("[data-expansion]").count(), 0);
-  await page.waitForFunction(() => {
-    const pane = document.getElementById("desktop-companion");
-    const map = pane?.querySelector(".summary .m-proof-overview .map-canvas");
-    return map && map.getBoundingClientRect().bottom <= pane.getBoundingClientRect().bottom;
-  });
+  const overview = dock.locator(".summary .m-proof-overview .map-canvas");
+  await overview.waitFor();
+  assert.ok((await overview.boundingBox()).height >= 255);
+  await dock.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  assert.ok(await dock.evaluate((el) => el.scrollTop > 0), "Context scrolls below the expansion");
   await paper.evaluate((el) => (el.scrollTop = 0));
   await marginExpansion.getByRole("button", { name: "Source in paper" }).click();
   await page.waitForFunction(() => {
@@ -275,7 +261,7 @@ try {
   // The wide layout gives the independently scrolling expansion and
   // companion room to show the graph and several lines of Lean together.
   await page.setViewportSize({ width: 2560, height: 900 });
-  await page.locator(".read.reader[data-columns]").waitFor();
+  await page.locator(".right-rail[data-columns]").waitFor();
   await evidence.locator("[data-inline-line]").first().waitFor();
   await evidence.locator(".lg__subject").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -411,14 +397,7 @@ try {
   await paper.locator('[data-expansion="' + exp.id + '"]').waitFor();
   await inline.scrollIntoViewIfNeeded();
   await snapshot("nested-evidence-mobile");
-  await page.getByRole("tab", { name: "Compare" }).click();
-  const sheet = page.getByRole("dialog", { name: "Passage companion" });
-  await sheet.getByRole("tab", { name: "Compare", selected: true }).waitFor();
-  await page.keyboard.press("3");
-  await sheet.getByRole("tab", { name: "Sources", selected: true }).waitFor();
-  await sheet.getByRole("button", { name: "Close Passage companion" }).click();
-  await sheet.waitFor({ state: "detached" });
-  await inline.waitFor();
+  assert.equal(await page.getByRole("dialog", { name: "Passage companion" }).count(), 0);
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
@@ -565,22 +544,9 @@ try {
     const paper = el.closest("#paper");
     paper.scrollTop += el.getBoundingClientRect().top - innerHeight / 2;
   });
-  const margin = widePage.locator(".margin-detail");
-  await margin.getByText("Positive Gram determinants for independent families").waitFor();
-  await margin.locator(".margin-detail__lead").waitFor();
-  const gutter = await margin.evaluate((el) => {
-    const text = document.querySelector('#paper [data-document="sec-list"]').getBoundingClientRect();
-    const paper = document.getElementById("paper").getBoundingClientRect();
-    const card = el.getBoundingClientRect();
-    return [card.left - text.right, paper.right - card.right];
-  });
-  assert.ok(gutter.every((gap) => gap >= 8), "The detail sits inside unused paper space");
-  assert.ok(!widePage.url().includes("expansion="));
-  await margin.getByRole("button", { name: "Hide this margin detail" }).click();
-  await margin.waitFor({ state: "hidden" });
   await visibleSource.click();
   await widePage.locator('[data-expansion="intro-gram"] [data-document]').waitFor();
-  const threeColumns = widePage.locator(".read.reader[data-columns]");
+  const threeColumns = widePage.locator(".right-rail[data-columns]");
   await threeColumns.waitFor();
   const openLayout = await widePage.evaluate(() => {
     const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
@@ -617,11 +583,6 @@ try {
   await visibleSource.scrollIntoViewIfNeeded();
   assert.equal(await visibleSource.getAttribute("aria-expanded"), "true");
   await widePage.getByRole("button", { name: "Close expansion" }).click();
-  await widePage.locator(".paper-tools .quiet").click();
-  await margin.waitFor({ state: "hidden" });
-  await widePage.locator(".paper-tools .quiet").click();
-  await widePage.setViewportSize({ width: 1440, height: 790 });
-  await margin.waitFor({ state: "hidden" });
   await widePage.close();
   const linked = await browser.newPage({ viewport: { width: 1440, height: 790 } });
   let allowTopics;
@@ -642,7 +603,7 @@ try {
   await linked.close();
   assert.deepEqual(errors, []);
   console.log(
-    "Continuous manuscript, independent scrolling, numbered passage tabs, mobile pane sheet, linked expansions, margin detail, source highlighting, exact history, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
+    "Continuous manuscript, independent scrolling, desktop Context, inline mobile evidence, linked expansions, source highlighting, exact history, topics, Auto/Manual, contrast, passage arrows, quiet mode, questions, tour, Lean, PDFs, search and maps passed.",
   );
 } catch (error) {
   console.error(

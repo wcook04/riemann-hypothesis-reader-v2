@@ -1,4 +1,4 @@
-/** Exercise the numbered dock, actual scroll hosts and live demonstrations. */
+/** Exercise the Context pane, actual scroll hosts and live demonstrations. */
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,10 +10,10 @@ const browser = await chromium.launch({
 });
 const captures = process.env.READER_SCREENSHOTS;
 const paper = '[data-reader-scroll="paper"]';
-const dock = '[data-reader-scroll="dock"]:visible';
+const dock = '.evidence-panel:visible';
 const record =
   "#/read/sec-list?owner=sec-list&anchor=at-01-t001&record=01-t001";
-const origin = new URL(record + "&pane=context", base).href;
+const origin = new URL(record, base).href;
 if (captures) await mkdir(captures, { recursive: true });
 
 async function searchDuringTour() {
@@ -23,7 +23,7 @@ async function searchDuringTour() {
   const search = toolbar.getByRole("button", { name: "Search the reader" });
   const field = page.getByRole("combobox", { name: "Search the paper, notes and maps" });
   const card = page.locator(".tour");
-  const step = card.getByRole("img", { name: "Step 1 of 10" });
+  const step = card.getByRole("img", { name: "Step 1 of 6" });
   const expansion = page.getByRole("region", {
     name: "Sampling at fifth powers using cancellation over primes",
   });
@@ -128,7 +128,7 @@ try {
         .waitFor();
       assert.equal(
         await card.getByRole("img").getAttribute("aria-label"),
-        "Step " + n + " of 10",
+        "Step " + n + " of 6",
       );
       await page.waitForFunction(() => {
         const b = document.querySelector(".tour")?.getBoundingClientRect();
@@ -165,9 +165,17 @@ try {
           ) < 2 &&
           Math.abs((pane?.scrollTop ?? 0) - dockAt) < 2 &&
           (!focus ||
-            document.activeElement?.getAttribute("data-dock-tab") === focus)
+            document.activeElement?.classList.contains(focus))
         );
-      }, saved);
+      }, saved).catch(async (error) => {
+        console.error("Tour restoration", saved, await page.evaluate(() => ({
+          paperAt: document.querySelector("#paper")?.scrollTop,
+          dockAt: document.querySelector("#desktop-companion")?.scrollTop,
+          focus: document.activeElement?.outerHTML.slice(0, 300),
+          length: history.length,
+        })));
+        throw error;
+      });
       assert.equal(await page.evaluate(() => history.length), saved.length);
     }
     try {
@@ -178,25 +186,23 @@ try {
         .waitFor();
       await page.locator(dock).locator(".lg__subject").waitFor();
       await page.evaluate(() => document.fonts.ready);
-      const startTab = page
-        .locator('[data-dock-tab="context"][aria-selected="true"]:visible')
-        .last();
-      await startTab.focus();
+      const opener = page.getByRole("button", { name: "Contents and topics" }).first();
+      await opener.focus();
       await page
         .locator(paper)
         .evaluate((el) => el.scrollTo({ top: 315, behavior: "instant" }));
-      await page
-        .locator(dock)
-        .evaluate((el) => el.scrollTo({ top: 177, behavior: "instant" }));
+      if (width !== 390) await page
+        .locator("#desktop-companion")
+        .evaluate((el) => el.scrollTo({ top: 70, behavior: "instant" }));
       const saved = {
         url: page.url(),
         paperAt: await page.locator(paper).evaluate((el) => el.scrollTop),
-        dockAt: await page.locator(dock).evaluate((el) => el.scrollTop),
-        focus: "context",
+        dockAt: width === 390 ? 0 : await page.locator("#desktop-companion").evaluate((el) => el.scrollTop),
+        focus: "mobile-contents",
         length: await page.evaluate(() => history.length),
       };
       assert.ok(
-        saved.paperAt > 0 && saved.dockAt > 0,
+        saved.paperAt > 0 && (width === 390 || saved.dockAt > 0),
         "both panes must scroll before starting",
       );
       await page.evaluate(() => {
@@ -260,23 +266,20 @@ try {
           !location.hash.includes("at-01-t001"),
       );
       await next(4);
-      await page.waitForFunction(() => location.hash.includes("pane=context"));
       await page
         .locator(dock)
         .locator('[data-dock-layer="annotation"]')
         .first()
         .waitFor();
-      await shot(4);
-      await next(5);
       const source = page.locator(
-        '[data-reader-scroll="dock"] [data-inline-line="13"].is-active:visible, ' +
+        '.evidence-panel [data-inline-line="13"].is-active:visible, ' +
           'dialog.lean-view[open] [data-lean-line="13"].is-active:visible',
       ).first();
       await source.locator(".lean-t").first().waitFor();
       assert.match(await source.innerText(), /LFunction_ne_zero_of_half_lt_re/);
       assert.ok(
         await source.evaluate((el) => {
-          const root = el.closest('[data-reader-scroll="dock"]');
+          const root = el.closest('.evidence-panel');
           if (!root) return !!el.closest("dialog.lean-view[open]");
           return (
             root
@@ -288,12 +291,12 @@ try {
           );
         }),
       );
-      await shot(5);
+      await shot(4);
       const center = page
         .locator(dock)
         .locator('[data-dock-layer="map"] .lg__subject');
       const before = await center.getAttribute("data-claim");
-      await next(6);
+      await next(5);
       await page.waitForFunction(
         (id) =>
           Array.from(
@@ -305,50 +308,27 @@ try {
           ),
         before,
       );
-      await shot(6);
-      for (const [n, pane] of [
-        [7, "map"],
-        [8, "sources"],
-        [9, "compare"],
-      ]) {
-        await next(n);
-        await page.waitForFunction(
-          (pane) => location.hash.includes("pane=" + pane),
-          pane,
-        );
-        await page
-          .locator(
-            '[data-dock-tab="' + pane + '"][aria-selected="true"]:visible',
-          )
-          .last()
-          .waitFor();
-        await shot(n);
-      }
-      await next(10);
+      await shot(5);
+      await next(6);
       await page.waitForFunction(() =>
         decodeURIComponent(location.hash).includes("sign-is-needed"),
       );
       await page.locator(".q-answer").waitFor();
-      await shot(10);
+      await shot(6);
       await card.getByRole("button", { name: "Done" }).click();
       await restored(saved);
 
-      // Escape also restores a non-default numbered tab and its keyboard focus.
+      // Escape restores the passage and its toolbar focus from a legacy link.
       await page.goto(new URL(record + "&pane=compare", base).href);
-      const comparing = page
-        .locator(
-          '[role="tab"][data-dock-tab="compare"][aria-selected="true"]:visible',
-        )
-        .last();
-      await comparing.focus();
+      await opener.focus();
       await page
         .locator(paper)
         .evaluate((el) => el.scrollTo({ top: 230, behavior: "instant" }));
       const compared = {
         url: page.url(),
         paperAt: await page.locator(paper).evaluate((el) => el.scrollTop),
-        dockAt: await page.locator(dock).evaluate((el) => el.scrollTop),
-        focus: "compare",
+        dockAt: width === 390 ? 0 : await page.locator("#desktop-companion").evaluate((el) => el.scrollTop),
+        focus: "mobile-contents",
         length: await page.evaluate(() => history.length),
       };
       await page.keyboard.press("?");
@@ -358,7 +338,6 @@ try {
       await landed(1);
       await page.keyboard.press("Escape");
       await restored(compared);
-      assert.equal(await comparing.getAttribute("aria-selected"), "true");
 
       await page.goto(new URL("#/read/sec-sum", base).href);
       await page.locator('[data-document="sec-sum"]').waitFor();
@@ -376,7 +355,7 @@ try {
       await page.waitForURL(new URL("#/read/sec-sum", base).href);
       assert.deepEqual(errors, []);
       console.log(
-        "Passed all ten live tour stops and both reading-place restorations at " +
+        "Passed all six live tour stops and both reading-place restorations at " +
           width +
           " px.",
       );

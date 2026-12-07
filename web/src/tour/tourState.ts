@@ -60,7 +60,6 @@ function focusPath(element: HTMLElement | null): string | undefined {
     el = el.parentElement
   ) {
     const key = [
-      "data-dock-tab",
       "data-tour",
       "data-anchor",
       "data-lean-line",

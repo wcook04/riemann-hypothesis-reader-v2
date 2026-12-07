@@ -1,10 +1,18 @@
 // Adapted from the Apache-licensed Proof Reader PaperSplit and Quartic ReaderSplit.
 // The divider changes one CSS width while the paper and companion measure themselves.
-// A layout with an expansion column between them keeps its own share and minimums.
+// The same split applies whether or not the companion contains an expansion.
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 const KEY = `rhv2-reader-paper-share:${import.meta.env.BASE_URL}`;
-const MIN_PANE = 400;
+const MIN_PAPER = 705;
+const MAX_PAPER = 1020;
+const MIN_COMPANION = 340;
+
+function bounds(available: number) {
+  const max = Math.min(MAX_PAPER, available - MIN_COMPANION);
+  const min = Math.min(MIN_PAPER, available * 0.59 - 22, max - 60);
+  return { min: min / available, max: max / available };
+}
 
 function savedShare(key: string): number | null {
   try {
@@ -15,16 +23,7 @@ function savedShare(key: string): number | null {
   }
 }
 
-export function PaperSplit({
-  layout: name = "",
-  paperMinimum = MIN_PANE,
-  companionMinimum = MIN_PANE,
-}: {
-  layout?: string;
-  paperMinimum?: number;
-  companionMinimum?: number;
-} = {}) {
-  const storage = name ? `${KEY}:${name}` : KEY;
+export function PaperSplit() {
   const handle = useRef<HTMLDivElement>(null);
   const share = useRef<number | null>(null);
   const stopDrag = useRef<(() => void) | null>(null);
@@ -40,12 +39,6 @@ export function PaperSplit({
     return { grip, reader, paper, companion };
   }
 
-  function bounds(available: number) {
-    const share = (minimum: number) =>
-      Math.min(minimum > MIN_PANE ? 0.6 : 0.43, Math.max(0.22, minimum / available));
-    return { min: share(paperMinimum), max: 1 - share(companionMinimum) };
-  }
-
   function write(reader: HTMLElement, value: number | null, available: number) {
     const { min, max } = bounds(available);
     const next = value === null ? null : Math.min(max, Math.max(min, value));
@@ -57,8 +50,8 @@ export function PaperSplit({
 
   function save() {
     try {
-      if (share.current === null) localStorage.removeItem(storage);
-      else localStorage.setItem(storage, String(share.current));
+      if (share.current === null) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, String(share.current));
     } catch {
       // The divider still works with storage disabled.
     }
@@ -67,8 +60,8 @@ export function PaperSplit({
   function resize(delta?: number) {
     const elements = layout();
     if (!elements) return;
-    const width = elements.paper.clientWidth;
-    const available = width + elements.companion.clientWidth;
+    const width = elements.paper.offsetWidth;
+    const available = width + elements.companion.offsetWidth;
     if (!available) return;
     const requestedWidth = Number.parseFloat(elements.reader.style.getPropertyValue("--reader-split-width"));
     const current = (requestedWidth || width) / available;
@@ -80,11 +73,11 @@ export function PaperSplit({
     const elements = layout();
     if (!elements) return;
     const { reader, paper, companion } = elements;
-    let capacity = paper.clientWidth + companion.clientWidth;
-    share.current = savedShare(storage);
+    let capacity = paper.offsetWidth + companion.offsetWidth;
+    share.current = savedShare(KEY);
     if (capacity && share.current !== null) write(reader, share.current, capacity);
     const measure = () => {
-      const width = paper.clientWidth + companion.clientWidth;
+      const width = paper.offsetWidth + companion.offsetWidth;
       if (!width) return;
       if (width !== capacity) {
         capacity = width;
@@ -96,7 +89,7 @@ export function PaperSplit({
       const max = Math.round(100 * limit.max);
       setLimits((previous) =>
         previous.min === min && previous.max === max ? previous : { min, max });
-      setPercent(Math.round(100 * paper.clientWidth / width));
+      setPercent(Math.round(100 * paper.offsetWidth / width));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -114,14 +107,14 @@ export function PaperSplit({
     const elements = layout();
     if (event.button !== 0 || !elements) return;
     const { grip, reader, paper, companion } = elements;
-    const available = paper.clientWidth + companion.clientWidth;
+    const available = paper.offsetWidth + companion.offsetWidth;
     if (!available) return;
     event.preventDefault();
     grip.focus({ preventScroll: true });
     grip.setPointerCapture(event.pointerId);
     reader.classList.add("reader--resizing");
     const start = event.clientX;
-    const initial = paper.clientWidth;
+    const initial = paper.offsetWidth;
     let x = start;
     let frame = 0;
     let moved = false;

@@ -80,8 +80,7 @@ try {
       .locator('.record[data-record="01-n002"]:visible')
       .first()
       .waitFor();
-    await page.getByRole("tab", { name: "Context", exact: true }).click();
-    const context = page.getByRole("tabpanel", { name: "context for the passage" });
+    const context = page.getByRole("region", { name: "Passage evidence" });
     const mark = context.locator('[data-record="01-n002"]');
     const related = mark.getByRole("region", { name: "Questions about this passage" });
     const question = related.locator("details").first();
@@ -101,7 +100,6 @@ try {
     assert.equal(await related.getByRole("link", { name: /^Browse/ }).count(), 0);
     await page.goto(new URL("#questions?record=01-n002", base).href);
     await page.locator(".q-index a").first().waitFor();
-    assert.equal(await page.locator("dialog.dock-sheet[open]").count(), 0, "leaving the companion releases the phone's modal focus");
 
     const centring = "#/read/sec-sum?anchor=at-02-n013&record=02-n013";
     await page.goto(new URL(centring, base).href);
