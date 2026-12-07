@@ -304,9 +304,6 @@ function ExpansionBody({
         </button>
       </div>
       <h3>{exp.title}</h3>
-      {exp.explanationHtml && (
-        <div className="expansion-explanation" dangerouslySetInnerHTML={{ __html: exp.explanationHtml }} />
-      )}
       <CertificateLinks expansion={exp.id} />
       {page ? (
         <Paper page={page} index={index} />

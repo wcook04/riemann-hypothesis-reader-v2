@@ -222,6 +222,11 @@
   padding: 0.4rem 0.65rem;
   font: var(--fs-sm) / 1.4 var(--font-sans);
 }
+/* Keep the card under the pointer when a caption changes the pane's height. */
+.pane-scroll:has(.local-map--margin),
+#paper:has(.local-map--margin:hover) {
+  overflow-anchor: none;
+}
 /* Keep the explanation in reading flow so it has the same space as any other note. */
 .local-map__note {
   display: grid;

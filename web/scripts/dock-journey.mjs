@@ -61,11 +61,14 @@ async function multipleDeclarations() {
 async function fullGraphExplanation() {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
   try {
+    const dock = page.locator("#desktop-companion");
+    await page.goto(new URL("#/read/sec-list?anchor=at-intro-analytic", base).href);
+    await dock.getByText(/fix the candidate zero and its box first/).waitFor();
     await page.goto(new URL(
       "#/read/sec-list?anchor=at-01-t010&record=01-t010&expansion=abc-index-definition", base,
     ).href);
-    await page.locator(".expansion-explanation").getByText(/every complex conjugate/).waitFor();
-    const dock = page.locator("#desktop-companion");
+    await page.locator('[data-expansion="abc-index-definition"]')
+      .getByRole("heading", { name: "The covolume comparison", exact: true }).waitFor();
     const card = dock.locator(".lg__card").filter({ hasText: "Read the Gram determinant as volume" });
     await card.evaluate((el) => el.focus({ preventScroll: true }));
     const caption = dock.locator(".local-map__note > p[data-on]");

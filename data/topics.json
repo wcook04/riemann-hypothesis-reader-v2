@@ -6767,7 +6767,10 @@
         "analytic-reduction"
       ],
       "IsPolar.landau": [
-        "analytic-reduction"
+        "analytic-reduction",
+        "main-inequality",
+        "forms",
+        "dirichlet"
       ],
       "New.mem_integrableExpSet_of_summable_taylor": [
         "analytic-reduction"
@@ -7620,8 +7623,9 @@
         "main-inequality",
         "examples",
         "analytic-reduction",
+        "dirichlet",
         "arithmetic",
-        "dirichlet"
+        "forms"
       ],
       "New.Data.scale_inequalities": [
         "main-inequality"
@@ -9116,7 +9120,10 @@
         "examples"
       ],
       "lean:Landau.landau": [
-        "analytic-reduction"
+        "analytic-reduction",
+        "main-inequality",
+        "forms",
+        "dirichlet"
       ],
       "anchor:step:1": [
         "analytic-reduction"
