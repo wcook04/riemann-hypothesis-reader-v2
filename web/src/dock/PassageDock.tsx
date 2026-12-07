@@ -180,7 +180,7 @@ export function PassageDock({
     resolveLinks(root, index);
     const cleanup = Array.from(
       root.querySelectorAll<HTMLElement>(
-        ":scope > :is(.dock-reading, .dock-graph, .dock-secondary)",
+        ":scope > .dock-reading, :scope > .dock-connections > :is(.dock-graph, .dock-secondary)",
       ),
       fitWideMath,
     );
@@ -206,21 +206,23 @@ export function PassageDock({
     const measure = () => {
       const available = host.clientHeight;
       if (!available) return;
+      // In a wide Context pane, the graph and the Lean preview each have the full height.
+      const beside = getComputedStyle(root).display === "grid";
       const readBounds = reading.getBoundingClientRect();
       const mapBounds = graph.getBoundingClientRect();
       const source = reading.querySelector<HTMLElement>(".inline-lean__source");
       const sourceHeight = source?.getBoundingClientRect().height ?? 0;
       const written = readBounds.height - sourceHeight;
-      const gap = Math.max(0, mapBounds.top - readBounds.bottom);
+      const gap = beside ? 0 : Math.max(0, mapBounds.top - readBounds.bottom);
       const canvas = graph.querySelector<HTMLElement>(".lg, .map-canvas");
       const controls = canvas ? mapBounds.height - canvas.offsetHeight : 0;
       const lineRoom = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const sourceFloor = source ? lineRoom : 0;
       root.style.setProperty(
         "--dock-map-budget",
-        Math.floor(available - written - gap - controls - sourceFloor) + "px",
+        Math.floor(available - controls - (beside ? 0 : written + gap + sourceFloor)) + "px",
       );
-      const codeRoom = Math.floor(available - written - gap - mapBounds.height);
+      const codeRoom = Math.floor(available - written - gap - (beside ? 0 : mapBounds.height));
       root.style.setProperty("--dock-source-height", codeRoom + "px");
       root.toggleAttribute("data-fitted-source", true);
       root.toggleAttribute("data-source-collapsed", !!source && codeRoom < lineRoom - 1);
@@ -465,47 +467,49 @@ export function PassageDock({
         </div>
         {lean}
       </div>
-      {map}
-      {current && (
-        <QuestionLinks record={questionRecord} expansion={route.expansion} section={route.section} />
-      )}
-      {expansionLinks}
-      <details className="dock-secondary dock-provenance" data-dock-layer="details">
-        <summary>Extra details</summary>
-        {matches.length > 0 && (
-          <div className="dock-pinned-file" ref={setPinnedHost} />
+      <div className="dock-connections">
+        {map}
+        {current && (
+          <QuestionLinks record={questionRecord} expansion={route.expansion} section={route.section} />
         )}
-        <CertificateLinks record={id} anchor={route.anchor} />
-        <DockSection title="Sources and comparisons">
-          <AlsoHere
-            rows={rows}
-            active={id}
-            onPick={(other) => onRecord(other, route.anchor ?? "")}
-          />
-          {companionNotes.map((item) => (
-            <details className="source-quote" key={item.id}>
-              <summary>Related annotation · {basisLabel[item.basis]}</summary>
-              <PassageAnnotation row={page.records[item.id]} />
-            </details>
-          ))}
-          {(current?.verdict || current?.relation) && (
-            <p className="dock-relation">
-              {current.kind === "ties"
-                ? relationPhrase(current.verdict)
-                : "Relation to the cited work: " +
-                  human(current.verdict || current.relation)}
-            </p>
+        {expansionLinks}
+        <details className="dock-secondary dock-provenance" data-dock-layer="details">
+          <summary>Extra details</summary>
+          {matches.length > 0 && (
+            <div className="dock-pinned-file" ref={setPinnedHost} />
           )}
-          {records.filter((row) => row.id !== id).map(assessed)}
-          {citations}
-          {comparison}
-        </DockSection>
-        <PrimerLink index={index} route={route} label={label} />
-        {originalLinks}
-        {places}
-        {tex}
-        {shareLinks}
-      </details>
+          <CertificateLinks record={id} anchor={route.anchor} />
+          <DockSection title="Sources and comparisons">
+            <AlsoHere
+              rows={rows}
+              active={id}
+              onPick={(other) => onRecord(other, route.anchor ?? "")}
+            />
+            {companionNotes.map((item) => (
+              <details className="source-quote" key={item.id}>
+                <summary>Related annotation · {basisLabel[item.basis]}</summary>
+                <PassageAnnotation row={page.records[item.id]} />
+              </details>
+            ))}
+            {(current?.verdict || current?.relation) && (
+              <p className="dock-relation">
+                {current.kind === "ties"
+                  ? relationPhrase(current.verdict)
+                  : "Relation to the cited work: " +
+                    human(current.verdict || current.relation)}
+              </p>
+            )}
+            {records.filter((row) => row.id !== id).map(assessed)}
+            {citations}
+            {comparison}
+          </DockSection>
+          <PrimerLink index={index} route={route} label={label} />
+          {originalLinks}
+          {places}
+          {tex}
+          {shareLinks}
+        </details>
+      </div>
     </article>
   );
 }

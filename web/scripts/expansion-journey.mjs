@@ -107,6 +107,42 @@ async function stableMeasure(width, savedSplit) {
   }
 }
 
+async function wideContext() {
+  const page = await browser.newPage({ viewport: { width: 2560, height: 1313 } });
+  try {
+    await page.goto(new URL("#/read/sec-cm?anchor=at-03-n011&record=03-n011", base).href);
+    const dock = page.locator("#desktop-companion");
+    await dock.locator(".dock-connections .lg").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const layout = () => dock.evaluate((el) => {
+      const box = (selector) => el.querySelector(selector).getBoundingClientRect().toJSON();
+      return {
+        rail: el.getBoundingClientRect().toJSON(),
+        reading: box(".dock-reading"),
+        connections: box(".dock-connections"),
+        graph: box(".dock-graph"),
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+      };
+    });
+    const wide = await layout();
+    assert.ok(Math.abs(wide.reading.left - wide.rail.left) <= 1);
+    assert.ok(Math.abs(wide.reading.right - wide.connections.left) <= 1);
+    assert.ok(wide.rail.right - wide.connections.right <= 12);
+    assert.ok(Math.abs(wide.reading.top - wide.graph.top) <= 1);
+    assert.ok(wide.reading.width >= 600 && wide.graph.width >= 750);
+    assert.ok(wide.scrollWidth <= wide.clientWidth + 1);
+    await page.setViewportSize({ width: 1440, height: 790 });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".passage-dock")).display !== "grid");
+    const stacked = await layout();
+    assert.ok(Math.abs(stacked.reading.left - stacked.connections.left) <= 1);
+    assert.ok(stacked.graph.top >= stacked.reading.bottom - 1);
+    console.log("Wide Context lays out the annotation and graph across the whole pane, then stacks them at laptop width.");
+  } finally {
+    await page.close();
+  }
+}
+
 async function independent() {
   const { page, errors } = await widePage();
   try {
@@ -199,6 +235,7 @@ async function changeLayout() {
 
 try {
   if (process.argv[3] !== "held") {
+    await wideContext();
     for (const width of [1440, 2560]) {
       await stableMeasure(width, false);
       await stableMeasure(width, true);

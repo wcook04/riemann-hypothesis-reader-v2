@@ -154,39 +154,41 @@ function Summary({
         label={route.label}
       />
       {contents}
-      {!exps.length && (
-        <p className="margin-hint">
-          Use the <a href={href({ ...route, panel: "guide" })}>reading guide</a>{" "}
-          to follow the argument across sections.
-        </p>
-      )}
-      {section.pages && (
-        <span className="sr-only">Print location: {section.pages}</span>
-      )}
-      <QuestionLinks section={section.id} />
-      <details className="dock-provenance">
-        <summary>Extra details</summary>
-        {exps.length > 0 && (
-          <>
-            <h3 className="small-heading">Expansions in this section</h3>
-            <ul className="exp-list">
-              {exps.slice(0, 4).map((e) => (
-                <li key={e.id}>
-                  <button onClick={() => onExpand(e.id)}>
-                    <span aria-hidden="true">+</span>
-                    {e.title}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
+      <div className="summary-details">
+        {!exps.length && (
+          <p className="margin-hint">
+            Use the <a href={href({ ...route, panel: "guide" })}>reading guide</a>{" "}
+            to follow the argument across sections.
+          </p>
         )}
-        <a className="all-passages" href={href({ ...route, panel: "passages" })}>
-          All notes and expansions →
-        </a>
-        <PrimerLink index={index} route={route} label={route.label} />
-        <SourceLinks />
-      </details>
+        {section.pages && (
+          <span className="sr-only">Print location: {section.pages}</span>
+        )}
+        <QuestionLinks section={section.id} />
+        <details className="dock-provenance">
+          <summary>Extra details</summary>
+          {exps.length > 0 && (
+            <>
+              <h3 className="small-heading">Expansions in this section</h3>
+              <ul className="exp-list">
+                {exps.slice(0, 4).map((e) => (
+                  <li key={e.id}>
+                    <button onClick={() => onExpand(e.id)}>
+                      <span aria-hidden="true">+</span>
+                      {e.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <a className="all-passages" href={href({ ...route, panel: "passages" })}>
+            All notes and expansions →
+          </a>
+          <PrimerLink index={index} route={route} label={route.label} />
+          <SourceLinks />
+        </details>
+      </div>
     </section>
   );
 }

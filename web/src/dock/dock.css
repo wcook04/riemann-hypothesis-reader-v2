@@ -234,6 +234,25 @@
   clip-path: inset(50%);
   overflow: hidden;
 }
+.dock-connections {
+  min-inline-size: 0;
+}
+@container reader-context (min-width: 1060px) {
+  .passage-pane {
+    --context-note-width: 46%;
+  }
+  .passage-dock {
+    display: grid;
+    grid-template-columns: minmax(0, var(--context-note-width)) minmax(0, 1fr);
+    align-items: start;
+  }
+  .dock-connections {
+    border-inline-start: 1px solid var(--rule);
+  }
+  .passage-pane:has(.dock-subject) > .evidence-heading {
+    inset-inline-end: calc(100% - var(--context-note-width) + 8px);
+  }
+}
 .passage-dock .dock-subject {
   padding-right: 2.8rem;
   margin-top: 0.75rem;
@@ -252,8 +271,8 @@
   font: 400 var(--fs-sm) / 1.4 var(--font-sans);
   color: var(--ink-2);
 }
-.passage-dock > .dock-graph + *,
-.passage-dock > .dock-section {
+.dock-connections > .dock-graph + *,
+.dock-connections > .dock-section {
   padding-inline: var(--dock-gutter);
 }
 

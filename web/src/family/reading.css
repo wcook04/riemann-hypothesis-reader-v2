@@ -278,18 +278,26 @@ body {
   min-width: 0;
   scrollbar-width: thin;
 }
-.pane-scroll > :is(.summary, .evidence-panel) {
-  max-width: 860px;
-  margin-inline: auto;
+.pane-scroll {
+  container: reader-context / inline-size;
+}
+@container reader-context (min-width: 1060px) {
+  .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    align-items: start;
+  }
+  .summary-details {
+    min-width: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
 }
 .summary,
 .right-rail .evidence-panel {
   border: 0;
   padding: 0;
 }
-.summary > .margin-hint,
-.summary > .q-links,
-.summary > .dock-provenance {
+.summary-details > :is(.margin-hint, .q-links, .dock-provenance) {
   margin: 13px clamp(15px, 2vw, 28px);
 }
 .dock-provenance {
