@@ -204,12 +204,6 @@ dialog.lean-view {
   font: 400 0.9rem/1.45 var(--sans, sans-serif);
   overflow-wrap: anywhere;
 }
-.inline-lean__summary {
-  margin: 0 0 0.5rem;
-  color: var(--ink-2, inherit);
-  font: 400 0.95rem/1.45 var(--font-sans);
-  text-wrap: pretty;
-}
 .inline-lean__open {
   font-weight: 600;
 }

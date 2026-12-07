@@ -100,11 +100,13 @@ try {
     const dock = page.locator(".inline-lean").filter({ visible: true }).first();
     await dock.locator('[data-lean-note="note:rh-wrapper"]').waitFor();
     const inlineLine = dock.locator('[data-inline-line="5"]');
-    const explanation = dock.locator(".inline-lean__summary");
+    const explanation = page.locator('.passage-dock[data-record="01-t003"] [data-dock-layer="annotation"]')
+      .filter({ visible: true }).first();
     await explanation.waitFor();
-    assert.match(await explanation.innerText(), /Every zero/);
+    assert.match(await explanation.innerText(), /uses the library’s formulation/);
     assert.ok(await explanation.evaluate((el) =>
-      el.getBoundingClientRect().bottom <= el.nextElementSibling.getBoundingClientRect().top,
+      el.getBoundingClientRect().bottom <=
+        el.closest(".dock-reading").querySelector(".inline-lean__source").getBoundingClientRect().top,
     ), "The declaration annotation sits above the Lean excerpt");
     assert.equal(await dock.getByText("About this declaration").count(), 0);
     assert.equal(

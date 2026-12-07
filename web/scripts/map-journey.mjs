@@ -537,6 +537,7 @@ try {
     const partial = graph.getByRole("button", { name: "Compared with · partial", exact: true });
     await partial.waitFor();
     await partial.scrollIntoViewIfNeeded();
+    await partial.evaluate((el) => el.focus({ preventScroll: true }));
     await page.waitForTimeout(300);
     const layout = () => partial.evaluate((head) => {
       const stage = head.closest(".lg");
@@ -593,22 +594,24 @@ try {
     assert.ok(open.inside, `an opened card is outside the frame at ${width}`);
     await alignedWires(graph);
     await shot("context-open-" + width);
-    await partial.press("Enter");
+    await page.keyboard.press("Enter");
     await settle();
     const closed = await layout();
     held(start, closed, "close");
     assert.ok(Math.abs(closed.head - start.head) <= 1, `heading ${start.head} -> ${closed.head} after a fold at ${width}`);
-    for (let i = 0; i < 7; i++) await partial.press(i % 2 ? "Space" : "Enter");
+    for (let i = 0; i < 7; i++) await page.keyboard.press(i % 2 ? "Space" : "Enter");
     await settle();
     assert.equal(await partial.getAttribute("aria-expanded"), "true");
     const rapid = await layout();
     held(start, rapid, "rapid toggles");
     assert.ok(rapid.inside, `an opened card is outside the frame after rapid toggles at ${width}`);
     // A reader's own zoom while the group is open is kept through the fold.
-    await graph.press("+");
+    await graph.evaluate((el) => el.focus({ preventScroll: true }));
+    await page.keyboard.press("+");
     await settle();
     const zoomed = (await layout()).scale;
-    await partial.press("Enter");
+    await partial.evaluate((el) => el.focus({ preventScroll: true }));
+    await page.keyboard.press("Enter");
     await settle();
     const folded = await layout();
     held(start, folded, "fold after zoom");

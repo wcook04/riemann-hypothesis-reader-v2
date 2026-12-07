@@ -83,18 +83,13 @@ function Formal({
       </Suspense>
       {other.length > 0 && (
         <ul className="dock-related-lean" aria-label="Other Lean declarations for this passage">
-          {other.map((match) => {
-            const relation = formalScope(match);
-            return (
-              <li key={match.name} data-lean-declaration={match.name}>
-                <a href={leanHref(match.name, match.lines?.[0])} title={match.name}>
-                  {match.title || match.name} <OutGlyph />
-                </a>
-                {relation && <p className="dock-scope">{relation}</p>}
-                {match.summary && <p><Prose value={match.summary} /></p>}
-              </li>
-            );
-          })}
+          {other.map((match) => (
+            <li key={match.name} data-lean-declaration={match.name}>
+              <a href={leanHref(match.name, match.lines?.[0])} title={match.name}>
+                {match.title || match.name} <OutGlyph />
+              </a>
+            </li>
+          ))}
         </ul>
       )}
     </section>
@@ -481,12 +476,17 @@ export function PassageDock({
               dangerouslySetInnerHTML={{ __html: attachedExplanation.explanationHtml }}
             />
           )}
-          {note && (
+          {note?.html && (
             <PassageAnnotation
               row={note}
               topic={topicFor(topics, "record", note.id)?.name}
               basis={current ? "exact" : notes[0]?.basis}
             />
+          )}
+          {!note?.html && !attachedExplanation && matches[0]?.summary && (
+            <p className="passage-annotation__text" data-dock-layer="annotation">
+              <Prose value={matches[0].summary} />
+            </p>
           )}
         </div>
         {lean}

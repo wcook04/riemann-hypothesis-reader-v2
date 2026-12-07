@@ -3609,7 +3609,7 @@
    "quote": "c=n(h-m\\,\\mathrm{rem}+\\mathcal E),",
    "lean_name": "New.TwistedLattice.covolumeLe_of_normSqAt_le",
    "verdict": "part",
-   "note": "The [Hadamard lemma](#lean:New.TwistedLattice.covolumeLe_of_normSqAt_le) takes a uniform squared-norm bound $e^u$ for all $n$ vectors and all complex automorphisms and gives the covolume allowance $nu$. Substituting Theorem A’s exponent $u=h-m\\,\\mathrm{rem}+\\mathcal E$ gives $c$, a bound on logarithmic squared volume, not its exact value.",
+   "note": "[Hadamard’s inequality](#lean:New.TwistedLattice.covolumeLe_of_normSqAt_le) turns a bound $e^u$ on each of the $n$ squared lengths at every complex conjugate into a bound $nu$ on the logarithm of the squared covolume. The main inequality uses this for the independent family chosen from the translates of Theorem A’s short forms. Substituting $u=h-m\\,\\mathrm{rem}+\\mathcal E$ gives the upper bound $c$.",
    "module": "New/Reduction/Lattices/TwistedLattice.lean",
    "lines": [
     317,

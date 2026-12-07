@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import { leanHref } from "./route";
 import {
   LeanCode,
-  Prose,
   prepareSource,
   ReadingNote,
   useLeanSource,
@@ -83,11 +82,6 @@ function SourceExcerpt({
     (selected === citedStart && citedEnd > citedStart ? "-L" + citedEnd : "");
   return (
     <>
-      {decl.summary && (
-        <p className="inline-lean__summary">
-          <Prose value={decl.summary} />
-        </p>
-      )}
       <div
         className="inline-lean__source"
         ref={source}

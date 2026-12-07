@@ -71,18 +71,13 @@
 }
 .dock-related-lean {
   list-style: none;
-  padding: 0;
-  margin: 0.65rem 0 0;
+  padding: 0.35rem 0 0;
+  margin: 0.55rem 0 0;
+  border-top: 1px solid var(--rule);
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
 }
 .dock-related-lean li {
-  border-top: 1px solid var(--rule);
-  padding: 0.65rem 0;
-}
-.dock-related-lean li > a {
-  font-weight: 600;
-}
-.dock-related-lean li p {
-  margin: 0.3rem 0 0;
+  padding-block: 0.2rem;
 }
 .dock-graph:empty {
   display: none;
@@ -318,9 +313,6 @@
 .passage-dock .dock-lean {
   border-top: 0;
   padding-top: 4px;
-}
-.passage-dock p.inline-lean__summary {
-  font-size: var(--fs-ui);
 }
 .passage-dock .inline-lean__foot {
   color: var(--ink-2);

@@ -108,7 +108,7 @@ try {
     const code = companion.locator(".inline-lean__source");
     const graph = companion.locator(".dock-graph .lg");
     await code.getByText("re_logDerivMean_one_eq_add_re_logDeriv", { exact: true }).waitFor();
-    await companion.locator(".inline-lean__summary").getByText(/constant|centred|centering|centring/i).waitFor();
+    await companion.locator('[data-dock-layer="annotation"]').getByText(/exact centring removes/i).waitFor();
     await graph.waitFor();
     const questionPrompt = questions.locator("summary", { hasText: /Why must the centring constant/ });
     await questionPrompt.waitFor();

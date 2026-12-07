@@ -47,12 +47,13 @@ async function multipleDeclarations() {
     await dock.locator('[data-inline-lean="New.primeRemainder"]').waitFor();
     const second = dock.locator('[data-lean-declaration="New.re_logDerivMean_one_eq_add_re_logDeriv"]');
     await second.waitFor();
-    assert.ok((await second.locator("p").last().innerText()).length > 60);
+    assert.equal(await second.locator("p").count(), 0);
     assert.equal(await dock.locator("select").count(), 0);
     assert.equal(await dock.locator('[data-lean-declaration="New.primeRemainder"]').count(), 0);
     await second.getByRole("link").first().click();
     const inspector = page.getByRole("dialog", { name: "Annotated Lean" });
     await inspector.locator('[data-lean-line="151"].is-active').waitFor();
+    await inspector.getByText(/the character average has a single term/).first().waitFor();
   } finally {
     await page.close();
   }
@@ -69,6 +70,12 @@ async function fullGraphExplanation() {
     ).href);
     await page.locator('[data-expansion="abc-index-definition"]')
       .getByRole("heading", { name: "The covolume comparison", exact: true }).waitFor();
+    const reading = dock.getByLabel("Passage annotation and Lean source");
+    const annotation = reading.locator('[data-dock-layer="annotation"]');
+    await reading.locator('[data-inline-lean="New.TwistedLattice.covolumeLe_of_normSqAt_le"]').waitFor();
+    assert.equal(await annotation.count(), 1);
+    assert.equal(await reading.getByText(/assume that each untwisted lift/).count(), 0);
+    assert.equal(await reading.getByText(/Take .*independent target forms/).count(), 0);
     const card = dock.locator(".lg__card").filter({ hasText: "Read the Gram determinant as volume" });
     await card.evaluate((el) => el.focus({ preventScroll: true }));
     const caption = dock.locator(".local-map__note > p[data-on]");
