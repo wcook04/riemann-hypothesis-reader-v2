@@ -1,7 +1,8 @@
 // Auto | Manual: whether the pane follows the passage being read or stays on what was selected.
 // It makes the reader's two states (Following and Selected, docs/reader-design.md) visible and
 // directly switchable. Auto lets a selection go and follows the paper from where the reader is,
-// without moving it; Manual keeps what the pane shows now. Selecting anything turns it to Manual.
+// without moving it; Manual keeps what the pane shows now. A passage picked on the
+// paper is held, while reopening its address starts in Auto.
 
 import { useEffect, useRef, useState } from "react";
 import { sinceInput } from "./readerInput";

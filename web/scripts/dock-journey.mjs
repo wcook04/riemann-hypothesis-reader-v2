@@ -46,6 +46,11 @@ async function multipleDeclarations() {
     const dock = page.locator("#desktop-companion [data-dock-layer=lean]");
     await dock.locator('[data-inline-lean="New.primeRemainder"]').waitFor();
     const second = dock.locator('[data-lean-declaration="New.re_logDerivMean_one_eq_add_re_logDeriv"]');
+    const related = dock.getByText("Related Lean declarations", { exact: true });
+    await related.waitFor();
+    assert.equal(await second.isVisible(), false);
+    assert.equal(await dock.getByRole("link", { name: "Open Lean source" }).isVisible(), true);
+    await related.press("Enter");
     await second.waitFor();
     assert.equal(await second.locator("p").count(), 0);
     assert.equal(await dock.locator("select").count(), 0);

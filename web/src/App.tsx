@@ -8,6 +8,7 @@ import {
   useState,
   type MouseEvent,
   type ReactNode,
+  type SyntheticEvent,
 } from "react";
 import {
   useFile,
@@ -48,7 +49,7 @@ import { PassageSteps } from "./family/PassageSteps";
 import { Header } from "./Header";
 import { ModeSwitch } from "./family/ModeSwitch";
 import { PaperSplit } from "./family/PaperSplit";
-import { useFollow } from "./family/useFollow";
+import { useFollow, type PassagePick } from "./family/useFollow";
 import {
   useReadingHistory,
   savedReadingPlace,
@@ -514,7 +515,9 @@ function Reader({
     retain();
     return finish;
   }, [sideExpansion, exp?.id]);
-  const [holdOverview, setHoldOverview] = useState(false);
+  const [held, setHeld] = useState<PassagePick | "overview" | null>(null);
+  const manual = held === "overview" ||
+    (!!held && !!anchorId && held.owner === owner?.id && held.anchor === anchorId);
   const [followingExpansion, setFollowingExpansion] = useState<string>();
   useEffect(() => {
     setFollowingExpansion(undefined);
@@ -533,7 +536,7 @@ function Reader({
   const autoPick = useFollow(
     page,
     expPage,
-    active && !anchorId && !holdOverview && route.format !== "pdf",
+    active && !anchorId && !manual && route.format !== "pdf",
     !sideExpansion || !atSource || followingExpansion === exp?.id,
   );
   const autoPage =
@@ -575,7 +578,7 @@ function Reader({
     "contents",
     "passages",
   ].includes(route.panel ?? "");
-  function closeEvidence() {
+  function clearEvidence() {
     navigate({
       ...route,
       record: undefined,
@@ -583,10 +586,27 @@ function Reader({
       owner: undefined,
       label: undefined,
     });
+  }
+  function closeEvidence() {
+    setHeld(null);
+    clearEvidence();
     if (owner && anchorId)
       requestAnimationFrame(() =>
         marker(owner.id, anchorId)?.focus({ preventScroll: true }),
       );
+  }
+  function resumeFollowing(event: SyntheticEvent) {
+    if (
+      manual ||
+      (!route.anchor && !route.record) ||
+      route.format === "pdf" ||
+      activePanel ||
+      tour.running() ||
+      event.defaultPrevented ||
+      (event.target instanceof Element && event.target.closest(".passage-pane"))
+    )
+      return;
+    clearEvidence();
   }
   function openExpansion(id: string) {
     const x = index.expansions.find((e) => e.id === id);
@@ -668,11 +688,13 @@ function Reader({
     const dest =
       found &&
       locate(index, found, { record: id, anchor: anchor || undefined });
-    if (dest)
+    if (dest) {
+      setHeld(anchor ? { owner: found.id, anchor } : null);
       navigate({
         ...dest,
         expansion: dest.expansion ?? route.expansion,
       });
+    }
   }
   useEffect(() => {
     document.title =
@@ -851,7 +873,7 @@ function Reader({
       )
         return;
       if (group) closeEvidence();
-      else if (holdOverview) setHoldOverview(false);
+      else if (manual) setHeld(null);
       else if (exp) closeExpansion();
     };
     window.addEventListener("keydown", onKey);
@@ -928,6 +950,7 @@ function Reader({
         return;
       }
       captureSelection(mark, key);
+      setHeld({ owner: doc, anchor: key });
       navigate({
         section: doc === expPage?.id ? section!.id : doc,
         expansion:
@@ -939,12 +962,15 @@ function Reader({
     }
   }
   function setAuto() {
-    setHoldOverview(false);
-    if (anchorId) closeEvidence();
+    setHeld(null);
+    if (route.anchor || route.record) clearEvidence();
   }
   function setManual() {
-    if (autoRoute) navigate(autoRoute);
-    else setHoldOverview(true);
+    if (owner && anchorId) setHeld({ owner: owner.id, anchor: anchorId });
+    else if (autoRoute && autoPick) {
+      setHeld(autoPick);
+      navigate(autoRoute);
+    } else setHeld("overview");
   }
   useEffect(() => {
     const held = owner && anchorId
@@ -1072,6 +1098,18 @@ function Reader({
           data-reader-scroll="paper"
           aria-label="Manuscript"
           tabIndex={-1}
+          onWheel={(event) => {
+            if (event.deltaY && !event.ctrlKey) resumeFollowing(event);
+          }}
+          onTouchMove={resumeFollowing}
+          onKeyDown={(event) => {
+            if (
+              !event.altKey && !event.ctrlKey && !event.metaKey &&
+              ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key) &&
+              !(event.target instanceof Element &&
+                event.target.closest("button, a, summary, input, select, textarea, [contenteditable]"))
+            ) resumeFollowing(event);
+          }}
         >
           <div className="paper-tools">
             <div className="paper-toolbar">
@@ -1148,6 +1186,7 @@ function Reader({
                 disabled={!section || !!activePanel || route.format === "pdf"}
                 onPick={(pick) => {
                   if (!section) return;
+                  setHeld(pick);
                   const target =
                     pick.owner === expPage?.id
                       ? expPage
@@ -1174,7 +1213,7 @@ function Reader({
                 Quiet<span className="toolbar-extra"> reading</span>
               </button>
               <DockMode
-                manual={!!anchorId || holdOverview}
+                manual={manual}
                 auto={setAuto}
                 hold={setManual}
               />

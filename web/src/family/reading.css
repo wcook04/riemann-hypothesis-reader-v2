@@ -278,20 +278,6 @@ body {
   min-width: 0;
   scrollbar-width: thin;
 }
-.pane-scroll {
-  container: reader-context / inline-size;
-}
-@container reader-context (min-width: 1060px) {
-  .summary {
-    display: grid;
-    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-    align-items: start;
-  }
-  .summary-details {
-    min-width: 0;
-    border-inline-start: 1px solid var(--rule);
-  }
-}
 .summary,
 .right-rail .evidence-panel {
   border: 0;

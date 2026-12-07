@@ -70,11 +70,20 @@
   font: 600 var(--fs-ui) / 1.35 var(--font-sans);
 }
 .dock-related-lean {
-  list-style: none;
   padding: 0.35rem 0 0;
   margin: 0.55rem 0 0;
   border-top: 1px solid var(--rule);
   font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+}
+.dock-related-lean > summary {
+  color: var(--ink-2);
+  cursor: pointer;
+  padding-block: 0.2rem;
+}
+.dock-related-lean > ul {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1rem;
 }
 .dock-related-lean li {
   padding-block: 0.2rem;
@@ -230,21 +239,8 @@
 .dock-connections {
   min-inline-size: 0;
 }
-@container reader-context (min-width: 1060px) {
-  .passage-pane {
-    --context-note-width: 46%;
-  }
-  .passage-dock {
-    display: grid;
-    grid-template-columns: minmax(0, var(--context-note-width)) minmax(0, 1fr);
-    align-items: start;
-  }
-  .dock-connections {
-    border-inline-start: 1px solid var(--rule);
-  }
-  .passage-pane:has(.dock-subject) > .evidence-heading {
-    inset-inline-end: calc(100% - var(--context-note-width) + 8px);
-  }
+.passage-dock .passage-annotation__text {
+  max-inline-size: 90ch;
 }
 .passage-dock .dock-subject {
   padding-right: 2.8rem;

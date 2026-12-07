@@ -253,6 +253,10 @@ try {
   await page.goto(address);
   const evidence = page.locator('.right-rail [data-record="' + rid + '"]');
   await evidence.waitFor();
+  const auto = page.getByRole("button", { name: /^Auto select: the pane follows/ });
+  assert.equal(await auto.getAttribute("aria-pressed"), "true", "Linked passages start in Auto");
+  const manual = page.getByRole("button", { name: /^Manual: the pane stays/ });
+  await manual.click();
   const searchButton = page.getByRole("button", { name: "Search the reader" });
   const search = page.getByRole("combobox", {
     name: "Search the paper, notes and maps",
@@ -353,11 +357,8 @@ try {
   await page.keyboard.press("Escape");
   await page.waitForURL(address);
   await evidence.waitFor();
-  const manual = page.getByRole("button", { name: /^Manual: the pane stays/ });
   assert.equal(await manual.getAttribute("aria-pressed"), "true");
-  await page
-    .getByRole("button", { name: /^Auto select: the pane follows/ })
-    .click();
+  await auto.click();
   await page
     .locator(
       '.mode-switch__side[aria-label^="Auto select:"][aria-pressed="true"]',
@@ -607,6 +608,20 @@ try {
   await linked.locator('#paper [data-topic-anchor="at-02-n002"][data-reading="pinned"]')
     .first()
     .waitFor({ state: "attached" });
+  const linkedAuto = linked.getByRole("button", { name: /^Auto select: the pane follows/ });
+  assert.equal(await linkedAuto.getAttribute("aria-pressed"), "true");
+  await linked.getByRole("button", { name: /^Manual: the pane stays/ }).click();
+  await linked.reload();
+  await linked.locator('.right-rail [data-record="02-n002"]').waitFor();
+  assert.equal(await linkedAuto.getAttribute("aria-pressed"), "true", "Reload resets Manual");
+  const linkedPaper = linked.locator("#paper");
+  const linkedTop = await linkedPaper.evaluate((el) => el.scrollTop);
+  const linkedBounds = await linkedPaper.boundingBox();
+  await linked.mouse.move(linkedBounds.x + 14, linkedBounds.y + linkedBounds.height / 2);
+  await linked.mouse.wheel(0, 300);
+  await linked.waitForURL((url) => !url.hash.includes("anchor=") && !url.hash.includes("record="));
+  await linked.waitForFunction((top) => document.querySelector("#paper").scrollTop > top, linkedTop);
+  assert.equal(await linkedAuto.getAttribute("aria-pressed"), "true");
   await linked.close();
   assert.deepEqual(errors, []);
   console.log(

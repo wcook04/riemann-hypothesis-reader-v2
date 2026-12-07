@@ -125,19 +125,17 @@ async function wideContext() {
         clientWidth: el.clientWidth,
       };
     });
-    const wide = await layout();
-    assert.ok(Math.abs(wide.reading.left - wide.rail.left) <= 1);
-    assert.ok(Math.abs(wide.reading.right - wide.connections.left) <= 1);
-    assert.ok(wide.rail.right - wide.connections.right <= 12);
-    assert.ok(Math.abs(wide.reading.top - wide.graph.top) <= 1);
-    assert.ok(wide.reading.width >= 600 && wide.graph.width >= 750);
-    assert.ok(wide.scrollWidth <= wide.clientWidth + 1);
-    await page.setViewportSize({ width: 1440, height: 790 });
-    await page.waitForFunction(() => getComputedStyle(document.querySelector(".passage-dock")).display !== "grid");
-    const stacked = await layout();
-    assert.ok(Math.abs(stacked.reading.left - stacked.connections.left) <= 1);
-    assert.ok(stacked.graph.top >= stacked.reading.bottom - 1);
-    console.log("Wide Context lays out the annotation and graph across the whole pane, then stacks them at laptop width.");
+    for (const width of [2560, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const stacked = await layout();
+      assert.ok(Math.abs(stacked.reading.left - stacked.connections.left) <= 1);
+      assert.ok(Math.abs(stacked.reading.right - stacked.connections.right) <= 1);
+      assert.ok(stacked.rail.right - stacked.connections.right <= 12);
+      assert.ok(stacked.graph.top >= stacked.reading.bottom - 1);
+      assert.ok(stacked.scrollWidth <= stacked.clientWidth + 1);
+      assert.equal(await page.locator(".right-rail[data-columns]").count(), 0);
+    }
+    console.log("Context stacks the annotation and graph without an expansion at desktop and laptop widths.");
   } finally {
     await page.close();
   }

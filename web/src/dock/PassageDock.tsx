@@ -82,15 +82,18 @@ function Formal({
         />
       </Suspense>
       {other.length > 0 && (
-        <ul className="dock-related-lean" aria-label="Other Lean declarations for this passage">
-          {other.map((match) => (
-            <li key={match.name} data-lean-declaration={match.name}>
-              <a href={leanHref(match.name, match.lines?.[0])} title={match.name}>
-                {match.title || match.name} <OutGlyph />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <details className="dock-related-lean">
+          <summary>Related Lean declarations</summary>
+          <ul>
+            {other.map((match) => (
+              <li key={match.name} data-lean-declaration={match.name}>
+                <a href={leanHref(match.name, match.lines?.[0])} title={match.name}>
+                  {match.title || match.name} <OutGlyph />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   );
@@ -212,8 +215,6 @@ export function PassageDock({
     const measure = () => {
       const available = host.clientHeight;
       if (!available) return;
-      // In a wide Context pane, the graph and the Lean preview each have the full height.
-      const beside = getComputedStyle(root).display === "grid";
       const readBounds = reading.getBoundingClientRect();
       const mapBounds = graph.getBoundingClientRect();
       // A graph note grows downwards without moving the card that revealed it.
@@ -222,16 +223,16 @@ export function PassageDock({
       const source = reading.querySelector<HTMLElement>(".inline-lean__source");
       const sourceHeight = source?.getBoundingClientRect().height ?? 0;
       const written = readBounds.height - sourceHeight;
-      const gap = beside ? 0 : Math.max(0, mapBounds.top - readBounds.bottom);
+      const gap = Math.max(0, mapBounds.top - readBounds.bottom);
       const canvas = graph.querySelector<HTMLElement>(".lg, .map-canvas");
       const controls = canvas ? mapHeight - canvas.offsetHeight : 0;
       const lineRoom = 4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const sourceFloor = source ? lineRoom : 0;
       root.style.setProperty(
         "--dock-map-budget",
-        Math.floor(available - controls - (beside ? 0 : written + gap + sourceFloor)) + "px",
+        Math.floor(available - controls - written - gap - sourceFloor) + "px",
       );
-      const codeRoom = Math.floor(available - written - gap - (beside ? 0 : mapHeight));
+      const codeRoom = Math.floor(available - written - gap - mapHeight);
       root.style.setProperty("--dock-source-height", codeRoom + "px");
       root.toggleAttribute("data-fitted-source", true);
     };
