@@ -46,6 +46,17 @@ def check_source_views(site, index):
     citations = read(data / "declarations.json")
     assert citations.keys() <= declarations.keys()
     assert all(name in declarations for name in library["aliases"].values())
+    outline_notes = read(data / "record/outline.json")["lean_notes"]
+    proof_notes = {
+        f"proof:{name}:{note['lines'][0]}-{note['lines'][1]}": note
+        for name, record in citations.items()
+        for note in record.get("proof_notes", [])
+    }
+    for item in index["expansions"]:
+        assert item.get("explanation", "").strip(), item["id"]
+        explanation = Markup(annotation=True)
+        explanation.feed(item["explanationHtml"])
+        assert not explanation.errors, (item["id"], explanation.errors)
     counted_notes = set()
     for module in set(declarations.values()):
         bundle = read(data / "lean/modules" / (module + ".json"))
@@ -61,9 +72,15 @@ def check_source_views(site, index):
                 assert decl["declarationLines"] == original["declarationLines"], (module, name)
                 for key in ("notes", "short", "original", "uses", "usedBy", "trails"):
                     assert decl[key] == original[key], (module, name, key)
-            counted_notes.update(note["id"] for note in decl["notes"])
+            assert decl["title"].strip() and decl["summary"].strip(), (module, name)
+            for note in decl["notes"]:
+                if note["id"] in proof_notes:
+                    lo, hi = note["lines"]
+                    assert first <= lo <= hi <= last, (module, name, note["id"])
+                    assert {k: v for k, v in note.items() if k != "id"} == proof_notes[note["id"]]
+                counted_notes.add(note["id"])
             assert all(link["name"] in declarations for link in decl["uses"] + decl["usedBy"])
-    assert counted_notes == read(data / "record/outline.json")["lean_notes"].keys()
+    assert counted_notes == outline_notes.keys() | proof_notes.keys()
 
     questions = read(data / "questions.json")
     prompts = read(data / "section-questions.json")

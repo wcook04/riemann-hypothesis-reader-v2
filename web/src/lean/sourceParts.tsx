@@ -16,7 +16,7 @@ interface LineNote {
   id: string;
   title: string;
   text: string;
-  paper: string;
+  paper?: string;
   lines: [number, number];
 }
 export interface Tie {
@@ -186,7 +186,7 @@ export function ReadingNote({ note }: { note: LineNote }) {
       <p>
         <Prose value={note.text} />
       </p>
-      <a href={address("notes", note.paper)}>Passage in the original outline</a>
+      {note.paper && <a href={address("notes", note.paper)}>Passage in the original outline</a>}
     </aside>
   );
 }

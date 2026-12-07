@@ -61,24 +61,28 @@
   font: 600 var(--fs-ui) / 1.35 var(--font-sans);
   color: var(--ink);
 }
-.dock-scope,
-.dock-pick {
+.dock-scope {
   font: 400 var(--fs-sm) / 1.4 var(--font-sans);
   color: var(--ink-2);
 }
-.dock-pick {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6em;
-  margin: 0 0 6px;
+.dock-formal-title {
+  margin: 0 0 0.35rem;
+  font: 600 var(--fs-ui) / 1.35 var(--font-sans);
 }
-.dock-pick select {
-  min-width: 0;
-  max-width: 100%;
-  font: inherit;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
+.dock-related-lean {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+}
+.dock-related-lean li {
+  border-top: 1px solid var(--rule);
+  padding: 0.65rem 0;
+}
+.dock-related-lean li > a {
+  font-weight: 600;
+}
+.dock-related-lean li p {
+  margin: 0.3rem 0 0;
 }
 .dock-graph:empty {
   display: none;
@@ -157,7 +161,7 @@
   display: flow-root;
 }
 .passage-dock {
-  --dock-source-floor: 2.5rem;
+  --dock-source-floor: 4rem;
 }
 .passage-dock[data-fitted-source] .dock-lean {
   margin-bottom: 5px;
@@ -167,12 +171,6 @@
 .passage-dock[data-fitted-source] .inline-lean__source {
   max-block-size: max(var(--dock-source-floor), var(--dock-source-height));
 }
-.passage-dock[data-fitted-source][data-source-collapsed] .inline-lean__source {
-  max-block-size: 0;
-  padding-block: 0;
-  visibility: hidden;
-}
-
 @media (max-width: 950px) {
   .passage-dock {
     --dock-gutter: 0px;
@@ -346,15 +344,6 @@
   text-transform: none;
   color: var(--ink);
 }
-@media (max-width: 950px) {
-  .passage-dock .inline-lean__source {
-    max-block-size: min(46dvh, 26rem);
-  }
-  .passage-dock[data-fitted-source] .inline-lean__source {
-    max-block-size: min(46dvh, max(var(--dock-source-floor), var(--dock-source-height)));
-  }
-}
-
 .dock-list:has(> li > .exp-link) {
   list-style: none;
   padding-left: 0;

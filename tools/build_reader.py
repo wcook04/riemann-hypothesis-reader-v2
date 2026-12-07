@@ -456,6 +456,7 @@ class Renderer:
         for row in rows:
             rid = row["id"]
             add(row, "html", row.get("note"), f"{rid} note")
+            add(row, "explanationHtml", row.get("explanation"), f"{rid} explanation")
             add(row, "statementHtml", row.get("statement"), f"{rid} statement")
             if row.get("questions"):
                 row["questionsHtml"] = []
@@ -683,6 +684,8 @@ def build(root, out):
             "page": labels["exp:" + eid].get("pdfPage", labels["exp:" + eid]["page"]),
             "source": src if src.get("tex_lines") else None,
         }
+        if e.get("explanation"):
+            item["explanation"] = e["explanation"]
         if src.get("tex_lines") and src.get("section") in full_by_section:
             item["fullSectionPage"] = full_by_section[src["section"]]
         mapped = numbers["full"].get("source_pages", {}).get(eid)
@@ -718,7 +721,7 @@ def build(root, out):
                 "kind": "expansion" if row.get("expansion") else "section",
                 "id": owner,
             }
-    render.record_html([r for values in by_owner.values() for r in values])
+    render.record_html([*expansions, *(r for values in by_owner.values() for r in values)])
     render.references_html(rows["literature_ties"])
 
     def build_one(item):

@@ -6389,7 +6389,7 @@
    "quote": "The last space $Y_m$ is positive definite",
    "lean_name": "New.Data.isStd_spaceY_last",
    "verdict": "same",
-   "note": "The formal terminal space is standard, with positive signs and identity distinguished point.",
+   "note": "At the last index $m$ of the chain, the Lean instance gives the standard structure on $Y_m$, with all signs equal to $+1$ and distinguished point equal to the identity. The signs give the positive definite hermitian space asserted in the passage, where the lifted forms can be read in finite class coordinates. The intermediate signatures and triviality of the terminal level stabilisers are supplied by separate statements.",
    "module": "New/UpperBound/Objects/Rows.lean",
    "lines": [
     270,
@@ -6445,7 +6445,7 @@
    "quote": "The chain is equivariant for $G$",
    "lean_name": "New.Data.lowerChain_principalRep",
    "verdict": "same",
-   "note": "The lower chain intertwines the initial finite-group action with right translation by its first-block extension on the terminal definite space.",
+   "note": "Fix a tame twist and a principal-level form on $Y_0$. For $g$ in the finite group $G$, applying $g$ before the lower chain gives the same result as right translating the lifted form on $Y_m$ by the chosen lift of $\\operatorname{diag}(g,1)$ at the chosen level places, with identity reduction at the twist modulus. In the transformation law, the diagonal blocks after the first are all identities, so each character multiplier is $1$. By linearity the equivariance also moves the group-algebra projector $e_0$ through the chain in the formula for the terminal vectors.",
    "module": "New/UpperBound/Objects/RowChain.lean",
    "lines": [
     419,
@@ -6515,7 +6515,7 @@
    "quote": "CF=h_{\\mathrm{hook}}I",
    "lean_name": "New.weylGram_mul_fockPairing",
    "verdict": "same",
-   "note": "The integral coefficient Gram matrix times the matrix of the Fock pairings of the polynomial basis is the hook number times the identity for the full weight.",
+   "note": "For the full weight, take the basis polynomials $b_i$ formed from products of minors. The matrix $C$ records the integral coefficients of the Weyl kernel in the products $b_i(x)b_j(y)$, and $F$ records the pairings $(b_i(\\partial)b_j)(0)$. Lean proves the integer matrix identity $CF=h_{\\mathrm{hook}}I$ by showing the pairing operator commutes with the representation and computing its scalar on the product of leading minors. The hook number includes all infinite places. This identifies the normalisation that relates Gaussian polynomial norms to the rational coefficient metric used for the Gram determinant.",
    "module": "Lib/GLn/SchurModule/GramMatrix.lean",
    "lines": [
     101,
@@ -7175,7 +7175,7 @@
    "quote": "\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}\\bigl(s_{\\mathrm{fin}}(a,\\tau)-s_{\\mathrm{main}}\\bigr),",
    "lean_name": "New.Data.totalRemainder",
    "verdict": "same",
-   "note": "Both define the remainder as the finite sum over $\\Phi_a$ of $s_{\\mathrm{fin}}(a,\\tau)-s_{\\mathrm{main}}$, so the centring is subtracted $A_0$ times.",
+   "note": "The definition agrees exactly with Lean. At each of the $A_0$ residues in $\\Phi_a$ (the residues reducing to $1$ modulo $Q$), take the finite-prime divisibility sum at the chosen derivative order $a$ and subtract the same expected value $s_{\\mathrm{main}}$. This subtracts the centring $A_0$ times and leaves a signed total. Its positive part represents excess divisibility that shortens the lifts, and the next calculation expresses the signed total in terms of prime remainders at the two cutoffs.",
    "module": "New/Reduction/PrimeSums.lean",
    "lines": [
     73,
@@ -7235,7 +7235,7 @@
    "quote": "\\sum_{\\tau\\in\\Phi_a}s_{\\mathrm{fin}}(a,\\tau)=a\\Bigl[A_0\\bigl(R_1(x_1)+\\log x_1+c_1\\bigr)",
    "lean_name": "New.Data.sum_aPlaces_primeSum",
    "verdict": "same",
-   "note": "Both evaluate the sum of $s_{\\mathrm{fin}}(a,\\tau)$ over $\\Phi_a$ as $a[A_0(R_1(x_1)+\\log x_1+c_1)+B_0(R(x)-R(x_1)+\\log(x/x_1)/\\varphi(Q))]$.",
+   "note": "The full identity agrees with Lean after grouping terms. Interchange the sum over places with the sum over prime powers. For each index coprime to the level, multiplying by its negative sends exactly $B_0$ places of $\\Phi_a$ into the short-weight set $\\Phi_b$ when the index is $1\\bmod Q$, and sends none there otherwise. Thus the $A_0$ unrestricted ramps at cutoff $x_1$ contribute $aA_0(R_1(x_1)+\\log x_1+c_1)$, while replacing $B_0$ of them by ramps at $x$ contributes $aB_0(R(x)-R(x_1)+\\log(x/x_1)/\\varphi(Q))$. The constant of the progression sum cancels between its two cutoffs.",
    "module": "New/Reduction/PrimeSums.lean",
    "lines": [
     135,
@@ -7249,7 +7249,7 @@
    "quote": "A_0\\,s_{\\mathrm{main}}=a\\Bigl[A_0(\\log x_1+c_1)+B_0\\frac{\\log(x/x_1)}{\\varphi(Q)}\\Bigr].",
    "lean_name": "New.Data.card_aPlaces_mul_mainPrimeSum",
    "verdict": "same",
-   "note": "Both compute $A_0s_{\\mathrm{main}}$ from the two weight values and $f=A_0\\varphi(Q)$, so all logarithmic terms cancel in the two-scale identity.",
+   "note": "This is exactly Lean's formula for $A_0s_{\\mathrm{main}}$, where $A_0=|\\Phi_a|$ and the $f$ weights have values $a/x$ at the $B_0=|\\Phi_b|$ short-cutoff places and $a/x_1$ elsewhere. Substitute this count into the average of the logarithms of the weights and use $f=A_0\\varphi(Q)$. The resulting $a[A_0(\\log x_1+c_1)+B_0\\log(x/x_1)/\\varphi(Q)]$ removes all logarithmic and constant terms from the summed finite-prime expression, isolating the two remainders.",
    "module": "New/Reduction/PrimeSums.lean",
    "lines": [
     165,
@@ -7433,7 +7433,7 @@
    "quote": "c=n\\bigl(h-m\\cdot\\mathrm{rem}+\\mathcal E\\bigr),",
    "lean_name": "New.star_inequality",
    "verdict": "part",
-   "note": "The formal proof takes covolume $n(h-m\\,\\mathrm{rem}+\\mathcal E)$ for the chosen family, from the squared-length bound of each vector at every automorphism.",
+   "note": "This formula is the covolume upper bound inside Lean's proof of the main inequality. After choosing the translates, Lean takes an independent family of $n$ lifts from short integral forms. Each lift has squared length at most $\\exp(h-m\\,\\mathrm{rem}+\\mathcal E)$ at every complex automorphism, where $h$ is the common main amount, $m$ is the lift-chain length and $\\mathcal E=fa(\\log b)^4$ is the size error. Hadamard's inequality bounds the logarithm of each conjugate Gram determinant by $c=n(h-m\\,\\mathrm{rem}+\\mathcal E)$. The same family then enters the lower bound with its index allowance, giving the inequality for $m\\,\\mathrm{rem}$.",
    "module": "New/Reduction/MainInequality.lean",
    "lines": [
     87,
@@ -7651,7 +7651,7 @@
    "quote": "=mA_0s_{\\mathrm{main}}+mk\\sum_\\tau s_\\infty(\\kappa(\\tau))",
    "lean_name": "New.Data.mainAmount_sub_add_two_mul_sum_gain",
    "verdict": "same",
-   "note": "Both state $h-m\\,\\mathrm{rem}+2\\sum_p\\mathrm{gain}_p\\log p=mA_0s_{\\mathrm{main}}+mk\\sum_\\tau s_\\infty(\\kappa(\\tau))$ with the real gains.",
+   "note": "Fix the admissible data, including the number $m$ of lifts and source rank $k$. Lean expands $2\\sum_p\\mathrm{gain}_p\\log p$ over nonsplit primes below $x_1$ into $m$ copies of the distinguished prime sums and $mk$ copies of the sums at the weights $\\kappa(\\tau)$. Substituting this into $h-m\\,\\mathrm{rem}$ cancels the corresponding finite prime sums and leaves $mA_0s_{\\mathrm{main}}+mk\\sum_\\tau s_\\infty(\\kappa(\\tau))$, where $A_0$ counts distinguished places, $s_{\\mathrm{main}}$ is the mean term subtracted at each of those places, and $s_\\infty$ is the logarithmic squared-size charge of a derivative. The identity uses the real gains, with the factor $2$ for squared size. The later normalising product uses integer exponents obtained by subtracting the local error and rounding down.",
    "module": "New/UpperBound/Size/ArchimedeanSize.lean",
    "lines": [
     178,
@@ -7867,7 +7867,7 @@
    "quote": "(\\log b)^{100}\\le x,\\qquad x^{10^6}\\le x_1,\\qquad x_1^{10^6}\\le b,",
    "lean_name": "New.Data.logB_pow_le_x",
    "verdict": "part",
-   "note": "The formal lemma states $(\\log b)^{100}\\le x$; the other two separations are companion size lemmas of the admissible data.",
+   "note": "The paper lists three inequalities for a single choice of admissible data at cutoff $x$. Here $x_1$ is the second prime-sum cutoff and $b$ is the scale of the large weights. The linked lemma gives $(\\log b)^{100}\\le x$ by turning the admissibility condition $100\\log\\log b\\le\\log x$ into an inequality between the scales. The companion lemmas [on $x$ and $x_1$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L46-L49) and [on $x_1$ and $b$](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Sizes.lean#L52-L55) exponentiate the respective logarithmic bounds, giving the other two inequalities in the display. The separation lets the proof truncate the prime sums at $x_1$ while absorbing powers of $x_1$ into bounds at scale $b$.",
    "module": "New/Reduction/Data/Sizes.lean",
    "lines": [
     63,
@@ -7989,7 +7989,7 @@
    "quote": "\\dim S\\ge\\left(1-\\frac f{N-1}\\right)\\dim S_{\\mathrm{full}},",
    "lean_name": "New.Data.le_finrank_ramifiedSourceForms",
    "verdict": "part",
-   "note": "The formal theorem gives the dimension inequality; the companion estimate $f/(N-1)\\le b^{-8}$ is a separate size lemma.",
+   "note": "The theorem compares the ramified source space $S$ to the full source space $S_{\\mathrm{full}}$. Here $N$ is the split level prime and $f$ is the number of infinite places of $E$, also the number of finite places dividing the chosen factor $\\pi_N$. For each such finite place, adjoining its scalar action to the level reduces the dimension of the fixed space to at most $\\dim S_{\\mathrm{full}}/(N-1)$. The proof adds these bounds to control the kernel of the product of the scalar differences, then applies rank-nullity to its image $S$. The separate estimate $f/(N-1)\\le b^{-8}$ uses the admissible sizes of $f$ and $N$, and Theorem B uses the resulting bound when passing from the full source to the ramified source.",
    "module": "New/UpperBound/Size/ShortColumns.lean",
    "lines": [
     944,
@@ -8063,7 +8063,7 @@
    "quote": "k_m=k+m(t+1)=r+mt+1,\\qquad \\operatorname{rank}Y_m=r+mt.",
    "lean_name": "New.Data.card_Y_m",
    "verdict": "part",
-   "note": "The formal lemma gives $\\operatorname{rank}Y_m=k_m-1$; with $k_m=k+m(t+1)$ and $r+1=k+m$ this is both displayed ranks.",
+   "note": "Lean compares the basis indices of $Y_m$ with a finite set of size $k_m-1$, so the lemma directly gives the codimension-one relation $\\operatorname{rank}Y_m=k_m-1$. The first equality in the display uses the rank definition for $X_m$, since the $m$ lifts each add $t+1$ to the starting rank $k$. Substituting $r+1=k+m$ gives $k_m=r+mt+1$ and hence $\\operatorname{rank}Y_m=r+mt$. These counts fit the terminal restriction to the orthogonal complement of the chosen length-$N$ vector, where the branching map acts on the values of the restricted form.",
    "module": "New/UpperBound/Objects/Columns.lean",
    "lines": [
     661,
@@ -8223,7 +8223,7 @@
    "quote": "If $U_N^{m/2}\\varphi$ is integral for the rescaled source lattice, the composite lift has $N$-adic coordinate size at most $N^{2mfb}$.",
    "lean_name": "New.Data.gaugeLe_compositeLift_at_N",
    "verdict": "same",
-   "note": "Both assume a ramified source form whose transform lies in the integral module for the adapted lattice and bound the composite lift at $N$ by $N^{2mfb}$.",
+   "note": "Both statements fix a ramified source form $\\varphi$ and require that $U_N^{m/2}\\varphi$ be integral for the adapted source lattice at the prime $N$. Here $m$ is the number of single lifts, $f$ counts the infinite places, and $b$ is the weight scale. With valid chain data for the twist, Lean rewrites the $m/2$ double lifts as $m$ direct lifts acting on the transformed form, times a scalar. The scalar costs at most $N^{mfb}$, and each direct lift costs at most $N^{fb}$ in the rescaled lattices. At the final restriction the lattice change cancels the normalising division, giving $N^{2mfb}$ for the standard $N$-adic coordinate gauge at every point of $Y_m$. Theorem A uses this as the allowed denominator at $N$.",
    "module": "New/UpperBound/Divisibility/ValuationAtLevel.lean",
    "lines": [
     516,
@@ -8237,7 +8237,7 @@
    "quote": "Imposing this condition costs logarithmic colength at most $mfb\\dim S_{\\mathrm{full}}\\log N$.",
    "lean_name": "New.Data.exists_colengthDvd_upIntegralForms_pow",
    "verdict": "same",
-   "note": "Both bound the colength of the integral module by $N^e$ with $e\\le mfb\\dim S_{\\mathrm{full}}$.",
+   "note": "With the data fixed, Lean gives one exponent $e\\le mfb\\dim S_{\\mathrm{full}}$, where $S_{\\mathrm{full}}$ is the full source space, before any family of forms is chosen. Every finite family integral for the standard lattice at $N$ can be carried into the module where $U_N^{m/2}\\varphi$ is integral for the rescaled lattice by an integral matrix whose determinant divides $N^e$. The proof first pays for the lattice change and then pays once per power of $U_N$, using the summed degree in the last source coordinate to bound each step. This determinant statement is the colength used in the paper, and its logarithmic cost $e\\log N$ is the contribution at $N$ to Theorem A's index bound.",
    "module": "New/UpperBound/Divisibility/ColengthAtLevel.lean",
    "lines": [
     273,
@@ -8687,7 +8687,7 @@
    "quote": "\\sum_jw_j u_{j,i}(\\tau)\\overline{u_{j,i'}(\\sigma)} =\\delta_{\\tau\\sigma}\\delta_{ii'}.",
    "lean_name": "New.IsResolution",
    "verdict": "same",
-   "note": "The formal resolution of the identity is the weighted orthogonality relation for the vectors $u_j$ with integer weights $w_j$.",
+   "note": "Lean states the identity entry by entry, with each coordinate indexed by an infinite place $\\tau$ of the CM field and a vector index $i$. The integer multiplicity $w_j$ weights the outer product of the vector $u_j$ with its conjugate transpose, and the sum is the identity matrix. Applying it to the variable vector $z$ gives $\\sum_jw_j u_{j,i}(\\rho)(u_j^*z)=z_{\\rho,i}$. In the next calculation the Frobenius congruence selects the place $\\rho=-p^h\\tau$ for an inert prime $p$ and odd $h$, so the resolution turns the sum of theta-factor terms into a coupling between the two partner coordinates. Integrality above $p$ is an additional hypothesis of that congruence.",
    "module": "New/Derivatives/FormalGroup/Resolution.lean",
    "lines": [
     60,
@@ -8827,7 +8827,7 @@
    "quote": "The prime $2$ has no nonsplit contribution, since $d\\equiv7\\pmod8$ implies $\\chi_d(2)=1$.",
    "lean_name": "New.Parameters.chiK_eq_one_of_dvd",
    "verdict": "stronger",
-   "note": "The formal lemma proves $\\chi_d(\\ell)=1$ for every prime $\\ell$ dividing the cyclotomic modulus, which contains $2$.",
+   "note": "With the paper's congruence and modulus hypotheses, Lean proves that every prime $\\ell$ dividing the auxiliary cyclotomic modulus $q_1$ satisfies $\\chi_d(\\ell)=1$. The proof derives $4\\ell\\mid d+1$, then uses the dependence of the Jacobi symbol on $d$ modulo $4\\ell$ to reduce it to the value $1$. Since $2\\mid q_1$, this covers the paper's assertion about $2$: its powers have zero weight in the nonsplit prime sum. The lemma also removes every other prime divisor of $q_1$ from that sum.",
    "module": "New/Reduction/Data/FieldsAndPlaces.lean",
    "lines": [
     144,
@@ -8997,7 +8997,7 @@
    "quote": "\\le |G|\\bigl(1+9b^{-4}\\bigr)D_X^2.",
    "lean_name": "New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le",
    "verdict": "same",
-   "note": "The formal product of the two bounds has right side $|G|(1+9b^{-4})D_X^2$, with degree and mass cancelled.",
+   "note": "Let $P$ be the scaled Poincaré map on the full source of dimension $D_X$, and let $G$ be the finite group acting on the forms. Lean gives exactly the product bound $D\\sum_{g\\in G}\\|P^*gP\\|_{\\mathrm{HS}}^2\\le |G|(1+9b^{-4})D_X^2$, with $D$ the target dimension and $b$ the larger residue weight. It multiplies the bound for $D$ by the squared-correlation estimate for $P$ and cancels the same Bessel degree times mass from numerator and denominator. The argument for choosing translates uses this estimate together with a separate near-isometry bound after projecting $P$ onto the good forms.",
    "module": "New/Spanning/SecondMoment/SpanningTheorem.lean",
    "lines": [
     288,
@@ -9053,7 +9053,7 @@
    "quote": "b^{11fk}\\le\\frac{\\mathcal M_{\\mathrm{main}}}{\\mathcal M_{\\mathrm{id}}}",
    "lean_name": "New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc",
    "verdict": "same",
-   "note": "The formal statement places the ratio in $[b^{11fk},(M/b^6)^{fk}]$, the admissible interval for the unfolding.",
+   "note": "With $f$ the number of infinite places, $k$ the source rank, $b$ the larger residue weight, and $M=p_0p_1$ the principal level, Lean gives the full closed interval $[b^{11fk},(M/b^6)^{fk}]$ for the main second moment divided by the identity second moment. The chosen window for the auxiliary prime $N$ bounds the contribution of $(N^k-1)^f$ to the logarithm of the ratio, and the degree and mass estimates supply the remaining bounds before exponentiation. This is the ratio used as input to the unfolding estimate, which gives the later relative error $9b^{-4}$.",
    "module": "New/Spanning/Unfolding/FillingAdmissible.lean",
    "lines": [
     692,
@@ -9067,7 +9067,7 @@
    "quote": "\\dim(F+B_g(S_{\\mathrm{full}}))-\\dim F=D_X-\\dim U_g.",
    "lean_name": "New.finrank_sup_range_add_finrank_comap",
    "verdict": "same",
-   "note": "The formal rank identity $\\dim(F+\\operatorname{range}A)+\\dim A^{-1}(F)=\\dim F+\\dim V$ holds for any linear map, kernel included.",
+   "note": "Fix the current span $F$ and a translate $g$, and let $B_g$ apply the scaled Poincaré map to the full source $S_{\\mathrm{full}}$, translate by $g$, then project onto the good target forms. Composing $B_g$ with the quotient by $F$ gives image $(F+B_g(S_{\\mathrm{full}}))/F$ and kernel $U_g=B_g^{-1}(F)$, including the kernel of $B_g$ itself. The Lean lemma is this rank–nullity identity for any linear map between finite-dimensional complex spaces, so the gain here is $D_X-\\dim U_g$, with $D_X=\\dim S_{\\mathrm{full}}$. The next step chooses $g$ to make this preimage small.",
    "module": "New/Spanning/SecondMoment/FewTranslates.lean",
    "lines": [
     393,
@@ -9081,7 +9081,7 @@
    "quote": "=|G|\\sum_g\\|P^*gP\\|_{\\mathrm{HS}}^2,",
    "lean_name": "New.sq_sum_hilbertSchmidtNorm_orthoProj_comp_le",
    "verdict": "part",
-   "note": "The two trace identities are steps inside the formal Hilbert--Schmidt estimate, which concludes the Cauchy--Schwarz bound for the projected sum.",
+   "note": "For a unitary action of the finite group $G$ and the scaled source map $P$, put $A=\\sum_{g\\in G}gPP^*g^{-1}$. Lean proves the displayed equality inside the proof by expanding $\\|A\\|_{\\mathrm{HS}}^2$ into the double sum over $g,h$ and grouping by $g^{-1}h$, with $|G|$ terms for each group element. The other trace identity pairs $A$ with the orthogonal projection onto the current span $F$. The declaration exports the Cauchy–Schwarz inequality controlling the squared projected sum, which the argument uses to choose a translate with projected norm at most the mean bound.",
    "module": "New/Spanning/SecondMoment/FewTranslates.lean",
    "lines": [
     288,
@@ -9109,7 +9109,7 @@
    "quote": "\\frac{13}{32}(1-\\alpha)D_X\\ge\\frac25(1-\\alpha)D_X.",
    "lean_name": "New.IsSpread.exists_codim_le",
    "verdict": "part",
-   "note": "The formal step lemma records the gain while the missing share exceeds the threshold and weakens $13/32$ to $2/5$ for the iteration.",
+   "note": "Fix the span $F$ of the translates already chosen, and write $\\alpha=\\dim F/D$, with $D>0$ the target dimension. The preimage bound for a suitable next translate gives a gain of at least $(1-\\alpha-3\\eta)D_X/2$, where $D_X$ is the full source dimension and $\\eta=(8b^2)^{-1}$ with $b$ the larger residue weight. While the missing share $1-\\alpha$ exceeds $16\\eta$, this is at least $(13/32)(1-\\alpha)D_X\\ge(2/5)(1-\\alpha)D_X$. Lean exports the step with the weaker constant $2/5$ as a contraction of the missing dimension, ready to iterate until the threshold is reached.",
    "module": "New/Spanning/SecondMoment/FewTranslates.lean",
    "lines": [
     407,
@@ -9151,7 +9151,7 @@
    "quote": "The source estimate is $D_X-\\dim S\\le",
    "lean_name": "New.Data.le_finrank_ramifiedSourceForms",
    "verdict": "same",
-   "note": "The formal lemma states $(1-f/(N-1))\\dim S_{\\mathrm{full}}\\le\\dim S$, proved by bounding the kernel of the ramifying operator.",
+   "note": "Write $D_X=\\dim S_{\\mathrm{full}}$ for the dimension of the full source and $S$ for its ramified subspace. The auxiliary prime $N$ splits completely, so at each of the $f$ places $w$ dividing the chosen norm generator $\\pi_N$ the scalar translation $T_w$ comes from a residue group of order $N-1$. The fixed forms for $T_w$ satisfy the larger level generated by this translation, and counting classes at the two levels gives $\\dim\\ker(1-T_w)\\le D_X/(N-1)$. The product of these $f$ operators has image $S$, so summing the kernel bounds gives $(1-f/(N-1))D_X\\le\\dim S$. This is the displayed loss bound for the full source and hence bounds the dimension lost from each selected translate on restricting it to $S$.",
    "module": "New/UpperBound/Size/ShortColumns.lean",
    "lines": [
     944,
@@ -9229,7 +9229,7 @@
    "quote": "the completion term is at most $Db$",
    "lean_name": "New.Data.mul_completion_cost_le",
    "verdict": "same",
-   "note": "The formal lemma states $n'(2x_1^2b^2+b)\\le Db$ from $(1-4/b^2)D\\le n$ and $D=n+n'$, the printed chain $n'(B_{\\mathrm{aux}}+b)\\le(4D/b^2)(2x_1^2b^2+b)\\le Db$.",
+   "note": "The selected forms have rank $n$ in a target of dimension $D$, so completing them to a basis takes $n'=D-n$ auxiliary forms. The formal lemma and the printed estimate both assign a cost of $B_{\\mathrm{aux}}+b=2x_1^2b^2+b$ per form, combining the squared-length allowance with the cost of clearing denominators. The rank hypothesis $n\\ge(1-4/b^2)D$ gives $n'\\le4D/b^2$, and the admissible scales give $4(2x_1^2+1/b)\\le b$. Multiplying yields $n'(B_{\\mathrm{aux}}+b)\\le(4D/b^2)(2x_1^2b^2+b)\\le Db$, the term absorbed into the error budget in Theorem C.",
    "module": "New/Determinant/Twist/LongForms.lean",
    "lines": [
     120,
@@ -9247,7 +9247,7 @@
    "quote": "Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi).",
    "lean_name": "New.TwistedLattice.volume_eq_det_adjoint_comp",
    "verdict": "same",
-   "note": "The formal volume of a lift is the determinant of its adjoint composite, the printed chain determinant.",
+   "note": "This is the identity in the display. For a linear lift $\\Theta_\\xi$ between the finite-dimensional complex inner-product spaces of the twisted lattice, Lean identifies the square of its norm determinant with $\\det(\\Theta_\\xi^*\\Theta_\\xi)$ on the source. Applying the identity to a completed basis $w$ gives the Gram determinant $Z(\\xi)\\det\\operatorname{Gram}(w)$. Using a basis makes its Gram determinant nonzero, so that factor cancels in the ratio. Injectivity makes each lift determinant nonzero.",
    "module": "New/Reduction/Lattices/TwistedLattice.lean",
    "lines": [
     359,
@@ -9349,7 +9349,7 @@
    "quote": "Squaring its inverse gives the bound $2m^2tx_1\\le b$ for $(\\gamma\\bar\\gamma)^{-1}$ used there.",
    "lean_name": "New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio",
    "verdict": "part",
-   "note": "The formal lemma bounds the unsquared inverse grid product by $m^2tx_1$; the proof of Theorem C squares it and uses $2m^2tx_1\\le b$.",
+   "note": "The cited lemma bounds the inverse of the unsquared grid product for a family of twists whose conductor norms are prime to the corresponding local primes and whose inverse ramified Hecke-value ratios have height at most $x_1$. There are $m^2$ grid positions for a chain of $m$ lifts, each contributing at most $t$ ratios, and the conductor-norm power is an $\\ell$-adic unit at the chosen prime $\\ell$. This gives a height bound of $m^2tx_1$. The proof of Theorem C then squares that inverse to bound $(\\gamma\\bar\\gamma)^{-1}$, the reciprocal squared absolute value of the scalar clearing denominators on the auxiliary forms, and uses the admissible scales to obtain $2m^2tx_1\\le b$.",
    "module": "New/Determinant/Twist/LongForms.lean",
    "lines": [
     108,
@@ -9377,7 +9377,7 @@
    "quote": "\\mathcal B=fa(\\log b)^3/(mk)",
    "lean_name": "New.Data.denominatorBudget",
    "verdict": "same",
-   "note": "The formal per-lift denominator budget is $fa(\\log b)^3/(mk)$.",
+   "note": "Lean defines exactly $\\mathcal B=fa(\\log b)^3/(mk)$, with $f$ infinite places, long order $a=xb$ for the scale $x$ and weight scale $b$, $m$ lifts, and source rank $k$. For each lift separately, this bounds the sum of its logarithmic allowances over any finite set of primes. At a prime $\\ell$ the allowance is shared by the embeddings above $\\ell$ and bounds the determinant loss in clearing the denominators of the orthogonal projection onto the lifted forms.",
    "module": "New/Determinant/Twist/FitTwists.lean",
    "lines": [
     153,
@@ -9419,7 +9419,7 @@
    "quote": "k(6\\mathcal B-u)+10mx_1.",
    "lean_name": "New.Data.heightLe_inv_heckeValueProd_div",
    "verdict": "same",
-   "note": "The formal height of the inverse Hecke-value product ratio is $10mx_1+k(6\\mathcal B-u)$ for a regular family, with $k/2$ main pairs and $5m$ ramified pairs.",
+   "note": "The displayed expression is exactly the signed height bound for the untwisted Hecke-value product divided by the product for the $j$-th power of the chosen twist at each finite embedding. The family is regular: its conductors avoid the local primes, its inverse ramified ratios have height at most $x_1$, and its projection denominators fit the budget $\\mathcal B$ for every lift. Squaring the factors doubles the contributions of $k/2$ main pairs, each with bound $6\\mathcal B-u$, and $5m$ ramified pairs, each with bound $x_1$. The resulting $-ku$ supplies the negative term in the one-lift determinant bound, where $u$ is the excess of derivative size over forced prime divisibility for one direction.",
    "module": "New/OneLift/HeckeValues/TwistedValueHeights.lean",
    "lines": [
     1066,
@@ -9461,7 +9461,7 @@
    "quote": "Consequently the $j$th inverse determinant ratio costs at most $D(\\mathcal E/m-ku)$",
    "lean_name": "New.Data.heightLe_liftDeterminant_ratio",
    "verdict": "same",
-   "note": "The formal one-lift bound is height $D(fa(\\log b)^4/m-ku)$ for $Z_j(1)/Z_j(\\xi_\\iota^j)$, from $3A+(r+6k)\\mathcal B+10mx_1\\le k(\\log b)\\mathcal B$.",
+   "note": "This is the formal bound for the family $Z_j(1)/Z_j(\\xi_\\iota^j)$, using one regular family $(\\xi_\\iota)_\\iota$ chosen before the index $1\\le j\\le m$. Lean factors the ratio into the ratio of determinants of the comparison operator compressed to the lift range and the $D$-th power of the inverse Hecke-value ratio, where $D$ is the lift-range dimension. With $A=fmb(\\log b)^2$, the positive costs per dimension satisfy $3A+(r+6k)\\mathcal B+10mx_1\\le k(\\log b)\\mathcal B=\\mathcal E/m$, where $r$ is the target rank and $\\mathcal E=fa(\\log b)^4$. The Hecke factors contribute $-ku$ per dimension, so adding the bounds for all $m$ lifts recovers $-Dh$ with $h=mku$.",
    "module": "New/OneLift/LiftVolumeHeight.lean",
    "lines": [
     729,
@@ -9503,7 +9503,7 @@
    "quote": "The untwisted case uses the class number of $E$, with $\\log h_E\\le x^{30}$.",
    "lean_name": "New.Data.log_classNumber_le",
    "verdict": "same",
-   "note": "The formal lemma proves $\\log h_E\\le x^{30}$ from a Minkowski-type bound in terms of the root discriminant.",
+   "note": "This lemma proves the displayed $\\log h_E\\le x^{30}$ for the class number $h_E$ of the CM field in the admissible data, with $x$ the prime-sum cutoff scale. It combines a Minkowski-type class-number bound in terms of the degree and discriminant with the data’s bounds on the number of infinite places and the root discriminant. The class number controls the unramified homomorphisms in the zero Tate-twist case of the Selmer estimates, and this logarithmic bound is used when summing their allowances over the primes.",
    "module": "New/Reduction/Data/Sizes.lean",
    "lines": [
     161,
@@ -9735,7 +9735,7 @@
    "quote": "\\gcd(a_0,Q')=\\gcd(a_0,2)=1.",
    "lean_name": "New.grh",
    "verdict": "part",
-   "note": "The formal proof of the half-plane theorem performs this coprimality calculation with $a_0+1=9240q_\\chi$ and $Q'=2(a_0+1)$.",
+   "note": "Given a Dirichlet character of modulus $q_\\chi$ and a point $\\rho$ with real part greater than $1/2$, Lean settles the case $\\rho=1$ separately and chooses $\\beta$ with $1/2<\\beta<\\operatorname{Re}\\rho$ for the remaining points. For the enlarged modulus $Q'=18480q_\\chi$, it takes $a_0+1=9240q_\\chi$. The residue $a_0$ is odd and coprime to the consecutive integer $a_0+1$, so it is coprime to $2(a_0+1)=Q'$. The one-sided criterion uses this invertible residue class to choose a twisting prime once the left edge $\\beta$ and height $|\\operatorname{Im}\\rho|$ of the box are fixed.",
    "module": "New/Reduction/OneSidedBound.lean",
    "lines": [
     239,
@@ -9749,7 +9749,7 @@
    "quote": "every prime dividing $Q'$ splits in $K$, including $2$.",
    "lean_name": "New.Parameters.chiK_eq_one_of_dvd",
    "verdict": "stronger",
-   "note": "The formal lemma gives $\\chi_d(\\ell)=1$ for every prime dividing the full cyclotomic modulus, which $Q'$ divides.",
+   "note": "For an admissible prime $d\\equiv Q'/2-1\\pmod{Q'}$, Lean uses $Q'$ as the base modulus of the construction. The lemma gives $\\chi_d(\\ell)=1$ for every prime $\\ell$ dividing the full cyclotomic modulus $Q'$ times the tower degree, so it applies in particular to every prime dividing $Q'$. The proof obtains $4\\ell\\mid d+1$ and evaluates the Legendre symbol using $d\\equiv-1\\pmod{4\\ell}$. This includes $\\ell=2$, for which $d\\equiv7\\pmod8$ is precisely the splitting condition for the discriminant $-d$ of $\\mathbb Q(\\sqrt{-d})$.",
    "module": "New/Reduction/Data/FieldsAndPlaces.lean",
    "lines": [
     144,
@@ -9763,7 +9763,7 @@
    "quote": "Q'\\mid2(d+1),\\qquad Q'\\nmid d+1.",
    "lean_name": "New.dvd_two_mul_succ_and_not_dvd_succ",
    "verdict": "stronger",
-   "note": "The formal lemma proves these divisibilities for every positive even modulus and every number congruent to its half minus one.",
+   "note": "The Lean lemma allows any positive even modulus $Q'$ and any natural number $d$ in the displayed class, with no primality hypothesis. Adding one to the defining congruence gives the nonzero residue $Q'/2$ for $d+1$ modulo $Q'$, and doubling that residue gives zero. For the prime $d$ used in the paper, these are the two divisibility conditions Lean records when constructing the parameters for the eventual remainder estimate.",
    "module": "New/Reduction/OneSidedBound.lean",
    "lines": [
     185,
@@ -9899,7 +9899,7 @@
    "quote": "This is the zero-reflection statement",
    "lean_name": "New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero",
    "verdict": "part",
-   "note": "The formal lemma gives the reflection of a zero through a primitive inducing character; the paper's proof spells out the Euler-factor and gamma-factor steps.",
+   "note": "For any Dirichlet character $\\chi$, Lean starts with a zero $s$ satisfying $\\operatorname{Re}s\\ne0$ and $s\\ne1$. It removes the extra Euler factors to obtain a zero of the primitive inducing character, applies the completed functional equation, and induces the inverse character back to the original modulus. The conclusion is that the gamma factor at $s$ vanishes in Lean's convention at its poles, or $L(1-s,\\chi^{-1})=0$. In the paper's open strip $0<\\operatorname{Re}s<1$, the gamma factor is finite and nonzero, so the reflected zero is the only alternative and the half-plane theorem applies to it.",
    "module": "Lib/Analytic/ZeroSymmetry.lean",
    "lines": [
     61,
@@ -9945,7 +9945,7 @@
    "quote": "Landau's boundary-singularity principle",
    "lean_name": "New.LFunction_ne_zero_of_primeRemainder_le",
    "verdict": "background",
-   "note": "The formal criterion contains the analytic reduction described here: Landau's principle on the real segment and the residue identity at the candidate point.",
+   "note": "The link shows the application of Landau’s principle in the formal one-sided criterion. For a fixed modulus and a point $\\rho\\ne1$ with $\\Re\\rho>\\beta>1/2$, the proof first chooses one quadratic twisting prime that makes every twisted character zero-free on $\\Re s\\ge\\beta$, $|\\Im s|\\le|\\Im\\rho|$. It then uses the eventual upper bound on the remainder for that prime. On the real segment $\\beta<s<1$, the residue has the sign of the sum of the untwisted zero orders, hence is nonnegative; at real $s\\ge1$ the pole-removed functions are already nonzero. Landau’s argument for the nonnegative tail deficit forces the residue at $\\rho$ to vanish, and the residue identity then makes the sum of untwisted zero orders at $\\rho$ zero. The cited declaration proves this consequence, while the general no-pole step used in it is available separately. [Formal Landau step](#lean:IsPolar.landau)",
    "module": "New/Reduction/Zeros/Criterion.lean",
    "lines": [
     37,
@@ -9959,7 +9959,7 @@
    "quote": "The global construction couples the upper and lower bounds through the same main amount $h$.",
    "lean_name": "New.Data.integral_forms_long",
    "verdict": "part",
-   "note": "The formal lower bound uses the same main amount as the upper bound of Theorem A; this sentence describes that coupling.",
+   "note": "The cited declaration supplies the lower-bound half of the comparison. For $n\\ge(1-4/b^2)D$ independent target forms in dimension $D$, with covolume bound $c$ and index bound $\\delta$, it gives $D(h-3\\mathcal E)\\le c+2\\delta$, where $\\mathcal E=fa(\\log b)^4$ is the error allowance. The upper bound for the same family uses $c\\le n(h-m\\,\\mathrm{rem}+\\mathcal E)$, where $m$ is the number of lifts and $\\mathrm{rem}$ is the total prime-sum remainder. Both sides use the same $h$, and independence gives $n\\le D$, so the term $(n-D)h$ in the comparison is nonpositive because $h\\ge0$. [Formal comparison of the two bounds](#lean:New.star_inequality)",
    "module": "New/Determinant/Twist/LongForms.lean",
    "lines": [
     214,
@@ -11398,7 +11398,7 @@
    "location": "Same edition, Theorem 1.7 and proof, pp. 16–17.",
    "statement": "A Dirichlet series with nonnegative coefficients is singular at its finite real abscissa of convergence.",
    "relation": "analogue",
-   "note": "The same nonnegative Taylor-series interchange applies to a density or any positive measure.",
+   "note": "Theorem 1.7 proves that a Dirichlet series with nonnegative coefficients is singular at its finite real abscissa of convergence. Here the same argument is applied to the Laplace transform of a nonnegative measurable density, and the interchange also works for a positive measure with a finite abscissa. After assuming continuation to a disc of radius $r$ about the abscissa $\\sigma_c$, expand at $a=\\sigma_c+r/4$ and evaluate at $a-r/2$ using the displayed disc. The Taylor terms are nonnegative at this leftward point, so Tonelli identifies their convergent sum with the original integral to the left of $\\sigma_c$, contradicting the definition of the convergence boundary.",
    "expansion": "landau-measurable-proof"
   },
   {
@@ -11409,7 +11409,7 @@
    "location": "Same edition, Corollary 1.11, p. 23; equation (5.1), p. 137.",
    "statement": "For $\\operatorname{Re}s>1$, $-\\zeta^{\\prime}(s)/\\zeta(s)=\\sum_n\\Lambda(n)n^{-s}$.",
    "relation": "special_case",
-   "note": "Termwise integration supplies the factor $1/s$ in the transform of $\\psi$.",
+   "note": "Corollary 1.11 gives $-\\zeta'(s)/\\zeta(s)=\\sum_{n\\ge1}\\Lambda(n)n^{-s}$ for $\\operatorname{Re}s>1$, with $\\Lambda$ the von Mangoldt function. For its summatory function $\\psi(x)=\\sum_{n\\le x}\\Lambda(n)$, absolute convergence lets the expansion integrate each term from $x=n$ to infinity against $x^{-s-1}\\,dx$, yielding $n^{-s}/s$. This is the summatory-function transform in equation (5.1) specialised to $\\Lambda$. The resulting $1/s$ enters the transform of the nonnegative Chebyshev deficit used to deduce RH from the one-sided estimate.",
    "expansion": "landau-chebyshev-application"
   },
   {
@@ -11420,7 +11420,7 @@
    "location": "Same edition, Corollaries 1.10 and 1.14, pp. 22 and 25.",
    "statement": "The Euler product is nonzero for $\\operatorname{Re}s>1$, and $\\zeta(u)<0$ for $0<u<1$.",
    "relation": "same",
-   "note": "The section also gives the alternating-series proof of the latter assertion.",
+   "note": "Corollary 1.14 gives the sign $\\zeta(u)<0$ for real $0<u<1$. In the displayed proof, pairing consecutive terms in the alternating zeta series gives a positive sum, and the factor $1-2^{1-u}<0$ then gives the negative sign. Corollary 1.10 gives nonvanishing in $\\operatorname{Re}s>1$ from the Euler product. Together these statements exclude real zeros on both sides of $1$ in the range needed for the Landau argument. The cancellation at $1$ is checked separately.",
    "expansion": "landau-chebyshev-application"
   },
   {
@@ -11431,7 +11431,7 @@
    "location": "Same edition, Corollary 1.16, p. 26.",
    "statement": "The constant Laurent coefficient of $\\zeta$ at $1$ is Euler's constant.",
    "relation": "same",
-   "note": "The displayed expansion follows by division and multiplication by $1/s$.",
+   "note": "Corollary 1.16 gives Euler's constant $\\gamma$ as the constant term of the Laurent expansion of $\\zeta(s)$ at $1$. Taking the logarithmic derivative gives $-1/(s-1)+\\gamma+O(|s-1|)$, and the factor $1/s$ changes the regular term to $1+\\gamma$. The added $1/(s-1)$ cancels the pole, leaving the transform analytic at the real point $1$ where it is needed in the Landau argument.",
    "expansion": "landau-chebyshev-application"
   },
   {
@@ -11442,7 +11442,7 @@
    "location": "Same edition, Corollary 10.3, p. 328.",
    "statement": "The completed zeta function $\\xi$ is entire and satisfies $\\xi(s)=\\xi(1-s)$.",
    "relation": "special_case",
-   "note": "The gamma factor and $s(s-1)$ introduce no zero in the open critical strip.",
+   "note": "Corollary 10.3 gives the entire completed zeta function and the symmetry $\\xi(s)=\\xi(1-s)$. In the open strip $0<\\operatorname{Re}s<1$, the gamma factor and the factors $s$ and $s-1$ are finite and nonzero, so a zeta zero there gives a zero of $\\xi$ and the reflected point is again a zeta zero. The section uses this to pass from its right-half nonvanishing result to the critical-line conclusion for nontrivial zeros. Nonvanishing on the boundary of the strip comes from a separate classical input.",
    "expansion": "landau-chebyshev-application"
   },
   {
@@ -11453,7 +11453,7 @@
    "location": "Same edition, Theorem 15.2 and proof, p. 464.",
    "statement": "If $\\Theta$ is the supremum of the real parts of zeta zeros, then $\\psi(x)-x=\\Omega_\\pm(x^{\\Theta-\\varepsilon})$ for every $\\varepsilon>0$.",
    "relation": "special_case",
-   "note": "The section states the fixed-zero consequence at $1/2<\\theta<\\operatorname{Re}\\rho$, with an arbitrary coefficient $C$.",
+   "note": "Theorem 15.2 gives two-sided oscillation for the error $\\psi(x)-x$ in the Chebyshev function, in terms of the supremum $\\Theta$ of the real parts of the nontrivial zeta zeros, giving $\\psi(x)-x=\\Omega_\\pm(x^{\\Theta-\\varepsilon})$ for every $\\varepsilon>0$. The section fixes one zero $\\rho$ and an exponent $1/2<\\theta<\\operatorname{Re}\\rho$. For each $C>0$, assuming either sign eventually stays within $Cx^\\theta$ would give an eventually nonnegative function whose Mellin transform must be analytic at $\\rho$ by Landau's argument, but the zero supplies a nonzero residue there. Thus $\\psi(x)-x>Cx^\\theta$ and $\\psi(x)-x<-Cx^\\theta$ each occur arbitrarily far out, possibly along different sequences. This comparison concerns the unsmoothed Chebyshev error.",
    "expansion": "landau-chebyshev-application"
   },
   {
@@ -11464,7 +11464,7 @@
    "location": "Landau, Über einen Satz von Tschebyschef, Math. Ann. 61 (1905), equation (34), p. 547, and the unnumbered integral theorem and Taylor proof, p. 548.",
    "statement": "For an eventually nonnegative function $\\varphi$, if $\\int_{x_0}^{\\infty}\\varphi(x)x^{-s-1}\\,dx$ has a finite real abscissa $\\beta$, then $\\beta$ is a singularity.",
    "relation": "different_normalisation",
-   "note": "The substitution $x=e^v$ gives the Laplace integral. The section supplies the measurable form and its Tonelli justification.",
+   "note": "Landau's Mellin weight $x^{-s-1}\\,dx$ becomes $e^{-sv}\\,dv$ under $x=e^v$, with density $g(v)=\\varphi(e^v)$ when $\\varphi$ is the original integrand function. The finite real abscissa of convergence is therefore the same boundary point in the two formulations. In the measurable version, an assumed continuation would give a Taylor series from the right that converges at a real point to the left of the boundary. The nonnegative terms let Tonelli recover the integral there, a contradiction. An integrable contribution on a bounded initial interval has entire transform, so Landau's eventual sign condition suffices in this version as well.",
    "section": "sec-landau",
    "tex_lines": [
     173,
@@ -11479,7 +11479,7 @@
    "location": "Cambridge 2006, Theorem 4.9, p. 122",
    "statement": "For every nonprincipal Dirichlet character $\\xi$ modulo $q$, $L(1,\\xi)\\ne0$.",
    "relation": "same",
-   "note": "The Chinese remainder theorem establishes nonprincipality of every twist before this theorem is applied. No primitivity assumption is needed.",
+   "note": "Montgomery and Vaughan's Theorem 4.9 supplies $L(1,\\eta)\\ne0$ for each nonprincipal Dirichlet character $\\eta$, including imprimitive ones. Here $Q$ is fixed, $d$ is a prime coprime to $Q$, and $\\chi_d$ is the quadratic character modulo $d$. Choose a unit that is $1$ modulo $Q$ and a quadratic nonresidue modulo $d$ by the Chinese remainder theorem. Every product $\\psi\\chi_d$ takes the value $-1$ there, even when $\\psi$ is principal modulo $Q$. This permits evaluation at $1$ of the logarithmic derivatives of every twisted character and of the nonprincipal untwisted characters in the constant term.",
    "section": "sec-sum",
    "tex_lines": [
     196,
@@ -11494,7 +11494,7 @@
    "location": "Cambridge 2006, (4.27), p. 122",
    "statement": "If $(a,q)=1$, then $\\varphi(q)^{-1}\\sum_{\\psi\\bmod q}\\overline{\\psi(a)}\\psi(n)$ is $1$ for $n\\equiv a\\pmod q$ and $0$ otherwise.",
    "relation": "special_case",
-   "note": "Take $a=1$ and multiply by $\\Lambda(n)(1-\\chi_d(n))(1/n-1/y)$ in the finite sum.",
+   "note": "Apply (4.27) to the class $1$ modulo the fixed modulus $Q$. Each character $\\psi$ has $\\psi(1)=1$, so the average over all characters is the indicator of $n\\equiv1\\bmod Q$. Insert that average into the finite sum with weight $\\Lambda(n)(1-\\chi_d(n))(1/n-1/y)$, where $y$ is the smoothing cutoff and $\\chi_d$ is quadratic modulo $d$. Distributing $1-\\chi_d(n)$ gives a difference of smoothed sums for $\\psi$ and $\\psi\\chi_d$, allowing the proof to treat the principal term and the fixed nonprincipal terms individually.",
    "expansion": "sum-centring-proof"
   },
   {
@@ -11527,7 +11527,7 @@
    "location": "Cambridge 2006, Corollary 1.16, (1.28), p. 26",
    "statement": "The constant coefficient in the Laurent expansion of $\\zeta(s)$ at $1$ is Euler's constant.",
    "relation": "same",
-   "note": "The source writes this constant as $C_0$; the edition writes $\\gamma$. Logarithmic differentiation gives $-\\zeta'/\\zeta(s)=1/(s-1)-\\gamma+O(s-1)$.",
+   "note": "Montgomery and Vaughan write $C_0$ for the constant term of $\\zeta(s)$ at $s=1$, and the edition writes $\\gamma$ for the same Euler constant. Factoring $1/(s-1)$ out of the Laurent expansion and taking the negative logarithmic derivative gives $-\\zeta'/\\zeta(s)=1/(s-1)-\\gamma+O(s-1)$. The integral for the principal character splits off $s/(s-1)=1/(s-1)+1$, so matching constant terms makes the integral of the prime-counting error equal to $-\\gamma-1$. This gives the constant in the unfiltered smoothed sum before the Euler factors at primes dividing the modulus are removed.",
    "expansion": "sum-centring-proof"
   },
   {
@@ -11549,7 +11549,7 @@
    "location": "Cambridge 2006, Lemma 9.3, pp. 283-284",
    "statement": "For coprime moduli $q_1,q_2$, a product of characters modulo $q_1q_2$ is primitive if and only if both factors are primitive.",
    "relation": "special_case",
-   "note": "Take $q_1=f$ and $q_2=d$. The quadratic character modulo the odd prime $d$ is primitive, and $(f,d)=1$ follows from $f\\mid Q$ and $(Q,d)=1$.",
+   "note": "Let $\\eta$ be the primitive character of conductor $f$ inducing the character $\\psi$ modulo $Q$. Since $f\\mid Q$ and $(Q,d)=1$, the moduli $f$ and $d$ are coprime. The quadratic character $\\chi_d$ modulo the odd prime $d$ is nonprincipal and hence primitive, so Lemma 9.3 gives conductor exactly $fd$ for the primitive product $\\eta\\chi_d$. The equality $\\chi_d(p)=1$ for every $p\\mid Q$ separately makes the omitted Euler factors before and after twisting identical, so their logarithmic derivatives cancel and the centring constant can be evaluated at the primitive conductors.",
    "expansion": "sum-centring-proof"
   },
   {
@@ -11571,7 +11571,7 @@
    "location": "2006 Cambridge edition, Corollary 4.5, equation (4.15), p. 117",
    "statement": "For a unit $n\\bmod q$, the sum of $\\chi(n)$ over all characters modulo $q$ is $\\varphi(q)$ at $n=1$ and $0$ otherwise.",
    "relation": "same",
-   "note": "Characters are extended by zero off the units, which makes the displayed identity valid for every positive integer $n$.",
+   "note": "The cited orthogonality identity sums all characters on the unit group. Extending each character by zero on the nonunits makes the displayed identity valid for every positive integer $n$, since a nonunit cannot be $1\\bmod Q$. The transform consequently averages all the untwisted and twisted logarithmic derivatives with the same coefficient $1/\\varphi(Q)$, which is why the residue uses ordinary sums of their zero orders.",
    "expansion": "box-transform-proof"
   },
   {
@@ -11597,7 +11597,7 @@
    "location": "2006 Cambridge edition, equation (4.27), p. 122",
    "statement": "For $(a,q)=1$, $\\varphi(q)^{-1}\\sum_\\chi\\overline\\chi(a)\\chi(n)$ is the indicator of $n\\equiv a\\pmod q$.",
    "relation": "same",
-   "note": "At $a=1$ every coefficient is $1$, so zero orders sum without character weights.",
+   "note": "Montgomery–Vaughan's unit-class identity gives the formula as written. It inserts the coefficient $\\overline{\\psi(a)}$ when the class indicator is replaced by a character sum, so each zero order in the transform carries that character's weight. At $a=1$ every weight is one. This gives a nonnegative real residue when the twists have no zeros on the real segment below $1$, and, at the candidate point, makes a vanishing sum of untwisted orders force each order to vanish.",
    "expansion": "box-fixed-prime-and-converse"
   },
   {
@@ -11645,7 +11645,7 @@
    "location": "2006 Cambridge edition, equation (10.20) and following discussion, p. 334",
    "statement": "An induced Dirichlet $L$-function is its primitive $L$-function times the removed Euler factors; their zeros lie on $\\operatorname{Re}s=0$.",
    "relation": "same",
-   "note": "Thus the open-strip GRH hypotheses for the listed imprimitive functions also give GRH for their primitive inducing functions.",
+   "note": "The cited change-of-level identity multiplies the primitive $L$-function by factors $1-\\xi^*(p)p^{-s}$ for primes dividing the enlarged modulus but absent from the conductor of the primitive inducing character $\\xi^*$. Since $|\\xi^*(p)|=1$ there, these factors can vanish only on $\\operatorname{Re}s=0$. The zeros and their orders in the open strip are therefore the same for the induced and primitive functions. This gives the primitive GRH hypotheses needed for the explicit-formula estimate in the fixed-prime converse.",
    "expansion": "box-fixed-prime-and-converse"
   },
   {
@@ -11682,7 +11682,7 @@
    "location": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 14.5, p.454, and Corollary 14.7, p.456.",
    "statement": "For a primitive character of conductor $q>1$ and $T\\ge4$, the count of zeros with $0\\le\\Im s\\le T$, with half weight at the endpoints, is $(T/(2\\pi))\\log(qT/(2\\pi e))+O(\\log(qT))$.",
    "relation": "different_normalisation",
-   "note": "The text counts zeros with $0<\\Im s\\le H$ at full weight. The difference is $O(\\log(qH))$ by Theorem 10.17, p.351, so the same estimate holds.",
+   "note": "For a primitive character of conductor $q>1$ and $H\\ge4$, Montgomery–Vaughan’s count gives half weight to the zeros at heights $0$ and $H$. The expansion drops the zeros at height $0$ and gives full weight to those at $H$. The unit-height estimate of Theorem 10.17 bounds both corrections by $O(\\log(qH))$, so the displayed formula retains the same error term. It counts zeros across the critical strip, and at fixed $H$ its error is of the same logarithmic order in $q$ as the main term.",
    "expansion": "density-classical-comparisons"
   },
   {
@@ -11693,7 +11693,7 @@
    "location": "Heath-Brown, Acta Arithmetica 72 (1995), Theorem 3, p.240.",
    "statement": "For real primitive characters of conductor at most $X$, $1/2<\\sigma<1$ and $T\\ge1$, the sum of zero counts is $\\ll_\\varepsilon(XT)^\\varepsilon X^{3(1-\\sigma)/(2-\\sigma)}T^{(3-2\\sigma)/(2-\\sigma)}$.",
    "relation": "analogue",
-   "note": "The printed theorem concerns real characters. The proof here treats the complex twists by a separate detector.",
+   "note": "Heath-Brown’s Theorem 3 sums the zero counts in $\\sigma\\le\\operatorname{Re}s\\le1$, $|\\operatorname{Im}s|\\le T$ over real primitive characters of conductor at most $X$, for $1/2<\\sigma<1$ and $T\\ge1$. Fix $\\sigma$ and $T$ first, then choose $\\varepsilon$ smaller than the gap between $3(1-\\sigma)/(2-\\sigma)$ and $1$. Each character with a zero in that box contributes at least one, so the sum gives a power-saving upper bound for the number of such real characters. The proof uses a separate detector for its family of complex twists.",
    "expansion": "density-classical-comparisons"
   },
   {
@@ -11704,7 +11704,7 @@
    "location": "Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arithmetica 27 (1975), Theorem 2, (6), p.193; supplied scan, PDF page 2 right.",
    "statement": "For $1/2\\le\\sigma<1$, $T\\ge1$ and $\\varepsilon>0$, the sum over nonsquare discriminants $|D|\\le X$ is $\\ll_\\varepsilon(XT)^{(7-6\\sigma)/(6-4\\sigma)+\\varepsilon}$.",
    "relation": "special_case",
-   "note": "The primitive real family is a subfamily of the discriminants in this nonnegative zero count.",
+   "note": "Jutila’s Theorem 2 sums the counts in $\\sigma\\le\\operatorname{Re}s\\le1$, $|\\operatorname{Im}s|\\le T$ over nonsquare discriminants $|D|\\le X$ with $D\\equiv0$ or $1\\pmod4$, for $1/2\\le\\sigma<1$ and $T\\ge1$. Every real nonprincipal primitive character comes from a fundamental discriminant whose absolute value is its conductor. Restricting the sum to those discriminants can only decrease it, since each count is nonnegative. For fixed $T$ and $\\sigma>1/2$, choosing $\\varepsilon$ below the gap between $(7-6\\sigma)/(6-4\\sigma)$ and $1$ gives the power saving in the expansion.",
    "expansion": "density-classical-comparisons"
   },
   {
@@ -11737,7 +11737,7 @@
    "location": "Montgomery–Vaughan, Multiplicative Number Theory I (Cambridge, 2006), Theorem 10.17, p.351.",
    "statement": "For a primitive character modulo $q$, a unit interval at height $T$ contains $O(\\log(q(|T|+2)))$ nontrivial zeros.",
    "relation": "special_case",
-   "note": "Finitely many unit intervals cover a fixed height range, giving an upper bound uniform in the conductor.",
+   "note": "Fix $H>0$ before varying the conductor $q$ of the primitive character. Cover the height range $0<\\operatorname{Im}s\\le H$ by finitely many unit intervals. Montgomery–Vaughan’s Theorem 10.17 bounds each interval by $O(\\log(q(|T|+2)))$ at height $T$, and the interval heights are bounded in terms of $H$. Summing gives $O_H(\\log(2q))$ zeros in the full strip, uniformly in $q$.",
    "expansion": "density-classical-comparisons"
   },
   {
@@ -11748,7 +11748,7 @@
    "location": "Montgomery–Vaughan (2006), Theorem 11.3, p.360.",
    "statement": "An absolute zero-free region adjacent to $\\Re s=1$ exists for every Dirichlet character, apart from at most one real zero $\\beta<1$ for a quadratic character.",
    "relation": "special_case",
-   "note": "In particular every nonprincipal character is nonzero on the closed half-plane with real part at least 1.",
+   "note": "An eligible prime $d$ is coprime to the fixed modulus $Q$. A twist $\\xi\\chi_d$ is nonprincipal because its component at $d$ is the nontrivial quadratic character $\\chi_d$. Theorem 11.3 gives nonvanishing on $\\operatorname{Re}s=1$, with the possible real quadratic exception strictly to the left of this line, and the Euler product gives nonvanishing for $\\operatorname{Re}s>1$. This disposes of the entire box when its left boundary $\\beta$ is at least $1$, before any theta-tail estimate is needed.",
    "expansion": "density-zero-detector"
   },
   {
@@ -11759,7 +11759,7 @@
    "location": "Montgomery–Vaughan (2006), Theorem 10.6 and (10.16)–(10.17), pp.331–332.",
    "statement": "For a primitive character, the two-sided theta series of matching parity transforms under $z\\mapsto1/z$, with conjugate character and a Gauss factor of modulus 1.",
    "relation": "different_normalisation",
-   "note": "Set $z=qu^2$ and multiply by $u^{j+1/2}/2$ to obtain the theta normalisation used here.",
+   "note": "For a primitive nonprincipal character $\\chi$ of conductor $q$, choose $j\\in\\{0,1\\}$ by $\\chi(-1)=(-1)^j$. With $z=qu^2$, multiplying the two-sided theta series of Theorem 10.6 by $u^{j+1/2}/2$ gives the positive-index series $\\theta_\\chi(u)$ here, since the two signs of each nonzero index contribute equally. The inversion $z\\mapsto1/z$ then sends $u$ to $1/(qu)$ and exchanges $\\chi$ with $\\bar\\chi$ up to a Gauss factor of modulus $1$. The Gaussian weights are real, so the conjugate character gives the same absolute value. This folds the left-boundary Mellin estimate at $u=q^{-1/2}$, which lies in the tail $u\\ge1/T$ because the conductor $q$ is at most the square of the detector scale $T$.",
    "expansion": "density-zero-detector"
   },
   {
@@ -11770,7 +11770,7 @@
    "location": "Montgomery–Vaughan (2006), Lemma 9.3, p.283.",
    "statement": "Characters of coprime moduli have primitive product precisely when each factor is primitive.",
    "relation": "special_case",
-   "note": "The conductors $q_\\xi$ and $d$ are coprime because $q_\\xi\\mid Q$ and $d\\nmid Q$.",
+   "note": "Fix $\\xi$ modulo $Q$ and take its primitive inducing character $\\xi^*$ of conductor $q_\\xi\\mid Q$. The quadratic character $\\chi_d$ of the eligible prime $d$ is primitive modulo $d$, and $d\\nmid Q$ makes the two conductors coprime. Montgomery–Vaughan's Lemma 9.3 therefore makes their product $\\psi_d$ primitive of conductor $q_\\xi d$ and nonprincipal, even if $\\xi^*$ is trivial. This is the character to which the detector applies, with conductor at most $QX$ for primes $d\\le X$.",
    "expansion": "density-mean-estimate"
   },
   {
@@ -11781,7 +11781,7 @@
    "location": "Montgomery–Vaughan (2006), (9.2), p.282.",
    "statement": "The $L$-function of a character induced to modulus $q$ equals its primitive $L$-function times $\\prod_{p\\mid q}(1-\\chi^*(p)p^{-s})$.",
    "relation": "same",
-   "note": "Factors at primes already dividing the primitive conductor equal 1. The remaining factors are nonzero for $\\Re s>0$.",
+   "note": "Apply Montgomery–Vaughan's equation (9.2) to the character $\\xi\\chi_d$ modulo $Qd$, induced by $\\psi_d=\\xi^*\\chi_d$ of conductor $q_\\xi d$. At primes dividing that conductor the inducing character is zero, so those Euler factors equal $1$. The remaining factors are indexed by $p\\mid Q$ with $p\\nmid q_\\xi$ and are nonzero for $\\operatorname{Re}s>0$ because $|\\psi_d(p)p^{-s}|\\le p^{-\\operatorname{Re}s}<1$. The zeros of the two functions coincide in that half-plane, so a zero in the box transfers to the primitive $L(s,\\psi_d)$.",
    "expansion": "density-mean-estimate"
   },
   {
@@ -11851,7 +11851,7 @@
    "location": "NIST DLMF, (5.11.9), online version 1.2.8 (2026).",
    "statement": "Uniformly for real $x$ in a bounded interval, $|\\Gamma(x+iy)|\\sim\\sqrt{2\\pi}|y|^{x-1/2}e^{-\\pi|y|/2}$ as $|y|\\to\\infty$.",
    "relation": "different_normalisation",
-   "note": "After setting $x=(\\sigma+j)/2$, $y=t/2$ and squaring, continuity supplies the lower bound also for bounded $t$.",
+   "note": "For $j=0,1$ and $\\tfrac12\\le\\sigma\\le1$, substitute $x=(\\sigma+j)/2$ and $y=t/2$ in DLMF (5.11.9), square, and multiply by $\\pi^{-2x}/4$ from the definition of $\\Gamma_j$. The exponential becomes $e^{-\\pi|t|/2}$, and the smallest power of $|t|$ is $-1/2$. Continuity and nonvanishing of Gamma on this strip extend the resulting lower bound to bounded $t$. This uniform lower bound is what the detector compares with its upper bound at a zero when the height grows logarithmically.",
    "expansion": "density-logarithmic-height"
   },
   {
@@ -11884,7 +11884,7 @@
    "location": "Same paper, §3, p. 196, the factorial formula preceding (4) and equation (5).",
    "statement": "For a prime $p$ and integer $a\\ge1$, $v_p(a!)=\\sum_{h\\ge1}\\lfloor a/p^h\\rfloor$. Consequently $v_p\\binom{2n}{n}=\\sum_{h\\ge1}(\\lfloor2n/p^h\\rfloor-2\\lfloor n/p^h\\rfloor)$.",
    "relation": "same",
-   "note": "The sums are finite because terms vanish for $p^h>a$ or $p^h>2n$. With $v_p(p)=1$, counting multiples supplies the same formula in the edition.",
+   "note": "With $v_p(p)=1$, an integer divisible by $p^h$ contributes one unit to the valuation at each power of $p$ that divides it. Counting the multiples of $p^h$ up to $a$ gives the same factorial formula used by Erdős, and subtracting the valuations of the two copies of $n!$ from that of $(2n)!$ gives his central binomial coefficient formula. The factorial sum stops at $p^h\\le a$, and the binomial sum stops at $p^h\\le2n$. The expansion uses this count as the starting point for the rounding allowance, summing the real local gains before taking one floor per prime.",
    "expansion": "r7-cheb-ramps-rounding"
   },
   {
@@ -11954,7 +11954,7 @@
    "location": "Silverman, 2nd ed. (2009), definition IV.7, pp.132–133; Proposition IV.7.2(b), p.133.",
    "statement": "For a formal-group homomorphism in characteristic $p$ of finite height $h$, writing $f(T)=g(T^{p^h})$ gives $g^{\\prime}(0)\\ne0$.",
    "relation": "special_case",
-   "note": "Apply to $[p]$ over the residue field. Nonzero residue coefficients lift to units in $\\mathbb Z_{(p)}$; terms of lower degree lift to multiples of $p$.",
+   "note": "Reduce the multiplication-by-$p$ series $[p](T)=pT+\\sum_{k\\ge2}c_kT^k$ modulo the odd prime $p$. At finite height $h$, Silverman writes the reduced series as $g(T^{p^h})$ with $g'(0)\\ne0$, so its first nonzero coefficient is at degree $p^h$. In the integral series this means $c_k\\in p\\mathbb Z_{(p)}$ for $2\\le k<p^h$ and $c_{p^h}$ is a unit. The coefficient induction for $\\operatorname{sl}(pz)=[p](\\operatorname{sl}(z))$ uses this cutoff to get the rescaling valuation $1/(p^h-1)$, with $h=2$ at inert primes and $h=1$ at split primes.",
    "expansion": "cm-formal-group"
   },
   {
@@ -11965,7 +11965,7 @@
    "location": "Silverman, 2nd ed. (2009), Theorem V.3.1(a)(v), (b), pp.144–145.",
    "statement": "An elliptic curve over a field of characteristic $p$ is supersingular exactly when its formal group has height two; otherwise its height is one.",
    "relation": "special_case",
-   "note": "The curve has good reduction at every odd $p$, since its discriminant is $-2^{12}$. The classification applies after extension to the residue algebraic closure.",
+   "note": "The discriminant $-2^{12}$ gives good reduction of $V^2=U^3+4U$ at every odd prime $p$. Over the residue algebraic closure a fourth-root scaling identifies the reduction with $Y^2=X^3+X$, whose supersingular and ordinary cases for $p\\equiv3$ and $1\\pmod4$ are given in Silverman’s Example V.4.5. Theorem V.3.1 turns those cases into formal-group heights two and one, respectively. This determines whether the first nonzero term of the reduced multiplication-by-$p$ series has degree $p^2$ or $p$.",
    "expansion": "cm-formal-group"
   },
   {
@@ -11987,7 +11987,7 @@
    "location": "Rubinstein, earlier guide, internal Version 2 (22 November 2026), Lemma Le4(i), printed p.228, equation (III.375).",
    "statement": "For $A_n=\\operatorname{sl}^{(n)}(0)$ in the normalisation $(\\operatorname{sl}^{\\prime})^2=1-\\operatorname{sl}^4$, one has $A_n\\in\\mathbb Z$ and $A_n=0$ unless $n\\equiv1\\pmod4$.",
    "relation": "same",
-   "note": "The multinomial recurrence uses $\\operatorname{sl}^{\\prime\\prime}=-2\\operatorname{sl}^3$, $A_0=0$ and $A_1=1$. The local argument is reproduced in the edition.",
+   "note": "In Rubinstein’s earlier guide, the lemniscate sine has $\\operatorname{sl}(0)=0$, $\\operatorname{sl}'(0)=1$ and $(\\operatorname{sl}')^2=1-\\operatorname{sl}^4$. Differentiate $\\operatorname{sl}''=-2\\operatorname{sl}^3$ $n$ times at zero. The multinomial factors count how the $n$ differentiations are distributed among the three factors, and each resulting derivative has order below $n+2$. Starting with $A_0=0$ and $A_1=1$ therefore gives integer $A_n$ and computes the examples in the expansion. The symmetry $\\operatorname{sl}(iz)=i\\operatorname{sl}(z)$ gives the support condition $n\\equiv1\\pmod4$.",
    "expansion": "cm-lemniscate"
   },
   {
@@ -12065,7 +12065,7 @@
    "location": "Gross, On the periods of abelian varieties, version dated 11 May 2020, section 3, pp. 4--5, unnumbered class-number and Lerch displays.",
    "statement": "For an imaginary quadratic field of discriminant $-d$, class number $h$ and $w$ roots of unity, $h=-(w/2)\\sum_{a=1}^{d-1}\\chi_d(a)a/d$ and $L^{\\prime}/L(0,\\chi_d)=(w/(2h))\\sum_a\\chi_d(a)\\log\\Gamma(a/d)-\\log d$.",
    "relation": "same",
-   "note": "Set $w=e_K$ and $h=h_K$. Positivity of $L(0,\\chi_d)=2h_K/e_K$ permits division, and the prime-discriminant case has $e_K=2$.",
+   "note": "With $h_K$ the class number and $e_K$ the number of roots of unity, Gross's $h,w$ are the edition's $h_K,e_K$. Multiplying the class-number display by $2/e_K$ gives the displayed weighted character sum for $L(0,\\chi_d)=2h_K/e_K>0$. In the expansion's case of a prime $d>3$ with $d\\equiv3\\pmod4$, one has $e_K=2$. The positive value at zero permits division by $L(0,\\chi_d)$, and Gross's companion logarithmic derivative formula gives the Gamma sum used to express the Chowla–Selberg period.",
    "expansion": "r7-norm-period-class"
   },
   {
@@ -12076,7 +12076,7 @@
    "location": "NIST DLMF, digital edition consulted 1 December 2026, equations 25.11.14 (n=0), 25.11.18 and 25.15.3; equation locators replace pagination.",
    "statement": "For $a>0$, $\\zeta(0,a)=1/2-a$ and $\\zeta^{\\prime}(0,a)=\\log\\Gamma(a)-\\frac12\\log(2\\pi)$. For a nonprincipal character modulo $d$, $L(s,\\chi)=d^{-s}\\sum_{a=1}^{d-1}\\chi(a)\\zeta(s,a/d)$ holds for every $s$.",
    "relation": "special_case",
-   "note": "The finite sum can be differentiated at zero. Since $\\sum_a\\chi_d(a)=0$, both constant terms disappear, leaving the two finite character-sum formulas used here.",
+   "note": "At $s=0$, insert $\\zeta(0,a/d)=1/2-a/d$ into the finite Hurwitz decomposition for the nonprincipal character $\\chi_d$. Differentiating the same finite sum inserts $\\zeta'(0,a/d)=\\log\\Gamma(a/d)-\\tfrac12\\log(2\\pi)$, and differentiating the prefactor $d^{-s}$ contributes $-(\\log d)L(0,\\chi_d)$. The identity $\\sum_{a=1}^{d-1}\\chi_d(a)=0$ cancels the constant offsets in the two Hurwitz formulas. The surviving weighted sum of $a/d$ gives the value of $L$ at zero, and the weighted Gamma sum gives $L'(0,\\chi_d)+(\\log d)L(0,\\chi_d)$ for the period calculation.",
    "expansion": "r7-norm-period-class"
   },
   {
@@ -12388,7 +12388,7 @@
    "location": "arXiv:1207.4709v3, §1.3, equation (1.1), p. 2.",
    "statement": "The doubled seesaw writes the inner product of two theta lifts as a triple integral and interchanges the source and target integrations.",
    "relation": "analogue",
-   "note": "The exchange requires convergence. The text states the rapid-decay and clean Schwartz hypotheses separately and keeps its own measures.",
+   "note": "Equation (1.1) of Gan, Qiu and Takeda writes the inner product of two theta lifts as a triple integral and exchanges the source and target integrations in the doubled construction. The expansion illustrates the underlying operation for one kernel by taking its adjoint, conjugating the kernel and exchanging the two integrals under absolute convergence. It invokes rapid decay for the exchanges and states the clean Schwartz hypotheses separately for the auxiliary formula, with its own Haar measures. The finite gluing, the choice of one scalar before the twist, and the arithmetic estimates in the special identity come from the cited formal construction.",
    "expansion": "ss-classical"
   },
   {
@@ -12399,7 +12399,7 @@
    "location": "arXiv:1207.4709v3, §1.7, p. 3; §11.4, p. 53.",
    "statement": "In the unitary case the doubled theta integral converges when the target Witt index $w$ is zero or $M-w>n$.",
    "relation": "same",
-   "note": "The table verifies this criterion for every displayed arrow. It does not apply the stronger hypothesis $M>2n$ at every stage.",
+   "note": "The cited unitary convergence criterion uses $n$ for the source dimension, $M$ for the target dimension and $w$ for the target's global Witt index. The doubled theta integral converges when $w=0$ or $M-w>n$, with strict inequality required in the second case. In the table the definite targets satisfy the first condition, and each $Y$-chain arrow satisfies the second since its rank grows by $t=5r$ while $w<t$. The stronger inequality $M>2n$ holds only for the first arrow of each of the $X$- and $Y$-chains, and the adjoint exchanges also use rapid decay of the source forms.",
    "expansion": "ss-classical"
   },
   {
@@ -12410,7 +12410,7 @@
    "location": "arXiv:1207.4709v3, Theorem 1.3, pp. 6–7; range restated before Proposition 11.1, p. 53.",
    "statement": "The stated inner-product theorem assumes $n<M\\le2n$, $w\\le n$, a cuspidal source and vanishing of lower lifts in the target Witt tower.",
    "relation": "stronger_needed",
-   "note": "The auxiliary ranks $(r,6r)$ lie outside this interval. The section uses the convergent-range unitary Siegel–Weil formula instead.",
+   "note": "Theorem 1.3 in Gan, Qiu and Takeda uses source dimension $n$, target dimension $M$ and target Witt index $w$. It assumes $n<M\\le2n$ and $w\\le n$, with a cuspidal source whose lifts lower in the target Witt tower all vanish. In the auxiliary comparison the source has rank $r$ and the definite target has rank $6r$, so the upper dimension bound fails even though the target has Witt index zero. The expansion uses the convergent-range unitary Siegel–Weil formula instead and retains the measure comparison in the scalar.",
    "expansion": "ss-classical"
   },
   {
@@ -12421,7 +12421,7 @@
    "location": "arXiv:1207.4709v3, §2.5, p. 11.",
    "statement": "Additive measures are self-dual; the relevant unimodular adelic groups carry Tamagawa measures; compact-group integration uses volume one.",
    "relation": "different_normalisation",
-   "note": "The text gives the full finite lattice stabilisers volume one, so quotient volumes, lift indices and local measure conversion factors remain in its constants.",
+   "note": "The cited measure conventions use self-dual additive measures, Tamagawa measures on the relevant unimodular adelic groups, and total volume one for compact-group integration. The expansion gives each full finite lattice stabiliser volume one. To compare the classical formula with this convention, the calculation keeps the target quotient volume, the indices of the level subgroups for the lifts, and the local measure conversion factors in its constants.",
    "expansion": "ss-classical"
   },
   {
@@ -12597,7 +12597,7 @@
    "location": "Theorem 4.9, pp. 122–123, Multiplicative Number Theory I, Cambridge (2006).",
    "statement": "For a nonprincipal Dirichlet character $\\chi$, $L(1,\\chi)\\ne0$.",
    "relation": "same",
-   "note": "This settles the endpoint before any quadratic twist is chosen. The principal character is treated by its Euler-product residue.",
+   "note": "Theorem 4.9 gives $L(1,\\chi)\\ne0$ for a nonprincipal Dirichlet character at its given modulus. This disposes of $s=1$ for those characters before the modulus is enlarged or a twisting prime is selected. For the principal character at modulus $q_\\chi$, the finite Euler product multiplying $\\zeta(s)$ has value $\\varphi(q_\\chi)/q_\\chi$ at $1$, so the expansion treats this case as a simple pole with that residue.",
    "expansion": "exp-r7-05-dirichlet-proof"
   },
   {
@@ -12619,7 +12619,7 @@
    "location": "Lemma 15.1, p. 463, Cambridge (2006).",
    "statement": "A locally bounded, locally Riemann-integrable function of eventual nonnegative sign has a Mellin transform singular at its finite abscissa of convergence.",
    "relation": "special_case",
-   "note": "The smoothed prime sum meets these regularity assumptions. A logarithmic change of variable gives the Laplace form used in the criterion.",
+   "note": "Montgomery and Vaughan's Lemma 15.1 applies to a locally bounded, locally Riemann-integrable function that is nonnegative for all sufficiently large arguments. Its Mellin transform with weight $y^{-s}$ is singular at its real abscissa of convergence if that abscissa is finite. In the paper the function is the deficit $C_*y^{\\beta-1}-R(y)$, where $R$ is the centred smoothed prime sum, $\\beta$ is the left edge of the chosen zero-free box for the twisted functions, and $C_*$ is enlarged on the initial interval to make the deficit everywhere nonnegative. Substituting $y=e^v$ turns the transform into a Laplace integral with the Jacobian factor $e^v$. The absence of twisted zeros on the real segment $(\\beta,1)$ then gives the residue sign that rules out a real abscissa larger than $\\beta$.",
    "expansion": "exp-r7-05-classical-inputs"
   },
   {
@@ -12663,7 +12663,7 @@
    "location": "Section 2.7, Theorem 11 and (2.30), p. 20, Sém. Lothar. Combin. 42 (1999), B42q, 67-page author text.",
    "statement": "If $\\sum_{k\\ge0}\\mu_kz^k$ has Jacobi continued fraction with numerator $\\mu_0$, linear denominator coefficients $a_j$ and quadratic coefficients $b_j$, its order-$s$ Hankel determinant is $\\mu_0^s\\prod_{j=1}^{s-1}b_j^{s-j}$.",
    "relation": "special_case",
-   "note": "Use $\\mu_0=1$, $a_j=-d_j$ and $b_j=\\beta_{2j-1}\\beta_{2j}$. The cited theorem covers shift zero; the nonzero-shift formula has the local triangular proof.",
+   "note": "The cited Heilermann product concerns an unshifted Hankel matrix whose moment series has a Jacobi continued fraction. At shift $\\ell=0$ the expansion uses the rescaled moments $\\nu_k$, with initial moment $1$, linear denominator coefficients $-d_j$ from the diagonal of the tridiagonal moment matrix $T$, and quadratic coefficients $b_j=\\beta_{2j-1}\\beta_{2j}$. This gives the product $\\prod_{j=1}^{s-1}b_j^{s-j}$ at matrix size $s$. For $\\ell>0$, the expansion's unitriangular change of basis leaves the additional determinant of the leading $s$ by $s$ block of the full power $T^\\ell$. The local proof controls this block modulo $4$ to obtain the shifted determinant's valuation and odd part.",
    "expansion": "r7-06-a2"
   },
   {
@@ -12674,7 +12674,7 @@
    "location": "Section 0.8.7, p. 28, Matrix Analysis, second edition, Cambridge University Press, 2013.",
    "statement": "For finite compatible matrices $A,B$, each size-$r$ minor of $AB$ is the sum over size-$r$ intermediate index sets of the corresponding products of minors.",
    "relation": "special_case",
-   "note": "Taking $B=A^*$ gives the squared-modulus minors used for the finite weighted Gram matrix.",
+   "note": "Write the finite weighted Gram matrix as $AA^*$ by absorbing the square root of each coordinate weight into the matrix of row vectors. Cauchy–Binet with $B=A^*$ expresses its determinant as the sum of $|\\det A_I|^2$ over coordinate sets $I$ having the same size as the row family. For the square Taylor coefficient matrix $X$, there is just one term, giving $(\\det X)^2$ divided by the product of the factorials of the retained degrees. In the separate Hankel calculation, the higher shifts use more coordinates than vectors, so the sum of minors takes the place of the single triangular product available at the shift $a=5$.",
    "expansion": "r7-06-a2"
   },
   {
@@ -12685,7 +12685,7 @@
    "location": "Problem 2.1.P23, p. 93, Matrix Analysis, second edition, Cambridge University Press, 2013.",
    "statement": "For a complex square matrix with columns $a_i$, $|\\det A|\\le\\prod_i\\lVert a_i\\rVert_2$.",
    "relation": "special_case",
-   "note": "Apply in an orthonormal basis of the span and square to obtain the Gram bound, with logarithmic squared-length convention.",
+   "note": "Take an orthonormal basis of the span of the independent truncated Taylor vectors $v_i$ and put their coordinates in the columns of a square matrix. The determinant $H$ of their Gram matrix is the squared modulus of the coordinate determinant, so squaring Hadamard's inequality gives $H\\le\\prod_i\\|v_i\\|^2$. The table consequently compares $\\log H$ with $\\sum_i\\log\\|v_i\\|^2$, using the Gaussian norm in which the factorial weights are already included.",
    "expansion": "r7-06-a2"
   },
   {
@@ -12696,7 +12696,7 @@
    "location": "Chapter I, Section 1, Theorem 1, p. 13 (PDF p. 17), Tata Lectures 23, online edition with the later appendix.",
    "statement": "For $z=x+iy$ with $y>0$ and $Q(u,v)=y^{-1}|u+vz|^2$, the Epstein zeta has residue $\\pi$ at $1$ and constant term $2\\pi(\\gamma-\\log2-\\log(\\sqrt y|\\eta(z)|^2))$.",
    "relation": "different_normalisation",
-   "note": "The appendix uses this Epstein normalisation, then includes the two units and the factor $(2/\\sqrt d)^s/2$ in the class sum for the Dedekind zeta function.",
+   "note": "For a lattice shape $\\tau_c$ in ideal class $c$, the appendix takes $y_c=\\operatorname{Im}\\tau_c$ and sums $(|m+n\\tau_c|^2/y_c)^{-s}$ over all nonzero integer pairs. This is the Epstein normalisation in Siegel's formula, with residue $\\pi$ and the stated eta-dependent constant term at $s=1$. For the field of discriminant $-23$, sum over all three classes and multiply by $(2/\\sqrt{23})^s/2$, where the division by two accounts for the two units. The factor adds $\\log(2/\\sqrt{23})$ to the ratio of constant term to residue, which is compared with $\\gamma+L'(1,\\chi_{23})/L(1,\\chi_{23})$ in the Dedekind zeta function. This gives the class-averaged period contribution used in the derivative-size estimate.",
    "expansion": "r7-06-a3"
   },
   {
@@ -12718,7 +12718,7 @@
    "location": "Section 5.11(ii), error bound for equation 5.11.1, online release 1.2.8 (2026-09-15), unpaginated.",
    "statement": "For positive real arguments, the remainder after truncating the logarithmic Stirling expansion is bounded in magnitude by the first omitted term and has its sign.",
    "relation": "special_case",
-   "note": "The arguments here are positive. Keeping $1/(12n)$ leaves error at most $1/(360n^3)$; add the independently proved pole error before testing the residual.",
+   "note": "For the positive admissible derivative orders $n\\ge5$, apply DLMF §5.11(ii) to $\\log(n!)$ using $\\Gamma(n+1)=n\\Gamma(n)$. After keeping $1/(12n)$, the Stirling error is negative and has magnitude at most $1/(360n^3)$, the size of the first omitted term. Adding the independent pole error in the logarithmic squared size, at most $2b_n/(1-b_n)$ for $b_n=6\\,5^{-(n+1)/2}$, gives the stated error allowance for the residual $\\Delta(n)$, the logarithmic squared size after subtracting the prime-power ramp and the linear term $2n\\log(2/\\pi)$. Because the centred prime-sum error enters that residual with a minus sign, a lower bound for $\\Delta(n)$ yields an upper bound for the prime-sum error. The finite interval certificate is a separate calculation.",
    "expansion": "r7-06-a1"
   },
   {

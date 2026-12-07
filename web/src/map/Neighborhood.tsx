@@ -58,11 +58,8 @@ export function Neighborhood({
     [active, edges, map, topics],
   );
   const model = useMemo(() => graphModel(nodes, edges, active), [nodes, edges, active]);
-  // Every sentence the caption can show, one per card a pointer or the keyboard can reach. They
-  // are laid in one cell (after the essay reader's dock caption, frontier-essay-reader
-  // read/Pane.tsx and read.css .dock__explain), so the caption is as tall as the longest of them,
-  // up to a few lines, whichever card is pointed at. Its height never changes on hover, so the
-  // dock never takes height from the drawing and the card stays under a stationary pointer.
+  // Full maps reserve a shared caption cell below the drawing. Context displays
+  // the active explanation at its natural height in the flow below the drawing.
   const lines = useMemo(() => {
     const seen = new Set<string>();
     return connectionRows(model)
@@ -73,7 +70,7 @@ export function Neighborhood({
       });
   }, [model]);
   // A sentence stays a moment after the pointer leaves its card, and while the pointer or the
-  // keyboard is in the caption, so a long one can be scrolled and its links followed.
+  // keyboard is in the caption, so the reader can follow its links.
   const held = useRef(false);
   const timer = useRef(0);
   const say = useCallback(

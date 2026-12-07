@@ -186,10 +186,13 @@ class Sources:
         check(spelling in self.symbols, f"{selected}: missing declaration for {reference}")
         name, old, source_key = self.symbols[spelling]
         rec = self.declarations[source_key]
-        catalogue = self.declarations[old]["catalogue_key"] if old else None
-        context.add("lean", selected, basis, via, name=name, catalogue_key=catalogue,
+        original = self.declarations[old] if old else {}
+        context.add("lean", selected, basis, via, name=name, catalogue_key=original.get("catalogue_key"),
                     catalogue_name=old, cited_name=reference,
+                    title=rec.get("title") or original.get("title"),
+                    summary=rec.get("summary") or original.get("summary"),
                     path=rec["path"], lines=rec["lines"], role=role, **detail)
+        catalogue = original.get("catalogue_key")
         if role == "primary":
             context.add("sources", selected, basis, via, kind="lean", id=name, owner="lean",
                         url=rec["url"], lines=rec["lines"], record=detail["record"])

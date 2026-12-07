@@ -99,7 +99,7 @@ const steps: Step[] = [
     target() {
       return (
         visible('.lean-view [data-lean-line].is-active') ??
-        visible('.passage-dock:not([data-source-collapsed]) [data-inline-line].is-active') ??
+        visible('.passage-dock [data-inline-line].is-active') ??
         visible('[data-dock-layer="lean"] [data-open-lean]')
       );
     },

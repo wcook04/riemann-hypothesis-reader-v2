@@ -222,9 +222,7 @@
   padding: 0.4rem 0.65rem;
   font: var(--fs-sm) / 1.4 var(--font-sans);
 }
-/* Every sentence the caption can show sits in one cell, after the essay reader's .dock__explain
-   (frontier-essay-reader read.css). The cell is as tall as the longest, up to three lines;
-   longer descriptions scroll, so the height is the same whichever card is pointed at. */
+/* Keep the explanation in reading flow so it has the same space as any other note. */
 .local-map__note {
   display: grid;
   padding: 0.55rem 0.7rem;
@@ -237,10 +235,7 @@
 }
 .local-map__note > p {
   grid-area: 1 / 1;
-  max-height: 3lh;
   margin: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   visibility: hidden;
 }
 .local-map__note > p[data-on] {
@@ -250,10 +245,7 @@
   color: var(--ink);
   font-weight: 600;
 }
-/* A preview overlays the space below the compact graph so it can neither
-   push the fitted graph away from the pointer nor leave an empty band. */
 .local-map--margin .local-map__note {
-  position: relative;
   display: block;
   padding: 0;
   border: 0;
@@ -262,14 +254,8 @@
   display: none;
 }
 .local-map--margin .local-map__note > p[data-on] {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  box-sizing: border-box;
-  max-height: 6rem;
   padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--rule-strong);
-  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
 }
 @media (pointer: coarse) {
   .local-map--margin .lg:not([data-moved]) .lg__tools:not(:focus-within) {
@@ -296,8 +282,6 @@
 .lg__detail {
   padding: 0.5rem 0.65rem;
   border-top: 1px solid var(--rule);
-  max-height: 14rem;
-  overflow: auto;
   font: var(--fs-ui) / 1.4 var(--font-sans);
 }
 .lg__detail header {

@@ -73,6 +73,13 @@ def build_lean_view(root: Path, site: Path):
         if not 1 <= first <= lo <= hi <= last <= len(doc["source"].splitlines()):
             raise ValueError(f"Declaration and citation disagree for {name}: {first}–{last}, {lo}–{hi}")
         entry["declarationLines"] = bounds
+        for note in rec.get("proof_notes", []):
+            start, end = note["lines"]
+            if not first <= start <= end <= last:
+                raise ValueError(f"Proof note outside the declaration for {name}: {start}–{end}")
+            if not note["title"].strip() or not note["text"].strip():
+                raise ValueError(f"Empty proof note for {name}: {start}–{end}")
+            entry["notes"].append({"id": f"proof:{name}:{start}-{end}", **note})
         doc["declarations"][name] = entry
         by_name[name] = entry
         pointers[name] = key
@@ -134,9 +141,16 @@ def build_lean_view(root: Path, site: Path):
         short, full = by_name[name], by_name[qualified]
         if pointers[name] != pointers[qualified] or short["lines"][0] != full["lines"][0]:
             raise ValueError(f"Aliases resolve to different declarations: {name}, {qualified}")
+        for key in ("title", "summary"):
+            short[key] = short[key] or full[key]
+            full[key] = full[key] or short[key]
         for field in ("notes", "short", "original", "uses", "usedBy", "trails"):
             shared = short[field] + [item for item in full[field] if item not in short[field]]
             short[field] = full[field] = shared
+    for name, entry in by_name.items():
+        if not (entry["title"] and entry["summary"]):
+            raise ValueError(f"Missing reader explanation for {name}")
+        entry["notes"].sort(key=lambda note: note["lines"])
     if consumed_ranges != {(path, name) for path, module in additional_ranges.items() for name in module["ranges"]}:
         raise ValueError("The supplemental Lean range inventory has unused entries")
     target = site / "data/lean"

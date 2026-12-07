@@ -13,6 +13,8 @@ import { ComparisonLinks } from "../comparisons/ComparisonLinks";
 import PrimerLink from "../guide/PrimerLink";
 import { OutGlyph } from "../glyphs";
 import { MapInset } from "../MapInset";
+import { leanHref } from "../lean/route";
+import { Prose } from "../lean/sourceParts";
 import { landSelection } from "../family/selectionFlight";
 import { fitWideMath } from "../mathFit";
 import { pdfPage, resolveLinks, type Route } from "../navigation";
@@ -38,45 +40,38 @@ import {
 import "./dock.css";
 const InlineLean = lazy(() => import("../lean/InlineLean"));
 
-function Formal({ matches, pinnedHost }: { matches: LeanMatch[]; pinnedHost: HTMLElement | null }) {
-  const [picked, setPicked] = useState<string>();
-  const item = matches.find((row) => row.name === picked) ?? matches[0];
+function formalScope(item: LeanMatch) {
+  if (item.source === "outline")
+    return item.basis === "exact"
+      ? "In the linked original passage"
+      : "Nearby in the original outline";
+  if (item.basis !== "exact") return basisLabel[item.basis];
+  if (item.role === "secondary") return "Cited in this annotation";
+}
+
+function Formal({
+  matches,
+  pinnedHost,
+  subject,
+}: {
+  matches: LeanMatch[];
+  pinnedHost: HTMLElement | null;
+  subject: string;
+}) {
+  const [item, ...other] = matches;
   if (!item) return null;
+  const scope = formalScope(item);
+  const title = item.title || item.name;
   return (
     <section
       data-dock-layer="lean"
       className="dock-lean"
       aria-label="Formal source"
     >
-      {(item.source === "outline" || item.basis !== "exact") && (
-        <p
-          className="dock-scope"
-          data-scope={item.source === "outline" ? "outline" : item.basis}
-          title={item.via}
-        >
-          {item.source === "outline"
-            ? item.basis === "exact"
-              ? "In the linked original passage"
-              : "Nearby in the original outline"
-            : basisLabel[item.basis]}
-        </p>
+      {title !== subject && (
+        <h3 className="dock-formal-title" title={item.name}>{title}</h3>
       )}
-      {matches.length > 1 && (
-        <label className="dock-pick">
-          Declaration{" "}
-          <select
-            aria-label="Choose a Lean declaration"
-            onChange={(e) => setPicked(e.target.value)}
-            value={item.name}
-          >
-            {matches.map((m) => (
-              <option value={m.name} key={m.name}>
-                {m.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      {scope && <p className="dock-scope">{scope}</p>}
       <Suspense fallback={<p role="status">Opening the pinned Lean source…</p>}>
         <InlineLean
           name={item.name}
@@ -86,6 +81,22 @@ function Formal({ matches, pinnedHost }: { matches: LeanMatch[]; pinnedHost: HTM
           pinnedHost={pinnedHost}
         />
       </Suspense>
+      {other.length > 0 && (
+        <ul className="dock-related-lean" aria-label="Other Lean declarations for this passage">
+          {other.map((match) => {
+            const relation = formalScope(match);
+            return (
+              <li key={match.name} data-lean-declaration={match.name}>
+                <a href={leanHref(match.name, match.lines?.[0])} title={match.name}>
+                  {match.title || match.name} <OutGlyph />
+                </a>
+                {relation && <p className="dock-scope">{relation}</p>}
+                {match.summary && <p><Prose value={match.summary} /></p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }
@@ -195,8 +206,8 @@ export function PassageDock({
           null,
       );
   }, [preview, route.anchor, route.record]);
-  // Prefer a complete graph. Leave a readable code preview when both fit,
-  // and let the full-source link carry the code on very short panes.
+  // Share the height between the complete graph and the readable code preview.
+  // On short panes, the reader can scroll down to the graph.
   useLayoutEffect(() => {
     const root = scope.current;
     const host = root?.closest<HTMLElement>(".pane-scroll");
@@ -210,22 +221,24 @@ export function PassageDock({
       const beside = getComputedStyle(root).display === "grid";
       const readBounds = reading.getBoundingClientRect();
       const mapBounds = graph.getBoundingClientRect();
+      // A graph note grows downwards without moving the card that revealed it.
+      const captionHeight = graph.querySelector<HTMLElement>(".local-map__note")?.offsetHeight ?? 0;
+      const mapHeight = mapBounds.height - captionHeight;
       const source = reading.querySelector<HTMLElement>(".inline-lean__source");
       const sourceHeight = source?.getBoundingClientRect().height ?? 0;
       const written = readBounds.height - sourceHeight;
       const gap = beside ? 0 : Math.max(0, mapBounds.top - readBounds.bottom);
       const canvas = graph.querySelector<HTMLElement>(".lg, .map-canvas");
-      const controls = canvas ? mapBounds.height - canvas.offsetHeight : 0;
-      const lineRoom = 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const controls = canvas ? mapHeight - canvas.offsetHeight : 0;
+      const lineRoom = 4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const sourceFloor = source ? lineRoom : 0;
       root.style.setProperty(
         "--dock-map-budget",
         Math.floor(available - controls - (beside ? 0 : written + gap + sourceFloor)) + "px",
       );
-      const codeRoom = Math.floor(available - written - gap - (beside ? 0 : mapBounds.height));
+      const codeRoom = Math.floor(available - written - gap - (beside ? 0 : mapHeight));
       root.style.setProperty("--dock-source-height", codeRoom + "px");
       root.toggleAttribute("data-fitted-source", true);
-      root.toggleAttribute("data-source-collapsed", !!source && codeRoom < lineRoom - 1);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(host);
@@ -235,7 +248,6 @@ export function PassageDock({
     return () => {
       observer.disconnect();
       root.removeAttribute("data-fitted-source");
-      root.removeAttribute("data-source-collapsed");
       root.style.removeProperty("--dock-source-height");
       root.style.removeProperty("--dock-map-budget");
     };
@@ -254,7 +266,10 @@ export function PassageDock({
   const notes = forRecord(context?.notes, selected).filter(
     (item) => page.records[item.id],
   );
-  const note = current ?? (notes[0] && page.records[notes[0].id]);
+  const attachedExplanation = !current && group.expansions.length === 1
+    ? index.expansions.find((item) => item.id === group.expansions[0] && item.explanationHtml)
+    : undefined;
+  const note = current ?? (!attachedExplanation && notes[0] ? page.records[notes[0].id] : undefined);
   const matches = leanChoices(rows, current, context?.lean, selected);
   const maps = forRecord(context?.maps, selected);
   const originalIds = new Set<string>();
@@ -411,7 +426,6 @@ export function PassageDock({
       />
     </div>
   );
-  const lean = <Formal key={id ?? route.anchor} matches={matches} pinnedHost={pinnedHost} />;
   const records = rows.filter((row) => row.kind === "ties");
   const assessed = (row: Evidence) => (
     <div key={row.id} className="dock-assessment">
@@ -434,6 +448,7 @@ export function PassageDock({
     | (Evidence["declaration"] & { title?: string })
     | undefined;
   const subject =
+    attachedExplanation?.title ||
     (current?.lean_name || (matches[0]?.basis === "exact" && matches[0]?.record)
       ? declaration?.title
       : undefined) ||
@@ -441,6 +456,9 @@ export function PassageDock({
       (item) => item.via === "authored-note-mapping" && item.basis === "exact",
     )?.title ||
     page.title;
+  const lean = (
+    <Formal key={id ?? route.anchor} matches={matches} pinnedHost={pinnedHost} subject={subject} />
+  );
   const companionNotes = notes.filter(
     (item) => item.id !== note?.id && page.records[item.id]?.kind === "notes",
   );
@@ -457,6 +475,12 @@ export function PassageDock({
       >
         <div className="dock-copy">
           <h2 className="dock-subject">{subject}</h2>
+          {attachedExplanation?.explanationHtml && (
+            <div
+              className="passage-annotation__text"
+              dangerouslySetInnerHTML={{ __html: attachedExplanation.explanationHtml }}
+            />
+          )}
           {note && (
             <PassageAnnotation
               row={note}

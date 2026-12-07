@@ -39,6 +39,47 @@ async function passageDetails() {
     await page.close();
   }
 }
+async function multipleDeclarations() {
+  const page = await browser.newPage({ viewport: { width: 2560, height: 1320 } });
+  try {
+    await page.goto(new URL("#/read/sec-list?anchor=at-01-n002&record=01-n002", base).href);
+    const dock = page.locator("#desktop-companion [data-dock-layer=lean]");
+    await dock.locator('[data-inline-lean="New.primeRemainder"]').waitFor();
+    const second = dock.locator('[data-lean-declaration="New.re_logDerivMean_one_eq_add_re_logDeriv"]');
+    await second.waitFor();
+    assert.ok((await second.locator("p").last().innerText()).length > 60);
+    assert.equal(await dock.locator("select").count(), 0);
+    assert.equal(await dock.locator('[data-lean-declaration="New.primeRemainder"]').count(), 0);
+    await second.getByRole("link").first().click();
+    const inspector = page.getByRole("dialog", { name: "Annotated Lean" });
+    await inspector.locator('[data-lean-line="151"].is-active').waitFor();
+  } finally {
+    await page.close();
+  }
+}
+
+async function fullGraphExplanation() {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
+  try {
+    await page.goto(new URL(
+      "#/read/sec-list?anchor=at-01-t010&record=01-t010&expansion=abc-index-definition", base,
+    ).href);
+    await page.locator(".expansion-explanation").getByText(/every complex conjugate/).waitFor();
+    const dock = page.locator("#desktop-companion");
+    const card = dock.locator(".lg__card").filter({ hasText: "Read the Gram determinant as volume" });
+    await card.evaluate((el) => el.focus({ preventScroll: true }));
+    const caption = dock.locator(".local-map__note > p[data-on]");
+    await caption.getByText(/product-formula lower bound/).waitFor();
+    assert.ok(await caption.evaluate((el) => {
+      const questions = el.closest(".dock-graph").nextElementSibling;
+      return el.scrollHeight <= el.clientHeight + 1 &&
+        el.getBoundingClientRect().bottom <= questions.getBoundingClientRect().top;
+    }), "A long graph explanation is fully laid out before the questions");
+  } finally {
+    await page.close();
+  }
+}
+
 async function fittedCompanion(dock) {
   return dock.evaluate(async (node) => {
     for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
@@ -98,6 +139,10 @@ async function stablePreview(page, dock, id) {
   await lit.waitFor();
   const caption = dock.locator(".local-map__note > p[data-on]");
   await caption.waitFor();
+  assert.ok(await caption.evaluate((el) =>
+    el.scrollHeight <= el.clientHeight + 1 &&
+    el.getBoundingClientRect().bottom <= el.parentElement.getBoundingClientRect().bottom + 1
+  ), "The whole graph explanation takes up space in the pane");
   assert.ok((await caption.innerText()).length > (await card.innerText()).length + 4);
   const samples = await card.evaluate(async (node, { x, y }) => {
     const canvas = node.closest(".lg");
@@ -128,6 +173,8 @@ async function stablePreview(page, dock, id) {
 }
 try {
   await passageDetails();
+  await multipleDeclarations();
+  await fullGraphExplanation();
   for (const [width, height] of [
     [1440, 900],
     [1366, 768],
@@ -238,7 +285,7 @@ try {
       const tall = await fittedCompanion(selected);
       assert.equal(tall.fitted, tall.cards);
       assert.equal(tall.canvas, compact.canvas, "Extra height does not inflate an already fitted graph");
-      assert.ok(tall.lean > compact.lean + 100, "The spare height goes to Lean");
+      assert.ok(tall.lean > compact.lean || await selected.locator(".inline-lean__source").evaluate(el => el.scrollHeight <= el.clientHeight + 1), "Spare height goes to Lean until the entire excerpt fits");
       assert.ok(tall.padding <= 28, "The graph keeps only its camera margin");
       await page.setViewportSize({ width, height });
       await fittedCompanion(selected);
@@ -284,17 +331,13 @@ try {
     await extra.click();
     await selected.getByRole("link", { name: "Short edition" }).waitFor();
     await extra.click();
-    const previous = await selected.locator(".lg__subject").innerText();
-    await selected.locator(".lg__card:not(.lg__subject)").first().click();
-    assert.notEqual(
-      await selected.locator(".lg__subject").innerText(),
-      previous,
-    );
+    const previous = await selected.locator(".lg__subject").getAttribute("data-claim");
+    const next = selected.locator(".lg__card:not(.lg__subject)").first();
+    const claim = await next.getAttribute("data-claim");
+    await next.click();
+    await selected.locator(`.lg__subject[data-claim="${claim}"]`).waitFor();
     await selected.getByRole("button", { name: /Back to passage/ }).click();
-    assert.match(
-      await selected.locator(".lg__subject").innerText(),
-      new RegExp(previous.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    );
+    await selected.locator(`.lg__subject[data-claim="${previous}"]`).waitFor();
     await selected.getByRole("link", { name: "Open Lean source" }).click();
     await page.locator("dialog.lean-view[open]").waitFor();
     await page.keyboard.press("Escape");
@@ -310,6 +353,7 @@ try {
       );
       await dense.locator(".lg__card").nth(4).waitFor();
       await dense.locator("[data-inline-line]").first().waitFor();
+      await dense.locator(".lg").scrollIntoViewIfNeeded();
       const stats = await dense.evaluate((el) => {
         const bounds = el
           .querySelector(".inline-lean__source")
@@ -331,7 +375,7 @@ try {
         };
       });
       await dense.getByRole("link", { name: "Open Lean source" }).waitFor();
-      assert.equal(stats.cards, 6, "The busy graph takes priority over the code preview");
+      assert.equal(stats.cards, 6, "The busy graph fits inside the scrolled Context pane");
       assert.ok(
         stats.canvas > measurements.canvasHeight,
         "Graph height must respond to its own content",
@@ -339,9 +383,10 @@ try {
       if (width === 1366) {
         await stablePreview(page, dense, "anchor:step:15");
         await page.setViewportSize({ width, height: 675 });
+        await dense.locator(".lg").scrollIntoViewIfNeeded();
         const tight = await fittedCompanion(dense);
         assert.equal(tight.fitted, tight.cards);
-        assert.ok(tight.bottom <= 676, "The complete dense graph stays above the fold");
+        assert.ok(tight.bottom <= 676, "The complete dense graph fits in the Context viewport");
         await page.setViewportSize({ width, height });
       }
       if (shots)
@@ -361,7 +406,7 @@ try {
       await centring.getByRole("link", { name: "Open Lean source" }).waitFor();
       const tight = await fittedCompanion(centring);
       assert.equal(tight.fitted, tight.cards);
-      assert.equal(tight.lean, 0, "A clipped line is replaced by access to the full source");
+      assert.ok(tight.lean >= 60, "The code preview stays visible in a short Context pane");
       const paperTop = await page.locator("#paper").evaluate((el) => el.scrollTop);
       await centring.locator(".lg").scrollIntoViewIfNeeded();
       const scrolled = await fittedCompanion(centring);
@@ -382,7 +427,7 @@ try {
         )
         .first();
       await compact.waitFor();
-      assert.match(await compact.innerText(), /Tonelli justification/);
+      assert.match(await compact.innerText(), /nonnegative terms let Tonelli recover the integral/);
       assert.equal(
         await compact
           .getByRole("button", { name: "Show full annotation" })

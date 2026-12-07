@@ -9,6 +9,7 @@ export type Section = DocumentRef & {
   count: Record<Kind | "expansions", number>;
 };
 export type Expansion = DocumentRef & {
+  explanationHtml?: string;
   kind: string;
   section: string;
   fullSectionPage?: number;
@@ -60,6 +61,8 @@ export type Evidence = {
   ref?: string;
   declaration?: {
     name?: string;
+    qualified_name?: string;
+    title?: string;
     path?: string;
     lines?: number[];
     url?: string;

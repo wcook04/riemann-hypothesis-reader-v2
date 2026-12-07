@@ -16,6 +16,8 @@ export type Entry = Association & {
 };
 export type LeanMatch = Association & {
   name: string;
+  title?: string;
+  summary?: string;
   lines: number[];
   path?: string;
   role: "primary" | "secondary";
@@ -71,7 +73,9 @@ export function leanChoices(
     row.lean_name
       ? [
           {
-            name: row.lean_name,
+            name: row.declaration?.qualified_name ?? row.lean_name,
+            title: row.declaration?.title,
+            summary: row.declaration?.summary,
             lines: row.lines ?? row.declaration?.lines ?? [],
             path: row.declaration?.path,
             role: "primary",
@@ -86,7 +90,7 @@ export function leanChoices(
   const linked = forRecord(links, selected);
   return [
     ...linked.filter(
-      (tie) => tie.record === current?.id && tie.name === current?.lean_name,
+      (tie) => current && tie.record === current.id && tie.role === "primary",
     ),
     ...group.filter((tie) => tie.record === current?.id),
     ...linked,
