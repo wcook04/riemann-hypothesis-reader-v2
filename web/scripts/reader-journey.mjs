@@ -175,7 +175,14 @@ try {
         .querySelector("[data-manuscript-part=sec-box]")
         .getBoundingClientRect().top < 170,
   );
-  await paper.evaluate((el) => (el.scrollTop += 145));
+  const beforeMaps = await paper.evaluate((el) => el.scrollTop);
+  const manuscriptBounds = await paper.boundingBox();
+  await page.mouse.move(manuscriptBounds.x + manuscriptBounds.width / 2, manuscriptBounds.y + 180);
+  await page.mouse.wheel(0, 145);
+  await page.waitForFunction(
+    (top) => document.getElementById("paper").scrollTop >= top + 140,
+    beforeMaps,
+  );
   const returnPosition = await paper.evaluate((el) => el.scrollTop);
   await page.getByRole("link", { name: "Proof maps", exact: true }).click();
   await page.waitForURL(/#map$/);
