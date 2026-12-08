@@ -44,7 +44,7 @@ try {
     const mark = scope.locator('button[data-anchor="' + key + '"]');
     await mark.scrollIntoViewIfNeeded();
     const phrase = scope
-      .locator('math[data-topic-anchor="' + key + '"]')
+      .locator('.rh-math[data-topic-anchor="' + key + '"]')
       .first();
     await phrase.waitFor();
     if (!baseline) await scope.locator(".part__ticks .tick").first().waitFor();
@@ -114,7 +114,7 @@ try {
           const phrase = el
             .closest("[data-document]")
             .querySelector(
-              'math[data-topic-anchor="' + el.dataset.topicAnchor + '"]',
+              '.rh-math[data-topic-anchor="' + el.dataset.topicAnchor + '"]',
             );
           const a = el.getBoundingClientRect(),
             b = phrase.getBoundingClientRect();
@@ -140,7 +140,7 @@ try {
           .querySelector('.part__ticks [data-topic-anchor="' + key + '"]')
           .getBoundingClientRect();
         const b = root
-          .querySelector('math[data-topic-anchor="' + key + '"]')
+          .querySelector('.rh-math[data-topic-anchor="' + key + '"]')
           .getBoundingClientRect();
         return Math.abs(a.top - b.top) < 6;
       }, key);

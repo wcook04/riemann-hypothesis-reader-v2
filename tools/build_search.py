@@ -14,27 +14,33 @@ def read(path):
 
 
 class ReadableText(HTMLParser):
-    """Index the visible reading text, including MathML, once per occurrence."""
+    """Index reading text and each formula's accessible MathML exactly once."""
 
     def __init__(self):
         super().__init__()
         self.parts = []
         self.hidden = 0
+        self.visual_math = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "span":
+            if self.visual_math or "katex-html" in dict(attrs).get("class", "").split():
+                self.visual_math += 1
         if tag in ("annotation", "button"):
             self.hidden += 1
         if tag in ("p", "div", "h1", "h2", "h3", "li", "br", "math"):
             self.parts.append(" ")
 
     def handle_endtag(self, tag):
+        if tag == "span" and self.visual_math:
+            self.visual_math -= 1
         if tag in ("annotation", "button"):
             self.hidden -= 1
         if tag in ("p", "div", "li", "math"):
             self.parts.append(" ")
 
     def handle_data(self, data):
-        if not self.hidden:
+        if not self.hidden and not self.visual_math:
             self.parts.append(data)
 
 

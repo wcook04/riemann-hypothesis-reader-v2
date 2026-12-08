@@ -120,7 +120,7 @@ async function run(width, height) {
     await equation.click();
     await card.waitFor();
     const original = page
-      .locator('[data-document="sec-abc"] math[data-source-labels~="eq:sfin"]')
+      .locator('[data-document="sec-abc"] .rh-math[data-source-labels~="eq:sfin"]')
       .first();
     assert.deepEqual(await card.evaluate(exact), [
       await original.locator("annotation").textContent(),

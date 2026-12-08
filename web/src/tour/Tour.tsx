@@ -68,7 +68,7 @@ const steps: Step[] = [
   },
   {
     at: read,
-    target: first('[data-document="sec-list"] math[data-topic-anchor="at-01-t001"]'),
+    target: first('[data-document="sec-list"] .rh-math[data-topic-anchor="at-01-t001"]'),
     title: "Select a marked passage",
     body: "Select the Dirichlet nonvanishing formula to open its comparison with Lean. The selected passage stays in the paper.",
     yours: "Select a marked formula or underlined phrase.",

@@ -221,7 +221,7 @@ try {
     const noteMath = lead.locator("math");
     assert.ok((await noteMath.count()) > 0);
     assert.equal(
-      await lead.locator('math[data-math-renderer="katex"]').count(),
+      await lead.locator('.katex-html[aria-hidden="true"]:visible').count(),
       await noteMath.count(),
       "The rendered passage annotation uses KaTeX for every formula",
     );

@@ -39,7 +39,7 @@ export function TopicsLegend({
 
 type TopicAnchor = { topic: Topic; key: string };
 type Paint = TopicAnchor & { start: number; end: number };
-const textSelector = "button,a,math,annotation,script,style,pre,textarea";
+const textSelector = "button,a,.rh-math,script,style,pre,textarea";
 
 function textParts(root: Node): Text[] {
   if (root.nodeType === Node.TEXT_NODE) return [root as Text];
@@ -91,7 +91,7 @@ function labelledEquation(mark: HTMLButtonElement, quote: string) {
   const equation = mark.parentElement?.previousElementSibling;
   if (!equation?.matches(".rh-equation")) return;
   if (equation.querySelector("#" + CSS.escape("loc-" + id))) {
-    return equation.querySelector('math[display="block"]');
+    return equation.querySelector('.rh-math[data-display="block"]');
   }
 }
 
@@ -159,7 +159,7 @@ export function decoratePaper(el: HTMLElement, page: Page, topics?: TopicData) {
       const to = range.endContainer === node ? range.endOffset : node.length;
       if (to <= from) continue;
       const part = { start: from, end: to, topic, key };
-      const formula = node.parentElement?.closest("math");
+      const formula = node.parentElement?.closest(".rh-math");
       if (formula) {
         markFormula(formula, part);
         continue;

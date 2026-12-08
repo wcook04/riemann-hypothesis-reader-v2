@@ -97,7 +97,7 @@ function measure(section: HTMLElement, state: Section) {
     const key = word.getAttribute("data-topic-anchor")!;
     const tone = word.getAttribute("data-tone")!;
     const block = word.closest<HTMLElement>(
-      "p,li,td,th,blockquote,figcaption,math[display=block]",
+      'p,li,td,th,blockquote,figcaption,.rh-math[data-display="block"]',
     );
     for (const r of word.getClientRects()) {
       if (r.width && r.height)

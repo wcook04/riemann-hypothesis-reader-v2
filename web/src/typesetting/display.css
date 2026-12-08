@@ -1,4 +1,24 @@
 /* Adapted from the shared reader's numbered display / full-window formula. */
+.rh-math {
+  display: inline-block;
+  width: max-content;
+}
+.rh-math > .katex {
+  font-size: 1.05em;
+}
+.rh-math[data-display="block"] {
+  display: block;
+  width: auto;
+}
+.rh-math > .katex-display {
+  margin: 0.7em 0;
+  padding-block: 0.14em;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.rh-math .katex-display > .katex {
+  font-size: 1.1em;
+}
 .rh-equation {
   display: grid;
   grid-template-columns: var(--tag-reserve, 0px) minmax(0, 1fr) auto;
@@ -16,8 +36,7 @@
   text-align: center;
   line-height: normal;
 }
-/* Fit gives the body a tab stop only when the formula needs horizontal travel.
-   Ordinary MathML can paint beyond its line box without creating a scrollbar. */
+/* Fit gives the body a tab stop only when the formula needs horizontal travel. */
 .rh-equation-body[tabindex="0"] {
   overflow: auto hidden;
   overscroll-behavior-x: contain;
@@ -27,18 +46,15 @@
 .rh-equation[data-align="start"] .rh-equation-body {
   text-align: left;
 }
-:is(.prose, .evidence-copy)
-  .rh-equation
-  .rh-equation-body
-  > math[display="block"],
-.formula-dialog__sheet math[display="block"] {
-  display: inline math;
+:is(.rh-equation-body, .formula-dialog__sheet) > .rh-math[data-display="block"] {
+  display: inline-block;
   width: max-content;
-  max-width: none;
+  vertical-align: middle;
+}
+:is(.rh-equation-body, .formula-dialog__sheet) .rh-math > .katex-display {
   padding: 0;
   margin: 0;
   overflow: visible;
-  math-style: normal;
 }
 .rh-equation-numbers {
   grid-column: 3;

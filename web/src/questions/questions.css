@@ -133,16 +133,6 @@
   font: 1.1rem/1.5 var(--serif);
   overflow-wrap: anywhere;
 }
-/* Use the same formula viewport as the paper and annotation. */
-.q-answer .rh-equation-body > math[display="block"] {
-  display: inline math;
-  width: max-content;
-  max-width: none;
-  padding: 0;
-  margin: 0;
-  overflow: visible;
-  math-style: normal;
-}
 .q-passage,
 .q-sources,
 .q-context {

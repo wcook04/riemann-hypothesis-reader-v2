@@ -1,5 +1,5 @@
 // Some archival notation has no plain-text equivalent in Pandoc. Render its
-// preserved delimiters with the same tokenizer and MathML output as the record.
+// preserved delimiters with the same tokenizer and KaTeX renderer as the record.
 import { Fragment } from "react";
 import { ArchiveMath } from "../archive/Rich";
 import { protectMath } from "../archive/protectMath";

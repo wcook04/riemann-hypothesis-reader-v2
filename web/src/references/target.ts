@@ -50,7 +50,7 @@ export async function referenceTarget(
     const numbers = marker?.parentElement;
     const math = numbers?.previousElementSibling;
     if (
-      !math?.matches('math[display="block"]') ||
+      !math?.matches('.rh-math[data-display="block"]') ||
       !math.getAttribute("data-source-labels")?.split(/\s+/).includes(key) ||
       !numbers ||
       !Array.from(numbers.querySelectorAll(".equation-number")).some(

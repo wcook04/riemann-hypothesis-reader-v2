@@ -1,8 +1,8 @@
-import { breakForms } from "./texBreaks";
-import { FIT_FLOOR, NUMBER_GAP, scaleToFit, stackAlignment } from "./layout";
+import { breakForms, stackAlignment } from "./texBreaks";
+import { FIT_FLOOR, NUMBER_GAP, scaleToFit } from "./layout";
 import { expandFormula } from "./formulaDialog";
 
-type Variant = { content: Element; width?: number };
+type Variant = { content: Element; numberedRows?: number[]; width?: number };
 type Equation = { fit: (force?: boolean) => void; destroy: () => void };
 
 let typesetter: typeof import("katex").default | undefined;
@@ -16,25 +16,19 @@ function loadTypesetter() {
 
 function alternative(tex: string): Element | undefined {
   try {
-    // The expanded Pandoc source uses standard LaTeX. KaTeX supplies only a
-    // presentation tree for a line-broken form; the original semantic TeX stays.
     const template = document.createElement("template");
     template.innerHTML = typesetter!.renderToString(tex, {
       displayMode: true,
-      output: "mathml",
       trust: false,
       strict: "ignore",
     });
-    return (
-      template.content.querySelector("math > semantics")?.firstElementChild ??
-      undefined
-    );
+    return template.content.firstElementChild ?? undefined;
   } catch {
     return undefined;
   }
 }
 
-function equationNumbers(math: MathMLElement) {
+function equationNumbers(math: HTMLElement) {
   const next = math.nextElementSibling;
   if (
     !(next instanceof HTMLSpanElement) ||
@@ -48,14 +42,12 @@ function equationNumbers(math: MathMLElement) {
     : undefined;
 }
 
-export function prepareDisplay(math: MathMLElement): Equation | undefined {
-  const semantics = math.querySelector(":scope > semantics");
-  const original = semantics?.firstElementChild;
-  if (!semantics || !original) return;
-  const source = semantics.querySelector(
+export function prepareDisplay(math: HTMLElement): Equation | undefined {
+  const original = math.firstElementChild;
+  const source = original?.querySelector(
     'annotation[encoding="application/x-tex"]',
   )?.textContent;
-  if (!source) return;
+  if (!original || !source) return;
 
   const numbers = equationNumbers(math);
   const tags = [
@@ -96,7 +88,7 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
   const variants: Variant[] = [{ content: original }];
   let prepared = false;
   let live = true;
-  let brokenForms: string[] = [];
+  let brokenForms: { tex: string; numberedRows?: number[] }[] = [];
   let rendered = false;
   let selected = 0;
   let lastWidth = -1;
@@ -104,7 +96,7 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
 
   function show(index: number) {
     if (selected === index) return;
-    semantics!.firstElementChild!.replaceWith(variants[index].content);
+    math.replaceChildren(variants[index].content);
     selected = index;
   }
   function size(index: number) {
@@ -119,10 +111,10 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
   function alternatives() {
     if (!prepared) {
       prepared = true;
-      const stacked = stackAlignment(original!);
-      if (stacked) variants.push({ content: stacked });
-      if (tags.length <= 1)
-        brokenForms = breakForms(source!, { number: false });
+      const stacked = stackAlignment(source!);
+      if (stacked) brokenForms = [stacked];
+      else if (tags.length <= 1)
+        brokenForms = breakForms(source!, { number: false }).map((tex) => ({ tex }));
     }
     if (rendered || !brokenForms.length) return;
     rendered = true;
@@ -134,14 +126,18 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
           fit(true);
         })
         .catch(() => {
-          /* Native MathML, full-size view and the source remain available offline. */
+          /* The original typeset formula and its source remain available. */
         });
       return;
     }
     // A display is typeset only on its first need for a broken form.
-    for (const tex of brokenForms) {
+    for (const { tex, numberedRows } of brokenForms) {
       const content = alternative(tex);
-      if (content) variants.push({ content });
+      const annotation = content?.querySelector('annotation[encoding="application/x-tex"]');
+      if (content && annotation) {
+        annotation.textContent = source!;
+        variants.push({ content, numberedRows });
+      }
     }
   }
 
@@ -195,8 +191,7 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
     if (fit.start) box.dataset.align = "start";
     else delete box.dataset.align;
     if (tagWidth && numbers) numbers.style.width = tagWidth + "px";
-    // Browser MathML need not scale proportionally. Use its painted width
-    // to correct the estimate while keeping the same readable minimum.
+    // Correct for rendered widths and rounding while keeping a readable minimum.
     const painted = () => Math.max(body.scrollWidth, math.getBoundingClientRect().width);
     const room = body.clientWidth;
     const actual = painted();
@@ -209,25 +204,20 @@ export function prepareDisplay(math: MathMLElement): Equation | undefined {
     box.dataset.fit = choice ? "reflowed" : scale < 1 ? "scaled" : "original";
     if (tagWidth && numbers) {
       if (tags.length > 1) {
-        const table = math.querySelector("mtable");
-        const rows = Array.from(table?.children ?? []);
-        const organised = tags.map((_, i) =>
-          rows.filter(
-            (row, j) =>
-              Number(row.getAttribute("data-equation-row") ?? j) === i,
-          ),
+        // A KaTeX alignment lays each column out with the same row baselines.
+        const column = math.querySelector(".katex-html .mtable > .col-align-r");
+        const rows = Array.from(
+          column?.querySelectorAll(":scope > .vlist-t > .vlist-r > .vlist > span > .pstrut") ?? [],
         );
-        if (organised.every((group) => group.length)) {
+        const numbered = variants[choice].numberedRows ?? tags.map((_, i) => i);
+        if (numbered.every((i) => rows[i])) {
           numbers.dataset.multi = "";
           const top = numbers.getBoundingClientRect().top;
-          organised.forEach((group, i) => {
-            const [first, last] = [
-              group[0].getBoundingClientRect(),
-              group[group.length - 1].getBoundingClientRect(),
-            ];
+          numbered.forEach((row, i) => {
+            const baseline = rows[row].getBoundingClientRect().bottom;
             tags[i].style.setProperty(
               "--row-centre",
-              (first.top + last.bottom) / 2 - top + "px",
+              baseline - tags[i].getBoundingClientRect().height * 0.3 - top + "px",
             );
           });
         }

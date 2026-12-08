@@ -140,15 +140,15 @@ def collect_numbers(root, aux_dir):
     return result
 
 
-def pandoc(source, format_name, math="--mathml"):
-    # TeXMath accepts the modern equivalents of these legacy typesetting commands.
+def pandoc(source, format_name):
+    # Normalize legacy typesetting commands before Pandoc extracts the formulas.
     source = re.sub(r"\{\\rm\s+([^{}]+)\}", r"\\mathrm{\1}", source)
     source = source.replace(r"\hbox{", r"\text{").replace(r"\dbinom", r"\binom")
     source = source.replace(r"\Big\downarrow\rlap{$\scriptstyle", r"\downarrow_{")
     source = re.sub(r"(\\downarrow_\{.*?)\$\}", r"\1}", source)
     source = source.replace(r"\qquad\status{computed}", r"\qquad\text{[computed]}")
     call = subprocess.run(
-        ["pandoc", "--sandbox", "--from", format_name, "--to", "html5", math, "--wrap=none"],
+        ["pandoc", "--sandbox", "--from", format_name, "--to", "html5", "--katex", "--wrap=none"],
         input=source,
         capture_output=True,
         text=True,
@@ -158,7 +158,7 @@ def pandoc(source, format_name, math="--mathml"):
     return call.stdout.strip()
 
 
-def typeset_annotations(fields):
+def typeset_math(fields):
     # Pandoc's --katex mode preserves TeX in spans while converting the surrounding prose.
     formulas = [
         {"locator": locator, "displayMode": math[1] == "display", "tex": unescape(math[2])}
@@ -168,14 +168,14 @@ def typeset_annotations(fields):
     if not formulas:
         return [html for _, html in fields]
     call = subprocess.run(
-        ["node", str(ROOT / "web/scripts/render-annotation-math.mjs")],
+        ["node", str(ROOT / "web/scripts/render-math.mjs")],
         input=json.dumps(formulas),
         capture_output=True,
         text=True,
     )
-    check(call.returncode == 0, f"KaTeX annotation rendering failed:\n{call.stderr.strip()}")
+    check(call.returncode == 0, f"KaTeX rendering failed:\n{call.stderr.strip()}")
     markup = json.loads(call.stdout)
-    check(len(markup) == len(formulas), "KaTeX rendering lost an annotation formula")
+    check(len(markup) == len(formulas), "KaTeX rendering lost a formula")
     rendered = iter(markup)
     return [PANDOC_MATH_SOURCE.sub(lambda _: next(rendered), html) for _, html in fields]
 
@@ -370,7 +370,7 @@ AUTHOR_DISPLAY = re.compile(
 
 
 def bind_formula_sources(html, tex, first_line):
-    """Bind each native display to its own authored TeX before any HTML marker substitution."""
+    """Bind each rendered display to its own authored TeX."""
     # Preserve source offsets while ignoring delimiters in TeX comments.
     source_text = re.sub(r"(?<!\\)%[^\n]*", lambda m: " " * len(m[0]), tex)
     matches = iter(AUTHOR_DISPLAY.finditer(source_text))
@@ -393,7 +393,7 @@ def bind_formula_sources(html, tex, first_line):
             attrs += f' data-source-labels="{attr(" ".join(labels))}"'
         return element[0] + attrs
 
-    html = re.sub(r'<math display="block"', bind, html)
+    html = re.sub(r'<span class="rh-math" data-display="block"', bind, html)
     check(next(matches, None) is None, "authored formula has no rendered display")
     return html
 
@@ -469,10 +469,10 @@ class Renderer:
             return
         delim = "\n\nRHVFIELDSEPARATORVHR\n\n"
         check(all("RHVFIELDSEPARATORVHR" not in f for f in fields), "reserved separator in a note")
-        out = pandoc(delim.join(fields), "markdown-raw_html-raw_tex-smart", math="--katex")
+        out = pandoc(delim.join(fields), "markdown-raw_html-raw_tex-smart")
         pieces = re.split(r"\s*<p>RHVFIELDSEPARATORVHR</p>\s*", out)
         check(len(pieces) == len(saves), "lost a Markdown field")
-        rendered = typeset_annotations([
+        rendered = typeset_math([
             (locator, html) for (_, _, locator), html in zip(saves, pieces, strict=True)
         ])
 
@@ -492,9 +492,9 @@ class Renderer:
         unique = sorted(locators)
         sep = "\n\nRHVREFSEPARATORVHR\n\n"
         doc = self.preamble + "\n\\begin{document}\n" + sep.join(unique) + "\n\\end{document}"
-        parts = re.split(r"\s*<p>RHVREFSEPARATORVHR</p>\s*", pandoc(doc, "latex", math="--katex"))
+        parts = re.split(r"\s*<p>RHVREFSEPARATORVHR</p>\s*", pandoc(doc, "latex"))
         check(len(unique) == len(parts), "lost a bibliography entry")
-        rendered = typeset_annotations([
+        rendered = typeset_math([
             (locators[reference], html) for reference, html in zip(unique, parts, strict=True)
         ])
         cache = dict(zip(unique, rendered, strict=True))
@@ -542,7 +542,7 @@ class Renderer:
         text = REF.sub(ref, text)
 
         # Pandoc starts theorem numbering at 1 on each fragment. Replace those numbers below
-        # with the typesetter's values. Formula anchors belong outside MathML.
+        # with the typesetter's values. Formula anchors belong outside the rendered math.
         def math_block(m):
             env, body = m[1], m[2]
             labs = LABEL.findall(body)
@@ -552,6 +552,9 @@ class Renderer:
                 body = body.replace(r"\tag{M}", "")
             html = "".join(loc(k) for k in labs)
             html += "".join(f'<span class="equation-number">({attr(n)})</span>' for n in next(equation_nums))
+            # Printed numbers above are authoritative, including in single-fragment builds.
+            env = env.rstrip("*") + "*"
+            body = re.sub(r"\\tag\*?\{[^{}]*\}", "", body)
             return f"\\begin{{{env}}}{body}\\end{{{env}}}" + (slot(html) if html else "")
 
         text = DISPLAY.sub(math_block, text)
@@ -571,7 +574,7 @@ class Renderer:
         text = re.sub(r"\\nopagebreak(?:\[\d+\])?", "", text)
         text = text.replace(r"\nolinkurl", r"\texttt")
         doc = self.preamble + "\n\\begin{document}\n" + text + "\n\\end{document}\n"
-        html = pandoc(doc, "latex", math="--katex" if mode == "expansions" else "--mathml")
+        html = pandoc(doc, "latex")
         for label in labels:
             if label not in self.labels:
                 continue
@@ -746,12 +749,9 @@ def build(root, out):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         documents = list(pool.map(build_one, [*sections, *expansions]))
-    rendered_expansions = iter(typeset_annotations([
-        (doc["id"], doc["html"]) for doc in documents if doc["id"] in exps
-    ]))
-    for doc in documents:
+    rendered_documents = typeset_math([(doc["id"], doc["html"]) for doc in documents])
+    for doc, html in zip(documents, rendered_documents, strict=True):
         ident = doc["id"]
-        html = next(rendered_expansions) if ident in exps else doc["html"]
         doc["html"] = bind_formula_sources(html, texts[ident], offsets[ident])
         write_json(out / doc["file"].removeprefix("data/"), doc)
     manifest = {

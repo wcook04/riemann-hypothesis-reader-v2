@@ -1,7 +1,7 @@
 // Adapted from expandFormula in the earlier Euler/Navier–Stokes reader.
 export function expandFormula(
   opener: HTMLButtonElement,
-  math: MathMLElement,
+  math: HTMLElement,
   forms: readonly Element[],
   numbers: string[],
 ) {
@@ -24,17 +24,14 @@ export function expandFormula(
   sheet.tabIndex = 0;
   sheet.setAttribute("role", "region");
   sheet.setAttribute("aria-label", "Expanded mathematical expression");
-  const copy = math.cloneNode(true) as MathMLElement;
+  const copy = math.cloneNode(false) as HTMLElement;
   copy.removeAttribute("id");
-  copy.removeAttribute("class");
+  copy.className = "rh-math";
   copy.removeAttribute("style");
-  for (const node of [copy, ...copy.querySelectorAll("*")]) {
-    for (const key of ["id", "data-topic", "data-tone", "data-topic-anchor", "data-topic-anchors"])
-      node.removeAttribute(key);
-  }
-  const semantics = copy.querySelector("semantics")!;
+  for (const key of ["data-topic", "data-tone", "data-topic-anchor", "data-topic-anchors", "data-reading"])
+    copy.removeAttribute(key);
   function showForm(index: number) {
-    semantics.firstElementChild!.replaceWith(forms[index].cloneNode(true));
+    copy.replaceChildren(forms[index].cloneNode(true));
   }
   showForm(0);
   sheet.append(copy);
@@ -84,7 +81,7 @@ export function expandFormula(
   const observer = new ResizeObserver(fit);
   const source =
     math.getAttribute("data-source-tex") ||
-    math.querySelector("annotation")?.textContent;
+    forms[0].querySelector("annotation")?.textContent;
   if (source) {
     const details = document.createElement("details");
     const summary = document.createElement("summary");

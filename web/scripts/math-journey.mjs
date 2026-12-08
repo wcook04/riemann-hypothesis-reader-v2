@@ -25,7 +25,7 @@ async function open(section, label) {
   );
   const math = page
     .locator(
-      `[data-document="${section}"] .rh-equation math[data-source-labels~="${label}"]`,
+      `[data-document="${section}"] .rh-equation .rh-math[data-source-labels~="${label}"]`,
     )
     .first();
   await math.waitFor();
@@ -75,6 +75,17 @@ async function read(math) {
   });
 }
 try {
+  await page.goto(new URL("#/read/sec-sum?anchor=at-02-n012&record=02-n012", base).href);
+  const lead = page.locator('.passage-dock[data-record="02-n012"]:visible [data-dock-layer="annotation"]');
+  const paper = page.locator('[data-document="sec-sum"]');
+  for (const scope of [paper, lead]) {
+    await scope.locator('.rh-math[data-display="block"] .katex-html').first().waitFor();
+    await scope.locator('.rh-math[data-display="inline"] .katex-html').first().waitFor();
+    assert.equal(await scope.locator(".katex-html .tag").count(), 0, "KaTeX must not add equation numbers");
+  }
+  const printed = paper.locator('.rh-math[data-source-labels~="eq:Sdef"]').locator("..").locator("..");
+  assert.deepEqual(await printed.locator(".equation-number").allTextContents(), ["(2.3)"]);
+
   // These two short display formulas had vertical scrollbars even though
   // their widths fitted the paper column.
   for (const [section, source] of [
@@ -83,7 +94,7 @@ try {
   ]) {
     await page.goto(new URL("#/read/" + section, base).href);
     const math = page
-      .locator('[data-document="' + section + '"] .rh-equation-body > math')
+      .locator('[data-document="' + section + '"] .rh-equation-body > .rh-math')
       .filter({
         has: page
           .locator('annotation[encoding="application/x-tex"]')
@@ -114,6 +125,8 @@ try {
   );
   assert.equal(verticalDisplays, 0, "No displayed equation can acquire a vertical scrollbar");
   const gram = await open("sec-det", "eq:Hsigma");
+  await gram.locator('.katex-html[aria-hidden="true"]').waitFor();
+  assert.equal(await gram.locator("math").count(), 1);
   const g = await read(gram);
   assert.equal(g.fit, "original");
   assert.match(g.source, /\\det\\operatorname\{Gram\}/);
@@ -205,7 +218,7 @@ try {
   assert.deepEqual(restored.numbers, original.numbers);
   assert.deepEqual(errors, []);
   console.log(
-    `Scrollbar-free short formulas, Gram and two numbered main-term rows passed at 1920, 1440, 1024 and 390 px. Native source, topic links, number order, keyboard dialog and return focus verified.`,
+    `KaTeX displays, Gram and two numbered main-term rows passed at 1920, 1440, 1024 and 390 px. Accessible MathML, source, topic links, number order, keyboard dialog and return focus verified.`,
   );
 } finally {
   await browser.close();

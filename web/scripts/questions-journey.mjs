@@ -17,7 +17,7 @@ function answerSource(copy) {
   return copy.evaluate((node) => {
     const authored = node.cloneNode(true);
     authored.querySelectorAll(".rh-equation-expand").forEach((button) => button.remove());
-    for (const math of authored.querySelectorAll("math")) {
+    for (const math of authored.querySelectorAll(".rh-math")) {
       const tex = math.querySelector('annotation[encoding="application/x-tex"]');
       math.replaceWith(tex?.textContent ?? math.textContent ?? "");
     }
@@ -41,7 +41,7 @@ try {
     await page.keyboard.press("Enter");
     await page.waitForURL((u) => u.hash === outline + "?section=sec-landau");
     await page.getByRole("heading", { name: title }).waitFor();
-    await page.locator(".q-answer .q-copy math").first().waitFor();
+    await page.locator(".q-answer .q-copy .katex-html").first().waitFor();
     assert.ok(
       requests.every((url) => !url.endsWith("question-search.json")),
       "answer text index is lazy",
@@ -72,7 +72,7 @@ try {
     await page.getByRole("heading", { name: title }).waitFor();
 
     await page.goto(new URL(short, base).href);
-    await page.locator('.q-copy math[data-math-renderer="katex"]').first().waitFor();
+    await page.locator(".q-copy .katex-html").first().waitFor();
     const shortAnswer = await answerSource(page.locator(".q-copy"));
     await page.locator(".q-passage").click();
     await page.waitForURL((u) => u.hash.includes("record=01-n002"));
@@ -90,7 +90,7 @@ try {
     await summary.focus();
     await summary.press("Enter");
     const inlineAnswer = question.locator(".q-copy");
-    await inlineAnswer.locator('math[data-math-renderer="katex"]').first().waitFor();
+    await inlineAnswer.locator(".katex-html").first().waitFor();
     assert.equal(await answerSource(inlineAnswer), shortAnswer);
     assert.equal(page.url(), passageUrl, "Opening an answer keeps the same passage URL");
     if (width > 500)

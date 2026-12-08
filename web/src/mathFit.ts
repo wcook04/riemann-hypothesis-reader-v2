@@ -5,14 +5,14 @@ import "./typesetting/display.css";
 // Scrolling and opening a neighbouring source note require no re-typesetting.
 export function fitWideMath(root: HTMLElement) {
   const displays = [
-    ...root.querySelectorAll<MathMLElement>('math[display="block"]'),
+    ...root.querySelectorAll<HTMLElement>('.rh-math[data-display="block"]'),
   ]
     .map(prepareDisplay)
     .filter((value) => value !== undefined);
   const inline = [
-    ...root.querySelectorAll<MathMLElement>('math[display="inline"]'),
+    ...root.querySelectorAll<HTMLElement>('.rh-math[data-display="inline"]'),
   ];
-  const wrapped = new Map<MathMLElement, HTMLElement>();
+  const wrapped = new Map<HTMLElement, HTMLElement>();
   let lastWidth = -1;
   let frame = 0;
   let live = true;

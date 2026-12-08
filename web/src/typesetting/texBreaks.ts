@@ -206,6 +206,28 @@ export function sumRuns(line: string, pieces: number): string[] {
 /** A new line. The empty group keeps a following "[" from reading as the line break's spacing argument. */
 const ROW = "\\\\{}";
 
+/** Stack alignment pairs on narrow screens, keeping a number on its source row. */
+export function stackAlignment(tex: string) {
+  const body = /^\\begin\{(align\*?)\}([\s\S]*)\\end\{\1\}$/.exec(tex.trim())?.[2];
+  if (!body) return;
+  const grid: string[][] = [[""]];
+  for (const token of tokenize(body)) {
+    const row = grid.at(-1)!;
+    if (token.depth === 0 && token.text === "\\\\") grid.push([""]);
+    else if (token.depth === 0 && token.text === "&") row.push("");
+    else row[row.length - 1] += token.text;
+  }
+  if (grid.some((row) => row.length < 4 || row.length % 2)) return;
+  const lines: string[] = [];
+  const numberedRows: number[] = [];
+  for (const row of grid) {
+    for (let i = 0; i < row.length; i += 2)
+      lines.push(splitDisplay(row[i]).body + "&" + splitDisplay(row[i + 1]).body);
+    numberedRows.push(lines.length - 1);
+  }
+  return { tex: `\\begin{aligned}${lines.join(ROW)}\\end{aligned}`, numberedRows };
+}
+
 /** A display that already has its own lines or columns is not broken again. */
 function alreadyLaidOut(body: string): boolean {
   return tokenize(body).some((t) => t.depth === 0 && (t.text === "\\\\" || t.text === "&"));

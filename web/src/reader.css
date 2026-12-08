@@ -425,24 +425,6 @@ a:hover {
   font: 400 0.83em/1.45 var(--mono);
   overflow-wrap: anywhere;
 }
-.prose math {
-  font-size: 1em;
-}
-.prose math[display="block"],
-.prose .math.display,
-.prose .math-display,
-.prose .display-math,
-.evidence-copy math[display="block"] {
-  overflow-x: auto;
-  overflow-y: hidden;
-  max-width: 100%;
-  margin: 0.55rem 0;
-  padding: 0.2rem 0;
-  scrollbar-width: thin;
-}
-.prose math[display="block"] {
-  display: block math;
-}
 .reader-anchor {
   display: inline-block;
   vertical-align: 0.09em;

@@ -60,7 +60,7 @@ export function ArchiveMath({
 }) {
   const html = katex.renderToString(tex, {
     displayMode: display,
-    output: "mathml",
+    output: "htmlAndMathml",
     trust: false,
     throwOnError: false,
     strict: "ignore",
@@ -68,8 +68,8 @@ export function ArchiveMath({
   });
   return (
     <span
-      className={display ? "archive-display" : undefined}
-      data-math-renderer="katex"
+      className={display ? "rh-math archive-display" : "rh-math"}
+      data-display={display ? "block" : "inline"}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

@@ -9,27 +9,28 @@ from urllib.parse import urlsplit
 
 
 class Markup(HTMLParser):
-    def __init__(self, *, annotation=False):
+    def __init__(self):
         super().__init__()
-        self.annotation = annotation
         self.marks = Counter()
         self.math = 0
+        self.katex = 0
         self.errors = []
         self.targets = set()
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        classes = attr.get("class", "").split()
         if tag == "button" and "data-anchor" in attr:
             self.marks[attr["data-anchor"]] += 1
             if not attr.get("aria-label"):
                 self.errors.append("unlabelled evidence control")
         if tag == "math":
             self.math += 1
-            if self.annotation and attr.get("data-math-renderer") != "katex":
-                self.errors.append("annotation formula bypassed KaTeX")
-        if self.annotation and tag == "span" and "math" in attr.get("class", "").split():
-            self.errors.append("unrendered annotation formula")
-        if tag == "merror" or "katex-error" in attr.get("class", "").split():
+        if tag == "span" and "katex-html" in classes and attr.get("aria-hidden") == "true":
+            self.katex += 1
+        if tag == "span" and "math" in classes:
+            self.errors.append("unrendered formula")
+        if tag == "merror" or "katex-error" in classes:
             self.errors.append("formula failed to render")
         if attr.get("data-target-id") and attr.get("data-target-kind") in ("section", "expansion"):
             self.targets.add((attr["data-target-kind"], attr["data-target-id"]))
@@ -54,9 +55,10 @@ def check_source_views(site, index):
     }
     for item in index["expansions"]:
         assert item.get("explanation", "").strip(), item["id"]
-        explanation = Markup(annotation=True)
+        explanation = Markup()
         explanation.feed(item["explanationHtml"])
         assert not explanation.errors, (item["id"], explanation.errors)
+        assert explanation.math == explanation.katex, item["id"]
     counted_notes = set()
     for module in set(declarations.values()):
         bundle = read(data / "lean/modules" / (module + ".json"))
@@ -178,9 +180,9 @@ def check(site):
             owner = doc["id"]
             assert owner == item["id"], item["file"]
             check_context(site, doc, index, destinations)
-            markup = Markup(annotation=kind == "expansion")
+            markup = Markup()
             markup.feed(doc["html"])
-            annotations = Markup(annotation=True)
+            annotations = Markup()
             assert markup.marks == Counter(doc["anchors"].keys()), f"{owner}: controls differ from the data"
             for anchor, entry in doc["anchors"].items():
                 opened.update(entry["expansions"])
@@ -196,6 +198,8 @@ def check(site):
                     annotations.feed(qa["answer"])
             assert not markup.errors, (owner, markup.errors)
             assert not annotations.errors, (owner, annotations.errors)
+            assert markup.math == markup.katex, f"{owner}: manuscript formula bypassed KaTeX HTML"
+            assert annotations.math == annotations.katex, f"{owner}: annotation formula bypassed KaTeX HTML"
             targets = markup.targets | annotations.targets
             assert not targets - owners, (owner, targets - owners)
             annotation_formulas += annotations.math
@@ -214,7 +218,7 @@ def check(site):
     check_source_views(site, index)
     assert annotation_formulas, "no rendered annotation formulas"
     print(f"Checked {len(owners)} documents, {len(locations)} openable records, "
-          f"{formulas} manuscript formulas and {annotation_formulas} KaTeX formulas in annotations and expansions.")
+          f"{formulas} manuscript formulas and {annotation_formulas} annotation and expansion formulas in KaTeX.")
 
 
 if __name__ == "__main__":

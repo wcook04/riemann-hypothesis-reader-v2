@@ -255,7 +255,7 @@ try {
       );
       await page.waitForFunction(() => {
         const ring = document.querySelector(".tour-ring")?.getBoundingClientRect();
-        const formula = document.querySelector('[data-document="sec-list"] math[data-topic-anchor="at-01-t001"]')?.getBoundingClientRect();
+        const formula = document.querySelector('[data-document="sec-list"] .rh-math[data-topic-anchor="at-01-t001"]')?.getBoundingClientRect();
         return ring && formula && ring.width >= formula.width && ring.width > 80;
       });
       await shot(2);
