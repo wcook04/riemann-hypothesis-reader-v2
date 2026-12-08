@@ -44,6 +44,7 @@ export function expandFormula(
   controls.className = "formula-dialog__controls";
   controls.append(choice);
   dialog.append(header, controls, sheet);
+  const formulaWidth = () => Math.max(copy.scrollWidth, copy.getBoundingClientRect().width);
   function fit() {
     const room = sheet.clientWidth - 8;
     if (room < 1) return;
@@ -55,7 +56,7 @@ export function expandFormula(
     const asWritten = choice.getAttribute("aria-pressed") === "true";
     for (let i = 0; i < (asWritten ? 1 : forms.length); i++) {
       showForm(i);
-      const width = copy.getBoundingClientRect().width;
+      const width = formulaWidth();
       if (i === 0) originalWidth = width;
       const candidate = Math.min(1, room / Math.max(1, width));
       if (candidate > scale) {
@@ -65,8 +66,19 @@ export function expandFormula(
       if (candidate >= 0.88) break;
     }
     showForm(best);
-    if (!asWritten && scale < 1)
-      copy.style.fontSize = Math.floor(font * scale * 100) / 100 + "px";
+    if (!asWritten) {
+      const applySize = () => {
+        copy.style.fontSize = scale < 1 ? Math.floor(font * scale * 100) / 100 + "px" : "";
+      };
+      applySize();
+      // KaTeX's ink and layout widths can round differently after scaling.
+      const painted = formulaWidth();
+      const overflow = sheet.scrollWidth - sheet.clientWidth;
+      if (painted > room || overflow > 0) {
+        scale *= (room - 2) / Math.max(painted, room + overflow);
+        applySize();
+      }
+    }
     choice.hidden = originalWidth <= room;
     sheet.dataset.layout = asWritten ? "original" : "fit";
     sheet.scrollLeft = 0;
@@ -119,7 +131,10 @@ export function expandFormula(
   document.body.append(dialog);
   dialog.showModal();
   fit();
-  observer.observe(dialog);
+  observer.observe(sheet);
+  void document.fonts.ready.then(() => {
+    if (dialog.open) fit();
+  });
   close.focus({ preventScroll: true });
   return dialog;
 }

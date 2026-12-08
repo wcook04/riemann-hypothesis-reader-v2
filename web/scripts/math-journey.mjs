@@ -178,11 +178,23 @@ try {
     await dialog.locator(".formula-dialog__sheet").evaluate((el) => getComputedStyle(el).overflowY),
     "hidden",
   );
-  assert.ok(
-    await dialog
-      .locator(".formula-dialog__sheet")
-      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
-  );
+  const sheet = dialog.locator(".formula-dialog__sheet");
+  const viewport = await sheet.elementHandle();
+  await page.evaluate(() => document.fonts.ready);
+  try {
+    await page.waitForFunction((el) => el.scrollWidth <= el.clientWidth + 1, viewport, {
+      timeout: 4000,
+    });
+  } catch (error) {
+    const size = await sheet.evaluate((el) => ({
+      width: el.clientWidth,
+      scrollWidth: el.scrollWidth,
+      formulaWidth: el.querySelector(".rh-math").getBoundingClientRect().width,
+    }));
+    throw new Error(`Expanded formula overflows at 390px: ${JSON.stringify(size)}`, { cause: error });
+  } finally {
+    await viewport.dispose();
+  }
   await shot("equation-expanded-phone");
   await dialog.getByRole("button", { name: "As written" }).click();
   assert.equal(
