@@ -76,7 +76,7 @@ body {
   height: 100%;
 }
 .topbar__owner {
-  margin-left: auto;
+  margin-left: 0;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -376,9 +376,6 @@ body {
   .byline {
     font-size: 18px;
   }
-  .topbar__owner span {
-    display: none;
-  }
   .masthead .topbar__views {
     margin-left: auto;
   }
@@ -399,7 +396,7 @@ body {
   .masthead .topbar__view {
     padding: 0 6px;
   }
-  .topbar__owner {
+  .topbar__owner img {
     display: none;
   }
   .masthead .nav-more {
@@ -418,6 +415,16 @@ body {
   }
 }
 @media (max-width: 420px) {
+  .masthead-inner {
+    gap: 4px;
+  }
+  .brand.topbar__mark {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .brand.topbar__mark .bookmark {
+    display: none;
+  }
   .reader .paper-toolbar {
     gap: 8px;
   }
@@ -522,6 +529,13 @@ body {
   .brand.topbar__mark {
     font-size: 16px;
     gap: 3px;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand.topbar__mark > span:not(.bookmark) {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .nav-toggle {
     font-size: 14px;

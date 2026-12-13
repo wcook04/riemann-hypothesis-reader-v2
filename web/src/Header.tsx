@@ -59,6 +59,14 @@ export function Header({
     <header className="masthead topbar" ref={bar}>
       <div className="masthead-inner">
         <a
+          className="topbar__owner"
+          href="https://wcook04.github.io/"
+          rel="author"
+        >
+          <img src="./plectis.svg" alt="" width="24" height="24" />
+          <span>Will Cook</span>
+        </a>
+        <a
           className="brand topbar__mark"
           href={href(front)}
           aria-label="Rubinstein reader, title page"
@@ -244,14 +252,6 @@ export function Header({
             </svg>
           </button>
         </nav>
-        <a
-          className="topbar__owner"
-          href="https://wcook04.github.io/"
-          rel="author"
-        >
-          <img src="./plectis.svg" alt="" width="24" height="24" />
-          <span>Will Cook</span>
-        </a>
       </div>
     </header>
   );
